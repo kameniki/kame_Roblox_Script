@@ -38,7 +38,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = "Visuals",
-	Footer = "Visuals + ForceField Material",
+	Footer = "beijing visual",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
