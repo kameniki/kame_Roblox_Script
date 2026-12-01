@@ -1,58 +1,3 @@
--- Visuals (Obsidian UI) -- English version
--- Derived from hit_kill_sound_player_obsidian_v4_en.lua at the user's request:
---   - Removed the library watermark (the FPS / Ping overlay from SetupWatermark, and its UI Settings group).
---   - Removed the hit / kill sound player entirely (Sounds tab, the 126 presets, and the .son auto-merge).
---   - Added a ForceField Material toggle (Visuals tab, Screen & Appearance): sets every BasePart of
---     your character to Enum.Material.ForceField and hooks DescendantAdded / CharacterAdded, following
---     the snippet shared by the user. Turning it off restores each part's original material.
--- Kept as-is: the Visuals features from upload.txt (Halo / Angel Wings / Trail / Turtle_Sense on-screen
--- text / Rotating Crosshair / Arcade Font / Headless + Horns / Gloss) and turtlemusic playback.
--- The horns are selectable in a dropdown: Frozen Horns (74891470), Poisoned Horns of the
--- Toxic Wasteland (1744060292), Fiery Horns of the Netherworld (215718515).
--- Added a Home tab (first tab): the executing player's avatar headshot, display name and
--- username, live Discord server member / online counts (invite code 984vjKPkAq, fetched
--- from Discord's public invite API), buttons to copy the site URL
--- (kameniki.github.io/invite) and the invite link, plus
--- Rejoin and Server Hop buttons (double-click to confirm).
--- Home tab additions (2026-12-01): Discord server icon (downloaded and shown via
--- getcustomasset) and the game's icon, live server Players / Ping / FPS labels, and an
--- Executor label using identifyexecutor().
--- Home tab additions (2026-12-01): the Server box also shows the map (place) name,
--- the Place ID and the Job ID, with Copy buttons for the two IDs.
--- Also added (2026-12-01): an Emote Player in the Visuals tab, ported from the user's
--- emote script (loops an emote animation on your own character, ID and speed
--- adjustable, default off).
--- Also added (2026-12-01): a "Shaders & Weather" box in the Visuals tab — post-processing
--- shader presets (own ColorCorrection / Bloom / SunRays effects in Lighting, the game's
--- own effects untouched) and particle Rain / Snow that follow the camera.
--- Also added (2026-12-01): a looping rain ambience sound (fixed sound ID, adjustable volume), and
--- an emote catalog search in the Emote Player box: the EmoteSniper.json catalog
--- (tens of thousands of emotes) is fetched in the background and searched by name.
--- Also added (2026-12-01): multilingual UI — English, Japanese, Korean, Simplified
--- Chinese, Spanish, Portuguese and Russian. UI strings go through t() and the LOCALES
--- tables; the language is picked in UI Settings > Menu > Language, saved to
--- ObsidianVisuals/language.txt; changing it unloads and relaunches the script automatically. (Free translation APIs
--- were unreachable from the build environment, so translations are baked in.)
--- Also added (2026-12-01): a Skybox box in the Visuals tab — custom Sky presets.
--- The "owner" set downloads its six faces from the user's GitHub repo and applies
--- them via getcustomasset; the game's own Sky is parked and restored on disable.
--- Contains no cheat features; everything here is a local visual effect.
--- Usage: Run as a LocalScript. The Obsidian menu opens/closes with RightShift.
--- Note: Not tested inside Roblox. Structure checked only.
--- The sound-player versions remain as hit_kill_sound_player_obsidian_v4.lua / hit_kill_sound_player_obsidian_v4_en.lua.
--- Lucide icon fix (2026-12-01): the library loads its Lucide icons from the GitHub repo
--- mstudio45/lucide-roblox-direct, which has been deleted, so the fetch 404s and every Lucide
--- icon (tabs, search, checkboxes, ...) silently disappears. (A first attempt repointed the
--- library to the Wayback Machine copy of the module, but the in-game fetch from
--- web.archive.org failed.) The loader below instead repoints the library's icon-module
--- URL to a self-hosted copy of the same module in the user's own GitHub repo
--- (kameniki/kameniki.github.io/lucide-source.lua). That copy is adjusted to always use
--- the module's built-in Roblox-hosted spritesheets (rbxassetid 122605056588923 /
--- 87013611700945) instead of downloading PNG spritesheets, so it needs no other files.
-
--- The whole script lives in main() so the Language setting can reload it:
--- changing the language unloads the UI and calls main() again, which does
--- exactly what re-running the script by hand would do.
 local main
 main = function()
 local repo = "https://raw.githubusercontent.com/Ali-lov3/Obsidian-UiLibs/refs/heads/main/"
@@ -1026,7 +971,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = t("Visuals + ForceField Material"),
+	Footer = t("Beijing visuals"),
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
