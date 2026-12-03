@@ -1479,7 +1479,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.6.0",
+	Footer = "Beijing visuals | V3.6.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2419,6 +2419,9 @@ if LocalPlayer.Character then
 end
 
 -- ===== Car Mode =====
+local Car = {}
+do
+
 local CAR_PRESETS = {
 	{ Name = "Tank (Panzer IV)", Id = 1379706428, Yaw = 0, YawForce = 270 },
 	{ Name = "Sports Car", Id = 6433323089, Yaw = 0 },
@@ -2746,6 +2749,14 @@ table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function()
 		applyCarTransparency()
 	end
 end))
+
+	Car.setMode = setCarMode
+	Car.ensure = ensureVehicle
+	Car.presetNames = carPresetNames
+	Car.update = updateCarVisual
+	Car.state = carState
+	Car.gui = skeletonGui
+end
 
 -- ===== Turtle_Sense Text =====
 local wmGui = Instance.new("ScreenGui")
@@ -6080,18 +6091,18 @@ CarBox:AddToggle("CarToggle", {
 	Default = false,
 	Tooltip = t("Hides your body and puts a car that follows you. Local visual only."),
 	Callback = function(Value)
-		setCarMode(Value)
+		Car.setMode(Value)
 	end,
 })
 
 CarBox:AddDropdown("CarPreset", {
-	Values = carPresetNames(),
+	Values = Car.presetNames(),
 	Default = "Sports Car",
 	Multi = false,
 	Text = t("Vehicle"),
 	Callback = function(Value)
 		if tg("CarToggle") then
-			ensureVehicle()
+			Car.ensure()
 		end
 	end,
 })
@@ -6401,7 +6412,7 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 		weatherPart.CFrame = weatherCFrame
 		snowPart.CFrame = weatherCFrame
 	end
-	updateCarVisual(deltaTime)
+	Car.update(deltaTime)
 	setRainSound(rainOn and tg("RainSoundToggle"))
 end))
 
@@ -6422,7 +6433,7 @@ function VisualsAPI.Cleanup()
 		landingState.conn:Disconnect()
 		landingState.conn = nil
 	end
-	setCarMode(false)
+	Car.setMode(false)
 	removeShader()
 	destroyRainSound()
 	removeSkybox()
@@ -6437,10 +6448,10 @@ function VisualsAPI.Cleanup()
 	trailFolder:Destroy()
 	weatherFolder:Destroy()
 	landingFolder:Destroy()
-	if carState.model then
-		carState.model:Destroy()
+	if Car.state.model then
+		Car.state.model:Destroy()
 	end
-	skeletonGui:Destroy()
+	Car.gui:Destroy()
 	wmGui:Destroy()
 	crossGui:Destroy()
 end
