@@ -1449,7 +1449,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.5.0",
+	Footer = "Beijing visuals | V3.5.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2470,7 +2470,7 @@ local function ensureVehicle()
 	end
 	carState.loading = true
 	task.spawn(function()
-		local model = loadStoreModel(preset.Id, 5.6)
+		local model = loadStoreModel(preset.Id, 11)
 		carState.loading = false
 		if not model then
 			Library:Notify({ Title = t("Car Mode"), Description = t("Failed to load the vehicle model."), Time = 4 })
