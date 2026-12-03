@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.8.1",
+	Footer = "Beijing visuals | V3.8.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2303,9 +2303,9 @@ local landingState = { conn = nil, airStart = nil }
 local LANDING_PRESETS = {
 	{ Name = "Shockwave", Id = 12312565040 },
 	{ Name = "Ring Shockwave", Id = 3728518621 },
-	{ Name = "Energy Smash", Id = 9985948145 },
+	{ Name = "Energy Smash", Id = 9985948145, Rot = { 180, 0, 0 } },
 	{ Name = "Magic Circle", Id = 10264887739 },
-	{ Name = "Summoning Circle", Id = 94461789536411 },
+	{ Name = "Summoning Circle", Id = 94461789536411, Rot = { -90, 0, 0 } },
 	{ Name = "Smoke Poof", Id = 243425557 },
 }
 local landingFxTemplates = {}
@@ -2343,20 +2343,100 @@ local function landingGroundPosition(hrp, humanoid)
 	return hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
 end
 
+local function fadeOutAndDestroy(root, duration)
+	task.spawn(function()
+		if not root.Parent then
+			return
+		end
+		local parts = {}
+		local decals = {}
+		local emitters = {}
+		local lights = {}
+		for _, obj in ipairs(root:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				table.insert(parts, { obj = obj, t = obj.Transparency })
+			elseif obj:IsA("Decal") or obj:IsA("Texture") then
+				table.insert(decals, { obj = obj, t = obj.Transparency })
+			elseif obj:IsA("ParticleEmitter") then
+				obj.Enabled = false
+				table.insert(emitters, { obj = obj, seq = obj.Transparency })
+			elseif obj:IsA("Light") then
+				table.insert(lights, { obj = obj, b = obj.Brightness })
+			end
+		end
+		if root:IsA("BasePart") then
+			table.insert(parts, { obj = root, t = root.Transparency })
+		end
+		local steps = math.max(1, math.floor(duration / 0.05 + 0.5))
+		for i = 1, steps do
+			if not root.Parent then
+				return
+			end
+			local f = i / steps
+			for _, d in ipairs(parts) do
+				if d.obj.Parent then
+					d.obj.Transparency = d.t + (1 - d.t) * f
+				end
+			end
+			for _, d in ipairs(decals) do
+				if d.obj.Parent then
+					d.obj.Transparency = d.t + (1 - d.t) * f
+				end
+			end
+			for _, d in ipairs(emitters) do
+				if d.obj.Parent then
+					local kps = {}
+					for j, kp in ipairs(d.seq.Keypoints) do
+						kps[j] = NumberSequenceKeypoint.new(kp.Time, kp.Value + (1 - kp.Value) * f, kp.Envelope)
+					end
+					d.obj.Transparency = NumberSequence.new(kps)
+				end
+			end
+			for _, d in ipairs(lights) do
+				if d.obj.Parent then
+					d.obj.Brightness = d.b * (1 - f)
+				end
+			end
+			if i < steps then
+				task.wait(duration / steps)
+			end
+		end
+		root:Destroy()
+	end)
+end
+
 local function playStoreLandingEffect(position)
-	local template = landingFxTemplates[op("LandingPreset") or "Shockwave"]
+	local presetName = op("LandingPreset") or "Shockwave"
+	local template = landingFxTemplates[presetName]
 	if not template then
 		return false
 	end
 	local clone = template:Clone()
 	clone.Parent = landingFolder
 	clone:PivotTo(CFrame.new(position))
+	for _, preset in ipairs(LANDING_PRESETS) do
+		if preset.Name == presetName and preset.Rot then
+			local rot = CFrame.Angles(math.rad(preset.Rot[1]), math.rad(preset.Rot[2]), math.rad(preset.Rot[3]))
+			local bboxCf = clone:GetBoundingBox()
+			local centerCf = CFrame.new(bboxCf.Position)
+			clone:PivotTo(centerCf * rot * centerCf:Inverse() * clone:GetPivot())
+			local newCf, newSize = clone:GetBoundingBox()
+			local dy = position.Y - (newCf.Position.Y - newSize.Y / 2)
+			if math.abs(dy) > 0.001 then
+				clone:PivotTo(clone:GetPivot() + Vector3.new(0, dy, 0))
+			end
+			break
+		end
+	end
 	for _, inst in ipairs(clone:GetDescendants()) do
 		if inst:IsA("ParticleEmitter") then
 			inst:Emit(inst:GetAttribute("EmitCount") or 25)
 		end
 	end
-	Debris:AddItem(clone, 2.5)
+	task.spawn(function()
+		task.wait(1.7)
+		fadeOutAndDestroy(clone, 0.8)
+	end)
 	return true
 end
 
@@ -2416,7 +2496,10 @@ local function spawnPrimitiveLandingEffect(position)
 	flash.Brightness = 3
 	flash.Range = 13
 	flash.Parent = burstPart
-	Debris:AddItem(burstPart, 1)
+	task.spawn(function()
+		task.wait(0.2)
+		fadeOutAndDestroy(burstPart, 0.8)
+	end)
 end
 
 local function spawnLandingEffect(position)
