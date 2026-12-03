@@ -1485,7 +1485,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.2.1",
+	Footer = "Beijing visuals | V3.3.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
