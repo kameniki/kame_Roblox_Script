@@ -1649,6 +1649,8 @@ local vState = {
 	shaderCC = nil,
 	shaderBloom = nil,
 	shaderSun = nil,
+	shaderDOF = nil,
+	shaderBlur = nil,
 	emoteCatalog = nil,
 	emoteCatalogStatus = t("Emote catalog: loading..."),
 	emoteStatusLabel = nil,
@@ -2851,40 +2853,68 @@ task.spawn(function()
 end)
 
 -- ===== Shaders (post-processing presets) =====
--- Owns three effects in Lighting (ColorCorrection / Bloom / SunRays) with fixed
--- names, so the game's own effects are never touched. A preset only changes our
--- effects' properties; turning the shader off disables them, and Cleanup
--- destroys them.
+-- Owns five effects in Lighting (ColorCorrection / Bloom / SunRays /
+-- DepthOfField / Blur) with fixed names, so the game's own effects are never
+-- touched. A preset only changes our effects' properties; turning the shader
+-- off disables them, and Cleanup destroys them. Presets were reworked on
+-- 2026-12-03 to be much stronger (the first pass was too subtle to notice):
+-- bigger saturation/contrast swings, lower bloom thresholds so the glow
+-- actually triggers, plus depth-of-field on most and a touch of blur on a few.
+-- DofFar/DofNear default to 0 (DOF off) and Blur defaults to 0 (blur off).
 local SHADER_PRESETS = {
 	Realistic = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.05, Contrast = 0.08, Brightness = 0.02,
-		BloomIntensity = 0.35, BloomSize = 24, BloomThreshold = 0.85,
-		SunIntensity = 0.08, SunSpread = 0.9,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.15, Contrast = 0.25, Brightness = 0.01,
+		BloomIntensity = 0.6, BloomSize = 36, BloomThreshold = 0.7,
+		SunIntensity = 0.14, SunSpread = 0.95,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
 	},
 	Vibrant = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.35, Contrast = 0.12, Brightness = 0.03,
-		BloomIntensity = 0.5, BloomSize = 28, BloomThreshold = 0.8,
-		SunIntensity = 0.1, SunSpread = 1,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.8, Contrast = 0.28, Brightness = 0.04,
+		BloomIntensity = 1.0, BloomSize = 44, BloomThreshold = 0.55,
+		SunIntensity = 0.2, SunSpread = 1,
+		DofFar = 0.3, DofFocus = 45, DofRadius = 35,
 	},
 	Warm = {
-		Tint = Color3.fromRGB(255, 214, 170), Saturation = 0.15, Contrast = 0.05, Brightness = 0.03,
-		BloomIntensity = 0.4, BloomSize = 24, BloomThreshold = 0.85,
-		SunIntensity = 0.15, SunSpread = 1,
+		Tint = Color3.fromRGB(255, 190, 128), Saturation = 0.32, Contrast = 0.18, Brightness = 0.03,
+		BloomIntensity = 0.75, BloomSize = 36, BloomThreshold = 0.65,
+		SunIntensity = 0.32, SunSpread = 1,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
 	},
 	Cold = {
-		Tint = Color3.fromRGB(170, 205, 255), Saturation = 0.1, Contrast = 0.08, Brightness = 0,
-		BloomIntensity = 0.35, BloomSize = 24, BloomThreshold = 0.9,
-		SunIntensity = 0.05, SunSpread = 0.8,
+		Tint = Color3.fromRGB(148, 192, 255), Saturation = 0.2, Contrast = 0.22, Brightness = -0.01,
+		BloomIntensity = 0.65, BloomSize = 40, BloomThreshold = 0.6,
+		SunIntensity = 0.06, SunSpread = 0.9,
+		DofFar = 0.4, DofFocus = 45, DofRadius = 35,
 	},
 	Night = {
-		Tint = Color3.fromRGB(120, 140, 190), Saturation = -0.05, Contrast = 0.15, Brightness = -0.12,
-		BloomIntensity = 0.3, BloomSize = 20, BloomThreshold = 0.7,
+		Tint = Color3.fromRGB(92, 116, 196), Saturation = 0.08, Contrast = 0.32, Brightness = -0.24,
+		BloomIntensity = 0.9, BloomSize = 32, BloomThreshold = 0.45,
 		SunIntensity = 0, SunSpread = 0.9,
+		DofFar = 0.45, DofFocus = 40, DofRadius = 30,
 	},
 	Vintage = {
-		Tint = Color3.fromRGB(255, 226, 180), Saturation = -0.25, Contrast = 0.05, Brightness = 0.02,
-		BloomIntensity = 0.25, BloomSize = 20, BloomThreshold = 0.9,
-		SunIntensity = 0.06, SunSpread = 0.9,
+		Tint = Color3.fromRGB(255, 210, 148), Saturation = -0.5, Contrast = 0.2, Brightness = 0.02,
+		BloomIntensity = 0.5, BloomSize = 30, BloomThreshold = 0.7,
+		SunIntensity = 0.14, SunSpread = 1,
+		DofFar = 0.5, DofFocus = 35, DofRadius = 25, Blur = 1.5,
+	},
+	Noir = {
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = -1, Contrast = 0.5, Brightness = -0.02,
+		BloomIntensity = 0.55, BloomSize = 26, BloomThreshold = 0.65,
+		SunIntensity = 0, SunSpread = 0.9,
+		DofFar = 0.4, DofFocus = 40, DofRadius = 30,
+	},
+	Sunset = {
+		Tint = Color3.fromRGB(255, 158, 88), Saturation = 0.5, Contrast = 0.22, Brightness = 0.02,
+		BloomIntensity = 1.1, BloomSize = 48, BloomThreshold = 0.5,
+		SunIntensity = 0.4, SunSpread = 1,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+	},
+	Dream = {
+		Tint = Color3.fromRGB(255, 203, 236), Saturation = 0.4, Contrast = -0.08, Brightness = 0.09,
+		BloomIntensity = 1.35, BloomSize = 60, BloomThreshold = 0.4,
+		SunIntensity = 0.22, SunSpread = 1,
+		DofFar = 0.7, DofFocus = 30, DofRadius = 20, Blur = 2,
 	},
 }
 
@@ -2892,7 +2922,7 @@ local function ensureShaderEffects()
 	if vState.shaderCC and vState.shaderCC.Parent then
 		return
 	end
-	for _, name in ipairs({ "OVShaderCC", "OVShaderBloom", "OVShaderSun" }) do
+	for _, name in ipairs({ "OVShaderCC", "OVShaderBloom", "OVShaderSun", "OVShaderDOF", "OVShaderBlur" }) do
 		local old = Lighting:FindFirstChild(name)
 		if old then
 			old:Destroy()
@@ -2907,27 +2937,32 @@ local function ensureShaderEffects()
 	local sun = Instance.new("SunRaysEffect")
 	sun.Name = "OVShaderSun"
 	sun.Parent = Lighting
+	local dof = Instance.new("DepthOfFieldEffect")
+	dof.Name = "OVShaderDOF"
+	dof.Parent = Lighting
+	local blur = Instance.new("BlurEffect")
+	blur.Name = "OVShaderBlur"
+	blur.Parent = Lighting
 	vState.shaderCC = cc
 	vState.shaderBloom = bloom
 	vState.shaderSun = sun
+	vState.shaderDOF = dof
+	vState.shaderBlur = blur
 end
 
 local function applyShader()
 	local preset = SHADER_PRESETS[op("ShaderPreset") or "Realistic"]
 	if not tg("ShaderToggle") or not preset then
-		if vState.shaderCC then
-			vState.shaderCC.Enabled = false
-		end
-		if vState.shaderBloom then
-			vState.shaderBloom.Enabled = false
-		end
-		if vState.shaderSun then
-			vState.shaderSun.Enabled = false
+		for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
+			if vState[key] then
+				vState[key].Enabled = false
+			end
 		end
 		return
 	end
 	ensureShaderEffects()
 	local cc, bloom, sun = vState.shaderCC, vState.shaderBloom, vState.shaderSun
+	local dof, blur = vState.shaderDOF, vState.shaderBlur
 	cc.TintColor = preset.Tint
 	cc.Saturation = preset.Saturation
 	cc.Contrast = preset.Contrast
@@ -2940,10 +2975,20 @@ local function applyShader()
 	sun.Intensity = preset.SunIntensity
 	sun.Spread = preset.SunSpread
 	sun.Enabled = preset.SunIntensity > 0
+	local dofFar = preset.DofFar or 0
+	local dofNear = preset.DofNear or 0
+	dof.FarIntensity = dofFar
+	dof.NearIntensity = dofNear
+	dof.FocusDistance = preset.DofFocus or 45
+	dof.InFocusRadius = preset.DofRadius or 35
+	dof.Enabled = dofFar > 0 or dofNear > 0
+	local blurSize = preset.Blur or 0
+	blur.Size = blurSize
+	blur.Enabled = blurSize > 0
 end
 
 local function removeShader()
-	for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun" }) do
+	for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
 		if vState[key] then
 			vState[key]:Destroy()
 			vState[key] = nil
@@ -4675,7 +4720,7 @@ ShaderBox:AddToggle("ShaderToggle", {
 })
 
 ShaderBox:AddDropdown("ShaderPreset", {
-	Values = { "Realistic", "Vibrant", "Warm", "Cold", "Night", "Vintage" },
+	Values = { "Realistic", "Vibrant", "Warm", "Cold", "Night", "Vintage", "Noir", "Sunset", "Dream" },
 	Default = "Realistic",
 	Text = t("Shader Preset"),
 	Callback = function()
