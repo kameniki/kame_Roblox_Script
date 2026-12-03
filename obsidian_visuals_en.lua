@@ -1479,7 +1479,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.6.2",
+	Footer = "Beijing visuals | V3.7.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2756,6 +2756,8 @@ end))
 	Car.update = updateCarVisual
 	Car.state = carState
 	Car.gui = skeletonGui
+	Car.presetsByName = CAR_PRESET_BY_NAME
+	Car.computeYaw = computeVehicleYaw
 end
 
 -- ===== Turtle_Sense Text =====
@@ -4621,6 +4623,10 @@ local function myPeerState()
 			on = tg("SkyboxToggle"),
 			preset = op("SkyboxPreset") or "owner",
 		},
+		car = {
+			on = tg("CarToggle"),
+			preset = op("CarPreset") or "Sports Car",
+		},
 		music = musicState,
 	}
 end
@@ -4659,6 +4665,7 @@ local function buildPeerRig(player, state)
 		userId = player.UserId,
 		fx = state.fx or {},
 		ffOriginals = setmetatable({}, { __mode = "k" }),
+		carOriginals = setmetatable({}, { __mode = "k" }),
 		charRef = nil,
 	}
 	local folder = Instance.new("Folder")
@@ -4992,6 +4999,7 @@ local function removePeerRig(userId)
 		peerRemoveHorns(rig, rigPlayer.Character)
 	end
 	stopPeerBrainrot(rig)
+	stopPeerCar(rig, rigPlayer)
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
@@ -5072,6 +5080,73 @@ local function startPeerMusic(rig, trackName, startPos, vol)
 	end)
 end
 
+local function peerCarBody(rig, character, on)
+	if on then
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") or obj:IsA("Decal") then
+				if rig.carOriginals[obj] == nil then
+					rig.carOriginals[obj] = obj.Transparency
+				end
+				obj.Transparency = 1
+			end
+		end
+	else
+		for part, value in pairs(rig.carOriginals) do
+			if part and part.Parent then
+				part.Transparency = value
+			end
+		end
+		rig.carOriginals = setmetatable({}, { __mode = "k" })
+	end
+end
+
+local function stopPeerCar(rig, player)
+	rig.carPreset = nil
+	rig.carLoading = false
+	if rig.carModel then
+		rig.carModel:Destroy()
+		rig.carModel = nil
+	end
+	rig.carYaw = 0
+	if player and player.Character then
+		peerCarBody(rig, player.Character, false)
+	end
+end
+
+local function startPeerCar(rig, presetName)
+	if rig.carPreset == presetName and (rig.carModel or rig.carLoading) then
+		return
+	end
+	local preset = Car.presetsByName[presetName]
+	if not preset then
+		return
+	end
+	if rig.carModel then
+		rig.carModel:Destroy()
+		rig.carModel = nil
+	end
+	rig.carPreset = presetName
+	rig.carLoading = true
+	task.spawn(function()
+		local model = loadStoreModel(preset.Id, 15)
+		if peerState.rigs[rig.userId] ~= rig or rig.carPreset ~= presetName then
+			if model then
+				model:Destroy()
+			end
+			return
+		end
+		rig.carLoading = false
+		if not model then
+			rig.carPreset = nil
+			return
+		end
+		rig.carYaw = preset.YawForce or Car.computeYaw(model) or preset.Yaw or 0
+		model.Name = "OVPeerVehicle"
+		model.Parent = rig.folder
+		rig.carModel = model
+	end)
+end
+
 local function applyPeerFx(rig, player, state)
 	rig.fx = state.fx or {}
 	if rig.tagLabel and state.executor then
@@ -5102,6 +5177,15 @@ local function applyPeerFx(rig, player, state)
 		startPeerBrainrot(rig, player)
 	else
 		stopPeerBrainrot(rig)
+	end
+
+	if state.car and state.car.on then
+		startPeerCar(rig, state.car.preset or "Sports Car")
+		if char then
+			peerCarBody(rig, char, true)
+		end
+	else
+		stopPeerCar(rig, player)
 	end
 
 	local m = state.music
@@ -5135,6 +5219,17 @@ local function peerFrameLoop()
 				rig.wingPart.CFrame = hrp.CFrame
 				rig.trailRoot.CFrame = hrp.CFrame
 			end
+			if rig.carModel and hrp then
+				local humanoid = char:FindFirstChildOfClass("Humanoid")
+				local hip = humanoid and humanoid.HipHeight or 0
+				local origin = hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
+				local look = hrp.CFrame.LookVector
+				look = Vector3.new(look.X, 0, look.Z)
+				if look.Magnitude > 0.01 then
+					look = look.Unit
+					rig.carModel:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(rig.carYaw or 0), 0))
+				end
+			end
 			if head then
 				rig.haloPart.CFrame = CFrame.new(head.Position.X, head.Position.Y + 1.5, head.Position.Z)
 				if rig.tag.Parent ~= head then
@@ -5160,6 +5255,9 @@ local function peerFrameLoop()
 				end
 				if rig.fx.headless then
 					peerEquipHorns(rig, char, rig.fx.hornId or 74891470)
+				end
+				if rig.carPreset then
+					peerCarBody(rig, char, true)
 				end
 			end
 		end
@@ -5359,6 +5457,8 @@ local function stateSignature(s)
 		tostring(fx.brainrot),
 		tostring(s.skybox.on),
 		s.skybox.preset,
+		tostring(s.car and s.car.on),
+		s.car and s.car.preset or "",
 		tostring(s.music.playing),
 		s.music.track,
 		string.format("%.2f", s.music.vol),
