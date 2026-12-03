@@ -1479,7 +1479,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.6.1",
+	Footer = "Beijing visuals | V3.6.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3119,6 +3119,39 @@ local function followerCleanup()
 	table.clear(FollowerSyncedTracks)
 end
 
+local ASSET_TYPE_BY_NUMBER = {
+	[8] = "Hat",
+	[17] = "Head",
+	[18] = "Face",
+	[27] = "Torso",
+	[28] = "RightArm",
+	[29] = "LeftArm",
+	[30] = "LeftLeg",
+	[31] = "RightLeg",
+	[41] = "HairAccessory",
+	[42] = "FaceAccessory",
+	[43] = "NeckAccessory",
+	[44] = "ShoulderAccessory",
+	[45] = "FrontAccessory",
+	[46] = "BackAccessory",
+	[47] = "WaistAccessory",
+	[79] = "DynamicHead",
+}
+
+local function assetTypeName(raw)
+	if raw == nil then
+		return nil
+	end
+	if typeof(raw) == "EnumItem" then
+		return raw.Name
+	end
+	local asNumber = tonumber(raw)
+	if asNumber then
+		return ASSET_TYPE_BY_NUMBER[asNumber]
+	end
+	return tostring(raw)
+end
+
 local function getBundleDescription(bundleId)
 	local details = AssetService:GetBundleDetailsAsync(bundleId)
 	local desc = Instance.new("HumanoidDescription")
@@ -3147,7 +3180,7 @@ local function getBundleDescription(bundleId)
 
 	for _, item in ipairs(details.Items) do
 		if item.Type == "Asset" then
-			local assetType = item.AssetType
+			local assetType = assetTypeName(item.AssetType)
 			local assetId = tostring(item.Id)
 
 			if bodyParts[assetType] then
@@ -3169,12 +3202,51 @@ end
 local function createFollowerDummy(bundle)
 	local desc = getBundleDescription(bundle.Id)
 
-	local model = Players:CreateHumanoidModelFromDescriptionAsync(
-		desc,
-		Enum.HumanoidRigType.R15
-	)
+	local model = nil
+	local ok, created = pcall(function()
+		return Players:CreateHumanoidModelFromDescriptionAsync(
+			desc,
+			Enum.HumanoidRigType.R15
+		)
+	end)
+
+	if ok and created then
+		model = created
+	else
+		local char = LocalPlayer.Character
+		if char then
+			local clone = char:Clone()
+
+			for _, obj in ipairs(clone:GetDescendants()) do
+				if obj:IsA("Accessory")
+					or obj:IsA("Clothing")
+					or obj:IsA("ShirtGraphic")
+					or obj:IsA("BaseScript")
+					or obj:IsA("Tool")
+					or obj:IsA("Sound")
+				then
+					obj:Destroy()
+				end
+			end
+
+			clone.Parent = workspace
+
+			local hum = clone:FindFirstChildOfClass("Humanoid")
+			if hum then
+				pcall(function()
+					hum:ApplyDescription(desc)
+				end)
+			end
+
+			model = clone
+		end
+	end
 
 	desc:Destroy()
+
+	if not model then
+		error("Could not create a rig for bundle " .. tostring(bundle.Id))
+	end
 
 	model.Name = bundle.Name
 
@@ -3297,6 +3369,11 @@ local function startFollowers(character)
 			print("[Follower] Created:", bundle.Name)
 		else
 			warn("[Follower] Creation failed:", bundle.Name, result)
+			Library:Notify({
+				Title = t("Brainrot Followers (3 dummies)"),
+				Description = bundle.Name .. ": " .. tostring(result):sub(1, 120),
+				Time = 6,
+			})
 		end
 	end
 
