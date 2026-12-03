@@ -227,6 +227,12 @@ local LOCALES = {
 		["Joint Color"] = "関節の色",
 		["Draws your joints as a skeleton so you can see where you are while invisible."] = "透明な間も自分の位置が分かるよう、関節をスケルトン表示します",
 		["Joint Color (when rainbow is off)"] = "関節の色（虹色オフ時）",
+				["Intro Music"] = "イントロ音楽",
+		["Intro Song"] = "イントロ曲",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "ハブ起動時に1回だけ再生されます。曲ファイルはGitHubのScript-Assetリポジトリからダウンロードされます",
+		["▶ Preview"] = "▶ プレビュー",
+		["Proximity Environment"] = "近くの人の環境を反映",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "近くに別のスクリプトユーザーがいると、その人の雨・雪・スカイボックス・シェーダーが自分にも適用されます",
 		["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
@@ -458,6 +464,12 @@ local LOCALES = {
 		["Joint Color"] = "관절 색상",
 		["Draws your joints as a skeleton so you can see where you are while invisible."] = "투명한 동안에도 위치를 알 수 있도록 관절을 스켈레톤으로 표시합니다",
 		["Joint Color (when rainbow is off)"] = "관절 색상 (무지개 꺼짐 시)",
+				["Intro Music"] = "인트로 음악",
+		["Intro Song"] = "인트로 곡",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "허브가 시작될 때 한 번 재생됩니다. 곡 파일은 GitHub의 Script-Asset 저장소에서 다운로드됩니다",
+		["▶ Preview"] = "▶ 미리듣기",
+		["Proximity Environment"] = "근처 사람의 환경 반영",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "근처에 다른 스크립트 사용자가 있으면 그 사람의 비, 눈, 스카이박스, 셰이더가 나에게도 적용됩니다",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
@@ -689,6 +701,12 @@ local LOCALES = {
 		["Joint Color"] = "关节颜色",
 		["Draws your joints as a skeleton so you can see where you are while invisible."] = "在隐身时以骨骼形式显示关节，方便确认自己的位置",
 		["Joint Color (when rainbow is off)"] = "关节颜色（关闭彩虹时）",
+				["Intro Music"] = "开场音乐",
+		["Intro Song"] = "开场曲目",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "每次启动时播放一次。歌曲文件从 GitHub 的 Script-Asset 仓库下载",
+		["▶ Preview"] = "▶ 试听",
+		["Proximity Environment"] = "反映附近玩家的环境",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "当附近有其他脚本用户时，他们的雨、雪、天空盒和着色器会应用到你身上",
 		["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
@@ -920,6 +938,12 @@ local LOCALES = {
 		["Joint Color"] = "Color de las articulaciones",
 		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Dibuja tus articulaciones como un esqueleto para que veas dónde estás mientras eres invisible",
 		["Joint Color (when rainbow is off)"] = "Color de las articulaciones (sin arcoíris)",
+				["Intro Music"] = "Música de intro",
+		["Intro Song"] = "Canción de intro",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Se reproduce una vez al iniciar el hub. Las canciones se descargan del repositorio Script-Asset en GitHub",
+		["▶ Preview"] = "▶ Escuchar",
+		["Proximity Environment"] = "Reflejar ambiente cercano",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Cuando otro usuario del script está cerca, su lluvia, nieve, skybox y shader se aplican a ti",
 		["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
@@ -1151,6 +1175,12 @@ local LOCALES = {
 		["Joint Color"] = "Cor das articulações",
 		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Desenha suas articulações como um esqueleto para você ver onde está enquanto invisível",
 		["Joint Color (when rainbow is off)"] = "Cor das articulações (sem arco-íris)",
+				["Intro Music"] = "Música de Introdução",
+		["Intro Song"] = "Música de introdução",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Toca uma vez ao iniciar o hub. As músicas são baixadas do repositório Script-Asset no GitHub",
+		["▶ Preview"] = "▶ Ouvir",
+		["Proximity Environment"] = "Refletir ambiente próximo",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Quando outro usuário do script está perto, a chuva, a neve, o skybox e o shader dele se aplicam a você",
 		["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
@@ -1382,6 +1412,12 @@ local LOCALES = {
 		["Joint Color"] = "Цвет суставов",
 		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Рисует ваши суставы в виде скелета, чтобы вы видели, где находитесь, пока невидимы",
 		["Joint Color (when rainbow is off)"] = "Цвет суставов (без радуги)",
+				["Intro Music"] = "Музыка интро",
+		["Intro Song"] = "Песня интро",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Воспроизводится один раз при запуске хаба. Файлы песен загружаются из репозитория Script-Asset на GitHub",
+		["▶ Preview"] = "▶ Слушать",
+		["Proximity Environment"] = "Отражать окружение рядом",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Когда другой пользователь скрипта рядом, его дождь, снег, скайбокс и шейдер применяются к вам",
 		["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
@@ -1479,7 +1515,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.7.0",
+	Footer = "Beijing visuals | V3.8.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1592,7 +1628,7 @@ ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
 SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ "MenuKeybind" })
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong" })
 
 ThemeManager:SetFolder("ObsidianVisuals")
 SaveManager:SetFolder("ObsidianVisuals/specific-game")
@@ -3613,15 +3649,133 @@ local function startMusic()
 	task.spawn(playNextTrack)
 end
 
--- ===== Startup song (downloaded and played once when the script loads) =====
+-- ===== Startup song / intro music (song files live in the Script-Asset repo) =====
+local Intro = {}
+do
+
+local INTRO_REPO_RAW = "https://raw.githubusercontent.com/kameniki/Script-Asset/refs/heads/main/"
+local INTRO_LIST_API = "https://api.github.com/repos/kameniki/Script-Asset/contents/"
+local INTRO_DIR = "ObsidianVisuals/intro"
+local INTRO_CHOICE_FILE = "ObsidianVisuals/intro.txt"
+local INTRO_FALLBACK_FILES = {
+	"67.mp3",
+	"capcut-explosion-sound.mp3",
+	"dun-dun-dun-sound-effect-brass_8nFBccR.mp3",
+	"gay.mp3",
+	"huss-huss-huss_LEJDb5h.mp3",
+	"kids-saying-yay-sound-effect_3.mp3",
+	"metal-pipe-clang.mp3",
+	"yippee-meme-sound-effect.mp3",
+}
 local STARTUP_SONG_URL = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/wassup-beijing.mp3"
 local STARTUP_SONG_FILE = "wassup-beijing.mp3"
 local startupSong = nil
+
+local function introUrlEncode(name)
+	return (name:gsub("[^%w%-%.%_%~]", function(c)
+		return string.format("%%%02X", c:byte())
+	end))
+end
+
+local function ensureIntroFolders()
+	if makefolder and isfolder then
+		pcall(function()
+			if not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+			if not isfolder(INTRO_DIR) then
+				makefolder(INTRO_DIR)
+			end
+		end)
+	end
+end
+
+local function readIntroChoice()
+	if not (isfile and readfile) then
+		return nil
+	end
+	local ok, data = pcall(readfile, INTRO_CHOICE_FILE)
+	if ok and data then
+		local name = tostring(data):match("^%s*(.-)%s*$")
+		if name and name ~= "" then
+			return name
+		end
+	end
+	return nil
+end
+
+local function playIntroAsset(path)
+	if not getcustomasset then
+		return
+	end
+	local ok, asset = pcall(getcustomasset, path)
+	if not ok or not asset then
+		return
+	end
+	if startupSong then
+		startupSong:Destroy()
+		startupSong = nil
+	end
+	startupSong = Instance.new("Sound")
+	startupSong.Name = "StartupSong"
+	startupSong.SoundId = asset
+	startupSong.Volume = 1
+	startupSong.Parent = SoundService
+	startupSong:Play()
+end
+
+local function downloadIntroFile(name)
+	local path = INTRO_DIR .. "/" .. name
+	if isfile and isfile(path) then
+		return true
+	end
+	if not writefile then
+		return false
+	end
+	local ok, data = pcall(function()
+		return game:HttpGet(INTRO_REPO_RAW .. introUrlEncode(name))
+	end)
+	if not ok or not data or data == "" then
+		return false
+	end
+	ensureIntroFolders()
+	return pcall(writefile, path, data)
+end
+
+local function setIntroSong(name)
+	if (readIntroChoice() or "Default") == (name or "Default") then
+		return
+	end
+	ensureIntroFolders()
+	if not name or name == "Default" then
+		if delfile and isfile and isfile(INTRO_CHOICE_FILE) then
+			pcall(delfile, INTRO_CHOICE_FILE)
+		elseif writefile then
+			pcall(writefile, INTRO_CHOICE_FILE, "")
+		end
+		Library:Notify({ Title = t("Intro Music"), Description = t("Intro Song") .. ": Default", Time = 3 })
+		return
+	end
+	if writefile then
+		pcall(writefile, INTRO_CHOICE_FILE, name)
+	end
+	task.spawn(function()
+		downloadIntroFile(name)
+	end)
+	Library:Notify({ Title = t("Intro Music"), Description = t("Intro Song") .. ": " .. name, Time = 3 })
+end
 
 task.spawn(function()
 	if not (writefile and getcustomasset) then
 		print("[ObsidianVisuals] Startup song: writefile / getcustomasset is not available here")
 		return
+	end
+	local chosen = readIntroChoice()
+	if chosen then
+		if downloadIntroFile(chosen) then
+			playIntroAsset(INTRO_DIR .. "/" .. chosen)
+			return
+		end
 	end
 	local ok, data = pcall(function()
 		return game:HttpGet(STARTUP_SONG_URL)
@@ -3634,13 +3788,25 @@ task.spawn(function()
 		print("[ObsidianVisuals] Startup song: failed to write the mp3 file")
 		return
 	end
-	startupSong = Instance.new("Sound")
-	startupSong.Name = "StartupSong"
-	startupSong.SoundId = getcustomasset(STARTUP_SONG_FILE)
-	startupSong.Volume = 1
-	startupSong.Parent = SoundService
-	startupSong:Play()
+	playIntroAsset(STARTUP_SONG_FILE)
 end)
+
+	Intro.readChoice = readIntroChoice
+	Intro.setSong = setIntroSong
+	Intro.download = downloadIntroFile
+	Intro.playAsset = playIntroAsset
+	Intro.defaultFile = STARTUP_SONG_FILE
+	Intro.defaultUrl = STARTUP_SONG_URL
+	Intro.fallbackFiles = INTRO_FALLBACK_FILES
+	Intro.listApi = INTRO_LIST_API
+	Intro.dir = INTRO_DIR
+	Intro.stop = function()
+		if startupSong then
+			startupSong:Destroy()
+			startupSong = nil
+		end
+	end
+end
 
 -- ===== Emote Player (ported from the user's emote script) =====
 
@@ -4042,9 +4208,9 @@ local function applyPresetEnvironment(preset)
 	end
 end
 
-local function applyShader()
-	local preset = SHADER_PRESETS[op("ShaderPreset") or "Realistic"]
-	if not tg("ShaderToggle") or not preset then
+local function applyShaderImpl(on, presetName)
+	local preset = SHADER_PRESETS[presetName or "Realistic"]
+	if not on or not preset then
 		for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
 			if vState[key] then
 				vState[key].Enabled = false
@@ -4082,6 +4248,10 @@ local function applyShader()
 	blur.Size = blurSize
 	blur.Enabled = blurSize > 0
 	applyPresetEnvironment(preset)
+end
+
+local function applyShader()
+	applyShaderImpl(tg("ShaderToggle"), op("ShaderPreset") or "Realistic")
 end
 
 local function removeShader()
@@ -4591,6 +4761,16 @@ local function myProfile()
 	return peerState.profile
 end
 
+local envOverride = {
+	active = false,
+	userId = nil,
+	sig = nil,
+	rain = false,
+	rainAmt = 600,
+	snow = false,
+	snowAmt = 400,
+}
+
 local function myPeerState()
 	local profile = myProfile()
 	local musicState = { playing = false, track = "", pos = 0, vol = music.volume or 0.5 }
@@ -4626,6 +4806,14 @@ local function myPeerState()
 		car = {
 			on = tg("CarToggle"),
 			preset = op("CarPreset") or "Sports Car",
+		},
+		env = {
+			rain = tg("RainToggle"),
+			rainAmt = op("RainAmount") or 600,
+			snow = tg("SnowToggle"),
+			snowAmt = op("SnowAmount") or 400,
+			shaderOn = tg("ShaderToggle"),
+			shader = op("ShaderPreset") or "Realistic",
 		},
 		music = musicState,
 	}
@@ -5208,7 +5396,64 @@ local function applyPeerFx(rig, player, state)
 	end
 end
 
+local function updateProximityEnv()
+	local sourceId, sourceState = nil, nil
+	if tg("ProximityEnvToggle") then
+		local myChar = LocalPlayer.Character
+		local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+		if myHrp then
+			local best = 50
+			for userId in pairs(peerState.rigs) do
+				local p = AVPlayers:GetPlayerByUserId(userId)
+				local pChar = p and p.Character
+				local pHrp = pChar and pChar:FindFirstChild("HumanoidRootPart")
+				if pHrp then
+					local d = (pHrp.Position - myHrp.Position).Magnitude
+					if d <= best then
+						best = d
+						sourceId = userId
+						sourceState = peerState.lastStates[userId]
+					end
+				end
+			end
+		end
+	end
+	if sourceId and sourceState and sourceState.env then
+		local e = sourceState.env
+		local sb = sourceState.skybox
+		local sig = table.concat({
+			tostring(sourceId),
+			tostring(e.rain), tostring(e.rainAmt),
+			tostring(e.snow), tostring(e.snowAmt),
+			tostring(e.shaderOn), e.shader or "",
+			tostring(sb and sb.on), sb and sb.preset or "",
+		}, "|")
+		if sig ~= envOverride.sig then
+			envOverride.sig = sig
+			envOverride.active = true
+			envOverride.userId = sourceId
+			envOverride.rain = e.rain == true
+			envOverride.rainAmt = e.rainAmt or 600
+			envOverride.snow = e.snow == true
+			envOverride.snowAmt = e.snowAmt or 400
+			applyShaderImpl(e.shaderOn == true, e.shader or "Realistic")
+			updateDesiredSkybox()
+		end
+	elseif envOverride.active then
+		envOverride.sig = nil
+		envOverride.active = false
+		envOverride.userId = nil
+		applyShader()
+		updateDesiredSkybox()
+	end
+end
+
 local function peerFrameLoop()
+	local now = os.clock()
+	if now - (peerState.envCheckAt or 0) >= 0.5 then
+		peerState.envCheckAt = now
+		updateProximityEnv()
+	end
 	for userId, rig in pairs(peerState.rigs) do
 		local player = AVPlayers:GetPlayerByUserId(userId)
 		local char = player and player.Character
@@ -5266,8 +5511,15 @@ end
 
 local function updateDesiredSkybox()
 	local desiredName, desiredFrom = nil, nil
+	if envOverride.active and envOverride.userId then
+		local pst = peerState.lastStates[envOverride.userId]
+		if pst and pst.skybox and pst.skybox.on and pst.skybox.preset and SKYBOX_SETS[pst.skybox.preset] then
+			desiredName = pst.skybox.preset
+			desiredFrom = "prox:" .. envOverride.userId
+		end
+	end
 	local srcId = peerState.skySourceUserId
-	if srcId then
+	if not desiredName and srcId then
 		local st = peerState.lastStates[srcId]
 		if st and st.skybox and st.skybox.on and st.skybox.preset and SKYBOX_SETS[st.skybox.preset] then
 			desiredName = st.skybox.preset
@@ -5459,6 +5711,12 @@ local function stateSignature(s)
 		s.skybox.preset,
 		tostring(s.car and s.car.on),
 		s.car and s.car.preset or "",
+		tostring(s.env and s.env.rain),
+		tostring(s.env and s.env.rainAmt),
+		tostring(s.env and s.env.snow),
+		tostring(s.env and s.env.snowAmt),
+		tostring(s.env and s.env.shaderOn),
+		s.env and s.env.shader or "",
 		tostring(s.music.playing),
 		s.music.track,
 		string.format("%.2f", s.music.vol),
@@ -5543,6 +5801,12 @@ local function stopPeerSync()
 		removePeerRig(userId)
 	end
 	peerState.lastStates = {}
+	if envOverride.active then
+		envOverride.active = false
+		envOverride.userId = nil
+		envOverride.sig = nil
+		applyShader()
+	end
 	updateDesiredSkybox()
 	if peerState.statusLabel then
 		peerState.statusLabel:SetText(t("Not connected"))
@@ -5960,6 +6224,47 @@ task.spawn(function()
 	end
 	lookupSoundNames()
 end)
+
+local MusicBox = Tabs.Sounds:AddRightGroupbox("turtlemusic", "music")
+
+MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
+
+MusicBox:AddToggle("MusicToggle", {
+	Text = t("Play Music"),
+	Default = false,
+	Callback = function(Value)
+		if Value then
+			startMusic()
+		else
+			stopMusic()
+		end
+	end,
+})
+
+MusicBox:AddButton({
+	Text = t("⏭ Next Track"),
+	Func = function()
+		if music.playing then
+			playNextTrack()
+		end
+	end,
+	Tooltip = t("Skips to the next track if one is playing."),
+})
+
+MusicBox:AddSlider("MusicVolume", {
+	Text = t("Music Volume"),
+	Default = 100,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Callback = function(Value)
+		music.volume = Value / 100
+		if music.sound then
+			music.sound.Volume = music.volume
+		end
+	end,
+})
+
 
 local FxBox = Tabs.Visuals:AddLeftGroupbox(t("Effects"), "sparkles")
 
@@ -6430,6 +6735,12 @@ PeerBox:AddSlider("PeerMusicVolume", {
 	Suffix = "%",
 })
 
+PeerBox:AddToggle("ProximityEnvToggle", {
+	Text = t("Proximity Environment"),
+	Default = true,
+	Tooltip = t("When another script user is near, their rain, snow, skybox and shader apply to you."),
+})
+
 peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 	Values = { "None" },
 	Default = "None",
@@ -6470,51 +6781,94 @@ ChatBox:AddButton({
 	end,
 })
 
+local IntroBox = Tabs.Misc:AddRightGroupbox(t("Intro Music"), "music")
+
+IntroBox:AddLabel(t("Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."), true)
+
+local introDropdown = IntroBox:AddDropdown("IntroSong", {
+	Values = { "Default" },
+	Default = Intro.readChoice() or "Default",
+	Multi = false,
+	Text = t("Intro Song"),
+	Callback = function(Value)
+		Intro.setSong(Value)
+	end,
+})
+
+IntroBox:AddButton({
+	Text = t("▶ Preview"),
+	Func = function()
+		local name = op("IntroSong") or "Default"
+		task.spawn(function()
+			if name ~= "Default" then
+				if Intro.download(name) then
+					Intro.playAsset(Intro.dir .. "/" .. name)
+				end
+			else
+				if not (isfile and isfile(Intro.defaultFile)) then
+					local ok, data = pcall(function()
+						return game:HttpGet(Intro.defaultUrl)
+					end)
+					if ok and data and data ~= "" then
+						pcall(writefile, Intro.defaultFile, data)
+					end
+				end
+				Intro.playAsset(Intro.defaultFile)
+			end
+		end)
+	end,
+	Tooltip = t("Plays the sound for the ID entered above."),
+})
+
+task.spawn(function()
+	local names = {}
+	local seen = {}
+	local function addName(n)
+		if n and not seen[n] then
+			seen[n] = true
+			table.insert(names, n)
+		end
+	end
+	for _, n in ipairs(Intro.fallbackFiles) do
+		addName(n)
+	end
+	local ok, body = pcall(function()
+		return game:HttpGet(Intro.listApi)
+	end)
+	if ok and body and body ~= "" then
+		local okDecode, decoded = pcall(function()
+			return HttpService:JSONDecode(body)
+		end)
+		if okDecode and type(decoded) == "table" then
+			names = {}
+			seen = {}
+			for _, item in ipairs(decoded) do
+				if type(item) == "table" and item.type == "file" and type(item.name) == "string" then
+					local lower = item.name:lower()
+					if lower:match("%.mp3$") or lower:match("%.ogg$") or lower:match("%.wav$") or lower:match("%.flac$") or lower:match("%.m4a$") then
+						addName(item.name)
+					end
+				end
+			end
+		end
+	end
+	table.sort(names)
+	local values = { "Default" }
+	for _, n in ipairs(names) do
+		table.insert(values, n)
+	end
+	introDropdown:SetValues(values)
+	local saved = Intro.readChoice()
+	if saved and seen[saved] then
+		introDropdown:SetValue(saved)
+	end
+end)
+
 SaveManager:LoadAutoloadConfig()
 
 if tg("PeerSyncToggle") then
 	startPeerSync()
 end
-
-local MusicBox = Tabs.Visuals:AddRightGroupbox("turtlemusic", "music")
-
-MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
-
-MusicBox:AddToggle("MusicToggle", {
-	Text = t("Play Music"),
-	Default = false,
-	Callback = function(Value)
-		if Value then
-			startMusic()
-		else
-			stopMusic()
-		end
-	end,
-})
-
-MusicBox:AddButton({
-	Text = t("⏭ Next Track"),
-	Func = function()
-		if music.playing then
-			playNextTrack()
-		end
-	end,
-	Tooltip = t("Skips to the next track if one is playing."),
-})
-
-MusicBox:AddSlider("MusicVolume", {
-	Text = t("Music Volume"),
-	Default = 100,
-	Min = 0,
-	Max = 100,
-	Rounding = 0,
-	Callback = function(Value)
-		music.volume = Value / 100
-		if music.sound then
-			music.sound.Volume = music.volume
-		end
-	end,
-})
 
 ----------------------------------------------------------------
 -- Main loop (effect positions and colors)
@@ -6578,11 +6932,19 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 
 	local rainOn = tg("RainToggle")
 	local snowOn = tg("SnowToggle")
+	local rainAmt = op("RainAmount") or 600
+	local snowAmt = op("SnowAmount") or 400
+	if envOverride.active then
+		rainOn = envOverride.rain
+		snowOn = envOverride.snow
+		rainAmt = envOverride.rainAmt
+		snowAmt = envOverride.snowAmt
+	end
 	rainEmitter.Enabled = rainOn
 	snowEmitter.Enabled = snowOn
 	if rainOn or snowOn then
-		rainEmitter.Rate = op("RainAmount") or 600
-		snowEmitter.Rate = op("SnowAmount") or 400
+		rainEmitter.Rate = rainAmt
+		snowEmitter.Rate = snowAmt
 		local cam = workspace_.CurrentCamera
 		local focusPos = (cam and cam.CFrame.Position) or hrp.Position
 		local weatherCFrame = CFrame.new(focusPos.X, focusPos.Y + 18, focusPos.Z)
@@ -6616,10 +6978,7 @@ function VisualsAPI.Cleanup()
 	removeSkybox()
 	stopPeerSync()
 	stopMusic()
-	if startupSong then
-		startupSong:Destroy()
-		startupSong = nil
-	end
+	Intro.stop()
 	haloFolder:Destroy()
 	angelFolder:Destroy()
 	trailFolder:Destroy()
