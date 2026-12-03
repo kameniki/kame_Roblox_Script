@@ -1,67 +1,5 @@
--- Visuals (Obsidian UI) -- English version
--- Derived from hit_kill_sound_player_obsidian_v4_en.lua at the user's request:
---   - Removed the library watermark (the FPS / Ping overlay from SetupWatermark, and its UI Settings group).
---   - Removed the hit / kill sound player entirely (Sounds tab, the 126 presets, and the .son auto-merge).
---   - Added a ForceField Material toggle (Visuals tab, Screen & Appearance): sets every BasePart of
---     your character to Enum.Material.ForceField and hooks DescendantAdded / CharacterAdded, following
---     the snippet shared by the user. Turning it off restores each part's original material.
--- Kept as-is: the Visuals features from upload.txt (Halo / Angel Wings / Trail / Turtle_Sense on-screen
--- text / Rotating Crosshair / Arcade Font / Headless + Horns / Gloss) and turtlemusic playback.
--- The horns are selectable in a dropdown: Frozen Horns (74891470), Poisoned Horns of the
--- Toxic Wasteland (1744060292), Fiery Horns of the Netherworld (215718515).
--- Added a Home tab (first tab): the executing player's avatar headshot, display name and
--- username, live Discord server member / online counts (invite code 984vjKPkAq, fetched
--- from Discord's public invite API), buttons to copy the site URL
--- (kameniki.github.io/invite) and the invite link, plus
--- Rejoin and Server Hop buttons (double-click to confirm).
--- Home tab additions (2026-12-01): Discord server icon (downloaded and shown via
--- getcustomasset) and the game's icon, live server Players / Ping / FPS labels, and an
--- Executor label using identifyexecutor().
--- Home tab additions (2026-12-01): the Server box also shows the map (place) name,
--- the Place ID and the Job ID, with Copy buttons for the two IDs.
--- Also added (2026-12-01): an Emote Player in the Visuals tab, ported from the user's
--- emote script (loops an emote animation on your own character, ID and speed
--- adjustable, default off).
--- Also added (2026-12-01): a "Shaders & Weather" box in the Visuals tab — post-processing
--- shader presets (own ColorCorrection / Bloom / SunRays effects in Lighting, the game's
--- own effects untouched) and particle Rain / Snow that follow the camera.
--- Also added (2026-12-01): a looping rain ambience sound (fixed sound ID, adjustable volume), and
--- an emote catalog search in the Emote Player box: the EmoteSniper.json catalog
--- (tens of thousands of emotes) is fetched in the background and searched by name.
--- Also added (2026-12-01): multilingual UI — English, Japanese, Korean, Simplified
--- Chinese, Spanish, Portuguese and Russian. UI strings go through t() and the LOCALES
--- tables; the language is picked in Misc > Menu > Language, saved to
--- ObsidianVisuals/language.txt; changing it unloads and relaunches the script automatically. (Free translation APIs
--- were unreachable from the build environment, so translations are baked in.)
--- Also added (2026-12-02): a Peer Sync box in the Visuals tab — script users in
--- the same server share their effect state (wings / halo / trail / ForceField /
--- rainbow), executor name, bio, country and device through the user's
--- Cloudflare Worker (ovsync.yk8c8kpv49.workers.dev, KV-backed, 90 s TTL), and
--- each client mirrors the others' effects locally and shows a 3-line tag above
--- their heads. Also via the same worker: proximity peer music (the peer's
--- turtlemusic track played in 3D at their position when the same file is
--- available locally) and a Peer Chat box (per-server messages, 10 min TTL).
--- The earlier Avatar Sync box was removed on 2026-12-02 at the user's request.
--- Also added (2026-12-01): a Skybox box in the Visuals tab — custom Sky presets.
--- The "owner" set downloads its six faces from the user's GitHub repo and applies
--- them via getcustomasset; the game's own Sky is parked and restored on disable.
--- Contains no cheat features; everything here is a local visual effect.
--- Usage: Run as a LocalScript. The Obsidian menu opens/closes with RightShift.
--- Note: Not tested inside Roblox. Structure checked only.
--- The sound-player versions remain as hit_kill_sound_player_obsidian_v4.lua / hit_kill_sound_player_obsidian_v4_en.lua.
--- Lucide icon fix (2026-12-01): the library loads its Lucide icons from the GitHub repo
--- mstudio45/lucide-roblox-direct, which has been deleted, so the fetch 404s and every Lucide
--- icon (tabs, search, checkboxes, ...) silently disappears. (A first attempt repointed the
--- library to the Wayback Machine copy of the module, but the in-game fetch from
--- web.archive.org failed.) The loader below instead repoints the library's icon-module
--- URL to a self-hosted copy of the same module in the user's own GitHub repo
--- (kameniki/kameniki.github.io/lucide-source.lua). That copy is adjusted to always use
--- the module's built-in Roblox-hosted spritesheets (rbxassetid 122605056588923 /
--- 87013611700945) instead of downloading PNG spritesheets, so it needs no other files.
-
--- The whole script lives in main() so the Language setting can reload it:
--- changing the language unloads the UI and calls main() again, which does
--- exactly what re-running the script by hand would do.
+-- ===== Beijing visuals =====
+-- loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()
 local main
 main = function()
 local repo = "https://raw.githubusercontent.com/Ali-lov3/Obsidian-UiLibs/refs/heads/main/"
@@ -72,10 +10,6 @@ local repo = "https://raw.githubusercontent.com/Ali-lov3/Obsidian-UiLibs/refs/he
 local LUCIDE_DEAD_URL = "https://raw.githubusercontent.com/mstudio45/lucide-roblox-direct/refs/heads/main/source.lua"
 local LUCIDE_MIRROR_URL = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/lucide-source.lua"
 
--- No spritesheet pre-seeding is needed: the self-hosted module always uses its
--- built-in rbxassetid spritesheets and never downloads PNG files.
-
--- Load Library.lua with the dead Lucide URL replaced by the self-hosted copy.
 local function loadLibrary()
 	local source = game:HttpGet(repo .. "Library.lua")
 	local startPos, endPos = source:find(LUCIDE_DEAD_URL, 1, true)
@@ -95,12 +29,7 @@ local Options = Library.Options
 local Toggles = Library.Toggles
 
 ----------------------------------------------------------------
--- Language (i18n)
--- Every UI string goes through t(), which looks the English text up in
--- LOCALES for the active language (English returns the text itself).
--- The active language is read from ObsidianVisuals/language.txt at
--- startup and can be changed in Misc > Menu > Language
--- (saved there; changing it reloads the script automatically).
+
 ----------------------------------------------------------------
 local LANG_NAMES = {
 	en = "English",
@@ -287,6 +216,11 @@ local LOCALES = {
 		["Copy failed"] = "コピーに失敗",
 		["setclipboard is not available here"] = "この環境ではsetclipboardが使えません",
 		["Printed the ID to the output:"] = "IDを出力に表示しました:",
+				["Vehicle"] = "車両",
+		["Rainbow Box"] = "虹色ボックス",
+		["Box Color (when rainbow is off)"] = "ボックスの色（虹色オフ時）",
+		["Box Color"] = "ボックスの色",
+		["Failed to load the vehicle model."] = "車両モデルの読み込みに失敗しました。",
 		["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
@@ -507,6 +441,11 @@ local LOCALES = {
 		["Copy failed"] = "복사 실패",
 		["setclipboard is not available here"] = "이 환경에서는 setclipboard를 사용할 수 없습니다",
 		["Printed the ID to the output:"] = "ID를 출력에 표시했습니다:",
+				["Vehicle"] = "차량",
+		["Rainbow Box"] = "무지개 상자",
+		["Box Color (when rainbow is off)"] = "상자 색상 (무지개 꺼짐 시)",
+		["Box Color"] = "상자 색상",
+		["Failed to load the vehicle model."] = "차량 모델을 불러오지 못했습니다.",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
@@ -727,6 +666,11 @@ local LOCALES = {
 		["Copy failed"] = "复制失败",
 		["setclipboard is not available here"] = "此环境无法使用 setclipboard",
 		["Printed the ID to the output:"] = "已将 ID 打印到输出:",
+				["Vehicle"] = "载具",
+		["Rainbow Box"] = "彩虹方框",
+		["Box Color (when rainbow is off)"] = "方框颜色（关闭彩虹时）",
+		["Box Color"] = "方框颜色",
+		["Failed to load the vehicle model."] = "无法加载载具模型。",
 		["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
@@ -947,6 +891,11 @@ local LOCALES = {
 		["Copy failed"] = "Error al copiar",
 		["setclipboard is not available here"] = "setclipboard no está disponible aquí",
 		["Printed the ID to the output:"] = "ID impreso en la salida:",
+				["Vehicle"] = "Vehículo",
+		["Rainbow Box"] = "Caja arcoíris",
+		["Box Color (when rainbow is off)"] = "Color de la caja (sin arcoíris)",
+		["Box Color"] = "Color de la caja",
+		["Failed to load the vehicle model."] = "No se pudo cargar el modelo del vehículo.",
 		["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
@@ -1167,6 +1116,11 @@ local LOCALES = {
 		["Copy failed"] = "Falha ao copiar",
 		["setclipboard is not available here"] = "setclipboard não está disponível aqui",
 		["Printed the ID to the output:"] = "ID impresso na saída:",
+				["Vehicle"] = "Veículo",
+		["Rainbow Box"] = "Caixa arco-íris",
+		["Box Color (when rainbow is off)"] = "Cor da caixa (sem arco-íris)",
+		["Box Color"] = "Cor da caixa",
+		["Failed to load the vehicle model."] = "Falha ao carregar o modelo do veículo.",
 		["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
@@ -1387,6 +1341,11 @@ local LOCALES = {
 		["Copy failed"] = "Ошибка копирования",
 		["setclipboard is not available here"] = "setclipboard здесь недоступен",
 		["Printed the ID to the output:"] = "ID выведен в консоль:",
+				["Vehicle"] = "Транспорт",
+		["Rainbow Box"] = "Радужная рамка",
+		["Box Color (when rainbow is off)"] = "Цвет рамки (когда радуга выкл.)",
+		["Box Color"] = "Цвет рамки",
+		["Failed to load the vehicle model."] = "Не удалось загрузить модель транспорта.",
 		["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
@@ -1477,7 +1436,6 @@ local SoundService = game:GetService("SoundService")
 
 local LocalPlayer = Players.LocalPlayer
 
-
 local VisualsAPI = {}
 
 ----------------------------------------------------------------
@@ -1485,7 +1443,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.3.0",
+	Footer = "Beijing visuals | V3.4.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1500,7 +1458,6 @@ local Tabs = {
 	Misc = Window:AddTab(t("Misc"), "layout-grid"),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings"),
 }
-
 
 Library:OnUnload(function()
 	if VisualsAPI.Cleanup then
@@ -1607,12 +1564,6 @@ SaveManager:SetSubFolder("specific-place")
 
 SaveManager:BuildConfigSection(Tabs["UI Settings"])
 ThemeManager:ApplyToTab(Tabs["UI Settings"])
-
--- NOTE: SaveManager:LoadAutoloadConfig() is called at the very end of main()
--- instead of here. Its parsers look each saved index up in
--- Library.Toggles/Options at load time and silently skip anything that does
--- not exist yet, so loading here (before any tab UI is built) dropped every
--- feature setting and autoload appeared broken.
 
 ----------------------------------------------------------------
 -- Home tab: player info, Discord server stats, rejoin / server hop
@@ -1887,7 +1838,6 @@ DiscordBox:AddButton({
 
 refreshDiscordStats()
 
--- Live server stats on the Home tab (players / ping / FPS), about once per second.
 local HomeRunService = game:GetService("RunService")
 local statsFrames = 0
 local statsFpsConnection = HomeRunService.RenderStepped:Connect(function()
@@ -1921,13 +1871,9 @@ Window:SetCornerRadius(14)
 
 print("[ObsidianVisuals] loaded")
 
--- Visuals are initialized after the whole UI has been built.
--- Wrapped in pcall so the UI itself survives even if this fails.
 local visualsOk, visualsErr = pcall(function()
 ----------------------------------------------------------------
--- Visuals / Music (features from upload.txt)
--- Halo, Angel Wings, Trail, Turtle_Sense text, Rotating Crosshair, Arcade Font,
--- Headless + Frozen Horns, Gloss, and turtlemusic playback. Everything is toggleable.
+
 ----------------------------------------------------------------
 local RunService = game:GetService("RunService")
 local Lighting = game:GetService("Lighting")
@@ -2186,9 +2132,72 @@ trail.Transparency = NumberSequence.new({
 trail.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
 trail.Parent = trailRoot
 
+-- ===== Store Model Loader =====
+local function sanitizeLoadedModel(model)
+	local junk = {}
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("BaseScript") or inst:IsA("ModuleScript") or inst:IsA("Sound") then
+			table.insert(junk, inst)
+		end
+	end
+	for _, inst in ipairs(junk) do
+		inst:Destroy()
+	end
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("Seat") or inst:IsA("VehicleSeat") then
+			inst.Disabled = true
+		elseif inst:IsA("BasePart") then
+			inst.Anchored = true
+			inst.CanCollide = false
+			inst.CanTouch = false
+			inst.CanQuery = false
+			inst.CastShadow = false
+		end
+	end
+end
+
+local function loadStoreModel(id, targetLongest)
+	local ok, objects = pcall(function()
+		return game:GetObjects("rbxassetid://" .. id)
+	end)
+	if not ok or not objects or not objects[1] then
+		return nil
+	end
+	local root = objects[1]
+	if root:IsA("BaseScript") or root:IsA("ModuleScript") then
+		return nil
+	end
+	local model = Instance.new("Model")
+	root.Parent = model
+	if root:IsA("BasePart") then
+		root.Anchored = true
+		root.CanCollide = false
+		root.CanTouch = false
+		root.CanQuery = false
+		root.CastShadow = false
+	end
+	sanitizeLoadedModel(model)
+	if not model:FindFirstChildWhichIsA("BasePart", true) then
+		model:Destroy()
+		return nil
+	end
+	if targetLongest then
+		local _, size = model:GetBoundingBox()
+		local longest = math.max(size.X, size.Z)
+		if longest > 0.1 then
+			local scale = targetLongest / longest
+			if scale < 0.98 or scale > 1.02 then
+				model:ScaleTo(scale)
+			end
+		end
+	end
+	local cf, size = model:GetBoundingBox()
+	local pivot = model:GetPivot()
+	model.WorldPivot = CFrame.new(cf.Position.X, cf.Position.Y - size.Y / 2, cf.Position.Z) * pivot.Rotation
+	return model
+end
+
 -- ===== Landing Effect =====
--- A shockwave ring and a particle burst appear at the feet when the player
--- lands after a jump or fall of at least 0.25 s. Local visual only.
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 
@@ -2197,6 +2206,13 @@ landingFolder.Name = "OVLandingFx"
 landingFolder.Parent = workspace_
 
 local landingState = { conn = nil, airStart = nil }
+
+local LANDING_FX_ID = 12312565040
+local landingFxTemplate = nil
+
+task.spawn(function()
+	landingFxTemplate = loadStoreModel(LANDING_FX_ID)
+end)
 
 local function landingColor()
 	if tg("RainbowToggle") and tg("LandingRainbow") then
@@ -2217,7 +2233,19 @@ local function landingGroundPosition(hrp, humanoid)
 	return hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
 end
 
-local function spawnLandingEffect(position)
+local function playStoreLandingEffect(position)
+	local clone = landingFxTemplate:Clone()
+	clone.Parent = landingFolder
+	clone:PivotTo(CFrame.new(position))
+	for _, inst in ipairs(clone:GetDescendants()) do
+		if inst:IsA("ParticleEmitter") then
+			inst:Emit(inst:GetAttribute("EmitCount") or 25)
+		end
+	end
+	Debris:AddItem(clone, 2.5)
+end
+
+local function spawnPrimitiveLandingEffect(position)
 	local color = landingColor()
 	local ring = Instance.new("Part")
 	ring.Name = "LandingRing"
@@ -2276,6 +2304,16 @@ local function spawnLandingEffect(position)
 	Debris:AddItem(burstPart, 1)
 end
 
+local function spawnLandingEffect(position)
+	if landingFxTemplate then
+		local ok = pcall(playStoreLandingEffect, position)
+		if ok then
+			return
+		end
+	end
+	spawnPrimitiveLandingEffect(position)
+end
+
 local function bindLandingCharacter(character)
 	if landingState.conn then
 		landingState.conn:Disconnect()
@@ -2310,68 +2348,33 @@ if LocalPlayer.Character then
 end
 
 -- ===== Car Mode =====
--- Hides the player's own body (transparency saved and restored) and shows a
--- primitive-built car that follows the character every frame, with spinning
--- wheels. A self-only box adornment (always on top, fitted to the character's
--- bounding box each frame) marks where the invisible body is. Local only.
-local carFolder = Instance.new("Folder")
-carFolder.Name = "OVCarFx"
-
-local carState = { spin = 0, transTimer = 0 }
-local carOriginals = setmetatable({}, { __mode = "k" })
-local carParts = {}
-
-local function buildCarPart(name, size, color, material, transparency)
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Size = size
-	part.Color = color
-	part.Material = material or Enum.Material.SmoothPlastic
-	part.Transparency = transparency or 0
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanTouch = false
-	part.CanQuery = false
-	part.CastShadow = false
-	part.Parent = carFolder
-	carParts[name] = part
-	return part
-end
-
-buildCarPart("Body", Vector3.new(2.2, 0.85, 4.6), Color3.fromRGB(235, 64, 64))
-buildCarPart("Cabin", Vector3.new(1.9, 0.7, 2.3), Color3.fromRGB(25, 29, 38), Enum.Material.SmoothPlastic, 0.1)
-buildCarPart("Spoiler", Vector3.new(2.1, 0.1, 0.55), Color3.fromRGB(235, 64, 64))
-buildCarPart("Underglow", Vector3.new(2.5, 0.07, 4.9), Color3.fromRGB(235, 64, 64), Enum.Material.Neon, 0.5)
-buildCarPart("HeadlightL", Vector3.new(0.55, 0.22, 0.06), Color3.fromRGB(255, 244, 190), Enum.Material.Neon)
-buildCarPart("HeadlightR", Vector3.new(0.55, 0.22, 0.06), Color3.fromRGB(255, 244, 190), Enum.Material.Neon)
-buildCarPart("TaillightL", Vector3.new(0.55, 0.18, 0.06), Color3.fromRGB(255, 40, 40), Enum.Material.Neon)
-buildCarPart("TaillightR", Vector3.new(0.55, 0.18, 0.06), Color3.fromRGB(255, 40, 40), Enum.Material.Neon)
-for _, w in ipairs({ "WheelFL", "WheelFR", "WheelRL", "WheelRR" }) do
-	local wheel = buildCarPart(w, Vector3.new(0.45, 0.95, 0.95), Color3.fromRGB(22, 22, 25))
-	wheel.Shape = Enum.PartType.Cylinder
-	local hub = buildCarPart(w .. "Hub", Vector3.new(0.52, 0.55, 0.55), Color3.fromRGB(175, 178, 190), Enum.Material.Metal)
-	hub.Shape = Enum.PartType.Cylinder
-end
-
-local CAR_OFFSETS = {
-	Body = CFrame.new(0, 0.78, 0),
-	Cabin = CFrame.new(0, 1.52, 0.25),
-	Spoiler = CFrame.new(0, 1.34, 2.05),
-	Underglow = CFrame.new(0, 0.1, 0),
-	HeadlightL = CFrame.new(-0.7, 0.82, -2.31),
-	HeadlightR = CFrame.new(0.7, 0.82, -2.31),
-	TaillightL = CFrame.new(-0.7, 0.86, 2.31),
-	TaillightR = CFrame.new(0.7, 0.86, 2.31),
-	WheelFL = CFrame.new(-1.05, 0.475, -1.45),
-	WheelFR = CFrame.new(1.05, 0.475, -1.45),
-	WheelRL = CFrame.new(-1.05, 0.475, 1.45),
-	WheelRR = CFrame.new(1.05, 0.475, 1.45),
+local CAR_PRESETS = {
+	{ Name = "Tank (Panzer IV)", Id = 1379706428, Yaw = 0 },
+	{ Name = "Sports Car", Id = 6433323089, Yaw = 0 },
+	{ Name = "Police Car", Id = 6418230807, Yaw = 0 },
+	{ Name = "Jeep", Id = 59524622, Yaw = 0 },
+	{ Name = "School Bus", Id = 1972763122, Yaw = 0 },
+	{ Name = "Pickup Truck", Id = 9562232802, Yaw = 0 },
+	{ Name = "Box Truck", Id = 7170735914, Yaw = 0 },
+	{ Name = "Race Car", Id = 1276294917, Yaw = 0 },
+	{ Name = "Limousine", Id = 4893597123, Yaw = 0 },
+	{ Name = "Monster Truck", Id = 6483099712, Yaw = 0 },
 }
-for name, offset in pairs(CAR_OFFSETS) do
-	if name:sub(1, 5) == "Wheel" then
-		CAR_OFFSETS[name .. "Hub"] = offset
-	end
+local CAR_PRESET_BY_NAME = {}
+for _, preset in ipairs(CAR_PRESETS) do
+	CAR_PRESET_BY_NAME[preset.Name] = preset
 end
+
+local function carPresetNames()
+	local names = {}
+	for i, preset in ipairs(CAR_PRESETS) do
+		names[i] = preset.Name
+	end
+	return names
+end
+
+local carState = { model = nil, presetName = nil, loading = false, transTimer = 0 }
+local carOriginals = setmetatable({}, { __mode = "k" })
 
 local carBox = Instance.new("BoxHandleAdornment")
 carBox.Name = "OVSelfBox"
@@ -2382,7 +2385,7 @@ carBox.Color3 = Color3.fromRGB(235, 64, 64)
 carBox.Visible = false
 carBox.Parent = LocalPlayer:WaitForChild("PlayerGui")
 
-local function carColor()
+local function boxColor()
 	if tg("RainbowToggle") and tg("CarRainbow") then
 		return Color3.fromHSV(vState.hue, 0.85, 1)
 	end
@@ -2412,12 +2415,47 @@ local function restoreCarTransparency()
 	end
 end
 
+local function ensureVehicle()
+	local want = op("CarPreset") or "Sports Car"
+	if carState.presetName == want and carState.model then
+		return
+	end
+	if carState.loading then
+		return
+	end
+	local preset = CAR_PRESET_BY_NAME[want]
+	if not preset then
+		return
+	end
+	carState.loading = true
+	task.spawn(function()
+		local model = loadStoreModel(preset.Id, 5.6)
+		carState.loading = false
+		if not model then
+			Library:Notify({ Title = t("Car Mode"), Description = t("Failed to load the vehicle model."), Time = 4 })
+			return
+		end
+		if carState.model then
+			carState.model:Destroy()
+		end
+		carState.model = model
+		carState.presetName = want
+		model.Name = "OVVehicle"
+		model.Parent = tg("CarToggle") and workspace_ or nil
+	end)
+end
+
 local function setCarMode(on)
 	if on then
-		carFolder.Parent = workspace_
+		ensureVehicle()
+		if carState.model then
+			carState.model.Parent = workspace_
+		end
 		applyCarTransparency()
 	else
-		carFolder.Parent = nil
+		if carState.model then
+			carState.model.Parent = nil
+		end
 		restoreCarTransparency()
 		carBox.Visible = false
 	end
@@ -2436,39 +2474,28 @@ local function updateCarVisual(dt)
 		carState.transTimer = 0
 		applyCarTransparency()
 	end
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	local hip = humanoid and humanoid.HipHeight or 2
-	local feetY = hrp.Position.Y - (hip + hrp.Size.Y / 2)
-	local look = hrp.CFrame.LookVector
-	look = Vector3.new(look.X, 0, look.Z)
-	if look.Magnitude < 0.01 then
-		look = Vector3.new(0, 0, -1)
-	else
-		look = look.Unit
-	end
-	local origin = Vector3.new(hrp.Position.X, feetY, hrp.Position.Z)
-	local base = CFrame.lookAt(origin, origin + look)
-	local flatVel = Vector3.new(hrp.AssemblyLinearVelocity.X, 0, hrp.AssemblyLinearVelocity.Z)
-	carState.spin = (carState.spin + (flatVel.Magnitude / 0.475) * dt) % (math.pi * 2)
-	local color = carColor()
-	for name, offset in pairs(CAR_OFFSETS) do
-		local part = carParts[name]
-		if part then
-			if name:sub(1, 5) == "Wheel" then
-				part.CFrame = base * offset * CFrame.Angles(carState.spin, 0, 0)
-			else
-				part.CFrame = base * offset
-			end
+	local model = carState.model
+	if model and model.Parent then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		local hip = humanoid and humanoid.HipHeight or 2
+		local feetY = hrp.Position.Y - (hip + hrp.Size.Y / 2)
+		local look = hrp.CFrame.LookVector
+		look = Vector3.new(look.X, 0, look.Z)
+		if look.Magnitude < 0.01 then
+			look = Vector3.new(0, 0, -1)
+		else
+			look = look.Unit
 		end
+		local origin = Vector3.new(hrp.Position.X, feetY, hrp.Position.Z)
+		local preset = CAR_PRESET_BY_NAME[carState.presetName or ""]
+		local yaw = preset and preset.Yaw or 0
+		model:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(yaw), 0))
 	end
-	carParts.Body.Color = color
-	carParts.Spoiler.Color = color
-	carParts.Underglow.Color = color
 	if tg("CarBoxToggle") then
 		local cf, size = character:GetBoundingBox()
 		carBox.CFrame = cf
 		carBox.Size = size
-		carBox.Color3 = color
+		carBox.Color3 = boxColor()
 		carBox.Visible = true
 	else
 		carBox.Visible = false
@@ -2843,7 +2870,6 @@ local function followerCleanup()
 	table.clear(FollowerSyncedTracks)
 end
 
--- Bundle -> HumanoidDescription
 local function getBundleDescription(bundleId)
 	local details = AssetService:GetBundleDetailsAsync(bundleId)
 	local desc = Instance.new("HumanoidDescription")
@@ -2891,7 +2917,6 @@ local function getBundleDescription(bundleId)
 	return desc
 end
 
--- Create R15 dummy
 local function createFollowerDummy(bundle)
 	local desc = getBundleDescription(bundle.Id)
 
@@ -2937,7 +2962,6 @@ local function createFollowerDummy(bundle)
 	}
 end
 
--- Synchronize animations
 local function syncFollowerAnimations(sourceHumanoid, data)
 	local sourceAnimator = sourceHumanoid:FindFirstChildOfClass("Animator")
 
@@ -2996,7 +3020,6 @@ local function syncFollowerAnimations(sourceHumanoid, data)
 		end
 	end
 
-	-- Stop animations that are no longer playing
 	for sourceTrack, targetTrack in pairs(tracks) do
 		if not active[sourceTrack] then
 			pcall(function()
@@ -3009,14 +3032,12 @@ local function syncFollowerAnimations(sourceHumanoid, data)
 	end
 end
 
--- Character initialization
 local function startFollowers(character)
 	followerCleanup()
 
 	local humanoid = character:WaitForChild("Humanoid")
 	local root = character:WaitForChild("HumanoidRootPart")
 
-	-- Create all three characters
 	for _, bundle in ipairs(FOLLOWER_BUNDLES) do
 		local success, result = pcall(function()
 			return createFollowerDummy(bundle)
@@ -3040,14 +3061,12 @@ local function startFollowers(character)
 				return
 			end
 
-			-- Follow player
 			for _, data in pairs(FollowerDummies) do
 				if data.Model and data.Model.Parent then
 					data.Model:PivotTo(root.CFrame * data.Offset)
 				end
 			end
 
-			-- Animation synchronization
 			elapsed += dt
 
 			if elapsed >= FOLLOWER_UPDATE_RATE then
@@ -3150,7 +3169,7 @@ local function getSafeAsset(path)
 	return nil
 end
 
-local playNextTrack -- forward declaration
+local playNextTrack
 
 local function stopMusic()
 	music.playing = false
@@ -3296,11 +3315,7 @@ task.spawn(function()
 end)
 
 -- ===== Emote Player (ported from the user's emote script) =====
--- Plays a looping emote animation on your own character: the animation is fetched
--- with GetObjects, loaded on the character's Animator at Action4 priority, and kept
--- playing by a Heartbeat check, the same approach as the original script. While the
--- emote is on, other animation tracks on your character are stopped (also as in the
--- original). Cosmetic only: it changes nothing but your character's animation.
+
 local function getEmoteAnimation(id)
 	if vState.emoteAnim and vState.emoteAnimId == id then
 		return vState.emoteAnim
@@ -3405,12 +3420,7 @@ table.insert(vState.connections, RunService.Heartbeat:Connect(function()
 end))
 
 -- ===== Emote catalog (EmoteSniper.json) =====
--- The catalog holds tens of thousands of emotes as
--- { data = { { id = ..., name = ... }, ... } } — far too many for a dropdown —
--- so it is fetched once in the background and searched by name instead: the
--- Search button in the Emote Player box fills the results dropdown (up to 20
--- matches), and picking a result writes its ID into the Emote Animation ID
--- input, which the player above then uses.
+
 local EMOTE_CATALOG_URL = "https://raw.githubusercontent.com/7yd7/sniper-Emote/refs/heads/test/EmoteSniper.json"
 local EMOTE_RESULT_LIMIT = 20
 
@@ -3457,17 +3467,7 @@ task.spawn(function()
 end)
 
 -- ===== Shaders (post-processing presets) =====
--- Each preset drives our five own effects in Lighting (ColorCorrection /
--- Bloom / SunRays / DepthOfField / Blur, fixed OVShader* names) AND, since
--- the 2026-12-03 second rework (the user asked for Lighting changes and for
--- the game's effects to be touched too), the Lighting properties themselves
--- (ClockTime, Brightness, Ambient, fog, ...) plus the Atmosphere, while the
--- game's own post-processing effects are neutralized so they stop fighting
--- the preset. Everything taken over is snapshotted on first apply and
--- restored when the shader turns off or the script unloads, so the game
--- returns to exactly how it was. DofFar/DofNear default to 0 (DOF off) and
--- Blur defaults to 0 (blur off); Lighting/Atmo sub-tables only list the
--- properties that preset actually overrides.
+
 local SHADER_PRESETS = {
 	Realistic = {
 		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.2, Contrast = 0.3, Brightness = 0.01,
@@ -3575,10 +3575,6 @@ local function ensureShaderEffects()
 	vState.shaderBlur = blur
 end
 
--- Snapshot/restore for everything a preset takes over outside our own
--- effects: Lighting properties, the game's own post-processing effects
--- (neutralized while a preset runs) and the game's Atmosphere. Our own
--- Atmosphere ("OVShaderAtmo") is created only when the game has none.
 local shaderSnapshot = nil
 local shaderOwnAtmo = nil
 
@@ -3771,14 +3767,7 @@ local function removeShader()
 end
 
 -- ===== Weather (rain / snow) =====
--- Two ParticleEmitters on a wide invisible part that follows the camera about
--- 22 studs up (moved in the main loop), so the weather surrounds the player
--- wherever they go. The rain texture is the "rain_streak" image (97568157179715,
--- a thin horizontal streak) used with VelocityParallel orientation, so each drop
--- rotates to align with its fall direction and reads as vertical rain. Snow uses
--- no texture (the engine's default soft particle, which fills the whole particle)
--- on its own smaller part: a fine snowflake decal was tried, but slow flakes
--- spread over the wide rain area at a small size were effectively invisible.
+
 local RAIN_TEXTURE = "rbxassetid://97568157179715"
 local SNOW_TEXTURE = ""
 
@@ -3843,10 +3832,8 @@ snowEmitter.Enabled = false
 snowEmitter.Parent = snowPart
 
 -- ===== Rain sound =====
--- A looping rain ambience in SoundService, played while Rain and Rain Sound
--- are both on (driven from the main loop). The sound itself is fixed on
--- purpose (no UI to change it); only the volume is adjustable.
-local RAIN_SOUND_ID = 9064263922 -- "Rain Sound Effect" by AisarRedux
+
+local RAIN_SOUND_ID = 9064263922
 local rainSound = nil
 
 local function setRainSound(on)
@@ -3880,14 +3867,7 @@ local function destroyRainSound()
 end
 
 -- ===== Skybox changer =====
--- Applies a custom Sky to Lighting. Sets come in two kinds:
---   "url": the six face images are downloaded once into
---          ObsidianVisuals/skybox/<set>/ and applied through getcustomasset
---          (the "owner" set is the user's own images from their GitHub repo).
---   "id":  the faces are rbxassetid textures used directly.
--- While a custom sky is active, the game's own Sky (if any) is parked
--- (Parent = nil) and restored when the feature is turned off or the script
--- unloads, so nothing about the game's sky is lost.
+
 local SKYBOX_BASE = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/"
 local SKYBOX_SETS = {
 	owner = {
@@ -3901,11 +3881,7 @@ local SKYBOX_SETS = {
 			Dn = SKYBOX_BASE .. "down.png",
 		},
 	},
-	-- The two sets below use the face IDs exactly as listed in the community
-	-- document "Roblox Skybox Asset IDs List" (scribd.com/document/629953265);
-	-- one face of each was checked on the Creator Store (a purple nebula for
-	-- Space, a night sky for Night). The list's face assignment may not match
-	-- each image's original orientation, so a set can look rotated in game.
+
 	Space = {
 		kind = "id",
 		faces = {
@@ -3928,14 +3904,7 @@ local SKYBOX_SETS = {
 			Dn = 12064152,
 		},
 	},
-	-- The 15 sets below are face IDs as listed in public preset collections:
-	-- 14 from the skybox table in Lutosys/opensrc (PrisonlifeFullScript.lua)
-	-- and GoldenHiveSky from a GitHub Gist (andrejmasur-sketch/skybox.lua).
-	-- One face each of Purple Nebula, Clouds and Sunrise was checked on the
-	-- Creator Store and is a sky image. As with Space/Night, a list's face
-	-- assignment may not match an image's original orientation. Tattletail
-	-- reuses one ID for Up/Dn, Aesthetic Night for Ft/Lf/Rt, and GoldenHiveSky
-	-- uses a single texture on all six faces — all exactly as listed.
+
 	["Purple Nebula"] = {
 		kind = "id",
 		faces = { Bk = 159454299, Ft = 159454293, Lf = 159454286, Rt = 159454300, Up = 159454288, Dn = 159454296 },
@@ -3996,12 +3965,7 @@ local SKYBOX_SETS = {
 		kind = "id",
 		faces = { Bk = 94794171422863, Ft = 94794171422863, Lf = 94794171422863, Rt = 94794171422863, Up = 94794171422863, Dn = 94794171422863 },
 	},
-	-- The 12 sets below are face IDs as listed in DevForum posts (skybox help
-	-- and weather-script threads). Spot-checked on the Creator Store: Night
-	-- Sky's back face (a starry night sky), Red Sky's back face ("AlienRed4",
-	-- red/orange clouds), and both single-texture sets (Starry Night is a star
-	-- sky image; Storm is a dark storm-cloud decal). Black Ice and Evening Sky
-	-- reuse one texture for all four sides, as listed.
+
 	Planet = {
 		kind = "id",
 		faces = { Bk = 11844076072, Ft = 11844067209, Lf = 11844063543, Rt = 11844058446, Up = 11844053742, Dn = 11844069700 },
@@ -4124,11 +4088,6 @@ local function removeSkybox()
 	skyState.appliedFrom = nil
 end
 
--- With no override this applies the player's own preset (and requires their
--- Skybox toggle). With a set name + fromTag it applies that set on behalf of
--- a peer (Skybox Source in the Peer Sync box); the spawned completion then
--- checks skyState.desiredName/desiredFrom instead of the toggle, so a stale
--- load never lands after the desired sky changed.
 local function applySkybox(setNameOverride, fromTag)
 	local setName = setNameOverride or op("SkyboxPreset") or "owner"
 	local set = SKYBOX_SETS[setName]
@@ -4177,16 +4136,7 @@ local function applySkybox(setNameOverride, fromTag)
 end
 
 -- ===== Peer sync (via the user's Cloudflare Worker) =====
--- Roblox gives clients no way to talk to each other, so script users share
--- their state through a tiny external relay instead: each client POSTs its
--- state {userId, jobId, executor, fx, ...} to the worker when it changes
--- (plus a 30 s heartbeat) and GETs the states reported for the same JobId;
--- the worker keeps one KV key per server (protocol v2). Peers found that way get local mirror
--- rigs (wings / halo / trail built like the player's own, ForceField
--- material on their character) plus a BillboardGui above their head showing
--- their executor name. Everything is still local-only: nothing here changes
--- what non-users see. Worker: ~/workspace/cloudflare/ovsync-worker.js
--- (KV namespace OVSYNC, entries expire after 90 s without a heartbeat).
+
 local AVPlayers = game:GetService("Players")
 local AVLocalPlayer = AVPlayers.LocalPlayer
 
@@ -4301,8 +4251,7 @@ local function myProfile()
 		end
 	end)
 	peerState.profile = { country = country, device = device }
-	-- Refine the country with the proper API in the background (it yields);
-	-- later reports pick up the refined value.
+
 	task.spawn(function()
 		local ok, code = pcall(function()
 			return game:GetService("LocalizationService"):GetCountryCodeForPlayerAsync(LocalPlayer)
@@ -4479,7 +4428,6 @@ local function buildPeerRig(player, state)
 	rig.trailRoot = trailRoot
 	rig.trail = tr
 
-	-- Head tag: executor name, bio line, and country / device line.
 	local tag = Instance.new("BillboardGui")
 	tag.Name = "OVPeerTag"
 	tag.Size = UDim2.new(7, 0, 1.9, 0)
@@ -4514,8 +4462,6 @@ local function buildPeerRig(player, state)
 	rig.tagMeta = tagLine(Enum.Font.Gotham, Color3.fromRGB(170, 170, 170))
 	rig.tagLabel.Text = state.executor or "Unknown"
 
-	-- Peer music: a 3D sound on the wing root part (which follows the peer's
-	-- HumanoidRootPart every frame), so it naturally fades with distance.
 	local musicSound = Instance.new("Sound")
 	musicSound.Name = "PeerMusic"
 	musicSound.RollOffMode = Enum.RollOffMode.InverseTapered
@@ -4549,8 +4495,6 @@ local function peerForceField(rig, character, on)
 	end
 end
 
--- Mirror of the player's own headless + horns (see equipHorns/removeHorns),
--- applied to a peer's character on this client only.
 local function peerEquipHorns(rig, character, hornId)
 	task.spawn(function()
 		local head = character:WaitForChild("Head", 10)
@@ -4629,9 +4573,6 @@ local function peerRemoveHorns(rig, character)
 	rig.hornId = nil
 end
 
--- Brainrot followers for a peer: the same three bundle dummies, following
--- the peer's character and copying the peer's animations (the self version's
--- createFollowerDummy / syncFollowerAnimations are reused as-is).
 local function stopPeerBrainrot(rig)
 	rig.brainrotWanted = false
 	if rig.brainrotConn then
@@ -4738,9 +4679,6 @@ local function removePeerRig(userId)
 	end
 end
 
--- "JP" -> the JP flag (regional indicator pair) plus a trailing space, or ""
--- for anything that is not a two-letter code. (Some clients render the flag
--- as boxes; the code itself is printed right after it either way.)
 local function countryFlag(code)
 	if not code or #code ~= 2 then
 		return ""
@@ -4769,10 +4707,6 @@ local function stopPeerMusic(rig)
 	rig.musicTrack = nil
 end
 
--- Play the track a peer is playing. The audio itself cannot be streamed, so
--- this only works when the same file exists locally (the turtlemusic folder),
--- or when it is one of the repo fallback tracks, which is downloaded on
--- demand. Anything else stays silent for that peer.
 local function startPeerMusic(rig, trackName, startPos, vol)
 	rig.musicTrack = trackName
 	task.spawn(function()
@@ -4829,8 +4763,7 @@ local function applyPeerFx(rig, player, state)
 	if char then
 		peerForceField(rig, char, rig.fx.forcefield == true)
 	end
-	-- Headless + horns: equip when the peer has them on (or the horn choice
-	-- changed), restore their head when they turn it off.
+
 	if state.fx.headless then
 		if char and rig.hornId ~= (state.fx.hornId or 74891470) then
 			peerEquipHorns(rig, char, state.fx.hornId or 74891470)
@@ -4838,14 +4771,13 @@ local function applyPeerFx(rig, player, state)
 	elseif char then
 		peerRemoveHorns(rig, char)
 	end
-	-- Brainrot followers around the peer.
+
 	if state.fx.brainrot then
 		startPeerBrainrot(rig, player)
 	else
 		stopPeerBrainrot(rig)
 	end
-	-- Music: mirror what the peer is playing, position-synced approximately
-	-- (their reported position plus the report's age), in 3D at their body.
+
 	local m = state.music
 	local myVol = (op("PeerMusicVolume") or 80) / 100
 	if tg("PeerMusicToggle") and m and m.playing and m.track and m.track ~= "" then
@@ -4908,9 +4840,6 @@ local function peerFrameLoop()
 	end
 end
 
--- The sky this client should show: a selected peer's skybox wins over the
--- player's own; with no peer sky desired, the player's own toggle/preset
--- rules apply; otherwise no custom sky. No-ops when nothing changed.
 local function updateDesiredSkybox()
 	local desiredName, desiredFrom = nil, nil
 	local srcId = peerState.skySourceUserId
@@ -4988,8 +4917,7 @@ local function reconcilePeers(states)
 		end
 	end
 	refreshSkySourceDropdown()
-	-- Standing rule from the user: while kameinRoblox (kameme) is in the
-	-- server, their skybox is the source.
+
 	for userId in pairs(peerState.lastStates) do
 		local p = AVPlayers:GetPlayerByUserId(userId)
 		if p and p.Name == "kameinRoblox" then
@@ -5088,8 +5016,6 @@ local function sendChat()
 	end)
 end
 
--- Change signature for state reports: everything that peers display, except
--- the music position (peers extrapolate that from the report timestamp).
 local function stateSignature(s)
 	local fx = s.fx
 	return table.concat({
@@ -5113,10 +5039,6 @@ local function stateSignature(s)
 	}, "|")
 end
 
--- One sync cycle. To stay far inside the relay's free quotas, the client
--- only POSTs its state when the signature changed, plus a heartbeat every
--- 30 s; other cycles just read the peer list. A report's response already
--- contains the peer list, so a reporting cycle costs no extra read.
 local function syncPeers()
 	local state = myPeerState()
 	state.v = 2
@@ -5168,8 +5090,7 @@ local function startPeerSync()
 			task.wait(8)
 		end
 	end)
-	-- Chat gets its own faster loop (3 s) so messages land quickly; the
-	-- effect state above stays on the slower 8 s cycle.
+
 	task.spawn(function()
 		while peerState.enabled and not Library.Unloaded do
 			pollChat()
@@ -5206,10 +5127,7 @@ end
 -- Visuals tab UI
 ----------------------------------------------------------------
 ----------------------------------------------------------------
--- Hit / Kill Sounds (revived from the v4 player on 2026-12-03)
--- 126 built-in presets plus a startup merge of hit_kill_sounds.son from
--- GitHub (kameniki/Tomato); new .son IDs can be pulled in with the reload
--- button. Unnamed sounds get their Marketplace name printed to the output.
+
 ----------------------------------------------------------------
 local MarketplaceService = game:GetService("MarketplaceService")
 
@@ -5606,7 +5524,6 @@ sndPreview.Ended:Connect(function()
 	sndNowPlayingId = nil
 end)
 
--- Startup: merge any new .son IDs, then look up names for unnamed sounds.
 task.spawn(function()
 	local added = mergeSonIds()
 	if added > 0 then
@@ -5617,7 +5534,6 @@ task.spawn(function()
 	end
 	lookupSoundNames()
 end)
-
 
 local FxBox = Tabs.Visuals:AddLeftGroupbox(t("Effects"), "sparkles")
 
@@ -5923,14 +5839,26 @@ CarBox:AddToggle("CarToggle", {
 	end,
 })
 
+CarBox:AddDropdown("CarPreset", {
+	Values = carPresetNames(),
+	Default = "Sports Car",
+	Multi = false,
+	Text = t("Vehicle"),
+	Callback = function(Value)
+		if tg("CarToggle") then
+			ensureVehicle()
+		end
+	end,
+})
+
 CarBox:AddToggle("CarRainbow", {
-	Text = t("Rainbow Car"),
+	Text = t("Rainbow Box"),
 	Default = true,
 })
 
-CarBox:AddLabel(t("Car Color (when rainbow is off)")):AddColorPicker("CarColor", {
+CarBox:AddLabel(t("Box Color (when rainbow is off)")):AddColorPicker("CarColor", {
 	Default = Color3.fromRGB(235, 64, 64),
-	Title = t("Car Color"),
+	Title = t("Box Color"),
 })
 
 CarBox:AddToggle("CarBoxToggle", {
@@ -5938,7 +5866,6 @@ CarBox:AddToggle("CarBoxToggle", {
 	Default = true,
 	Tooltip = t("Draws a box around your own body so you can see where you are while invisible."),
 })
-
 
 local ShaderBox = Tabs.Visuals:AddRightGroupbox(t("Shaders & Weather"), "cloud-rain")
 
@@ -6110,14 +6037,8 @@ ChatBox:AddButton({
 	end,
 })
 
--- Autoload runs only now, after every toggle/option in every tab exists
--- (see the note next to BuildConfigSection above).
 SaveManager:LoadAutoloadConfig()
 
--- Peer Sync is on from the start (the user's request). startPeerSync guards
--- itself and turns the toggle back off when the executor cannot make HTTP
--- requests or the place has no JobId. It runs after autoload so a saved
--- config with Peer Sync off is respected.
 if tg("PeerSyncToggle") then
 	startPeerSync()
 end
@@ -6271,7 +6192,9 @@ function VisualsAPI.Cleanup()
 	trailFolder:Destroy()
 	weatherFolder:Destroy()
 	landingFolder:Destroy()
-	carFolder:Destroy()
+	if carState.model then
+		carState.model:Destroy()
+	end
 	carBox:Destroy()
 	wmGui:Destroy()
 	crossGui:Destroy()
@@ -6281,7 +6204,6 @@ if not visualsOk then
 	warn("[ObsidianVisuals] Visuals failed to initialize: " .. tostring(visualsErr))
 end
 
--- Always show the window right after startup
 Library:Toggle(true)
 
 end
