@@ -222,6 +222,11 @@ local LOCALES = {
 		["Box Color"] = "ボックスの色",
 		["Failed to load the vehicle model."] = "車両モデルの読み込みに失敗しました。",
 				["Effect Type"] = "エフェクトの種類",
+				["Show Joints"] = "関節を表示",
+		["Rainbow Joints"] = "関節を虹色に",
+		["Joint Color"] = "関節の色",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "透明な間も自分の位置が分かるよう、関節をスケルトン表示します",
+		["Joint Color (when rainbow is off)"] = "関節の色（虹色オフ時）",
 		["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
@@ -448,6 +453,11 @@ local LOCALES = {
 		["Box Color"] = "상자 색상",
 		["Failed to load the vehicle model."] = "차량 모델을 불러오지 못했습니다.",
 				["Effect Type"] = "이펙트 종류",
+				["Show Joints"] = "관절 표시",
+		["Rainbow Joints"] = "무지개 관절",
+		["Joint Color"] = "관절 색상",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "투명한 동안에도 위치를 알 수 있도록 관절을 스켈레톤으로 표시합니다",
+		["Joint Color (when rainbow is off)"] = "관절 색상 (무지개 꺼짐 시)",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
@@ -674,6 +684,11 @@ local LOCALES = {
 		["Box Color"] = "方框颜色",
 		["Failed to load the vehicle model."] = "无法加载载具模型。",
 				["Effect Type"] = "特效类型",
+				["Show Joints"] = "显示关节",
+		["Rainbow Joints"] = "关节彩虹",
+		["Joint Color"] = "关节颜色",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "在隐身时以骨骼形式显示关节，方便确认自己的位置",
+		["Joint Color (when rainbow is off)"] = "关节颜色（关闭彩虹时）",
 		["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
@@ -900,6 +915,11 @@ local LOCALES = {
 		["Box Color"] = "Color de la caja",
 		["Failed to load the vehicle model."] = "No se pudo cargar el modelo del vehículo.",
 				["Effect Type"] = "Tipo de efecto",
+				["Show Joints"] = "Mostrar articulaciones",
+		["Rainbow Joints"] = "Articulaciones arcoíris",
+		["Joint Color"] = "Color de las articulaciones",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Dibuja tus articulaciones como un esqueleto para que veas dónde estás mientras eres invisible",
+		["Joint Color (when rainbow is off)"] = "Color de las articulaciones (sin arcoíris)",
 		["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
@@ -1126,6 +1146,11 @@ local LOCALES = {
 		["Box Color"] = "Cor da caixa",
 		["Failed to load the vehicle model."] = "Falha ao carregar o modelo do veículo.",
 				["Effect Type"] = "Tipo de efeito",
+				["Show Joints"] = "Mostrar articulações",
+		["Rainbow Joints"] = "Articulações arco-íris",
+		["Joint Color"] = "Cor das articulações",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Desenha suas articulações como um esqueleto para você ver onde está enquanto invisível",
+		["Joint Color (when rainbow is off)"] = "Cor das articulações (sem arco-íris)",
 		["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
@@ -1352,6 +1377,11 @@ local LOCALES = {
 		["Box Color"] = "Цвет рамки",
 		["Failed to load the vehicle model."] = "Не удалось загрузить модель транспорта.",
 				["Effect Type"] = "Тип эффекта",
+				["Show Joints"] = "Показывать суставы",
+		["Rainbow Joints"] = "Радужные суставы",
+		["Joint Color"] = "Цвет суставов",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Рисует ваши суставы в виде скелета, чтобы вы видели, где находитесь, пока невидимы",
+		["Joint Color (when rainbow is off)"] = "Цвет суставов (без радуги)",
 		["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
@@ -1449,7 +1479,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.5.2",
+	Footer = "Beijing visuals | V3.6.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2390,13 +2420,13 @@ end
 
 -- ===== Car Mode =====
 local CAR_PRESETS = {
-	{ Name = "Tank (Panzer IV)", Id = 1379706428, Yaw = 0 },
+	{ Name = "Tank (Panzer IV)", Id = 1379706428, Yaw = 0, YawForce = 270 },
 	{ Name = "Sports Car", Id = 6433323089, Yaw = 0 },
 	{ Name = "Police Car", Id = 6418230807, Yaw = 0 },
 	{ Name = "Jeep", Id = 59524622, Yaw = 0 },
 	{ Name = "School Bus", Id = 1972763122, Yaw = 0 },
 	{ Name = "Pickup Truck", Id = 9562232802, Yaw = 0 },
-	{ Name = "Box Truck", Id = 7170735914, Yaw = 0 },
+	{ Name = "Box Truck", Id = 7170735914, Yaw = 0, YawForce = 270 },
 	{ Name = "Race Car", Id = 1276294917, Yaw = 0 },
 	{ Name = "Limousine", Id = 4893597123, Yaw = 0 },
 	{ Name = "Monster Truck", Id = 6483099712, Yaw = 0 },
@@ -2417,14 +2447,76 @@ end
 local carState = { model = nil, presetName = nil, loading = false, transTimer = 0, yaw = 0 }
 local carOriginals = setmetatable({}, { __mode = "k" })
 
-local carBox = Instance.new("BoxHandleAdornment")
-carBox.Name = "OVSelfBox"
-carBox.AlwaysOnTop = true
-carBox.ZIndex = 10
-carBox.Transparency = 0.55
-carBox.Color3 = Color3.fromRGB(235, 64, 64)
-carBox.Visible = false
-carBox.Parent = LocalPlayer:WaitForChild("PlayerGui")
+local skeletonGui = Instance.new("ScreenGui")
+skeletonGui.Name = "OVJointSkeleton"
+skeletonGui.ResetOnSpawn = false
+skeletonGui.DisplayOrder = 50
+skeletonGui.Enabled = false
+skeletonGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local jointDots = {}
+local jointLines = {}
+
+local function getSkeletonDot(i)
+	local dot = jointDots[i]
+	if not dot then
+		dot = Instance.new("Frame")
+		dot.AnchorPoint = Vector2.new(0.5, 0.5)
+		dot.Size = UDim2.fromOffset(7, 7)
+		dot.BorderSizePixel = 0
+		dot.ZIndex = 2
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = dot
+		dot.Parent = skeletonGui
+		jointDots[i] = dot
+	end
+	return dot
+end
+
+local function getSkeletonLine(i)
+	local line = jointLines[i]
+	if not line then
+		line = Instance.new("Frame")
+		line.AnchorPoint = Vector2.new(0.5, 0.5)
+		line.BorderSizePixel = 0
+		line.ZIndex = 1
+		line.Parent = skeletonGui
+		jointLines[i] = line
+	end
+	return line
+end
+
+local skeletonCache = { char = nil, joints = {}, edges = {} }
+
+local function collectSkeleton(character)
+	local joints, edges = {}, {}
+	local byPart = {}
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("Motor6D") and inst.Part0 and inst.Part1 then
+			local entry = { m = inst }
+			joints[#joints + 1] = entry
+			for _, p in ipairs({ inst.Part0, inst.Part1 }) do
+				byPart[p] = byPart[p] or {}
+				table.insert(byPart[p], entry)
+			end
+		end
+	end
+	local seen = {}
+	for _, list in pairs(byPart) do
+		for i = 1, #list - 1 do
+			for j = i + 1, #list do
+				local a, b = list[i], list[j]
+				local key = tostring(a) .. "|" .. tostring(b)
+				if not seen[key] then
+					seen[key] = true
+					edges[#edges + 1] = { a, b }
+				end
+			end
+		end
+	end
+	return joints, edges
+end
 
 local function boxColor()
 	if tg("RainbowToggle") and tg("CarRainbow") then
@@ -2516,10 +2608,71 @@ local function ensureVehicle()
 		end
 		carState.model = model
 		carState.presetName = want
-		carState.yaw = computeVehicleYaw(model) or preset.Yaw or 0
+		carState.yaw = preset.YawForce or computeVehicleYaw(model) or preset.Yaw or 0
 		model.Name = "OVVehicle"
 		model.Parent = tg("CarToggle") and workspace_ or nil
 	end)
+end
+
+local function updateSkeleton(character)
+	if skeletonCache.char ~= character then
+		skeletonCache.char = character
+		skeletonCache.joints, skeletonCache.edges = collectSkeleton(character)
+	end
+	local camera = workspace.CurrentCamera
+	if not camera then
+		skeletonGui.Enabled = false
+		return
+	end
+	skeletonGui.Enabled = true
+	local color = boxColor()
+	local joints = skeletonCache.joints
+	local screen = {}
+	for i, entry in ipairs(joints) do
+		local m = entry.m
+		local dot = getSkeletonDot(i)
+		if m.Part0 and m.Part1 and m.Part0.Parent and m.Part1.Parent then
+			local worldPos = (m.Part0.CFrame * m.C0).Position
+			local sp, onScreen = camera:WorldToViewportPoint(worldPos)
+			if onScreen then
+				screen[entry] = sp
+				dot.Position = UDim2.fromOffset(sp.X, sp.Y)
+				dot.BackgroundColor3 = color
+				dot.Visible = true
+			else
+				dot.Visible = false
+			end
+		else
+			dot.Visible = false
+		end
+	end
+	for i = #joints + 1, #jointDots do
+		jointDots[i].Visible = false
+	end
+	local edges = skeletonCache.edges
+	for i, edge in ipairs(edges) do
+		local line = getSkeletonLine(i)
+		local a, b = screen[edge[1]], screen[edge[2]]
+		local shown = false
+		if a and b then
+			local dx, dy = b.X - a.X, b.Y - a.Y
+			local len = math.sqrt(dx * dx + dy * dy)
+			if len > 1 then
+				line.Position = UDim2.fromOffset((a.X + b.X) / 2, (a.Y + b.Y) / 2)
+				line.Size = UDim2.fromOffset(len, 2)
+				line.Rotation = math.deg(math.atan2(dy, dx))
+				line.BackgroundColor3 = color
+				line.Visible = true
+				shown = true
+			end
+		end
+		if not shown then
+			line.Visible = false
+		end
+	end
+	for i = #edges + 1, #jointLines do
+		jointLines[i].Visible = false
+	end
 end
 
 local function setCarMode(on)
@@ -2534,8 +2687,7 @@ local function setCarMode(on)
 			carState.model.Parent = nil
 		end
 		restoreCarTransparency()
-		carBox.Visible = false
-		carBox.Adornee = nil
+		skeletonGui.Enabled = false
 	end
 end
 
@@ -2582,14 +2734,9 @@ local function updateCarVisual(dt)
 		model:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(yaw), 0))
 	end
 	if tg("CarBoxToggle") then
-		local cf, size = character:GetBoundingBox()
-		carBox.Adornee = hrp
-		carBox.CFrame = hrp.CFrame:ToObjectSpace(cf)
-		carBox.Size = size
-		carBox.Color3 = boxColor()
-		carBox.Visible = true
+		updateSkeleton(character)
 	else
-		carBox.Visible = false
+		skeletonGui.Enabled = false
 	end
 end
 
@@ -5950,19 +6097,19 @@ CarBox:AddDropdown("CarPreset", {
 })
 
 CarBox:AddToggle("CarRainbow", {
-	Text = t("Rainbow Box"),
+	Text = t("Rainbow Joints"),
 	Default = true,
 })
 
-CarBox:AddLabel(t("Box Color (when rainbow is off)")):AddColorPicker("CarColor", {
+CarBox:AddLabel(t("Joint Color (when rainbow is off)")):AddColorPicker("CarColor", {
 	Default = Color3.fromRGB(235, 64, 64),
-	Title = t("Box Color"),
+	Title = t("Joint Color"),
 })
 
 CarBox:AddToggle("CarBoxToggle", {
-	Text = t("Self Box (see your body)"),
+	Text = t("Show Joints"),
 	Default = true,
-	Tooltip = t("Draws a box around your own body so you can see where you are while invisible."),
+	Tooltip = t("Draws your joints as a skeleton so you can see where you are while invisible."),
 })
 
 local ShaderBox = Tabs.Visuals:AddRightGroupbox(t("Shaders & Weather"), "cloud-rain")
@@ -6293,7 +6440,7 @@ function VisualsAPI.Cleanup()
 	if carState.model then
 		carState.model:Destroy()
 	end
-	carBox:Destroy()
+	skeletonGui:Destroy()
 	wmGui:Destroy()
 	crossGui:Destroy()
 end
