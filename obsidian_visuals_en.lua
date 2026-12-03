@@ -30,7 +30,7 @@
 -- (tens of thousands of emotes) is fetched in the background and searched by name.
 -- Also added (2026-12-01): multilingual UI — English, Japanese, Korean, Simplified
 -- Chinese, Spanish, Portuguese and Russian. UI strings go through t() and the LOCALES
--- tables; the language is picked in UI Settings > Menu > Language, saved to
+-- tables; the language is picked in Misc > Menu > Language, saved to
 -- ObsidianVisuals/language.txt; changing it unloads and relaunches the script automatically. (Free translation APIs
 -- were unreachable from the build environment, so translations are baked in.)
 -- Also added (2026-12-02): a Peer Sync box in the Visuals tab — script users in
@@ -99,7 +99,7 @@ local Toggles = Library.Toggles
 -- Every UI string goes through t(), which looks the English text up in
 -- LOCALES for the active language (English returns the text itself).
 -- The active language is read from ObsidianVisuals/language.txt at
--- startup and can be changed in UI Settings > Menu > Language
+-- startup and can be changed in Misc > Menu > Language
 -- (saved there; changing it reloads the script automatically).
 ----------------------------------------------------------------
 local LANG_NAMES = {
@@ -236,6 +236,57 @@ local LOCALES = {
 		["Include Others"] = "他のプレイヤーも変える",
 		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
 		["Restore Avatars"] = "アバターを元に戻す",
+				["Sounds"] = "サウンド",
+		["Misc"] = "その他",
+		["Landing Effect"] = "着地エフェクト",
+		["Shows a shockwave ring where you land after jumping or falling."] = "ジャンプや落下の着地点に衝撃波のリングを表示します。",
+		["Rainbow Landing"] = "虹色の着地エフェクト",
+		["Landing Color (when rainbow is off)"] = "着地エフェクトの色（虹色オフ時）",
+		["Landing Color"] = "着地エフェクトの色",
+		["Car Mode"] = "カーモード",
+		["Hides your body and puts a car that follows you. Local visual only."] = "自分の体を透明にして、追従する車を表示します。ローカル表示のみです。",
+		["Rainbow Car"] = "虹色の車",
+		["Car Color (when rainbow is off)"] = "車の色（虹色オフ時）",
+		["Car Color"] = "車の色",
+		["Self Box (see your body)"] = "自分用ボックス（体の位置表示）",
+		["Draws a box around your own body so you can see where you are while invisible."] = "透明でも自分の位置が分かるように、自分の体の周りに箱を表示します。",
+		["Pick a Sound"] = "サウンドを選ぶ",
+		["Preview & Copy"] = "プレビューとコピー",
+		["Sound (searchable)"] = "サウンド（検索可）",
+		["%d sounds to choose from. Type to filter."] = "全%d件。入力すると絞り込めます。",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "選んだサウンドは右のプレビューで再生、コピーでIDをコピーできます。名前のないサウンドは、Marketplaceで名前が分かり次第、出力に表示されます。",
+		["Volume"] = "音量",
+		["Loop"] = "ループ",
+		["When on, the previewed sound repeats."] = "オンにするとプレビューが繰り返し再生されます。",
+		["↻ Reload .son (GitHub)"] = "↻ .sonを再読み込み (GitHub)",
+		[".son Reload"] = ".son 再読み込み",
+		["%d new sounds added (total %d)"] = "新しいサウンドを%d件追加しました（合計%d件）",
+		["No new sounds found (total %d)"] = "新しいサウンドはありませんでした（合計%d件）",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "GitHubから hit_kill_sounds.son を読み直し、新しいIDをリストに追加します。",
+		["▶ Preview (press again to stop)"] = "▶ プレビュー（もう一度押すと停止）",
+		["Plays the selected sound. Press again while it is playing to stop."] = "選んだサウンドを再生します。再生中にもう一度押すと止まります。",
+		["■ Stop"] = "■ 停止",
+		["Stops the preview."] = "プレビューを止めます。",
+		["Copy ID only (no rbxassetid://)"] = "IDだけコピー（rbxassetid://なし）",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "オンだと数字のIDだけ、オフだと rbxassetid://ID の形でコピーします。",
+		["Copy: rbxassetid://ID"] = "コピー: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "選んだサウンドを rbxassetid://ID の形でコピーします。",
+		["Custom ID (try sounds not in the list)"] = "カスタムID（リストにないサウンド用）",
+		["▶ Preview Custom ID"] = "▶ カスタムIDをプレビュー",
+		["Plays the sound for the ID entered above."] = "上に入力したIDのサウンドを再生します。",
+		["Copy: Custom ID"] = "コピー: カスタムID",
+		["Copies the ID entered above with rbxassetid://."] = "上に入力したIDを rbxassetid:// 付きでコピーします。",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "名前のないサウンドについて: リスト上の表示名はIDそのものです。Marketplaceで名前が見つかると、「ID = 名前」の形で出力に表示されます。",
+		["No sound selected"] = "サウンド未選択",
+		["Pick one from the dropdown, or enter a custom ID."] = "ドロップダウンから選ぶか、カスタムIDを入力してください。",
+		["Stopped"] = "停止しました",
+		["Playing"] = "再生中",
+		["Cannot copy"] = "コピーできません",
+		["Select a sound first."] = "先にサウンドを選んでください。",
+		["Copied"] = "コピーしました",
+		["Copy failed"] = "コピーに失敗",
+		["setclipboard is not available here"] = "この環境ではsetclipboardが使えません",
+		["Printed the ID to the output:"] = "IDを出力に表示しました:",
 		["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
@@ -405,6 +456,57 @@ local LOCALES = {
 		["Include Others"] = "다른 플레이어도 변경",
 		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
 		["Restore Avatars"] = "아바타 복원",
+				["Sounds"] = "사운드",
+		["Misc"] = "기타",
+		["Landing Effect"] = "착지 이펙트",
+		["Shows a shockwave ring where you land after jumping or falling."] = "점프나 낙하 후 착지한 곳에 충격파 링을 표시합니다.",
+		["Rainbow Landing"] = "무지개 착지 이펙트",
+		["Landing Color (when rainbow is off)"] = "착지 이펙트 색상 (무지개 꺼짐 시)",
+		["Landing Color"] = "착지 이펙트 색상",
+		["Car Mode"] = "카 모드",
+		["Hides your body and puts a car that follows you. Local visual only."] = "자신의 몸을 투명하게 하고 따라다니는 자동차를 표시합니다. 로컬 표시 전용입니다.",
+		["Rainbow Car"] = "무지개 자동차",
+		["Car Color (when rainbow is off)"] = "자동차 색상 (무지개 꺼짐 시)",
+		["Car Color"] = "자동차 색상",
+		["Self Box (see your body)"] = "내 박스 (몸 위치 표시)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "투명해도 내 위치를 알 수 있도록 내 몸 주위에 상자를 표시합니다.",
+		["Pick a Sound"] = "사운드 선택",
+		["Preview & Copy"] = "미리듣기와 복사",
+		["Sound (searchable)"] = "사운드 (검색 가능)",
+		["%d sounds to choose from. Type to filter."] = "총 %d개. 입력하면 필터링됩니다.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "선택한 사운드는 오른쪽 미리듣기로 재생하고, 복사로 ID를 복사할 수 있습니다. 이름이 없는 사운드는 Marketplace에서 이름을 찾으면 출력에 표시됩니다.",
+		["Volume"] = "볼륨",
+		["Loop"] = "반복 재생",
+		["When on, the previewed sound repeats."] = "켜면 미리듣기 사운드가 반복 재생됩니다.",
+		["↻ Reload .son (GitHub)"] = "↻ .son 다시 불러오기 (GitHub)",
+		[".son Reload"] = ".son 다시 불러오기",
+		["%d new sounds added (total %d)"] = "새 사운드 %d개가 추가되었습니다 (총 %d개)",
+		["No new sounds found (total %d)"] = "새 사운드가 없습니다 (총 %d개)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "GitHub에서 hit_kill_sounds.son을 다시 읽어 새 ID를 목록에 추가합니다.",
+		["▶ Preview (press again to stop)"] = "▶ 미리듣기 (다시 누르면 정지)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "선택한 사운드를 재생합니다. 재생 중에 다시 누르면 정지합니다.",
+		["■ Stop"] = "■ 정지",
+		["Stops the preview."] = "미리듣기를 정지합니다.",
+		["Copy ID only (no rbxassetid://)"] = "ID만 복사 (rbxassetid:// 없음)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "켜면 숫자 ID만, 끄면 rbxassetid://ID 형식으로 복사합니다.",
+		["Copy: rbxassetid://ID"] = "복사: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "선택한 사운드를 rbxassetid://ID 형식으로 복사합니다.",
+		["Custom ID (try sounds not in the list)"] = "사용자 지정 ID (목록에 없는 사운드용)",
+		["▶ Preview Custom ID"] = "▶ 사용자 지정 ID 미리듣기",
+		["Plays the sound for the ID entered above."] = "위에 입력한 ID의 사운드를 재생합니다.",
+		["Copy: Custom ID"] = "복사: 사용자 지정 ID",
+		["Copies the ID entered above with rbxassetid://."] = "위에 입력한 ID를 rbxassetid://와 함께 복사합니다.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "이름 없는 사운드 정보: 목록의 표시 이름은 ID 자체입니다. Marketplace에서 이름을 찾으면 \"ID = 이름\" 형식으로 출력됩니다.",
+		["No sound selected"] = "선택된 사운드 없음",
+		["Pick one from the dropdown, or enter a custom ID."] = "드롭다운에서 선택하거나 사용자 지정 ID를 입력하세요.",
+		["Stopped"] = "정지됨",
+		["Playing"] = "재생 중",
+		["Cannot copy"] = "복사할 수 없음",
+		["Select a sound first."] = "먼저 사운드를 선택하세요.",
+		["Copied"] = "복사됨",
+		["Copy failed"] = "복사 실패",
+		["setclipboard is not available here"] = "이 환경에서는 setclipboard를 사용할 수 없습니다",
+		["Printed the ID to the output:"] = "ID를 출력에 표시했습니다:",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
@@ -574,6 +676,57 @@ local LOCALES = {
 		["Include Others"] = "同时更改其他玩家",
 		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
 		["Restore Avatars"] = "还原头像",
+				["Sounds"] = "声音",
+		["Misc"] = "其他",
+		["Landing Effect"] = "落地特效",
+		["Shows a shockwave ring where you land after jumping or falling."] = "在跳跃或下落的落地点显示冲击波圆环。",
+		["Rainbow Landing"] = "彩虹落地特效",
+		["Landing Color (when rainbow is off)"] = "落地特效颜色（关闭彩虹时）",
+		["Landing Color"] = "落地特效颜色",
+		["Car Mode"] = "汽车模式",
+		["Hides your body and puts a car that follows you. Local visual only."] = "将你的身体变为透明，并显示一辆跟随你的汽车。仅本地可见。",
+		["Rainbow Car"] = "彩虹汽车",
+		["Car Color (when rainbow is off)"] = "汽车颜色（关闭彩虹时）",
+		["Car Color"] = "汽车颜色",
+		["Self Box (see your body)"] = "自身方框（显示身体位置）",
+		["Draws a box around your own body so you can see where you are while invisible."] = "在你的身体周围绘制一个方框，这样即使隐形也能看到自己的位置。",
+		["Pick a Sound"] = "选择声音",
+		["Preview & Copy"] = "预览与复制",
+		["Sound (searchable)"] = "声音（可搜索）",
+		["%d sounds to choose from. Type to filter."] = "共 %d 个。输入即可筛选。",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "用右侧的预览播放所选声音，用复制按钮复制 ID。没有名字的声音在 Marketplace 查到名字后会打印到输出中。",
+		["Volume"] = "音量",
+		["Loop"] = "循环",
+		["When on, the previewed sound repeats."] = "开启后，预览声音会循环播放。",
+		["↻ Reload .son (GitHub)"] = "↻ 重新加载 .son (GitHub)",
+		[".son Reload"] = ".son 重新加载",
+		["%d new sounds added (total %d)"] = "已添加 %d 个新声音（共 %d 个）",
+		["No new sounds found (total %d)"] = "没有发现新声音（共 %d 个）",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "从 GitHub 重新读取 hit_kill_sounds.son，并将新 ID 添加到列表中。",
+		["▶ Preview (press again to stop)"] = "▶ 预览（再按一次停止）",
+		["Plays the selected sound. Press again while it is playing to stop."] = "播放所选声音。播放时再按一次即可停止。",
+		["■ Stop"] = "■ 停止",
+		["Stops the preview."] = "停止预览。",
+		["Copy ID only (no rbxassetid://)"] = "仅复制 ID（不带 rbxassetid://）",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "开启时仅复制数字 ID，关闭时复制为 rbxassetid://ID 形式。",
+		["Copy: rbxassetid://ID"] = "复制: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "将所选声音复制为 rbxassetid://ID。",
+		["Custom ID (try sounds not in the list)"] = "自定义 ID（试试列表外的声音）",
+		["▶ Preview Custom ID"] = "▶ 预览自定义 ID",
+		["Plays the sound for the ID entered above."] = "播放上面输入的 ID 的声音。",
+		["Copy: Custom ID"] = "复制: 自定义 ID",
+		["Copies the ID entered above with rbxassetid://."] = "将上面输入的 ID 以 rbxassetid:// 形式复制。",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "关于未命名的声音：列表中显示的名称就是 ID 本身。在 Marketplace 找到名字后，会以“ID = 名称”的形式打印到输出中。",
+		["No sound selected"] = "未选择声音",
+		["Pick one from the dropdown, or enter a custom ID."] = "请从下拉列表中选择，或输入自定义 ID。",
+		["Stopped"] = "已停止",
+		["Playing"] = "播放中",
+		["Cannot copy"] = "无法复制",
+		["Select a sound first."] = "请先选择一个声音。",
+		["Copied"] = "已复制",
+		["Copy failed"] = "复制失败",
+		["setclipboard is not available here"] = "此环境无法使用 setclipboard",
+		["Printed the ID to the output:"] = "已将 ID 打印到输出:",
 		["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
@@ -743,6 +896,57 @@ local LOCALES = {
 		["Include Others"] = "Incluir a otros jugadores",
 		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
 		["Restore Avatars"] = "Restaurar avatares",
+				["Sounds"] = "Sonidos",
+		["Misc"] = "Otros",
+		["Landing Effect"] = "Efecto de aterrizaje",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Muestra un anillo de onda expansiva donde aterrizas tras saltar o caer.",
+		["Rainbow Landing"] = "Aterrizaje arcoíris",
+		["Landing Color (when rainbow is off)"] = "Color de aterrizaje (sin arcoíris)",
+		["Landing Color"] = "Color de aterrizaje",
+		["Car Mode"] = "Modo coche",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Oculta tu cuerpo y muestra un coche que te sigue. Solo visual local.",
+		["Rainbow Car"] = "Coche arcoíris",
+		["Car Color (when rainbow is off)"] = "Color del coche (sin arcoíris)",
+		["Car Color"] = "Color del coche",
+		["Self Box (see your body)"] = "Caja propia (ver tu cuerpo)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Dibuja una caja alrededor de tu cuerpo para que veas dónde estás aunque seas invisible.",
+		["Pick a Sound"] = "Elige un sonido",
+		["Preview & Copy"] = "Vista previa y copia",
+		["Sound (searchable)"] = "Sonido (con búsqueda)",
+		["%d sounds to choose from. Type to filter."] = "%d sonidos para elegir. Escribe para filtrar.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Reproduce el sonido seleccionado con Vista previa a la derecha, o cópialo con Copiar. Los sonidos sin nombre se imprimen en la salida cuando se encuentra su nombre en el Marketplace.",
+		["Volume"] = "Volumen",
+		["Loop"] = "Bucle",
+		["When on, the previewed sound repeats."] = "Cuando está activado, el sonido de vista previa se repite.",
+		["↻ Reload .son (GitHub)"] = "↻ Recargar .son (GitHub)",
+		[".son Reload"] = "Recarga de .son",
+		["%d new sounds added (total %d)"] = "Se añadieron %d sonidos nuevos (total %d)",
+		["No new sounds found (total %d)"] = "No se encontraron sonidos nuevos (total %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Vuelve a leer hit_kill_sounds.son de GitHub y añade los ID nuevos a la lista.",
+		["▶ Preview (press again to stop)"] = "▶ Vista previa (pulsa de nuevo para parar)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Reproduce el sonido seleccionado. Pulsa de nuevo mientras suena para pararlo.",
+		["■ Stop"] = "■ Parar",
+		["Stops the preview."] = "Detiene la vista previa.",
+		["Copy ID only (no rbxassetid://)"] = "Copiar solo el ID (sin rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Activado: solo el ID numérico. Desactivado: en forma rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Copiar: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Copia el sonido seleccionado como rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "ID personalizado (prueba sonidos fuera de la lista)",
+		["▶ Preview Custom ID"] = "▶ Vista previa del ID personalizado",
+		["Plays the sound for the ID entered above."] = "Reproduce el sonido del ID introducido arriba.",
+		["Copy: Custom ID"] = "Copiar: ID personalizado",
+		["Copies the ID entered above with rbxassetid://."] = "Copia el ID introducido arriba con rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "Sobre los sonidos sin nombre: su nombre en la lista es el propio ID. Cuando se encuentra un nombre en el Marketplace, se imprime en la salida como \"ID = Nombre\".",
+		["No sound selected"] = "Ningún sonido seleccionado",
+		["Pick one from the dropdown, or enter a custom ID."] = "Elige uno de la lista o introduce un ID personalizado.",
+		["Stopped"] = "Detenido",
+		["Playing"] = "Reproduciendo",
+		["Cannot copy"] = "No se puede copiar",
+		["Select a sound first."] = "Primero selecciona un sonido.",
+		["Copied"] = "Copiado",
+		["Copy failed"] = "Error al copiar",
+		["setclipboard is not available here"] = "setclipboard no está disponible aquí",
+		["Printed the ID to the output:"] = "ID impreso en la salida:",
 		["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
@@ -912,6 +1116,57 @@ local LOCALES = {
 		["Include Others"] = "Incluir outros jogadores",
 		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
 		["Restore Avatars"] = "Restaurar avatares",
+				["Sounds"] = "Sons",
+		["Misc"] = "Outros",
+		["Landing Effect"] = "Efeito de pouso",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Mostra um anel de onda de choque onde você pousa após pular ou cair.",
+		["Rainbow Landing"] = "Pouso arco-íris",
+		["Landing Color (when rainbow is off)"] = "Cor do pouso (sem arco-íris)",
+		["Landing Color"] = "Cor do pouso",
+		["Car Mode"] = "Modo carro",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Oculta seu corpo e mostra um carro que te segue. Apenas visual local.",
+		["Rainbow Car"] = "Carro arco-íris",
+		["Car Color (when rainbow is off)"] = "Cor do carro (sem arco-íris)",
+		["Car Color"] = "Cor do carro",
+		["Self Box (see your body)"] = "Caixa própria (ver seu corpo)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Desenha uma caixa ao redor do seu corpo para você ver onde está mesmo invisível.",
+		["Pick a Sound"] = "Escolha um som",
+		["Preview & Copy"] = "Prévia e cópia",
+		["Sound (searchable)"] = "Som (pesquisável)",
+		["%d sounds to choose from. Type to filter."] = "%d sons para escolher. Digite para filtrar.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Toque o som selecionado com Prévia à direita, ou copie com Copiar. Sons sem nome são impressos na saída quando o nome é encontrado no Marketplace.",
+		["Volume"] = "Volume",
+		["Loop"] = "Repetir",
+		["When on, the previewed sound repeats."] = "Quando ativado, o som da prévia se repete.",
+		["↻ Reload .son (GitHub)"] = "↻ Recarregar .son (GitHub)",
+		[".son Reload"] = "Recarga do .son",
+		["%d new sounds added (total %d)"] = "%d novos sons adicionados (total %d)",
+		["No new sounds found (total %d)"] = "Nenhum som novo encontrado (total %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Relê hit_kill_sounds.son do GitHub e adiciona novos IDs à lista.",
+		["▶ Preview (press again to stop)"] = "▶ Prévia (pressione de novo para parar)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Toca o som selecionado. Pressione de novo enquanto toca para parar.",
+		["■ Stop"] = "■ Parar",
+		["Stops the preview."] = "Para a prévia.",
+		["Copy ID only (no rbxassetid://)"] = "Copiar só o ID (sem rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Ativado: só o ID numérico. Desativado: no formato rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Copiar: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Copia o som selecionado como rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "ID personalizado (teste sons fora da lista)",
+		["▶ Preview Custom ID"] = "▶ Prévia do ID personalizado",
+		["Plays the sound for the ID entered above."] = "Toca o som do ID inserido acima.",
+		["Copy: Custom ID"] = "Copiar: ID personalizado",
+		["Copies the ID entered above with rbxassetid://."] = "Copia o ID inserido acima com rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "Sobre sons sem nome: o nome exibido na lista é o próprio ID. Quando um nome é encontrado no Marketplace, ele é impresso na saída como \"ID = Nome\".",
+		["No sound selected"] = "Nenhum som selecionado",
+		["Pick one from the dropdown, or enter a custom ID."] = "Escolha um da lista ou insira um ID personalizado.",
+		["Stopped"] = "Parado",
+		["Playing"] = "Tocando",
+		["Cannot copy"] = "Não é possível copiar",
+		["Select a sound first."] = "Selecione um som primeiro.",
+		["Copied"] = "Copiado",
+		["Copy failed"] = "Falha ao copiar",
+		["setclipboard is not available here"] = "setclipboard não está disponível aqui",
+		["Printed the ID to the output:"] = "ID impresso na saída:",
 		["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
@@ -1081,6 +1336,57 @@ local LOCALES = {
 		["Include Others"] = "Менять и других игроков",
 		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
 		["Restore Avatars"] = "Вернуть аватары",
+				["Sounds"] = "Звуки",
+		["Misc"] = "Прочее",
+		["Landing Effect"] = "Эффект приземления",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Показывает кольцо ударной волны в месте приземления после прыжка или падения.",
+		["Rainbow Landing"] = "Радужное приземление",
+		["Landing Color (when rainbow is off)"] = "Цвет приземления (когда радуга выкл.)",
+		["Landing Color"] = "Цвет приземления",
+		["Car Mode"] = "Режим машины",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Скрывает ваше тело и показывает следующую за вами машину. Только локальный эффект.",
+		["Rainbow Car"] = "Радужная машина",
+		["Car Color (when rainbow is off)"] = "Цвет машины (когда радуга выкл.)",
+		["Car Color"] = "Цвет машины",
+		["Self Box (see your body)"] = "Своя рамка (видеть своё тело)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Рисует рамку вокруг вашего тела, чтобы вы видели, где находитесь, даже будучи невидимым.",
+		["Pick a Sound"] = "Выбор звука",
+		["Preview & Copy"] = "Прослушивание и копирование",
+		["Sound (searchable)"] = "Звук (с поиском)",
+		["%d sounds to choose from. Type to filter."] = "Всего звуков: %d. Введите текст для фильтра.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Воспроизведите выбранный звук кнопкой прослушивания справа или скопируйте его. Звуки без названия выводятся в консоль, когда их название находится в Marketplace.",
+		["Volume"] = "Громкость",
+		["Loop"] = "Зацикливание",
+		["When on, the previewed sound repeats."] = "Когда включено, звук при прослушивании повторяется.",
+		["↻ Reload .son (GitHub)"] = "↻ Перезагрузить .son (GitHub)",
+		[".son Reload"] = "Перезагрузка .son",
+		["%d new sounds added (total %d)"] = "Добавлено новых звуков: %d (всего %d)",
+		["No new sounds found (total %d)"] = "Новых звуков не найдено (всего %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Перечитывает hit_kill_sounds.son с GitHub и добавляет новые ID в список.",
+		["▶ Preview (press again to stop)"] = "▶ Прослушать (ещё раз — стоп)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Воспроизводит выбранный звук. Нажмите ещё раз во время воспроизведения, чтобы остановить.",
+		["■ Stop"] = "■ Стоп",
+		["Stops the preview."] = "Останавливает прослушивание.",
+		["Copy ID only (no rbxassetid://)"] = "Копировать только ID (без rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Включено — только числовой ID. Выключено — в виде rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Копировать: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Копирует выбранный звук в виде rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "Свой ID (звуки не из списка)",
+		["▶ Preview Custom ID"] = "▶ Прослушать свой ID",
+		["Plays the sound for the ID entered above."] = "Воспроизводит звук по ID, введённому выше.",
+		["Copy: Custom ID"] = "Копировать: свой ID",
+		["Copies the ID entered above with rbxassetid://."] = "Копирует ID, введённый выше, с rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "О звуках без названия: в списке отображается сам ID. Когда название находится в Marketplace, оно выводится в консоль как «ID = Название».",
+		["No sound selected"] = "Звук не выбран",
+		["Pick one from the dropdown, or enter a custom ID."] = "Выберите из списка или введите свой ID.",
+		["Stopped"] = "Остановлено",
+		["Playing"] = "Воспроизведение",
+		["Cannot copy"] = "Нельзя скопировать",
+		["Select a sound first."] = "Сначала выберите звук.",
+		["Copied"] = "Скопировано",
+		["Copy failed"] = "Ошибка копирования",
+		["setclipboard is not available here"] = "setclipboard здесь недоступен",
+		["Printed the ID to the output:"] = "ID выведен в консоль:",
 		["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
@@ -1189,7 +1495,9 @@ local Window = Library:CreateWindow({
 local Tabs = {
 	Home = Window:AddTab(t("Home"), "house"),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles"),
+	Sounds = Window:AddTab(t("Sounds"), "music"),
 	Peer = Window:AddTab(t("Peer"), "network"),
+	Misc = Window:AddTab(t("Misc"), "layout-grid"),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings"),
 }
 
@@ -1202,9 +1510,9 @@ Library:OnUnload(function()
 end)
 
 ----------------------------------------------------------------
--- UI Settings (same layout as the sample)
+-- Misc tab: menu settings (moved out of UI Settings on 2026-12-03)
 ----------------------------------------------------------------
-local MenuGroup = Tabs["UI Settings"]:AddLeftGroupbox(t("Menu"), "wrench")
+local MenuGroup = Tabs.Misc:AddLeftGroupbox(t("Menu"), "wrench")
 
 MenuGroup:AddToggle("KeybindMenuOpen", {
 	Default = Library.KeybindFrame.Visible,
@@ -1877,6 +2185,302 @@ trail.Transparency = NumberSequence.new({
 })
 trail.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
 trail.Parent = trailRoot
+
+-- ===== Landing Effect =====
+-- A shockwave ring and a particle burst appear at the feet when the player
+-- lands after a jump or fall of at least 0.25 s. Local visual only.
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local landingFolder = Instance.new("Folder")
+landingFolder.Name = "OVLandingFx"
+landingFolder.Parent = workspace_
+
+local landingState = { conn = nil, airStart = nil }
+
+local function landingColor()
+	if tg("RainbowToggle") and tg("LandingRainbow") then
+		return Color3.fromHSV(vState.hue, 0.85, 1)
+	end
+	return op("LandingColor") or Color3.fromRGB(133, 220, 255)
+end
+
+local function landingGroundPosition(hrp, humanoid)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { LocalPlayer.Character }
+	local hit = workspace_:Raycast(hrp.Position, Vector3.new(0, -16, 0), params)
+	if hit then
+		return hit.Position
+	end
+	local hip = humanoid and humanoid.HipHeight or 2
+	return hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
+end
+
+local function spawnLandingEffect(position)
+	local color = landingColor()
+	local ring = Instance.new("Part")
+	ring.Name = "LandingRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(0.16, 1.2, 1.2)
+	ring.CFrame = CFrame.new(position + Vector3.new(0, 0.14, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Color = color
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 0.25
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanTouch = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Parent = landingFolder
+	local tween = TweenService:Create(ring, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(0.16, 8, 8),
+		Transparency = 1,
+	})
+	tween:Play()
+	Debris:AddItem(ring, 0.6)
+
+	local burstPart = Instance.new("Part")
+	burstPart.Name = "LandingBurst"
+	burstPart.Size = Vector3.new(0.4, 0.4, 0.4)
+	burstPart.CFrame = CFrame.new(position + Vector3.new(0, 0.3, 0))
+	burstPart.Transparency = 1
+	burstPart.Anchored = true
+	burstPart.CanCollide = false
+	burstPart.CanTouch = false
+	burstPart.CanQuery = false
+	burstPart.CastShadow = false
+	burstPart.Parent = landingFolder
+	local burst = Instance.new("ParticleEmitter")
+	burst.Color = ColorSequence.new(color)
+	burst.LightEmission = 1
+	burst.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	burst.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	burst.Lifetime = NumberRange.new(0.35, 0.6)
+	burst.Speed = NumberRange.new(8, 14)
+	burst.SpreadAngle = Vector2.new(180, 180)
+	burst.Rate = 0
+	burst.Parent = burstPart
+	burst:Emit(26)
+	local flash = Instance.new("PointLight")
+	flash.Color = color
+	flash.Brightness = 3
+	flash.Range = 13
+	flash.Parent = burstPart
+	Debris:AddItem(burstPart, 1)
+end
+
+local function bindLandingCharacter(character)
+	if landingState.conn then
+		landingState.conn:Disconnect()
+		landingState.conn = nil
+	end
+	landingState.airStart = nil
+	local humanoid = character:WaitForChild("Humanoid", 5)
+	if not humanoid then
+		return
+	end
+	landingState.conn = humanoid.StateChanged:Connect(function(_, newState)
+		if newState == Enum.HumanoidStateType.Jumping or newState == Enum.HumanoidStateType.Freefall then
+			if not landingState.airStart then
+				landingState.airStart = os.clock()
+			end
+		elseif newState == Enum.HumanoidStateType.Landed then
+			local airTime = landingState.airStart and (os.clock() - landingState.airStart) or 0
+			landingState.airStart = nil
+			if airTime >= 0.25 and tg("LandingToggle") then
+				local hrp = character:FindFirstChild("HumanoidRootPart")
+				if hrp then
+					spawnLandingEffect(landingGroundPosition(hrp, humanoid))
+				end
+			end
+		end
+	end)
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(bindLandingCharacter))
+if LocalPlayer.Character then
+	task.spawn(bindLandingCharacter, LocalPlayer.Character)
+end
+
+-- ===== Car Mode =====
+-- Hides the player's own body (transparency saved and restored) and shows a
+-- primitive-built car that follows the character every frame, with spinning
+-- wheels. A self-only box adornment (always on top, fitted to the character's
+-- bounding box each frame) marks where the invisible body is. Local only.
+local carFolder = Instance.new("Folder")
+carFolder.Name = "OVCarFx"
+
+local carState = { spin = 0, transTimer = 0 }
+local carOriginals = setmetatable({}, { __mode = "k" })
+local carParts = {}
+
+local function buildCarPart(name, size, color, material, transparency)
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.Color = color
+	part.Material = material or Enum.Material.SmoothPlastic
+	part.Transparency = transparency or 0
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CastShadow = false
+	part.Parent = carFolder
+	carParts[name] = part
+	return part
+end
+
+buildCarPart("Body", Vector3.new(2.2, 0.85, 4.6), Color3.fromRGB(235, 64, 64))
+buildCarPart("Cabin", Vector3.new(1.9, 0.7, 2.3), Color3.fromRGB(25, 29, 38), Enum.Material.SmoothPlastic, 0.1)
+buildCarPart("Spoiler", Vector3.new(2.1, 0.1, 0.55), Color3.fromRGB(235, 64, 64))
+buildCarPart("Underglow", Vector3.new(2.5, 0.07, 4.9), Color3.fromRGB(235, 64, 64), Enum.Material.Neon, 0.5)
+buildCarPart("HeadlightL", Vector3.new(0.55, 0.22, 0.06), Color3.fromRGB(255, 244, 190), Enum.Material.Neon)
+buildCarPart("HeadlightR", Vector3.new(0.55, 0.22, 0.06), Color3.fromRGB(255, 244, 190), Enum.Material.Neon)
+buildCarPart("TaillightL", Vector3.new(0.55, 0.18, 0.06), Color3.fromRGB(255, 40, 40), Enum.Material.Neon)
+buildCarPart("TaillightR", Vector3.new(0.55, 0.18, 0.06), Color3.fromRGB(255, 40, 40), Enum.Material.Neon)
+for _, w in ipairs({ "WheelFL", "WheelFR", "WheelRL", "WheelRR" }) do
+	local wheel = buildCarPart(w, Vector3.new(0.45, 0.95, 0.95), Color3.fromRGB(22, 22, 25))
+	wheel.Shape = Enum.PartType.Cylinder
+	local hub = buildCarPart(w .. "Hub", Vector3.new(0.52, 0.55, 0.55), Color3.fromRGB(175, 178, 190), Enum.Material.Metal)
+	hub.Shape = Enum.PartType.Cylinder
+end
+
+local CAR_OFFSETS = {
+	Body = CFrame.new(0, 0.78, 0),
+	Cabin = CFrame.new(0, 1.52, 0.25),
+	Spoiler = CFrame.new(0, 1.34, 2.05),
+	Underglow = CFrame.new(0, 0.1, 0),
+	HeadlightL = CFrame.new(-0.7, 0.82, -2.31),
+	HeadlightR = CFrame.new(0.7, 0.82, -2.31),
+	TaillightL = CFrame.new(-0.7, 0.86, 2.31),
+	TaillightR = CFrame.new(0.7, 0.86, 2.31),
+	WheelFL = CFrame.new(-1.05, 0.475, -1.45),
+	WheelFR = CFrame.new(1.05, 0.475, -1.45),
+	WheelRL = CFrame.new(-1.05, 0.475, 1.45),
+	WheelRR = CFrame.new(1.05, 0.475, 1.45),
+}
+for name, offset in pairs(CAR_OFFSETS) do
+	if name:sub(1, 5) == "Wheel" then
+		CAR_OFFSETS[name .. "Hub"] = offset
+	end
+end
+
+local carBox = Instance.new("BoxHandleAdornment")
+carBox.Name = "OVSelfBox"
+carBox.AlwaysOnTop = true
+carBox.ZIndex = 10
+carBox.Transparency = 0.55
+carBox.Color3 = Color3.fromRGB(235, 64, 64)
+carBox.Visible = false
+carBox.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local function carColor()
+	if tg("RainbowToggle") and tg("CarRainbow") then
+		return Color3.fromHSV(vState.hue, 0.85, 1)
+	end
+	return op("CarColor") or Color3.fromRGB(235, 64, 64)
+end
+
+local function applyCarTransparency()
+	local character = LocalPlayer.Character
+	if not character then
+		return
+	end
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("BasePart") or inst:IsA("Decal") then
+			if carOriginals[inst] == nil then
+				carOriginals[inst] = inst.Transparency
+			end
+			inst.Transparency = 1
+		end
+	end
+end
+
+local function restoreCarTransparency()
+	for inst, value in pairs(carOriginals) do
+		if inst and inst.Parent then
+			inst.Transparency = value
+		end
+	end
+end
+
+local function setCarMode(on)
+	if on then
+		carFolder.Parent = workspace_
+		applyCarTransparency()
+	else
+		carFolder.Parent = nil
+		restoreCarTransparency()
+		carBox.Visible = false
+	end
+end
+
+local function updateCarVisual(dt)
+	if not tg("CarToggle") then
+		return
+	end
+	local character, _, hrp = getCharParts()
+	if not (character and hrp) then
+		return
+	end
+	carState.transTimer = carState.transTimer + dt
+	if carState.transTimer > 0.4 then
+		carState.transTimer = 0
+		applyCarTransparency()
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local hip = humanoid and humanoid.HipHeight or 2
+	local feetY = hrp.Position.Y - (hip + hrp.Size.Y / 2)
+	local look = hrp.CFrame.LookVector
+	look = Vector3.new(look.X, 0, look.Z)
+	if look.Magnitude < 0.01 then
+		look = Vector3.new(0, 0, -1)
+	else
+		look = look.Unit
+	end
+	local origin = Vector3.new(hrp.Position.X, feetY, hrp.Position.Z)
+	local base = CFrame.lookAt(origin, origin + look)
+	local flatVel = Vector3.new(hrp.AssemblyLinearVelocity.X, 0, hrp.AssemblyLinearVelocity.Z)
+	carState.spin = (carState.spin + (flatVel.Magnitude / 0.475) * dt) % (math.pi * 2)
+	local color = carColor()
+	for name, offset in pairs(CAR_OFFSETS) do
+		local part = carParts[name]
+		if part then
+			if name:sub(1, 5) == "Wheel" then
+				part.CFrame = base * offset * CFrame.Angles(carState.spin, 0, 0)
+			else
+				part.CFrame = base * offset
+			end
+		end
+	end
+	carParts.Body.Color = color
+	carParts.Spoiler.Color = color
+	carParts.Underglow.Color = color
+	if tg("CarBoxToggle") then
+		local cf, size = character:GetBoundingBox()
+		carBox.CFrame = cf
+		carBox.Size = size
+		carBox.Color3 = color
+		carBox.Visible = true
+	else
+		carBox.Visible = false
+	end
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(0.3)
+	if tg("CarToggle") then
+		applyCarTransparency()
+	end
+end))
 
 -- ===== Turtle_Sense Text =====
 local wmGui = Instance.new("ScreenGui")
@@ -4601,6 +5205,420 @@ end
 ----------------------------------------------------------------
 -- Visuals tab UI
 ----------------------------------------------------------------
+----------------------------------------------------------------
+-- Hit / Kill Sounds (revived from the v4 player on 2026-12-03)
+-- 126 built-in presets plus a startup merge of hit_kill_sounds.son from
+-- GitHub (kameniki/Tomato); new .son IDs can be pulled in with the reload
+-- button. Unnamed sounds get their Marketplace name printed to the output.
+----------------------------------------------------------------
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local SND_PRESETS = {
+	{"AR2 Head", "2062016772"},
+	{"AR2 Body", "2062015952"},
+	{"AR2 Limb", "6659353525"},
+	{"BB HitM", "4645745735"},
+	{"BB Kill", "2636743632"},
+	{"PD Head", "4585351098"},
+	{"PD Body", "4585364605"},
+	{"Neverlose", "6607204501"},
+	{"Gamesense", "4817809188"},
+	{"Baimware", "3124331820"},
+	{"Steve", "4965083997"},
+	{"Body", "3213738472"},
+	{"Ding", "7149516994"},
+	{"Mario", "2815207981"},
+	{"Mario 2", "5709456554"},
+	{"Minecraft", "4018616850"},
+	{"Among Us", "5700183626"},
+	{"Button", "12221967"},
+	{"Oof", "4792539171"},
+	{"Sparkle", "132463144859699"},
+	{"Osu", "7149919358"},
+	{"Osu Combobreak", "3547118594"},
+	{"Bambi", "8437203821"},
+	{"Click", "8053704437"},
+	{"Snow", "6455527632"},
+	{"Stone", "3581383408"},
+	{"Rust", "5043539486"},
+	{"Splat", "12222152"},
+	{"Bell", "6534947240"},
+	{"Slime", "6916371803"},
+	{"Saber", "8415678813"},
+	{"Bat", "3333907347"},
+	{"Bubble", "6534947588"},
+	{"Pick", "1347140027"},
+	{"Pop", "18803667669"},
+	{"EmptyGun", "203691822"},
+	{"Bamboo", "3769434519"},
+	{"Stomp", "200632875"},
+	{"Bag", "364942410"},
+	{"Hitmarker", "1129547534"},
+	{"LaserSlash", "199145497"},
+	{"RailGunF", "199145534"},
+	{"Bruh", "4275842574"},
+	{"Crit", "296102734"},
+	{"Bonk", "3765689841"},
+	{"Clink", "711751971"},
+	{"CoD", "160432334"},
+	{"Lazer Beam", "130791043"},
+	{"Windows", "9066167010"},
+	{"HL Med Kit", "4720445506"},
+	{"HL Door", "4996094887"},
+	{"HL Crowbar", "546410481"},
+	{"HL Revolver", "1678424590"},
+	{"HL Elevator", "237877850"},
+	{"TF2 HitSound", "3455144981"},
+	{"TF2", "8255306220"},
+	{"TF2 Squasher", "3466981613"},
+	{"TF2 Retro", "3466984142"},
+	{"TF2 Space", "3466982899"},
+	{"TF2 Vortex", "3466980212"},
+	{"TF2 Beepo", "3466987025"},
+	{"TF2 Pow", "679798995"},
+	{"TF2 You Suck", "1058417264"},
+	{"Quake Hitsound", "4868633804"},
+	{"Fart", "131314452"},
+	{"Fart2", "6367774932"},
+	{"FortniteGuns", "3008769599"},
+	{"Crickets", "2101148"},
+	{"ScreamingKid", "5980352978"},
+	{"BitchBot Body", "3744371342"},
+	{"Minecraft Experience", "1053296915"},
+	{"BameWare", "7898991882"},
+	{"Fatality", "7347423703"},
+	{"Fatality MKX", "6721975770"},
+	{"Fatality Original", "158012252"},
+	{"Doublekill 1", "1950547222"},
+	{"Doublekill 2", "130819307"},
+	{"Killing Spree 1", "723054723"},
+	{"Killing Spree 2", "937898383"},
+	{"Sit Dog", "7349055654"},
+	{"Csgo", "5764885315"},
+	{"Bop", "8829676038"},
+	{"Grenade Hit", "5684745272"},
+	{"KillTrocity", "6818544945"},
+	{"Double Kill", "6818527307"},
+	{"Triple kill", "6818526855"},
+	{"Over Kill", "6818526995"},
+	{"Kill Tacular", "6818527070"},
+	{"Kill Imanjaro", "6818527258"},
+	{"Kill Tastrophe", "6818526916"},
+	{"Kill Pocalypse", "6818527144"},
+	{"Kill Ionaire", "6818527200"},
+	{"Killing Spree", "6822465178"},
+	{"Killing Frenzy", "6822465319"},
+	{"Carrier Kill", "7139067012"},
+	{"Clutch Kill", "7379106527"},
+	{"Taco Bell", "5689199277"},
+	{"Kombat", "8527433497"},
+	{"Headshot", "8418469749"},
+	{"Elevator", "8322227967"},
+	{"79347646107717", "79347646107717"},
+	{"130990339683290", "130990339683290"},
+	{"138750331387064", "138750331387064"},
+	{"133749572213659", "133749572213659"},
+	{"94970221280272", "94970221280272"},
+	{"114361503583259", "114361503583259"},
+	{"136585577123891", "136585577123891"},
+	{"140095282951107", "140095282951107"},
+	{"135478009117226", "135478009117226"},
+	{"124373733066783", "124373733066783"},
+	{"140084776912218", "140084776912218"},
+	{"3267691010", "3267691010"},
+	{"5176930264", "5176930264"},
+	{"1255040462", "1255040462"},
+	{"5633695679", "5633695679"},
+	{"3997129949", "3997129949"},
+	{"5143383166", "5143383166"},
+	{"6607204928", "6607204928"},
+	{"6534948092", "6534948092"},
+	{"マンボー", "72270862303024"},
+	{"弱いもん五条悟", "7147847068"},
+	{"サーターアンダギー", "135097031120155"},
+	{"4764109000", "4764109000"},
+	{"103966419660274", "103966419660274"},
+	{"90763320252335", "90763320252335"},
+	{"おまえ精神状態おかしいよ", "111995072401284"},
+}
+
+local SON_URL = "https://raw.githubusercontent.com/kameniki/Tomato/refs/heads/main/hit_kill_sounds.son"
+
+local function fetchSonIds()
+	local ok, body = pcall(function()
+		return game:HttpGet(SON_URL)
+	end)
+	if not ok or not body or body == "" then
+		print("[ObsidianVisuals] Failed to load! Could not load the .son file")
+		return nil
+	end
+	local ids = {}
+	for id in string.gmatch(body, "%d+") do
+		table.insert(ids, id)
+	end
+	return ids
+end
+
+local presetSeen = {}
+for _, p in ipairs(SND_PRESETS) do
+	presetSeen[p[2]] = true
+end
+
+local function mergeSonIds()
+	local ids = fetchSonIds()
+	if not ids then
+		return 0
+	end
+	local added = 0
+	for _, id in ipairs(ids) do
+		if not presetSeen[id] then
+			presetSeen[id] = true
+			table.insert(SND_PRESETS, { id, id })
+			added = added + 1
+		end
+	end
+	return added
+end
+
+local function buildSoundDropdownValues()
+	local values = {}
+	for i, p in ipairs(SND_PRESETS) do
+		values[i] = string.format("%03d. %s [%s]", i, p[1], p[2])
+	end
+	return values
+end
+
+local nameLookedUp = {}
+local function lookupSoundNames()
+	for _, preset in ipairs(SND_PRESETS) do
+		local name, id = preset[1], preset[2]
+		if name == id and not nameLookedUp[id] then
+			nameLookedUp[id] = true
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(tonumber(id), Enum.InfoType.Asset)
+			end)
+			if ok and info and info.Name and info.Name ~= "" then
+				print("[ObsidianVisuals] " .. id .. " = " .. info.Name)
+			else
+				print("[ObsidianVisuals] Failed to fetch song name for ID: " .. id)
+			end
+			task.wait(0.2)
+		end
+	end
+end
+
+local function soundIdFromLabel(label)
+	return string.match(label, "%[(%d+)%]$")
+end
+
+local function soundNameFromLabel(label)
+	local name = string.match(label, "^%d+%. (.+) %[%d+%]$")
+	return name or label
+end
+
+local sndPreview = Instance.new("Sound")
+sndPreview.Name = "OVSoundPreview"
+sndPreview.Volume = 0.7
+sndPreview.Parent = SoundService
+
+local sndVolume = 0.7
+local sndNowPlayingId = nil
+
+local function stopSoundPreview()
+	sndPreview:Stop()
+	sndNowPlayingId = nil
+end
+
+local function playSoundPreview(id, name)
+	if not id or id == "" then
+		Library:Notify({ Title = t("No sound selected"), Description = t("Pick one from the dropdown, or enter a custom ID."), Time = 3 })
+		return
+	end
+	if sndNowPlayingId == id and sndPreview.IsPlaying then
+		stopSoundPreview()
+		Library:Notify({ Title = t("Stopped"), Description = (name or id), Time = 2 })
+		return
+	end
+	sndPreview.SoundId = "rbxassetid://" .. id
+	sndPreview.Volume = sndVolume
+	sndPreview:Play()
+	sndNowPlayingId = id
+	Library:Notify({ Title = t("Playing"), Description = (name or id) .. " (" .. id .. ")", Time = 3 })
+end
+
+local function copySoundId(id, name)
+	if not id or id == "" then
+		Library:Notify({ Title = t("Cannot copy"), Description = t("Select a sound first."), Time = 3 })
+		return
+	end
+	local text = tg("BareIdCopy") and tostring(id) or ("rbxassetid://" .. id)
+	if setclipboard then
+		local ok = pcall(setclipboard, text)
+		if ok then
+			Library:Notify({ Title = t("Copied"), Description = text, Time = 3 })
+		else
+			Library:Notify({ Title = t("Copy failed"), Description = text, Time = 3 })
+		end
+	else
+		print(text)
+		Library:Notify({ Title = t("setclipboard is not available here"), Description = t("Printed the ID to the output:") .. " " .. text, Time = 4 })
+	end
+end
+
+local function selectedSoundId()
+	local value = op("SoundDropdown")
+	if not value then
+		return nil, nil
+	end
+	return soundIdFromLabel(value), soundNameFromLabel(value)
+end
+
+local function cleanupSounds()
+	stopSoundPreview()
+	sndPreview:Destroy()
+end
+
+local PickBox = Tabs.Sounds:AddLeftGroupbox(t("Pick a Sound"), "boxes")
+
+PickBox:AddDropdown("SoundDropdown", {
+	Values = buildSoundDropdownValues(),
+	Default = 1,
+	Multi = false,
+	Text = t("Sound (searchable)"),
+	Tooltip = string.format(t("%d sounds to choose from. Type to filter."), #SND_PRESETS),
+	Searchable = true,
+	MaxVisibleDropdownItems = 12,
+	Callback = function(Value)
+		print("[ObsidianVisuals] Selected: " .. tostring(Value))
+	end,
+})
+
+PickBox:AddLabel(t("Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."), true)
+
+PickBox:AddSlider("SoundVolumeSlider", {
+	Text = t("Volume"),
+	Default = 70,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Callback = function(Value)
+		sndVolume = Value / 100
+		sndPreview.Volume = sndVolume
+	end,
+})
+
+PickBox:AddToggle("SoundLoopToggle", {
+	Text = t("Loop"),
+	Default = false,
+	Tooltip = t("When on, the previewed sound repeats."),
+	Callback = function(Value)
+		sndPreview.Looped = Value
+	end,
+})
+
+PickBox:AddButton({
+	Text = t("↻ Reload .son (GitHub)"),
+	Func = function()
+		local added = mergeSonIds()
+		if added > 0 then
+			Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+			Library:Notify({ Title = t(".son Reload"), Description = string.format(t("%d new sounds added (total %d)"), added, #SND_PRESETS), Time = 4 })
+			task.spawn(lookupSoundNames)
+		else
+			Library:Notify({ Title = t(".son Reload"), Description = string.format(t("No new sounds found (total %d)"), #SND_PRESETS), Time = 3 })
+		end
+	end,
+	Tooltip = t("Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."),
+})
+
+local PlayBox = Tabs.Sounds:AddRightGroupbox(t("Preview & Copy"), "play")
+
+local SoundPlayButton = PlayBox:AddButton({
+	Text = t("▶ Preview (press again to stop)"),
+	Func = function()
+		local id, name = selectedSoundId()
+		playSoundPreview(id, name)
+	end,
+	Tooltip = t("Plays the selected sound. Press again while it is playing to stop."),
+})
+
+SoundPlayButton:AddButton({
+	Text = t("■ Stop"),
+	Func = function()
+		stopSoundPreview()
+	end,
+	Tooltip = t("Stops the preview."),
+})
+
+PlayBox:AddToggle("BareIdCopy", {
+	Text = t("Copy ID only (no rbxassetid://)"),
+	Default = false,
+	Tooltip = t("When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."),
+})
+
+PlayBox:AddButton({
+	Text = t("Copy: rbxassetid://ID"),
+	Func = function()
+		local id, name = selectedSoundId()
+		copySoundId(id, name)
+	end,
+	Tooltip = t("Copies the selected sound as rbxassetid://ID."),
+})
+
+PlayBox:AddDivider()
+
+PlayBox:AddInput("CustomSoundId", {
+	Default = "",
+	Numeric = true,
+	Finished = false,
+	Text = t("Custom ID (try sounds not in the list)"),
+	Placeholder = "e.g. 2062016772",
+	Callback = function(Value)
+		print("[ObsidianVisuals] Custom ID: " .. tostring(Value))
+	end,
+})
+
+PlayBox:AddButton({
+	Text = t("▶ Preview Custom ID"),
+	Func = function()
+		local raw = op("CustomSoundId") or ""
+		local id = tostring(raw):match("(%d+)")
+		playSoundPreview(id, id)
+	end,
+	Tooltip = t("Plays the sound for the ID entered above."),
+})
+
+PlayBox:AddButton({
+	Text = t("Copy: Custom ID"),
+	Func = function()
+		local raw = op("CustomSoundId") or ""
+		local id = tostring(raw):match("(%d+)")
+		copySoundId(id, id)
+	end,
+	Tooltip = t("Copies the ID entered above with rbxassetid://."),
+})
+
+PlayBox:AddDivider()
+
+PlayBox:AddLabel(t("About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."), true)
+
+sndPreview.Ended:Connect(function()
+	sndNowPlayingId = nil
+end)
+
+-- Startup: merge any new .son IDs, then look up names for unnamed sounds.
+task.spawn(function()
+	local added = mergeSonIds()
+	if added > 0 then
+		print("[ObsidianVisuals] .son: added " .. added .. " new sounds (total " .. #SND_PRESETS .. ")")
+		if Options.SoundDropdown then
+			Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+		end
+	end
+	lookupSoundNames()
+end)
+
+
 local FxBox = Tabs.Visuals:AddLeftGroupbox(t("Effects"), "sparkles")
 
 FxBox:AddToggle("RainbowToggle", {
@@ -4702,6 +5720,22 @@ FxBox:AddSlider("TrailLifetime", {
 	Callback = function(Value)
 		trail.Lifetime = Value
 	end,
+})
+
+FxBox:AddToggle("LandingToggle", {
+	Text = t("Landing Effect"),
+	Default = false,
+	Tooltip = t("Shows a shockwave ring where you land after jumping or falling."),
+})
+
+FxBox:AddToggle("LandingRainbow", {
+	Text = t("Rainbow Landing"),
+	Default = true,
+})
+
+FxBox:AddLabel(t("Landing Color (when rainbow is off)")):AddColorPicker("LandingColor", {
+	Default = Color3.fromRGB(133, 220, 255),
+	Title = t("Landing Color"),
 })
 
 FxBox:AddDivider()
@@ -4877,6 +5911,34 @@ ScreenBox:AddSlider("ResStretchScale", {
 	Rounding = 2,
 	Tooltip = t("Applied live while Resolution Stretch is on."),
 })
+
+local CarBox = Tabs.Visuals:AddRightGroupbox(t("Car Mode"), "car")
+
+CarBox:AddToggle("CarToggle", {
+	Text = t("Car Mode"),
+	Default = false,
+	Tooltip = t("Hides your body and puts a car that follows you. Local visual only."),
+	Callback = function(Value)
+		setCarMode(Value)
+	end,
+})
+
+CarBox:AddToggle("CarRainbow", {
+	Text = t("Rainbow Car"),
+	Default = true,
+})
+
+CarBox:AddLabel(t("Car Color (when rainbow is off)")):AddColorPicker("CarColor", {
+	Default = Color3.fromRGB(235, 64, 64),
+	Title = t("Car Color"),
+})
+
+CarBox:AddToggle("CarBoxToggle", {
+	Text = t("Self Box (see your body)"),
+	Default = true,
+	Tooltip = t("Draws a box around your own body so you can see where you are while invisible."),
+})
+
 
 local ShaderBox = Tabs.Visuals:AddRightGroupbox(t("Shaders & Weather"), "cloud-rain")
 
@@ -5173,6 +6235,7 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 		weatherPart.CFrame = weatherCFrame
 		snowPart.CFrame = weatherCFrame
 	end
+	updateCarVisual(deltaTime)
 	setRainSound(rainOn and tg("RainSoundToggle"))
 end))
 
@@ -5188,6 +6251,12 @@ function VisualsAPI.Cleanup()
 	setResStretch(false)
 	setFollowers(false)
 	stopEmote()
+	cleanupSounds()
+	if landingState.conn then
+		landingState.conn:Disconnect()
+		landingState.conn = nil
+	end
+	setCarMode(false)
 	removeShader()
 	destroyRainSound()
 	removeSkybox()
@@ -5201,6 +6270,9 @@ function VisualsAPI.Cleanup()
 	angelFolder:Destroy()
 	trailFolder:Destroy()
 	weatherFolder:Destroy()
+	landingFolder:Destroy()
+	carFolder:Destroy()
+	carBox:Destroy()
 	wmGui:Destroy()
 	crossGui:Destroy()
 end
