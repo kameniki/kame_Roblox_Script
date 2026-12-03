@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.9.0",
+	Footer = "Beijing visuals | V3.9.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2305,6 +2305,7 @@ local LANDING_PRESETS = {
 	{ Name = "Ring Shockwave", Id = 3728518621 },
 	{ Name = "Energy Smash", Id = 9985948145, Rot = { 180, 0, 0 } },
 	{ Name = "Magic Circle", Id = 10264887739 },
+	{ Name = "Star of David", Id = 111234884704642, Rot = { -90, 0, 0 } },
 	{ Name = "Ground Slam", Id = 12192129638 },
 	{ Name = "Flipbook Explosion", Id = 15194550104 },
 	{ Name = "Crystal Explosion", Id = 10648795308 },
