@@ -1449,7 +1449,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.5.1",
+	Footer = "Beijing visuals | V3.5.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2414,7 +2414,7 @@ local function carPresetNames()
 	return names
 end
 
-local carState = { model = nil, presetName = nil, loading = false, transTimer = 0 }
+local carState = { model = nil, presetName = nil, loading = false, transTimer = 0, yaw = 0 }
 local carOriginals = setmetatable({}, { __mode = "k" })
 
 local carBox = Instance.new("BoxHandleAdornment")
@@ -2456,6 +2456,36 @@ local function restoreCarTransparency()
 	end
 end
 
+local function computeVehicleYaw(model)
+	local pivot = model:GetPivot()
+	local seat = model:FindFirstChildWhichIsA("VehicleSeat", true) or model:FindFirstChildWhichIsA("Seat", true)
+	if seat then
+		local d = pivot:ToObjectSpace(seat.CFrame).LookVector
+		d = Vector3.new(d.X, 0, d.Z)
+		if d.Magnitude > 0.01 then
+			d = d.Unit
+			return math.deg(math.atan2(d.Z, d.X)) + 90
+		end
+	end
+	local sum, count = Vector3.zero, 0
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("BasePart") and inst.Name:lower():find("headlight", 1, true) then
+			sum = sum + inst.Position
+			count = count + 1
+		end
+	end
+	if count > 0 then
+		local d = (sum / count) - pivot.Position
+		local dLocal = pivot:VectorToObjectSpace(pivot.Position + d)
+		dLocal = Vector3.new(dLocal.X, 0, dLocal.Z)
+		if dLocal.Magnitude > 0.05 then
+			dLocal = dLocal.Unit
+			return math.deg(math.atan2(dLocal.Z, dLocal.X)) + 90
+		end
+	end
+	return nil
+end
+
 local function ensureVehicle()
 	local want = op("CarPreset") or "Sports Car"
 	if carState.presetName == want and carState.model then
@@ -2476,11 +2506,17 @@ local function ensureVehicle()
 			Library:Notify({ Title = t("Car Mode"), Description = t("Failed to load the vehicle model."), Time = 4 })
 			return
 		end
+		if (op("CarPreset") or "Sports Car") ~= want then
+			model:Destroy()
+			ensureVehicle()
+			return
+		end
 		if carState.model then
 			carState.model:Destroy()
 		end
 		carState.model = model
 		carState.presetName = want
+		carState.yaw = computeVehicleYaw(model) or preset.Yaw or 0
 		model.Name = "OVVehicle"
 		model.Parent = tg("CarToggle") and workspace_ or nil
 	end)
@@ -2499,6 +2535,7 @@ local function setCarMode(on)
 		end
 		restoreCarTransparency()
 		carBox.Visible = false
+		carBox.Adornee = nil
 	end
 end
 
@@ -2541,13 +2578,13 @@ local function updateCarVisual(dt)
 			look = look.Unit
 		end
 		local origin = Vector3.new(hrp.Position.X, feetY, hrp.Position.Z)
-		local preset = CAR_PRESET_BY_NAME[carState.presetName or ""]
-		local yaw = preset and preset.Yaw or 0
+		local yaw = carState.yaw or 0
 		model:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(yaw), 0))
 	end
 	if tg("CarBoxToggle") then
 		local cf, size = character:GetBoundingBox()
-		carBox.CFrame = cf
+		carBox.Adornee = hrp
+		carBox.CFrame = hrp.CFrame:ToObjectSpace(cf)
 		carBox.Size = size
 		carBox.Color3 = boxColor()
 		carBox.Visible = true
