@@ -221,6 +221,7 @@ local LOCALES = {
 		["Box Color (when rainbow is off)"] = "ボックスの色（虹色オフ時）",
 		["Box Color"] = "ボックスの色",
 		["Failed to load the vehicle model."] = "車両モデルの読み込みに失敗しました。",
+				["Effect Type"] = "エフェクトの種類",
 		["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
@@ -446,6 +447,7 @@ local LOCALES = {
 		["Box Color (when rainbow is off)"] = "상자 색상 (무지개 꺼짐 시)",
 		["Box Color"] = "상자 색상",
 		["Failed to load the vehicle model."] = "차량 모델을 불러오지 못했습니다.",
+				["Effect Type"] = "이펙트 종류",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
@@ -671,6 +673,7 @@ local LOCALES = {
 		["Box Color (when rainbow is off)"] = "方框颜色（关闭彩虹时）",
 		["Box Color"] = "方框颜色",
 		["Failed to load the vehicle model."] = "无法加载载具模型。",
+				["Effect Type"] = "特效类型",
 		["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
@@ -896,6 +899,7 @@ local LOCALES = {
 		["Box Color (when rainbow is off)"] = "Color de la caja (sin arcoíris)",
 		["Box Color"] = "Color de la caja",
 		["Failed to load the vehicle model."] = "No se pudo cargar el modelo del vehículo.",
+				["Effect Type"] = "Tipo de efecto",
 		["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
@@ -1121,6 +1125,7 @@ local LOCALES = {
 		["Box Color (when rainbow is off)"] = "Cor da caixa (sem arco-íris)",
 		["Box Color"] = "Cor da caixa",
 		["Failed to load the vehicle model."] = "Falha ao carregar o modelo do veículo.",
+				["Effect Type"] = "Tipo de efeito",
 		["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
@@ -1346,6 +1351,7 @@ local LOCALES = {
 		["Box Color (when rainbow is off)"] = "Цвет рамки (когда радуга выкл.)",
 		["Box Color"] = "Цвет рамки",
 		["Failed to load the vehicle model."] = "Не удалось загрузить модель транспорта.",
+				["Effect Type"] = "Тип эффекта",
 		["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
@@ -1443,7 +1449,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.4.0",
+	Footer = "Beijing visuals | V3.5.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2133,6 +2139,18 @@ trail.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
 trail.Parent = trailRoot
 
 -- ===== Store Model Loader =====
+local noCollideGroupReady = false
+do
+	local PhysicsService = game:GetService("PhysicsService")
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup("OVNoCollide")
+	end)
+	noCollideGroupReady = pcall(function()
+		PhysicsService:CollisionGroupSetCollidable("OVNoCollide", "Default", false)
+		PhysicsService:CollisionGroupSetCollidable("OVNoCollide", "OVNoCollide", false)
+	end)
+end
+
 local function sanitizeLoadedModel(model)
 	local junk = {}
 	for _, inst in ipairs(model:GetDescendants()) do
@@ -2152,6 +2170,9 @@ local function sanitizeLoadedModel(model)
 			inst.CanTouch = false
 			inst.CanQuery = false
 			inst.CastShadow = false
+			if noCollideGroupReady then
+				inst.CollisionGroup = "OVNoCollide"
+			end
 		end
 	end
 end
@@ -2207,12 +2228,29 @@ landingFolder.Parent = workspace_
 
 local landingState = { conn = nil, airStart = nil }
 
-local LANDING_FX_ID = 12312565040
-local landingFxTemplate = nil
+local LANDING_PRESETS = {
+	{ Name = "Shockwave", Id = 12312565040 },
+	{ Name = "Ring Shockwave", Id = 3728518621 },
+	{ Name = "Energy Smash", Id = 9985948145 },
+	{ Name = "Magic Circle", Id = 10264887739 },
+	{ Name = "Summoning Circle", Id = 94461789536411 },
+	{ Name = "Smoke Poof", Id = 243425557 },
+}
+local landingFxTemplates = {}
 
 task.spawn(function()
-	landingFxTemplate = loadStoreModel(LANDING_FX_ID)
+	for _, preset in ipairs(LANDING_PRESETS) do
+		landingFxTemplates[preset.Name] = loadStoreModel(preset.Id)
+	end
 end)
+
+local function landingPresetNames()
+	local names = {}
+	for i, preset in ipairs(LANDING_PRESETS) do
+		names[i] = preset.Name
+	end
+	return names
+end
 
 local function landingColor()
 	if tg("RainbowToggle") and tg("LandingRainbow") then
@@ -2234,7 +2272,11 @@ local function landingGroundPosition(hrp, humanoid)
 end
 
 local function playStoreLandingEffect(position)
-	local clone = landingFxTemplate:Clone()
+	local template = landingFxTemplates[op("LandingPreset") or "Shockwave"]
+	if not template then
+		return false
+	end
+	local clone = template:Clone()
 	clone.Parent = landingFolder
 	clone:PivotTo(CFrame.new(position))
 	for _, inst in ipairs(clone:GetDescendants()) do
@@ -2243,6 +2285,7 @@ local function playStoreLandingEffect(position)
 		end
 	end
 	Debris:AddItem(clone, 2.5)
+	return true
 end
 
 local function spawnPrimitiveLandingEffect(position)
@@ -2305,11 +2348,9 @@ local function spawnPrimitiveLandingEffect(position)
 end
 
 local function spawnLandingEffect(position)
-	if landingFxTemplate then
-		local ok = pcall(playStoreLandingEffect, position)
-		if ok then
-			return
-		end
+	local ok, played = pcall(playStoreLandingEffect, position)
+	if ok and played then
+		return
 	end
 	spawnPrimitiveLandingEffect(position)
 end
@@ -2473,6 +2514,19 @@ local function updateCarVisual(dt)
 	if carState.transTimer > 0.4 then
 		carState.transTimer = 0
 		applyCarTransparency()
+		local currentModel = carState.model
+		if currentModel then
+			for _, inst in ipairs(currentModel:GetDescendants()) do
+				if inst:IsA("BasePart") then
+					inst.CanCollide = false
+					inst.CanTouch = false
+					inst.CanQuery = false
+					if noCollideGroupReady then
+						inst.CollisionGroup = "OVNoCollide"
+					end
+				end
+			end
+		end
 	end
 	local model = carState.model
 	if model and model.Parent then
@@ -5652,6 +5706,13 @@ FxBox:AddToggle("LandingRainbow", {
 FxBox:AddLabel(t("Landing Color (when rainbow is off)")):AddColorPicker("LandingColor", {
 	Default = Color3.fromRGB(133, 220, 255),
 	Title = t("Landing Color"),
+})
+
+FxBox:AddDropdown("LandingPreset", {
+	Values = landingPresetNames(),
+	Default = "Shockwave",
+	Multi = false,
+	Text = t("Effect Type"),
 })
 
 FxBox:AddDivider()
