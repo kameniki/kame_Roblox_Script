@@ -2853,68 +2853,89 @@ task.spawn(function()
 end)
 
 -- ===== Shaders (post-processing presets) =====
--- Owns five effects in Lighting (ColorCorrection / Bloom / SunRays /
--- DepthOfField / Blur) with fixed names, so the game's own effects are never
--- touched. A preset only changes our effects' properties; turning the shader
--- off disables them, and Cleanup destroys them. Presets were reworked on
--- 2026-12-03 to be much stronger (the first pass was too subtle to notice):
--- bigger saturation/contrast swings, lower bloom thresholds so the glow
--- actually triggers, plus depth-of-field on most and a touch of blur on a few.
--- DofFar/DofNear default to 0 (DOF off) and Blur defaults to 0 (blur off).
+-- Each preset drives our five own effects in Lighting (ColorCorrection /
+-- Bloom / SunRays / DepthOfField / Blur, fixed OVShader* names) AND, since
+-- the 2026-12-03 second rework (the user asked for Lighting changes and for
+-- the game's effects to be touched too), the Lighting properties themselves
+-- (ClockTime, Brightness, Ambient, fog, ...) plus the Atmosphere, while the
+-- game's own post-processing effects are neutralized so they stop fighting
+-- the preset. Everything taken over is snapshotted on first apply and
+-- restored when the shader turns off or the script unloads, so the game
+-- returns to exactly how it was. DofFar/DofNear default to 0 (DOF off) and
+-- Blur defaults to 0 (blur off); Lighting/Atmo sub-tables only list the
+-- properties that preset actually overrides.
 local SHADER_PRESETS = {
 	Realistic = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.15, Contrast = 0.25, Brightness = 0.01,
-		BloomIntensity = 0.6, BloomSize = 36, BloomThreshold = 0.7,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.2, Contrast = 0.3, Brightness = 0.01,
+		BloomIntensity = 0.7, BloomSize = 38, BloomThreshold = 0.65,
 		SunIntensity = 0.14, SunSpread = 0.95,
 		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 14, Brightness = 2.3, ExposureCompensation = 0.05 },
+		Atmo = { Density = 0.28, Haze = 1.2 },
 	},
 	Vibrant = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.8, Contrast = 0.28, Brightness = 0.04,
-		BloomIntensity = 1.0, BloomSize = 44, BloomThreshold = 0.55,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.95, Contrast = 0.3, Brightness = 0.04,
+		BloomIntensity = 1.15, BloomSize = 48, BloomThreshold = 0.5,
 		SunIntensity = 0.2, SunSpread = 1,
 		DofFar = 0.3, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 12.5, Brightness = 2.6, ExposureCompensation = 0.1 },
+		Atmo = { Density = 0.25, Haze = 1, Glare = 0.2 },
 	},
 	Warm = {
-		Tint = Color3.fromRGB(255, 190, 128), Saturation = 0.32, Contrast = 0.18, Brightness = 0.03,
-		BloomIntensity = 0.75, BloomSize = 36, BloomThreshold = 0.65,
-		SunIntensity = 0.32, SunSpread = 1,
+		Tint = Color3.fromRGB(255, 190, 128), Saturation = 0.38, Contrast = 0.18, Brightness = 0.03,
+		BloomIntensity = 0.85, BloomSize = 38, BloomThreshold = 0.6,
+		SunIntensity = 0.36, SunSpread = 1,
 		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 16.8, Brightness = 2.3, ExposureCompensation = 0.08, OutdoorAmbient = Color3.fromRGB(150, 118, 88) },
+		Atmo = { Density = 0.32, Haze = 2.2, Color = Color3.fromRGB(232, 196, 160), Decay = Color3.fromRGB(196, 140, 90) },
 	},
 	Cold = {
-		Tint = Color3.fromRGB(148, 192, 255), Saturation = 0.2, Contrast = 0.22, Brightness = -0.01,
-		BloomIntensity = 0.65, BloomSize = 40, BloomThreshold = 0.6,
+		Tint = Color3.fromRGB(148, 192, 255), Saturation = 0.24, Contrast = 0.26, Brightness = -0.01,
+		BloomIntensity = 0.75, BloomSize = 42, BloomThreshold = 0.55,
 		SunIntensity = 0.06, SunSpread = 0.9,
 		DofFar = 0.4, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 10, Brightness = 2.0, ExposureCompensation = 0, Ambient = Color3.fromRGB(82, 96, 122), OutdoorAmbient = Color3.fromRGB(108, 124, 150), FogColor = Color3.fromRGB(168, 194, 226), FogStart = 80, FogEnd = 700 },
+		Atmo = { Density = 0.38, Haze = 3, Color = Color3.fromRGB(192, 212, 242), Decay = Color3.fromRGB(140, 166, 204) },
 	},
 	Night = {
-		Tint = Color3.fromRGB(92, 116, 196), Saturation = 0.08, Contrast = 0.32, Brightness = -0.24,
-		BloomIntensity = 0.9, BloomSize = 32, BloomThreshold = 0.45,
+		Tint = Color3.fromRGB(92, 116, 196), Saturation = 0.08, Contrast = 0.4, Brightness = -0.3,
+		BloomIntensity = 1.1, BloomSize = 34, BloomThreshold = 0.35,
 		SunIntensity = 0, SunSpread = 0.9,
 		DofFar = 0.45, DofFocus = 40, DofRadius = 30,
+		Lighting = { ClockTime = 2, Brightness = 1.1, ExposureCompensation = -0.15, Ambient = Color3.fromRGB(24, 27, 44), OutdoorAmbient = Color3.fromRGB(34, 40, 66), EnvironmentDiffuseScale = 0.25, EnvironmentSpecularScale = 0.5, FogColor = Color3.fromRGB(10, 12, 28), FogStart = 40, FogEnd = 450 },
+		Atmo = { Density = 0.45, Haze = 2.5, Color = Color3.fromRGB(64, 74, 114), Decay = Color3.fromRGB(24, 28, 54), Glare = 0 },
 	},
 	Vintage = {
-		Tint = Color3.fromRGB(255, 210, 148), Saturation = -0.5, Contrast = 0.2, Brightness = 0.02,
-		BloomIntensity = 0.5, BloomSize = 30, BloomThreshold = 0.7,
+		Tint = Color3.fromRGB(255, 210, 148), Saturation = -0.55, Contrast = 0.24, Brightness = 0.02,
+		BloomIntensity = 0.55, BloomSize = 30, BloomThreshold = 0.7,
 		SunIntensity = 0.14, SunSpread = 1,
 		DofFar = 0.5, DofFocus = 35, DofRadius = 25, Blur = 1.5,
+		Lighting = { ClockTime = 15.5, Brightness = 2.1, ExposureCompensation = 0.05, FogColor = Color3.fromRGB(216, 192, 156), FogStart = 100, FogEnd = 650 },
+		Atmo = { Density = 0.36, Haze = 3, Color = Color3.fromRGB(224, 196, 152), Decay = Color3.fromRGB(182, 150, 108) },
 	},
 	Noir = {
-		Tint = Color3.fromRGB(255, 255, 255), Saturation = -1, Contrast = 0.5, Brightness = -0.02,
-		BloomIntensity = 0.55, BloomSize = 26, BloomThreshold = 0.65,
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = -1, Contrast = 0.6, Brightness = -0.02,
+		BloomIntensity = 0.6, BloomSize = 28, BloomThreshold = 0.6,
 		SunIntensity = 0, SunSpread = 0.9,
 		DofFar = 0.4, DofFocus = 40, DofRadius = 30,
+		Lighting = { ClockTime = 23.5, Brightness = 1.5, ExposureCompensation = 0, Ambient = Color3.fromRGB(58, 58, 58), OutdoorAmbient = Color3.fromRGB(80, 80, 80), FogColor = Color3.fromRGB(18, 18, 18), FogStart = 60, FogEnd = 520 },
+		Atmo = { Density = 0.42, Haze = 2, Color = Color3.fromRGB(150, 150, 150), Decay = Color3.fromRGB(40, 40, 40) },
 	},
 	Sunset = {
-		Tint = Color3.fromRGB(255, 158, 88), Saturation = 0.5, Contrast = 0.22, Brightness = 0.02,
-		BloomIntensity = 1.1, BloomSize = 48, BloomThreshold = 0.5,
-		SunIntensity = 0.4, SunSpread = 1,
+		Tint = Color3.fromRGB(255, 158, 88), Saturation = 0.55, Contrast = 0.22, Brightness = 0.02,
+		BloomIntensity = 1.25, BloomSize = 52, BloomThreshold = 0.45,
+		SunIntensity = 0.45, SunSpread = 1,
 		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 17.8, Brightness = 2.2, ExposureCompensation = 0.1, OutdoorAmbient = Color3.fromRGB(152, 106, 74), FogColor = Color3.fromRGB(242, 172, 120), FogStart = 120, FogEnd = 850 },
+		Atmo = { Density = 0.3, Haze = 2.6, Color = Color3.fromRGB(255, 182, 122), Decay = Color3.fromRGB(255, 118, 58), Glare = 0.7 },
 	},
 	Dream = {
-		Tint = Color3.fromRGB(255, 203, 236), Saturation = 0.4, Contrast = -0.08, Brightness = 0.09,
-		BloomIntensity = 1.35, BloomSize = 60, BloomThreshold = 0.4,
+		Tint = Color3.fromRGB(255, 203, 236), Saturation = 0.45, Contrast = -0.08, Brightness = 0.1,
+		BloomIntensity = 1.5, BloomSize = 64, BloomThreshold = 0.35,
 		SunIntensity = 0.22, SunSpread = 1,
-		DofFar = 0.7, DofFocus = 30, DofRadius = 20, Blur = 2,
+		DofFar = 0.7, DofFocus = 30, DofRadius = 20, Blur = 2.5,
+		Lighting = { ClockTime = 18.2, Brightness = 2.4, ExposureCompensation = 0.12, FogColor = Color3.fromRGB(255, 202, 232), FogStart = 90, FogEnd = 560 },
+		Atmo = { Density = 0.36, Haze = 3.6, Color = Color3.fromRGB(255, 192, 222), Decay = Color3.fromRGB(255, 150, 202), Glare = 0.4 },
 	},
 }
 
@@ -2950,6 +2971,149 @@ local function ensureShaderEffects()
 	vState.shaderBlur = blur
 end
 
+-- Snapshot/restore for everything a preset takes over outside our own
+-- effects: Lighting properties, the game's own post-processing effects
+-- (neutralized while a preset runs) and the game's Atmosphere. Our own
+-- Atmosphere ("OVShaderAtmo") is created only when the game has none.
+local shaderSnapshot = nil
+local shaderOwnAtmo = nil
+
+local SHADER_LIGHTING_PROPS = {
+	"ClockTime", "Brightness", "ExposureCompensation", "Ambient", "OutdoorAmbient",
+	"EnvironmentDiffuseScale", "EnvironmentSpecularScale", "FogColor", "FogStart", "FogEnd",
+}
+local SHADER_EFFECT_PROPS = {
+	ColorCorrectionEffect = { "TintColor", "Saturation", "Contrast", "Brightness", "Enabled" },
+	BloomEffect = { "Intensity", "Size", "Threshold", "Enabled" },
+	SunRaysEffect = { "Intensity", "Spread", "Enabled" },
+	DepthOfFieldEffect = { "FarIntensity", "NearIntensity", "FocusDistance", "InFocusRadius", "Enabled" },
+	BlurEffect = { "Size", "Enabled" },
+}
+local SHADER_EFFECT_NEUTRAL = {
+	ColorCorrectionEffect = { TintColor = Color3.fromRGB(255, 255, 255), Saturation = 0, Contrast = 0, Brightness = 0 },
+	BloomEffect = { Intensity = 0 },
+	SunRaysEffect = { Intensity = 0 },
+	DepthOfFieldEffect = { FarIntensity = 0, NearIntensity = 0 },
+	BlurEffect = { Size = 0 },
+}
+local SHADER_ATMO_PROPS = { "Density", "Haze", "Color", "Decay", "Glare", "Offset" }
+
+local function snapshotShaderEnvironment()
+	if shaderSnapshot then
+		return
+	end
+	local snap = { lighting = {}, effects = {}, atmoProps = nil }
+	for _, prop in ipairs(SHADER_LIGHTING_PROPS) do
+		snap.lighting[prop] = Lighting[prop]
+	end
+	for _, child in ipairs(Lighting:GetChildren()) do
+		local props = SHADER_EFFECT_PROPS[child.ClassName]
+		if props and child.Name:sub(1, 8) ~= "OVShader" then
+			local saved = {}
+			for _, prop in ipairs(props) do
+				saved[prop] = child[prop]
+			end
+			snap.effects[child] = saved
+		end
+	end
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atmo and atmo.Name ~= "OVShaderAtmo" then
+		local saved = {}
+		for _, prop in ipairs(SHADER_ATMO_PROPS) do
+			saved[prop] = atmo[prop]
+		end
+		snap.atmoProps = saved
+	end
+	shaderSnapshot = snap
+end
+
+local function restoreShaderEnvironment(clearSnapshot)
+	if shaderSnapshot then
+		for prop, value in pairs(shaderSnapshot.lighting) do
+			pcall(function()
+				Lighting[prop] = value
+			end)
+		end
+		for inst, saved in pairs(shaderSnapshot.effects) do
+			if inst and inst.Parent then
+				for prop, value in pairs(saved) do
+					pcall(function()
+						inst[prop] = value
+					end)
+				end
+			end
+		end
+		if shaderSnapshot.atmoProps then
+			local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+			if atmo and atmo.Name ~= "OVShaderAtmo" then
+				for prop, value in pairs(shaderSnapshot.atmoProps) do
+					pcall(function()
+						atmo[prop] = value
+					end)
+				end
+			end
+		end
+	end
+	if shaderOwnAtmo then
+		shaderOwnAtmo:Destroy()
+		shaderOwnAtmo = nil
+	end
+	if clearSnapshot then
+		shaderSnapshot = nil
+	end
+end
+
+local function neutralizeGameEffects()
+	if not shaderSnapshot then
+		return
+	end
+	for inst in pairs(shaderSnapshot.effects) do
+		if inst and inst.Parent then
+			local neutral = SHADER_EFFECT_NEUTRAL[inst.ClassName]
+			if neutral then
+				for prop, value in pairs(neutral) do
+					pcall(function()
+						inst[prop] = value
+					end)
+				end
+			end
+		end
+	end
+end
+
+local function getShaderAtmosphere()
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atmo and atmo.Name ~= "OVShaderAtmo" then
+		return atmo
+	end
+	if shaderOwnAtmo and shaderOwnAtmo.Parent then
+		return shaderOwnAtmo
+	end
+	local created = Instance.new("Atmosphere")
+	created.Name = "OVShaderAtmo"
+	created.Parent = Lighting
+	shaderOwnAtmo = created
+	return created
+end
+
+local function applyPresetEnvironment(preset)
+	if preset.Lighting then
+		for prop, value in pairs(preset.Lighting) do
+			pcall(function()
+				Lighting[prop] = value
+			end)
+		end
+	end
+	if preset.Atmo then
+		local atmo = getShaderAtmosphere()
+		for prop, value in pairs(preset.Atmo) do
+			pcall(function()
+				atmo[prop] = value
+			end)
+		end
+	end
+end
+
 local function applyShader()
 	local preset = SHADER_PRESETS[op("ShaderPreset") or "Realistic"]
 	if not tg("ShaderToggle") or not preset then
@@ -2958,8 +3122,12 @@ local function applyShader()
 				vState[key].Enabled = false
 			end
 		end
+		restoreShaderEnvironment(true)
 		return
 	end
+	snapshotShaderEnvironment()
+	restoreShaderEnvironment(false)
+	neutralizeGameEffects()
 	ensureShaderEffects()
 	local cc, bloom, sun = vState.shaderCC, vState.shaderBloom, vState.shaderSun
 	local dof, blur = vState.shaderDOF, vState.shaderBlur
@@ -2985,9 +3153,11 @@ local function applyShader()
 	local blurSize = preset.Blur or 0
 	blur.Size = blurSize
 	blur.Enabled = blurSize > 0
+	applyPresetEnvironment(preset)
 end
 
 local function removeShader()
+	restoreShaderEnvironment(true)
 	for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
 		if vState[key] then
 			vState[key]:Destroy()
