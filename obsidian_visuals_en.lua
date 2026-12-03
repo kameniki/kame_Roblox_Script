@@ -233,6 +233,7 @@ local LOCALES = {
 		["▶ Preview"] = "▶ プレビュー",
 		["Proximity Environment"] = "近くの人の環境を反映",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "近くに別のスクリプトユーザーがいると、その人の雨・雪・スカイボックス・シェーダーが自分にも適用されます",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "名前のないサウンドについて：IDのまま表示されているサウンドは、名前を自動で取得してリストに反映します",
 		["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
@@ -470,6 +471,7 @@ local LOCALES = {
 		["▶ Preview"] = "▶ 미리듣기",
 		["Proximity Environment"] = "근처 사람의 환경 반영",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "근처에 다른 스크립트 사용자가 있으면 그 사람의 비, 눈, 스카이박스, 셰이더가 나에게도 적용됩니다",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "이름 없는 사운드 정보: ID로 표시된 사운드의 이름을 자동으로 가져와 목록에 반영합니다",
 		["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
@@ -707,6 +709,7 @@ local LOCALES = {
 		["▶ Preview"] = "▶ 试听",
 		["Proximity Environment"] = "反映附近玩家的环境",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "当附近有其他脚本用户时，他们的雨、雪、天空盒和着色器会应用到你身上",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "关于未命名声音：以 ID 显示的声音会自动获取名称并反映到列表中",
 		["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
@@ -944,6 +947,7 @@ local LOCALES = {
 		["▶ Preview"] = "▶ Escuchar",
 		["Proximity Environment"] = "Reflejar ambiente cercano",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Cuando otro usuario del script está cerca, su lluvia, nieve, skybox y shader se aplican a ti",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre los sonidos sin nombre: los sonidos que se muestran como ID obtienen su nombre automáticamente y se actualiza la lista",
 		["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
@@ -1181,6 +1185,7 @@ local LOCALES = {
 		["▶ Preview"] = "▶ Ouvir",
 		["Proximity Environment"] = "Refletir ambiente próximo",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Quando outro usuário do script está perto, a chuva, a neve, o skybox e o shader dele se aplicam a você",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre sons sem nome: sons exibidos como ID têm o nome buscado automaticamente e a lista é atualizada",
 		["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
@@ -1418,6 +1423,7 @@ local LOCALES = {
 		["▶ Preview"] = "▶ Слушать",
 		["Proximity Environment"] = "Отражать окружение рядом",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Когда другой пользователь скрипта рядом, его дождь, снег, скайбокс и шейдер применяются к вам",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "О звуках без названия: для звуков, отображаемых как ID, название получается автоматически и добавляется в список",
 		["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
@@ -1515,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.8.0",
+	Footer = "Beijing visuals | V3.8.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5972,6 +5978,40 @@ for _, p in ipairs(SND_PRESETS) do
 	presetSeen[p[2]] = true
 end
 
+local sndNames = { cacheFile = "ObsidianVisuals/sound_names.txt", cache = {} }
+if isfile and readfile then
+	local ok, data = pcall(readfile, sndNames.cacheFile)
+	if ok and data and data ~= "" then
+		local okDecode, decoded = pcall(function()
+			return HttpService:JSONDecode(data)
+		end)
+		if okDecode and type(decoded) == "table" then
+			sndNames.cache = decoded
+		end
+	end
+end
+for _, p in ipairs(SND_PRESETS) do
+	if p[1] == p[2] and sndNames.cache[p[2]] then
+		p[1] = sndNames.cache[p[2]]
+	end
+end
+
+sndNames.save = function()
+	if not writefile then
+		return
+	end
+	if makefolder and isfolder then
+		pcall(function()
+			if not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+		end)
+	end
+	pcall(function()
+		writefile(sndNames.cacheFile, HttpService:JSONEncode(sndNames.cache))
+	end)
+end
+
 local function mergeSonIds()
 	local ids = fetchSonIds()
 	if not ids then
@@ -5997,7 +6037,20 @@ local function buildSoundDropdownValues()
 end
 
 local nameLookedUp = {}
+sndNames.refresh = function()
+	if not Options.SoundDropdown then
+		return
+	end
+	local current = op("SoundDropdown")
+	local idx = current and tonumber(string.match(current, "^(%d+)%."))
+	Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+	if idx and SND_PRESETS[idx] then
+		Options.SoundDropdown:SetValue(string.format("%03d. %s [%s]", idx, SND_PRESETS[idx][1], SND_PRESETS[idx][2]))
+	end
+end
+
 local function lookupSoundNames()
+	local changed = false
 	for _, preset in ipairs(SND_PRESETS) do
 		local name, id = preset[1], preset[2]
 		if name == id and not nameLookedUp[id] then
@@ -6006,12 +6059,19 @@ local function lookupSoundNames()
 				return MarketplaceService:GetProductInfo(tonumber(id), Enum.InfoType.Asset)
 			end)
 			if ok and info and info.Name and info.Name ~= "" then
+				preset[1] = info.Name
+				sndNames.cache[id] = info.Name
+				changed = true
 				print("[ObsidianVisuals] " .. id .. " = " .. info.Name)
 			else
 				print("[ObsidianVisuals] Failed to fetch song name for ID: " .. id)
 			end
 			task.wait(0.2)
 		end
+	end
+	if changed then
+		sndNames.save()
+		sndNames.refresh()
 	end
 end
 
@@ -6208,7 +6268,7 @@ PlayBox:AddButton({
 
 PlayBox:AddDivider()
 
-PlayBox:AddLabel(t("About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."), true)
+PlayBox:AddLabel(t("About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."), true)
 
 sndPreview.Ended:Connect(function()
 	sndNowPlayingId = nil
