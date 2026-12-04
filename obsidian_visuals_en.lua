@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.9.2",
+	Footer = "Beijing visuals | V3.9.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2305,7 +2305,7 @@ local LANDING_PRESETS = {
 	{ Name = "Ring Shockwave", Id = 3728518621 },
 	{ Name = "Energy Smash", Id = 9985948145, Rot = { 180, 0, 0 } },
 	{ Name = "Magic Circle", Id = 10264887739 },
-	{ Name = "Star of David", Id = 116374982898587, Rot = { -90, 0, 0 } },
+	{ Name = "Star of David", Decal = 16161023815, Size = 9 },
 	{ Name = "Ground Slam", Id = 12192129638 },
 	{ Name = "Flipbook Explosion", Id = 15194550104 },
 	{ Name = "Crystal Explosion", Id = 10648795308 },
@@ -2316,8 +2316,56 @@ local LANDING_PRESETS = {
 local landingFxTemplates = {}
 
 task.spawn(function()
+local function resolveDecalImage(decalId)
+	local ok, objs = pcall(function()
+		return game:GetObjects("rbxassetid://" .. decalId)
+	end)
+	if ok and objs and objs[1] then
+		local d = objs[1]:IsA("Decal") and objs[1] or objs[1]:FindFirstChildWhichIsA("Decal", true)
+		if d and d.Texture and d.Texture ~= "" then
+			local tex = d.Texture
+			for _, o in ipairs(objs) do
+				o:Destroy()
+			end
+			return tex
+		end
+	end
+	return "rbxassetid://" .. decalId
+end
+
+local function buildImageLandingTemplate(preset)
+	local size = preset.Size or 9
+	local model = Instance.new("Model")
+	local part = Instance.new("Part")
+	part.Name = "ImagePlane"
+	part.Size = Vector3.new(size, 0.1, size)
+	part.CFrame = CFrame.new(0, 0.05, 0)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CastShadow = false
+	part.Transparency = 1
+	part.Parent = model
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = Enum.NormalId.Top
+	gui.PixelsPerStud = 60
+	gui.Parent = part
+	local img = Instance.new("ImageLabel")
+	img.Size = UDim2.new(1, 0, 1, 0)
+	img.BackgroundTransparency = 1
+	img.Image = resolveDecalImage(preset.Decal)
+	img.Parent = gui
+	model.WorldPivot = CFrame.new()
+	return model
+end
+
 	for _, preset in ipairs(LANDING_PRESETS) do
-		landingFxTemplates[preset.Name] = loadStoreModel(preset.Id)
+		if preset.Decal then
+			landingFxTemplates[preset.Name] = buildImageLandingTemplate(preset)
+		else
+			landingFxTemplates[preset.Name] = loadStoreModel(preset.Id)
+		end
 	end
 end)
 
@@ -2357,6 +2405,7 @@ local function fadeOutAndDestroy(root, duration)
 		local decals = {}
 		local emitters = {}
 		local lights = {}
+		local images = {}
 		for _, obj in ipairs(root:GetDescendants()) do
 			if obj:IsA("BasePart") then
 				table.insert(parts, { obj = obj, t = obj.Transparency })
@@ -2367,6 +2416,8 @@ local function fadeOutAndDestroy(root, duration)
 				table.insert(emitters, { obj = obj, seq = obj.Transparency })
 			elseif obj:IsA("Light") then
 				table.insert(lights, { obj = obj, b = obj.Brightness })
+			elseif obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
+				table.insert(images, { obj = obj, t = obj.ImageTransparency })
 			end
 		end
 		if root:IsA("BasePart") then
@@ -2400,6 +2451,11 @@ local function fadeOutAndDestroy(root, duration)
 			for _, d in ipairs(lights) do
 				if d.obj.Parent then
 					d.obj.Brightness = d.b * (1 - f)
+				end
+			end
+			for _, d in ipairs(images) do
+				if d.obj.Parent then
+					d.obj.ImageTransparency = d.t + (1 - d.t) * f
 				end
 			end
 			if i < steps then
