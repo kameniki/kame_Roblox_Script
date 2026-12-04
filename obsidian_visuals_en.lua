@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.9.3",
+	Footer = "Beijing visuals | V3.10.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2301,17 +2301,17 @@ landingFolder.Parent = workspace_
 local landingState = { conn = nil, airStart = nil }
 
 local LANDING_PRESETS = {
-	{ Name = "Shockwave", Id = 12312565040 },
-	{ Name = "Ring Shockwave", Id = 3728518621 },
-	{ Name = "Energy Smash", Id = 9985948145, Rot = { 180, 0, 0 } },
-	{ Name = "Magic Circle", Id = 10264887739 },
-	{ Name = "Star of David", Decal = 16161023815, Size = 9 },
-	{ Name = "Ground Slam", Id = 12192129638 },
-	{ Name = "Flipbook Explosion", Id = 15194550104 },
-	{ Name = "Crystal Explosion", Id = 10648795308 },
-	{ Name = "Light Explosion", Id = 101602658368032 },
-	{ Name = "Fire Explosion", Id = 16603588667 },
-	{ Name = "Shockwave Particle", Id = 88830344897493 },
+	{ Name = "Shockwave", Decal = 1057939775, Size = 10 },
+	{ Name = "Ring Shockwave", Decal = 4500693223, Size = 9 },
+	{ Name = "Energy Smash", Decal = 88003034413469, Size = 9 },
+	{ Name = "Magic Circle", Decal = 127817122, Size = 10 },
+	{ Name = "Star of David", Decal = 70837857350611, Size = 9 },
+	{ Name = "Ground Slam", Decal = 122061993685886, Size = 11 },
+	{ Name = "Flipbook Explosion", Decal = 12682465981, Size = 9 },
+	{ Name = "Crystal Explosion", Decal = 121256302388543, Size = 10 },
+	{ Name = "Light Explosion", Decal = 252246910, Size = 9 },
+	{ Name = "Fire Explosion", Decal = 113381948353149, Size = 9 },
+	{ Name = "Shockwave Particle", Decal = 132454830710191, Size = 10 },
 }
 local landingFxTemplates = {}
 
@@ -2378,10 +2378,7 @@ local function landingPresetNames()
 end
 
 local function landingColor()
-	if tg("RainbowToggle") and tg("LandingRainbow") then
-		return Color3.fromHSV(vState.hue, 0.85, 1)
-	end
-	return op("LandingColor") or Color3.fromRGB(133, 220, 255)
+	return Color3.new(1, 1, 1)
 end
 
 local function landingGroundPosition(hrp, humanoid)
@@ -6577,16 +6574,6 @@ FxBox:AddToggle("LandingToggle", {
 	Text = t("Landing Effect"),
 	Default = false,
 	Tooltip = t("Shows a shockwave ring where you land after jumping or falling."),
-})
-
-FxBox:AddToggle("LandingRainbow", {
-	Text = t("Rainbow Landing"),
-	Default = true,
-})
-
-FxBox:AddLabel(t("Landing Color (when rainbow is off)")):AddColorPicker("LandingColor", {
-	Default = Color3.fromRGB(133, 220, 255),
-	Title = t("Landing Color"),
 })
 
 FxBox:AddDropdown("LandingPreset", {
