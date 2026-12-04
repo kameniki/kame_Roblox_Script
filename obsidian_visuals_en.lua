@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.10.2",
+	Footer = "Beijing visuals | V3.10.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2354,6 +2354,7 @@ local function buildImageLandingTemplate(preset)
 	local img = Instance.new("ImageLabel")
 	img.Size = UDim2.new(1, 0, 1, 0)
 	img.BackgroundTransparency = 1
+	img.ImageTransparency = 0.5
 	img.Image = resolveDecalImage(preset.Decal)
 	img.Parent = gui
 	model.WorldPivot = CFrame.new()
