@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.10.1",
+	Footer = "Beijing visuals | V3.10.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2301,17 +2301,17 @@ landingFolder.Parent = workspace_
 local landingState = { conn = nil, airStart = nil }
 
 local LANDING_PRESETS = {
-	{ Name = "Shockwave", Decal = 1057939775, Size = 8 },
-	{ Name = "Ring Shockwave", Decal = 4500693223, Size = 7 },
-	{ Name = "Energy Smash", Decal = 88003034413469, Size = 7 },
-	{ Name = "Magic Circle", Decal = 127817122, Size = 8 },
-	{ Name = "Star of David", Decal = 70837857350611, Size = 7 },
-	{ Name = "Ground Slam", Decal = 122061993685886, Size = 9 },
-	{ Name = "Flipbook Explosion", Decal = 12682465981, Size = 7 },
-	{ Name = "Crystal Explosion", Decal = 121256302388543, Size = 8 },
-	{ Name = "Light Explosion", Decal = 252246910, Size = 7 },
-	{ Name = "Fire Explosion", Decal = 113381948353149, Size = 7 },
-	{ Name = "Shockwave Particle", Decal = 132454830710191, Size = 8 },
+	{ Name = "Shockwave", Decal = 1057939775, Size = 5.3 },
+	{ Name = "Ring Shockwave", Decal = 4500693223, Size = 4.7 },
+	{ Name = "Energy Smash", Decal = 88003034413469, Size = 4.7 },
+	{ Name = "Magic Circle", Decal = 127817122, Size = 5.3 },
+	{ Name = "Star of David", Decal = 70837857350611, Size = 4.7 },
+	{ Name = "Ground Slam", Decal = 122061993685886, Size = 6 },
+	{ Name = "Flipbook Explosion", Decal = 12682465981, Size = 4.7 },
+	{ Name = "Crystal Explosion", Decal = 121256302388543, Size = 5.3 },
+	{ Name = "Light Explosion", Decal = 252246910, Size = 4.7 },
+	{ Name = "Fire Explosion", Decal = 113381948353149, Size = 4.7 },
+	{ Name = "Shockwave Particle", Decal = 132454830710191, Size = 5.3 },
 }
 local landingFxTemplates = {}
 
