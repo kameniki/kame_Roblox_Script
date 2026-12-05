@@ -1521,7 +1521,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.10.3",
+	Footer = "Beijing visuals | V3.11.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2464,8 +2464,8 @@ local function fadeOutAndDestroy(root, duration)
 	end)
 end
 
-local function playStoreLandingEffect(position)
-	local presetName = op("LandingPreset") or "Shockwave"
+local function playStoreLandingEffect(position, presetName)
+	presetName = presetName or op("LandingPreset") or "Shockwave"
 	local template = landingFxTemplates[presetName]
 	if not template then
 		return false
@@ -2563,10 +2563,15 @@ end
 
 local function spawnLandingEffect(position)
 	local ok, played = pcall(playStoreLandingEffect, position)
-	if ok and played then
-		return
+	if not (ok and played) then
+		spawnPrimitiveLandingEffect(position)
 	end
-	spawnPrimitiveLandingEffect(position)
+	local now = os.clock()
+	if now - (vState.peerLandAt or 0) >= 1.5 then
+		vState.peerLandAt = now
+		vState.peerLand = { p = op("LandingPreset") or "Shockwave", t = math.floor(os.time() * 1000) }
+		vState.peerLandDirty = true
+	end
 end
 
 local function bindLandingCharacter(character)
@@ -4921,6 +4926,12 @@ local envOverride = {
 
 local function myPeerState()
 	local profile = myProfile()
+	local function colorArr(c)
+		if typeof(c) == "Color3" then
+			return { math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5) }
+		end
+		return { 133, 220, 255 }
+	end
 	local musicState = { playing = false, track = "", pos = 0, vol = music.volume or 0.5 }
 	if music.playing and music.sound then
 		local path = music.playlist[music.index]
@@ -4946,6 +4957,10 @@ local function myPeerState()
 			headless = tg("HeadlessToggle"),
 			hornId = currentHornsId(),
 			brainrot = tg("FollowersToggle"),
+			gloss = tg("GlossToggle"),
+			hc = colorArr(op("HaloColor")),
+			wc = colorArr(op("AngelColor")),
+			tc = colorArr(op("TrailColor")),
 		},
 		skybox = {
 			on = tg("SkyboxToggle"),
@@ -4964,6 +4979,7 @@ local function myPeerState()
 			shader = op("ShaderPreset") or "Realistic",
 		},
 		music = musicState,
+		land = vState.peerLand or { p = "", t = 0 },
 	}
 end
 
@@ -5164,6 +5180,26 @@ local function peerForceField(rig, character, on)
 	end
 end
 
+peerState.applyGloss = function(rig, character, on)
+	rig.glossOriginals = rig.glossOriginals or setmetatable({}, { __mode = "k" })
+	if on then
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				if rig.glossOriginals[obj] == nil then
+					rig.glossOriginals[obj] = obj.Reflectance
+				end
+				obj.Reflectance = 1
+			end
+		end
+	else
+		for part, val in pairs(rig.glossOriginals) do
+			if part and part.Parent then
+				part.Reflectance = val
+			end
+		end
+	end
+end
+
 local function peerEquipHorns(rig, character, hornId)
 	task.spawn(function()
 		local head = character:WaitForChild("Head", 10)
@@ -5341,6 +5377,13 @@ local function removePeerRig(userId)
 			part.Material = material
 		end
 	end
+	if rig.glossOriginals then
+		for part, val in pairs(rig.glossOriginals) do
+			if part and part.Parent then
+				part.Reflectance = val
+			end
+		end
+	end
 	if rig.folder then
 		rig.folder:Destroy()
 	end
@@ -5499,6 +5542,18 @@ local function applyPeerFx(rig, player, state)
 	local char = player.Character
 	if char then
 		peerForceField(rig, char, rig.fx.forcefield == true)
+		peerState.applyGloss(rig, char, rig.fx.gloss == true)
+	end
+
+	if state.land and (state.land.t or 0) > (rig.landT or 0) then
+		rig.landT = state.land.t
+		if char and state.land.p and state.land.p ~= "" and os.time() * 1000 - state.land.t < 10000 then
+			local hrp = char:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				local pos = landingGroundPosition(hrp, char:FindFirstChildOfClass("Humanoid"))
+				pcall(playStoreLandingEffect, pos, state.land.p)
+			end
+		end
 	end
 
 	if state.fx.headless then
@@ -5629,22 +5684,32 @@ local function peerFrameLoop()
 					rig.tag.Parent = head
 				end
 			end
-			local color = rig.fx.rainbow and Color3.fromHSV(vState.hue, 0.85, 1) or Color3.fromRGB(133, 220, 255)
-			local seq = ColorSequence.new(color)
+			local function rigSeq(arr)
+				if rig.fx.rainbow then
+					return ColorSequence.new(Color3.fromHSV(vState.hue, 0.85, 1))
+				end
+				if arr then
+					return ColorSequence.new(Color3.fromRGB(arr[1] or 133, arr[2] or 220, arr[3] or 255))
+				end
+				return ColorSequence.new(Color3.fromRGB(133, 220, 255))
+			end
 			for _, pe in ipairs(rig.wingEmitters) do
 				pe.Enabled = rig.fx.wings == true
-				pe.Color = seq
+				pe.Color = rigSeq(rig.fx.wc)
 			end
 			for _, pe in ipairs(rig.haloEmitters) do
 				pe.Enabled = rig.fx.halo == true
-				pe.Color = seq
+				pe.Color = rigSeq(rig.fx.hc)
 			end
 			rig.trail.Enabled = rig.fx.trail == true
-			rig.trail.Color = seq
+			rig.trail.Color = rigSeq(rig.fx.tc)
 			if rig.charRef ~= char then
 				rig.charRef = char
 				if rig.fx.forcefield then
 					peerForceField(rig, char, true)
+				end
+				if rig.fx.gloss then
+					peerState.applyGloss(rig, char, true)
 				end
 				if rig.fx.headless then
 					peerEquipHorns(rig, char, rig.fx.hornId or 74891470)
@@ -5855,6 +5920,10 @@ local function stateSignature(s)
 		tostring(fx.headless),
 		tostring(fx.hornId),
 		tostring(fx.brainrot),
+		tostring(fx.gloss),
+		fx.hc and table.concat(fx.hc, ",") or "",
+		fx.wc and table.concat(fx.wc, ",") or "",
+		fx.tc and table.concat(fx.tc, ",") or "",
 		tostring(s.skybox.on),
 		s.skybox.preset,
 		tostring(s.car and s.car.on),
@@ -5876,11 +5945,12 @@ local function syncPeers()
 	state.v = 2
 	local sig = stateSignature(state)
 	local now = os.time()
-	if sig ~= peerState.lastSig or now - peerState.lastReportAt >= 30 then
+	if sig ~= peerState.lastSig or now - peerState.lastReportAt >= 30 or vState.peerLandDirty then
 		local res = peerCall("POST", "/report", state)
 		if res then
 			peerState.lastSig = sig
 			peerState.lastReportAt = now
+			vState.peerLandDirty = false
 			if res.peers then
 				reconcilePeers(res.peers)
 				return
@@ -5926,6 +5996,9 @@ local function startPeerSync()
 	task.spawn(function()
 		while peerState.enabled and not Library.Unloaded do
 			pollChat()
+			if vState.peerLandDirty then
+				syncPeers()
+			end
 			task.wait(3)
 		end
 	end)
