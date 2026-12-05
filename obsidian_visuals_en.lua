@@ -234,7 +234,11 @@ local LOCALES = {
 		["Proximity Environment"] = "近くの人の環境を反映",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "近くに別のスクリプトユーザーがいると、その人の雨・雪・スカイボックス・シェーダーが自分にも適用されます",
 				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "名前のないサウンドについて：IDのまま表示されているサウンドは、名前を自動で取得してリストに反映します",
-		["Target not found."] = "同期先が見つかりません。",
+				["Headless"] = "ヘッドレス",
+		["Makes your head invisible. Local visual only."] = "頭を透明にします。自分だけの見た目変更です。",
+		["Shows the horns picked below. Local visual only."] = "下で選んだ角を表示します。自分だけの見た目変更です。",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "装備する角の種類。ホーンがオンのときに変更すると、すぐに角が切り替わります。",
+["Target not found."] = "同期先が見つかりません。",
 		["Peer"] = "ピア",
 		["Skybox Source"] = "スカイボックスの参照元",
 		["Profile Message"] = "プロフィールメッセージ",
@@ -472,7 +476,11 @@ local LOCALES = {
 		["Proximity Environment"] = "근처 사람의 환경 반영",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "근처에 다른 스크립트 사용자가 있으면 그 사람의 비, 눈, 스카이박스, 셰이더가 나에게도 적용됩니다",
 				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "이름 없는 사운드 정보: ID로 표시된 사운드의 이름을 자동으로 가져와 목록에 반영합니다",
-		["Target not found."] = "대상을 찾을 수 없습니다.",
+				["Headless"] = "헤드리스",
+		["Makes your head invisible. Local visual only."] = "머리를 투명하게 합니다. 본인에게만 보이는 시각 효과입니다.",
+		["Shows the horns picked below. Local visual only."] = "아래에서 선택한 뿔을 표시합니다. 본인에게만 보이는 시각 효과입니다.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "장착할 뿔의 종류입니다. 뿔이 켜져 있을 때 변경하면 바로 교체됩니다.",
+["Target not found."] = "대상을 찾을 수 없습니다.",
 		["Peer"] = "피어",
 		["Skybox Source"] = "스카이박스 소스",
 		["Profile Message"] = "프로필 메시지",
@@ -710,7 +718,11 @@ local LOCALES = {
 		["Proximity Environment"] = "反映附近玩家的环境",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "当附近有其他脚本用户时，他们的雨、雪、天空盒和着色器会应用到你身上",
 				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "关于未命名声音：以 ID 显示的声音会自动获取名称并反映到列表中",
-		["Target not found."] = "找不到同步目标。",
+				["Headless"] = "无头",
+		["Makes your head invisible. Local visual only."] = "让头部不可见。仅本地视觉效果。",
+		["Shows the horns picked below. Local visual only."] = "显示下方选择的角。仅本地视觉效果。",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "要装备的角。在角开启时更改会立即切换。",
+["Target not found."] = "找不到同步目标。",
 		["Peer"] = "同伴",
 		["Skybox Source"] = "天空盒来源",
 		["Profile Message"] = "个人简介",
@@ -948,7 +960,11 @@ local LOCALES = {
 		["Proximity Environment"] = "Reflejar ambiente cercano",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Cuando otro usuario del script está cerca, su lluvia, nieve, skybox y shader se aplican a ti",
 				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre los sonidos sin nombre: los sonidos que se muestran como ID obtienen su nombre automáticamente y se actualiza la lista",
-		["Target not found."] = "Objetivo no encontrado.",
+				["Headless"] = "Sin cabeza",
+		["Makes your head invisible. Local visual only."] = "Hace tu cabeza invisible. Solo visual local.",
+		["Shows the horns picked below. Local visual only."] = "Muestra los cuernos elegidos abajo. Solo visual local.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Qué cuernos equipar. Cambiarlo con los cuernos activados los cambia al instante.",
+["Target not found."] = "Objetivo no encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origen del skybox",
 		["Profile Message"] = "Mensaje de perfil",
@@ -1186,7 +1202,11 @@ local LOCALES = {
 		["Proximity Environment"] = "Refletir ambiente próximo",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Quando outro usuário do script está perto, a chuva, a neve, o skybox e o shader dele se aplicam a você",
 				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre sons sem nome: sons exibidos como ID têm o nome buscado automaticamente e a lista é atualizada",
-		["Target not found."] = "Alvo não encontrado.",
+				["Headless"] = "Sem cabeça",
+		["Makes your head invisible. Local visual only."] = "Torna sua cabeça invisível. Apenas visual local.",
+		["Shows the horns picked below. Local visual only."] = "Mostra os chifres escolhidos abaixo. Apenas visual local.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Quais chifres equipar. Alterar com os chifres ativados troca na hora.",
+["Target not found."] = "Alvo não encontrado.",
 		["Peer"] = "Pares",
 		["Skybox Source"] = "Origem do skybox",
 		["Profile Message"] = "Mensagem de perfil",
@@ -1424,7 +1444,11 @@ local LOCALES = {
 		["Proximity Environment"] = "Отражать окружение рядом",
 		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Когда другой пользователь скрипта рядом, его дождь, снег, скайбокс и шейдер применяются к вам",
 				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "О звуках без названия: для звуков, отображаемых как ID, название получается автоматически и добавляется в список",
-		["Target not found."] = "Цель не найдена.",
+				["Headless"] = "Без головы",
+		["Makes your head invisible. Local visual only."] = "Делает вашу голову невидимой. Только локальный визуальный эффект.",
+		["Shows the horns picked below. Local visual only."] = "Показывает рога, выбранные ниже. Только локальный визуальный эффект.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Какие рога надеть. Изменение при включённых рогах сразу меняет их.",
+["Target not found."] = "Цель не найдена.",
 		["Peer"] = "Игроки",
 		["Skybox Source"] = "Источник скайбокса",
 		["Profile Message"] = "Сообщение профиля",
@@ -1521,7 +1545,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.11.0",
+	Footer = "Beijing visuals | V3.12.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3059,14 +3083,6 @@ local function equipHorns(character)
 	local head = character:WaitForChild("Head", 10)
 	if not head then return end
 
-	head.Transparency = 1
-	head.LocalTransparencyModifier = 1
-	for _, obj in ipairs(head:GetDescendants()) do
-		if obj:IsA("Decal") or obj:IsA("Texture") then
-			obj.Transparency = 1
-		end
-	end
-
 	local old = character:FindFirstChild("FrozenHorns_Local")
 	if old then old:Destroy() end
 
@@ -3114,39 +3130,36 @@ local function removeHorns(character)
 	if not character then return end
 	local old = character:FindFirstChild("FrozenHorns_Local")
 	if old then old:Destroy() end
+end
+
+local function applyHeadFx(character, forceOff)
+	if not character then return end
+	local headlessOn = (not forceOff) and tg("HeadlessToggle")
+	local hornsOn = (not forceOff) and tg("HornsToggle")
 	local head = character:FindFirstChild("Head")
 	if head then
-		head.Transparency = 0
-		head.LocalTransparencyModifier = 0
+		local target = headlessOn and 1 or 0
+		head.Transparency = target
+		head.LocalTransparencyModifier = target
 		for _, obj in ipairs(head:GetDescendants()) do
 			if obj:IsA("Decal") or obj:IsA("Texture") then
-				obj.Transparency = 0
+				obj.Transparency = target
 			end
 		end
 	end
-end
-
-local function setHeadless(on)
-	if on then
-		if LocalPlayer.Character then
-			task.spawn(equipHorns, LocalPlayer.Character)
-		end
-		if not vState.headlessConn then
-			vState.headlessConn = LocalPlayer.CharacterAdded:Connect(function(character)
-				task.wait(0.5)
-				if tg("HeadlessToggle") then
-					equipHorns(character)
-				end
-			end)
-		end
+	if hornsOn then
+		task.spawn(equipHorns, character)
 	else
-		if vState.headlessConn then
-			vState.headlessConn:Disconnect()
-			vState.headlessConn = nil
-		end
-		removeHorns(LocalPlayer.Character)
+		removeHorns(character)
 	end
 end
+
+vState.headlessConn = LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	if tg("HeadlessToggle") or tg("HornsToggle") then
+		applyHeadFx(character)
+	end
+end)
 
 -- ===== Gloss (Reflectance) =====
 local function setGloss(on)
@@ -4955,6 +4968,7 @@ local function myPeerState()
 			forcefield = tg("ForceFieldToggle"),
 			rainbow = tg("RainbowToggle"),
 			headless = tg("HeadlessToggle"),
+			horns = tg("HornsToggle"),
 			hornId = currentHornsId(),
 			brainrot = tg("FollowersToggle"),
 			gloss = tg("GlossToggle"),
@@ -5200,12 +5214,12 @@ peerState.applyGloss = function(rig, character, on)
 	end
 end
 
-local function peerEquipHorns(rig, character, hornId)
-	task.spawn(function()
-		local head = character:WaitForChild("Head", 10)
-		if not head or rig.fx.headless ~= true then
-			return
-		end
+peerState.setHeadHidden = function(rig, character, hidden)
+	local head = character and character:FindFirstChild("Head")
+	if not head then
+		return
+	end
+	if hidden then
 		head.Transparency = 1
 		head.LocalTransparencyModifier = 1
 		for _, obj in ipairs(head:GetDescendants()) do
@@ -5214,6 +5228,24 @@ local function peerEquipHorns(rig, character, hornId)
 			end
 		end
 		rig.headHidden = true
+	elseif rig.headHidden then
+		head.Transparency = 0
+		head.LocalTransparencyModifier = 0
+		for _, obj in ipairs(head:GetDescendants()) do
+			if obj:IsA("Decal") or obj:IsA("Texture") then
+				obj.Transparency = 0
+			end
+		end
+		rig.headHidden = false
+	end
+end
+
+local function peerEquipHorns(rig, character, hornId)
+	task.spawn(function()
+		local head = character:WaitForChild("Head", 10)
+		if not head or not rig.hornsWanted then
+			return
+		end
 		local old = character:FindFirstChild("OVPeerHorns")
 		if old then
 			old:Destroy()
@@ -5261,19 +5293,6 @@ local function peerRemoveHorns(rig, character)
 	local old = character:FindFirstChild("OVPeerHorns")
 	if old then
 		old:Destroy()
-	end
-	if rig.headHidden then
-		local head = character:FindFirstChild("Head")
-		if head then
-			head.Transparency = 0
-			head.LocalTransparencyModifier = 0
-			for _, obj in ipairs(head:GetDescendants()) do
-				if obj:IsA("Decal") or obj:IsA("Texture") then
-					obj.Transparency = 0
-				end
-			end
-		end
-		rig.headHidden = false
 	end
 	rig.hornId = nil
 end
@@ -5369,6 +5388,7 @@ local function removePeerRig(userId)
 	local rigPlayer = AVPlayers:GetPlayerByUserId(userId)
 	if rigPlayer and rigPlayer.Character then
 		peerRemoveHorns(rig, rigPlayer.Character)
+		peerState.setHeadHidden(rig, rigPlayer.Character, false)
 	end
 	stopPeerBrainrot(rig)
 	stopPeerCar(rig, rigPlayer)
@@ -5556,12 +5576,20 @@ local function applyPeerFx(rig, player, state)
 		end
 	end
 
-	if state.fx.headless then
-		if char and rig.hornId ~= (state.fx.hornId or 74891470) then
-			peerEquipHorns(rig, char, state.fx.hornId or 74891470)
+	local hornsOn = state.fx.horns
+	if hornsOn == nil then
+		hornsOn = state.fx.headless
+	end
+	rig.hornsWanted = hornsOn == true
+	if char then
+		peerState.setHeadHidden(rig, char, state.fx.headless == true)
+		if hornsOn then
+			if rig.hornId ~= (state.fx.hornId or 74891470) then
+				peerEquipHorns(rig, char, state.fx.hornId or 74891470)
+			end
+		else
+			peerRemoveHorns(rig, char)
 		end
-	elseif char then
-		peerRemoveHorns(rig, char)
 	end
 
 	if state.fx.brainrot then
@@ -5712,6 +5740,9 @@ local function peerFrameLoop()
 					peerState.applyGloss(rig, char, true)
 				end
 				if rig.fx.headless then
+					peerState.setHeadHidden(rig, char, true)
+				end
+				if rig.hornsWanted then
 					peerEquipHorns(rig, char, rig.fx.hornId or 74891470)
 				end
 				if rig.carPreset then
@@ -5918,6 +5949,7 @@ local function stateSignature(s)
 		tostring(fx.forcefield),
 		tostring(fx.rainbow),
 		tostring(fx.headless),
+		tostring(fx.horns),
 		tostring(fx.hornId),
 		tostring(fx.brainrot),
 		tostring(fx.gloss),
@@ -6775,11 +6807,24 @@ ScreenBox:AddToggle("ArcadeFontToggle", {
 })
 
 ScreenBox:AddToggle("HeadlessToggle", {
-	Text = t("Headless + Horns"),
+	Text = t("Headless"),
 	Default = false,
-	Tooltip = t("Makes your head invisible and adds the horns picked below. Local visual only."),
-	Callback = function(Value)
-		setHeadless(Value)
+	Tooltip = t("Makes your head invisible. Local visual only."),
+	Callback = function()
+		if LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
+		end
+	end,
+})
+
+ScreenBox:AddToggle("HornsToggle", {
+	Text = t("Horns"),
+	Default = true,
+	Tooltip = t("Shows the horns picked below. Local visual only."),
+	Callback = function()
+		if LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
+		end
 	end,
 })
 
@@ -6787,10 +6832,10 @@ ScreenBox:AddDropdown("HornsDropdown", {
 	Values = { "Frozen Horns", "Poisoned Horns of the Toxic Wasteland", "Fiery Horns of the Netherworld" },
 	Default = "Frozen Horns",
 	Text = t("Horns"),
-	Tooltip = t("Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."),
+	Tooltip = t("Which horns to equip. Changing this while Horns is on swaps the horns right away."),
 	Callback = function()
-		if tg("HeadlessToggle") and LocalPlayer.Character then
-			task.spawn(equipHorns, LocalPlayer.Character)
+		if tg("HornsToggle") and LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
 		end
 	end,
 })
@@ -7226,7 +7271,11 @@ function VisualsAPI.Cleanup()
 	end
 	vState.connections = {}
 	applyArcadeFont(false)
-	setHeadless(false)
+	if vState.headlessConn then
+		vState.headlessConn:Disconnect()
+		vState.headlessConn = nil
+	end
+	applyHeadFx(LocalPlayer.Character, true)
 	setGloss(false)
 	setForceField(false)
 	setResStretch(false)
