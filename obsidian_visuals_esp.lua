@@ -1,0 +1,7992 @@
+-- ===== Beijing visuals =====
+-- loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()
+local main
+main = function()
+local repo = "https://raw.githubusercontent.com/Ali-lov3/Obsidian-UiLibs/refs/heads/main/"
+
+----------------------------------------------------------------
+-- Lucide icon fix (see header note)
+----------------------------------------------------------------
+local LUCIDE_DEAD_URL = "https://raw.githubusercontent.com/mstudio45/lucide-roblox-direct/refs/heads/main/source.lua"
+local LUCIDE_MIRROR_URL = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/lucide-source.lua"
+
+local function loadLibrary()
+	local source = game:HttpGet(repo .. "Library.lua")
+	local startPos, endPos = source:find(LUCIDE_DEAD_URL, 1, true)
+	if startPos then
+		source = source:sub(1, startPos - 1) .. LUCIDE_MIRROR_URL .. source:sub(endPos + 1)
+	end
+	return loadstring(source)()
+end
+
+local Library = loadLibrary()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+
+print("[ObsidianVisuals] Lucide icons: " .. (Library:GetIcon("sparkles") and "OK" or "FAILED - tab icons may be missing"))
+
+local Options = Library.Options
+local Toggles = Library.Toggles
+
+----------------------------------------------------------------
+
+----------------------------------------------------------------
+local LANG_NAMES = {
+	en = "English",
+	ja = "日本語",
+	ko = "한국어",
+	zh = "中文 (简体)",
+	es = "Español",
+	pt = "Português",
+	ru = "Русский",
+}
+
+local function loadLanguage()
+	if isfile and readfile and isfile("ObsidianVisuals/language.txt") then
+		local ok, content = pcall(readfile, "ObsidianVisuals/language.txt")
+		if ok and type(content) == "string" then
+			local code = content:match("^%s*(%a+)")
+			if code and LANG_NAMES[code] then
+				return code
+			end
+		end
+	end
+	return "en"
+end
+
+local LANG = loadLanguage()
+
+local function saveLanguage(code)
+	pcall(function()
+		if isfolder and makefolder and not isfolder("ObsidianVisuals") then
+			makefolder("ObsidianVisuals")
+		end
+		if writefile then
+			writefile("ObsidianVisuals/language.txt", code)
+		end
+	end)
+end
+
+local LOCALES = {
+	ja = {
+		["Angel Color"] = "羽の色",
+		["Angel Wings"] = "天使の羽",
+		["Applied live while Resolution Stretch is on."] = "解像度ストレッチがONの間、その場で反映されます。",
+		["Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."] = "下のポストプロセス用プリセットを適用します。Lighting に専用エフェクトを使うので、ゲーム側のエフェクトには触りません。",
+		["Arcade Font for All UI Text"] = "全UIテキストをアーケードフォントに",
+		["Audio asset ID"] = "音声アセットID",
+		["Brainrot Followers (3 dummies)"] = "ブレインロット フォロワー（ダミー3体）",
+		["Cannot play in this environment: listfiles is not available."] = "この環境では再生できません: listfiles が使えません。",
+		["Copied the Job ID."] = "ジョブIDをコピーしました。",
+		["Copied the Place ID."] = "プレースIDをコピーしました。",
+		["Copy Invite Link"] = "招待リンクをコピー",
+		["Copy Job ID"] = "ジョブIDをコピー",
+		["Copy Place ID"] = "プレースIDをコピー",
+		["Copy this place's ID"] = "このプレースのIDをコピーします",
+		["Copy this server's Job ID"] = "このサーバーのジョブIDをコピーします",
+		["Corner Radius"] = "角の丸み",
+		["Custom Cursor"] = "カスタムカーソル",
+		["DPI Scale"] = "DPIスケール",
+		["Discord Server"] = "Discordサーバー",
+		["Effects"] = "エフェクト",
+		["Emote Animation ID"] = "エモートのアニメーションID",
+		["Emote Player"] = "エモートプレイヤー",
+		["Emote Speed"] = "エモートの速度",
+		["Emote catalog is not loaded yet."] = "エモートカタログがまだ読み込まれていません。",
+		["Emote catalog: %d emotes loaded. Search by name below."] = "エモートカタログ: %d 件読み込み完了。下で名前検索できます。",
+		["Emote catalog: failed to load (manual ID still works)."] = "エモートカタログ: 読み込み失敗（手入力IDは使えます）。",
+		["Emote catalog: loading..."] = "エモートカタログ: 読み込み中...",
+		["Enable Shader"] = "シェーダーを有効化",
+		["Executor: "] = "エグゼキューター: ",
+		["FPS: "] = "FPS: ",
+		["FPS: ..."] = "FPS: ...",
+		["ForceField Material (whole character)"] = "ForceField マテリアル（全身）",
+		["Gloss (max reflectance on all parts)"] = "ツヤ（全パーツの反射を最大に）",
+		["Halo"] = "天使の輪（ヘイロー）",
+		["Halo Amount"] = "輪の量",
+		["Halo Color"] = "輪の色",
+		["Halo Color (when rainbow is off)"] = "輪の色（レインボーOFF時）",
+		["Headless + Horns"] = "頭なし + 角",
+		["Home"] = "ホーム",
+		["Horns"] = "角",
+		["Invite link copied: "] = "招待リンクをコピーしました: ",
+		["Job ID"] = "ジョブID",
+		["Job ID: "] = "ジョブID: ",
+		["Language"] = "言語",
+		["Language saved. Reloading..."] = "言語を保存しました。再読み込み中...",
+		["Loading..."] = "読み込み中...",
+		["Loops rain ambience while Rain is on."] = "雨がONの間、雨音をループ再生します。",
+		["Loops the emote animation below on your character. Turning it off stops the emote."] = "下のエモートアニメーションを自分のキャラでループ再生します。OFFにすると止まります。",
+		["Makes your head invisible and adds the horns picked below. Local visual only."] = "頭を透明にして、下で選んだ角を付けます。ローカルの見た目のみ。",
+		["Map: "] = "マップ: ",
+		["Map: ..."] = "マップ: ...",
+		["Members: "] = "メンバー: ",
+		["Members: ..."] = "メンバー: ...",
+		["Members: failed to load"] = "メンバー: 読み込み失敗",
+		["Menu"] = "メニュー",
+		["Menu bind"] = "メニューのキー",
+		["Menu keybind"] = "メニュー開閉キー",
+		["Music Volume"] = "音楽の音量",
+		["No emotes matched that name."] = "その名前のエモートは見つかりませんでした。",
+		["No music files found in the turtlemusic folder."] = "turtlemusic フォルダに音楽ファイルがありません。",
+		["No other server was found."] = "他のサーバーが見つかりませんでした。",
+		["Notification Side"] = "通知の位置",
+		["On-Screen Text"] = "画面テキスト",
+		["Online: "] = "オンライン: ",
+		["Online: ..."] = "オンライン: ...",
+		["Online: failed to load"] = "オンライン: 読み込み失敗",
+		["Open Keybind Menu"] = "キーバインドメニューを開く",
+		["Particle rain that follows you. Local visual only."] = "あなたについてくるパーティクルの雨。ローカルの見た目のみ。",
+		["Particle snow that follows you. Local visual only."] = "あなたについてくるパーティクルの雪。ローカルの見た目のみ。",
+		["Ping: "] = "Ping: ",
+		["Ping: ..."] = "Ping: ...",
+		["Place ID"] = "プレースID",
+		["Place ID: "] = "プレースID: ",
+		["Play Emote"] = "エモートを再生",
+		["Play Music"] = "音楽を再生",
+		["Player"] = "プレイヤー",
+		["Players: %d / %d"] = "プレイヤー: %d / %d",
+		["Players: ..."] = "プレイヤー: ...",
+		["Rain"] = "雨",
+		["Rain Amount"] = "雨の量",
+		["Rain Sound"] = "雨の音",
+		["Rain Sound ID"] = "雨音のID",
+		["Skybox"] = "スカイボックス",
+		["Custom Skybox"] = "カスタムスカイボックス",
+		["Skybox Preset"] = "スカイボックスのプリセット",
+		["Replaces the game's sky with the preset below. Turning it off restores the original sky."] = "ゲームの空を下のプリセットに置き換えます。OFFにすると元の空に戻ります。",
+		["Failed to load the skybox images."] = "スカイボックスの画像を読み込めませんでした。",
+		["Copy Site URL"] = "サイトのURLをコピー",
+		["Site URL copied: "] = "サイトのURLをコピーしました: ",
+		["Avatar Sync"] = "アバター同期",
+		["Sync Target"] = "同期先プレイヤー",
+		["Refresh Players"] = "プレイヤー一覧を更新",
+		["Enable Avatar Sync"] = "アバター同期を有効化",
+		["Include Others"] = "他のプレイヤーも変える",
+		["Also change other players' avatars on your screen."] = "他のプレイヤーのアバターも自分の画面で変えます。",
+		["Restore Avatars"] = "アバターを元に戻す",
+				["Sounds"] = "サウンド",
+		["Misc"] = "その他",
+		["Landing Effect"] = "着地エフェクト",
+		["Shows a shockwave ring where you land after jumping or falling."] = "ジャンプや落下の着地点に衝撃波のリングを表示します。",
+		["Rainbow Landing"] = "虹色の着地エフェクト",
+		["Landing Color (when rainbow is off)"] = "着地エフェクトの色（虹色オフ時）",
+		["Landing Color"] = "着地エフェクトの色",
+		["Car Mode"] = "カーモード",
+		["Hides your body and puts a car that follows you. Local visual only."] = "自分の体を透明にして、追従する車を表示します。ローカル表示のみです。",
+		["Rainbow Car"] = "虹色の車",
+		["Car Color (when rainbow is off)"] = "車の色（虹色オフ時）",
+		["Car Color"] = "車の色",
+		["Self Box (see your body)"] = "自分用ボックス（体の位置表示）",
+		["Draws a box around your own body so you can see where you are while invisible."] = "透明でも自分の位置が分かるように、自分の体の周りに箱を表示します。",
+		["Pick a Sound"] = "サウンドを選ぶ",
+		["Preview & Copy"] = "プレビューとコピー",
+		["Sound (searchable)"] = "サウンド（検索可）",
+		["%d sounds to choose from. Type to filter."] = "全%d件。入力すると絞り込めます。",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "選んだサウンドは右のプレビューで再生、コピーでIDをコピーできます。名前のないサウンドは、Marketplaceで名前が分かり次第、出力に表示されます。",
+		["Volume"] = "音量",
+		["Loop"] = "ループ",
+		["When on, the previewed sound repeats."] = "オンにするとプレビューが繰り返し再生されます。",
+		["↻ Reload .son (GitHub)"] = "↻ .sonを再読み込み (GitHub)",
+		[".son Reload"] = ".son 再読み込み",
+		["%d new sounds added (total %d)"] = "新しいサウンドを%d件追加しました（合計%d件）",
+		["No new sounds found (total %d)"] = "新しいサウンドはありませんでした（合計%d件）",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "GitHubから hit_kill_sounds.son を読み直し、新しいIDをリストに追加します。",
+		["▶ Preview (press again to stop)"] = "▶ プレビュー（もう一度押すと停止）",
+		["Plays the selected sound. Press again while it is playing to stop."] = "選んだサウンドを再生します。再生中にもう一度押すと止まります。",
+		["■ Stop"] = "■ 停止",
+		["Stops the preview."] = "プレビューを止めます。",
+		["Copy ID only (no rbxassetid://)"] = "IDだけコピー（rbxassetid://なし）",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "オンだと数字のIDだけ、オフだと rbxassetid://ID の形でコピーします。",
+		["Copy: rbxassetid://ID"] = "コピー: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "選んだサウンドを rbxassetid://ID の形でコピーします。",
+		["Custom ID (try sounds not in the list)"] = "カスタムID（リストにないサウンド用）",
+		["▶ Preview Custom ID"] = "▶ カスタムIDをプレビュー",
+		["Plays the sound for the ID entered above."] = "上に入力したIDのサウンドを再生します。",
+		["Copy: Custom ID"] = "コピー: カスタムID",
+		["Copies the ID entered above with rbxassetid://."] = "上に入力したIDを rbxassetid:// 付きでコピーします。",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "名前のないサウンドについて: リスト上の表示名はIDそのものです。Marketplaceで名前が見つかると、「ID = 名前」の形で出力に表示されます。",
+		["No sound selected"] = "サウンド未選択",
+		["Pick one from the dropdown, or enter a custom ID."] = "ドロップダウンから選ぶか、カスタムIDを入力してください。",
+		["Stopped"] = "停止しました",
+		["Playing"] = "再生中",
+		["Cannot copy"] = "コピーできません",
+		["Select a sound first."] = "先にサウンドを選んでください。",
+		["Copied"] = "コピーしました",
+		["Copy failed"] = "コピーに失敗",
+		["setclipboard is not available here"] = "この環境ではsetclipboardが使えません",
+		["Printed the ID to the output:"] = "IDを出力に表示しました:",
+				["Vehicle"] = "車両",
+		["Rainbow Box"] = "虹色ボックス",
+		["Box Color (when rainbow is off)"] = "ボックスの色（虹色オフ時）",
+		["Box Color"] = "ボックスの色",
+		["Failed to load the vehicle model."] = "車両モデルの読み込みに失敗しました。",
+				["Effect Type"] = "エフェクトの種類",
+				["Show Joints"] = "関節を表示",
+		["Rainbow Joints"] = "関節を虹色に",
+		["Joint Color"] = "関節の色",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "透明な間も自分の位置が分かるよう、関節をスケルトン表示します",
+		["Joint Color (when rainbow is off)"] = "関節の色（虹色オフ時）",
+				["Intro Music"] = "イントロ音楽",
+		["Intro Song"] = "イントロ曲",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "ハブ起動時に1回だけ再生されます。曲ファイルはGitHubのScript-Assetリポジトリからダウンロードされます",
+		["▶ Preview"] = "▶ プレビュー",
+		["Proximity Environment"] = "近くの人の環境を反映",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "近くに別のスクリプトユーザーがいると、その人の雨・雪・スカイボックス・シェーダーが自分にも適用されます",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "名前のないサウンドについて：IDのまま表示されているサウンドは、名前を自動で取得してリストに反映します",
+				["Headless"] = "ヘッドレス",
+		["Makes your head invisible. Local visual only."] = "頭を透明にします。自分だけの見た目変更です。",
+		["Shows the horns picked below. Local visual only."] = "下で選んだ角を表示します。自分だけの見た目変更です。",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "装備する角の種類。ホーンがオンのときに変更すると、すぐに角が切り替わります。",
+["Target not found."] = "同期先が見つかりません。",
+		["Peer"] = "ピア",
+		["Skybox Source"] = "スカイボックスの参照元",
+		["Profile Message"] = "プロフィールメッセージ",
+		["Write a short bio"] = "自己紹介を書く",
+		["Peer Music"] = "ピア音楽",
+		["Peer Music Volume"] = "ピア音楽の音量",
+		["Peer Chat"] = "ピアチャット",
+		["Send"] = "送信",
+		["Message"] = "メッセージ",
+		["No messages yet."] = "まだメッセージがありません。",
+		["Peer Sync"] = "ピア同期",
+		["Enable Peer Sync"] = "ピア同期を有効化",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "このサーバーの他の実行者と、同期サーバー経由でエフェクト状態を共有し、相手のエフェクトを自分の画面に再現します。",
+		["HTTP requests are not supported by this executor."] = "このエグゼキューターはHTTPリクエストに対応していません。",
+		["Peer sync needs a server with a JobId."] = "ピア同期にはJobIdのあるサーバーが必要です。",
+		["Peers connected: %d"] = "接続中のピア: %d人",
+		["Not connected"] = "未接続",
+		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "あなたの画面では、あなた（と全員）が同期先のアバターになります。他の人には見えません。",
+		["Rain Sound Volume"] = "雨音の音量",
+		["Rainbow (cycles through colors)"] = "レインボー（色が循環します）",
+		["Rainbow Halo"] = "レインボーの輪",
+		["Rainbow Speed"] = "レインボーの速度",
+		["Rainbow Trail"] = "レインボーの軌跡",
+		["Rainbow Wings"] = "レインボーの羽",
+		["Refresh Counts"] = "人数を更新",
+		["Rejoin"] = "再参加",
+		["Resolution Stretch (vertical)"] = "解像度ストレッチ（縦）",
+		["Rotating Crosshair (screen center)"] = "回転クロスヘア（画面中央）",
+		["Changes the UI language and reloads automatically."] = "UIの言語を変更し、自動で再読み込みします。",
+		["Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."] = "毎フレームカメラのY軸をスケールして、画面を縦に伸ばします。1.0 = 伸ばしなし、小さいほど強く伸びます。",
+		["Screen & Appearance"] = "画面と見た目",
+		["Search Emotes"] = "エモートを検索",
+		["Search Emotes by Name"] = "エモートを名前で検索",
+		["Search Results (pick to set the ID)"] = "検索結果（選ぶとIDが入ります）",
+		["Server"] = "サーバー",
+		["Server Hop"] = "サーバー移動",
+		["Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."] = "キャラの全パーツを ForceField マテリアルにします。ローカルの見た目のみ。OFFで元のマテリアルに戻ります。",
+		["Shader Preset"] = "シェーダープリセット",
+		["Shaders & Weather"] = "シェーダーと天気",
+		["Show On-Screen Text (off by default)"] = "画面テキストを表示（デフォルトOFF）",
+		["Skips to the next track if one is playing."] = "再生中なら次の曲にスキップします。",
+		["Snow"] = "雪",
+		["Snow Amount"] = "雪の量",
+		["Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."] = "Tung Tung Tung Sahur、Brr Brr Patapim、67 Brainrot のダミーを出現させ、あなたを追ってアニメーションを真似します。ローカルのみ。",
+		["Stretch Scale"] = "ストレッチ倍率",
+		["Teleport back into this same server"] = "同じサーバーにテレポートし直します",
+		["Teleport to a different public server"] = "別の公開サーバーにテレポートします",
+		["Teleporting to another server..."] = "別のサーバーにテレポート中...",
+		["Trail"] = "軌跡（トレイル）",
+		["Trail Color"] = "軌跡の色",
+		["Trail Color (when rainbow is off)"] = "軌跡の色（レインボーOFF時）",
+		["Trail Length (lifetime)"] = "軌跡の長さ（持続時間）",
+		["Turning it off resets reflectance to 0 (including parts that originally had reflectance)."] = "OFFにすると反射が0にリセットされます（元々反射があったパーツも含みます）。",
+		["Type the text to show"] = "表示するテキストを入力",
+		["UI Settings"] = "UI設定",
+		["Unload"] = "アンロード",
+		["User ID: "] = "ユーザーID: ",
+		["Visuals"] = "ビジュアル",
+		["Visuals + ForceField Material"] = "ビジュアル + ForceField マテリアル",
+		["Web view is not available here, so the invite link was copied instead."] = "ここではウェブビューが使えないため、代わりに招待リンクをコピーしました。",
+		["Web view is not available in this environment."] = "この環境ではウェブビューが使えません。",
+		["When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."] = "ONにすると全てのUIテキストがアーケードフォントになります。変更済みのテキストを戻すには再参加してください。",
+		["Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."] = "頭なし機能が付ける角です。頭なしがONの時に変えると、その場で角が切り替わります。",
+		["Wing Amount"] = "羽の量",
+		["Wing Color (when rainbow is off)"] = "羽の色（レインボーOFF時）",
+		["e.g. Gangnam"] = "例: Gangnam",
+		["setclipboard is not available in this environment."] = "この環境では setclipboard が使えません。",
+		["turtlemusic - Now Playing"] = "turtlemusic - 再生中",
+		["unknown"] = "不明",
+		["⏭ Next Track"] = "⏭ 次の曲",
+	},
+	ko = {
+		["Angel Color"] = "날개 색상",
+		["Angel Wings"] = "천사 날개",
+		["Applied live while Resolution Stretch is on."] = "해상도 스트레치가 켜져 있는 동안 실시간으로 적용됩니다.",
+		["Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."] = "아래 후처리 프리셋을 적용합니다. Lighting에 전용 효과를 사용하므로 게임의 효과는 건드리지 않습니다.",
+		["Arcade Font for All UI Text"] = "모든 UI 텍스트를 아케이드 폰트로",
+		["Audio asset ID"] = "오디오 에셋 ID",
+		["Brainrot Followers (3 dummies)"] = "브레인롯 팔로워 (더미 3개)",
+		["Cannot play in this environment: listfiles is not available."] = "이 환경에서는 재생할 수 없습니다: listfiles를 사용할 수 없습니다.",
+		["Copied the Job ID."] = "작업 ID를 복사했습니다.",
+		["Copied the Place ID."] = "플레이스 ID를 복사했습니다.",
+		["Copy Invite Link"] = "초대 링크 복사",
+		["Copy Job ID"] = "작업 ID 복사",
+		["Copy Place ID"] = "플레이스 ID 복사",
+		["Copy this place's ID"] = "이 플레이스의 ID를 복사합니다",
+		["Copy this server's Job ID"] = "이 서버의 작업 ID를 복사합니다",
+		["Corner Radius"] = "모서리 반경",
+		["Custom Cursor"] = "커스텀 커서",
+		["DPI Scale"] = "DPI 배율",
+		["Discord Server"] = "Discord 서버",
+		["Effects"] = "효과",
+		["Emote Animation ID"] = "이모트 애니메이션 ID",
+		["Emote Player"] = "이모트 플레이어",
+		["Emote Speed"] = "이모트 속도",
+		["Emote catalog is not loaded yet."] = "이모트 카탈로그가 아직 로드되지 않았습니다.",
+		["Emote catalog: %d emotes loaded. Search by name below."] = "이모트 카탈로그: %d개 로드됨. 아래에서 이름으로 검색하세요.",
+		["Emote catalog: failed to load (manual ID still works)."] = "이모트 카탈로그: 불러오기 실패 (수동 ID는 사용 가능).",
+		["Emote catalog: loading..."] = "이모트 카탈로그: 로딩 중...",
+		["Enable Shader"] = "셰이더 활성화",
+		["Executor: "] = "실행기: ",
+		["FPS: "] = "FPS: ",
+		["FPS: ..."] = "FPS: ...",
+		["ForceField Material (whole character)"] = "ForceField 재질 (전신)",
+		["Gloss (max reflectance on all parts)"] = "광택 (모든 파트 반사 최대)",
+		["Halo"] = "헤일로",
+		["Halo Amount"] = "헤일로 양",
+		["Halo Color"] = "헤일로 색상",
+		["Halo Color (when rainbow is off)"] = "헤일로 색상 (무지개 꺼짐 시)",
+		["Headless + Horns"] = "머리 없음 + 뿔",
+		["Home"] = "홈",
+		["Horns"] = "뿔",
+		["Invite link copied: "] = "초대 링크 복사됨: ",
+		["Job ID"] = "작업 ID",
+		["Job ID: "] = "작업 ID: ",
+		["Language"] = "언어",
+		["Language saved. Reloading..."] = "언어가 저장되었습니다. 다시 로드 중...",
+		["Loading..."] = "로딩 중...",
+		["Loops rain ambience while Rain is on."] = "비가 켜져 있는 동안 빗소리를 반복 재생합니다.",
+		["Loops the emote animation below on your character. Turning it off stops the emote."] = "아래 이모트 애니메이션을 내 캐릭터에서 반복 재생합니다. 끄면 멈춥니다.",
+		["Makes your head invisible and adds the horns picked below. Local visual only."] = "머리를 투명하게 만들고 아래에서 고른 뿔을 추가합니다. 로컬 시각 효과만.",
+		["Map: "] = "맵: ",
+		["Map: ..."] = "맵: ...",
+		["Members: "] = "멤버: ",
+		["Members: ..."] = "멤버: ...",
+		["Members: failed to load"] = "멤버: 불러오기 실패",
+		["Menu"] = "메뉴",
+		["Menu bind"] = "메뉴 키",
+		["Menu keybind"] = "메뉴 키 바인드",
+		["Music Volume"] = "음악 볼륨",
+		["No emotes matched that name."] = "그 이름과 일치하는 이모트가 없습니다.",
+		["No music files found in the turtlemusic folder."] = "turtlemusic 폴더에 음악 파일이 없습니다.",
+		["No other server was found."] = "다른 서버를 찾을 수 없습니다.",
+		["Notification Side"] = "알림 위치",
+		["On-Screen Text"] = "화면 텍스트",
+		["Online: "] = "온라인: ",
+		["Online: ..."] = "온라인: ...",
+		["Online: failed to load"] = "온라인: 불러오기 실패",
+		["Open Keybind Menu"] = "키 바인드 메뉴 열기",
+		["Particle rain that follows you. Local visual only."] = "당신을 따라다니는 파티클 비. 로컬 시각 효과만.",
+		["Particle snow that follows you. Local visual only."] = "당신을 따라다니는 파티클 눈. 로컬 시각 효과만.",
+		["Ping: "] = "핑: ",
+		["Ping: ..."] = "핑: ...",
+		["Place ID"] = "플레이스 ID",
+		["Place ID: "] = "플레이스 ID: ",
+		["Play Emote"] = "이모트 재생",
+		["Play Music"] = "음악 재생",
+		["Player"] = "플레이어",
+		["Players: %d / %d"] = "플레이어: %d / %d",
+		["Players: ..."] = "플레이어: ...",
+		["Rain"] = "비",
+		["Rain Amount"] = "비의 양",
+		["Rain Sound"] = "빗소리",
+		["Rain Sound ID"] = "빗소리 ID",
+		["Skybox"] = "스카이박스",
+		["Custom Skybox"] = "커스텀 스카이박스",
+		["Skybox Preset"] = "스카이박스 프리셋",
+		["Replaces the game's sky with the preset below. Turning it off restores the original sky."] = "게임의 하늘을 아래 프리셋으로 바꿉니다. 끄면 원래 하늘로 돌아갑니다.",
+		["Failed to load the skybox images."] = "스카이박스 이미지를 불러오지 못했습니다.",
+		["Copy Site URL"] = "사이트 URL 복사",
+		["Site URL copied: "] = "사이트 URL이 복사되었습니다: ",
+		["Avatar Sync"] = "아바타 동기화",
+		["Sync Target"] = "동기화 대상",
+		["Refresh Players"] = "플레이어 목록 새로고침",
+		["Enable Avatar Sync"] = "아바타 동기화 켜기",
+		["Include Others"] = "다른 플레이어도 변경",
+		["Also change other players' avatars on your screen."] = "다른 플레이어의 아바타도 내 화면에서 바꿉니다.",
+		["Restore Avatars"] = "아바타 복원",
+				["Sounds"] = "사운드",
+		["Misc"] = "기타",
+		["Landing Effect"] = "착지 이펙트",
+		["Shows a shockwave ring where you land after jumping or falling."] = "점프나 낙하 후 착지한 곳에 충격파 링을 표시합니다.",
+		["Rainbow Landing"] = "무지개 착지 이펙트",
+		["Landing Color (when rainbow is off)"] = "착지 이펙트 색상 (무지개 꺼짐 시)",
+		["Landing Color"] = "착지 이펙트 색상",
+		["Car Mode"] = "카 모드",
+		["Hides your body and puts a car that follows you. Local visual only."] = "자신의 몸을 투명하게 하고 따라다니는 자동차를 표시합니다. 로컬 표시 전용입니다.",
+		["Rainbow Car"] = "무지개 자동차",
+		["Car Color (when rainbow is off)"] = "자동차 색상 (무지개 꺼짐 시)",
+		["Car Color"] = "자동차 색상",
+		["Self Box (see your body)"] = "내 박스 (몸 위치 표시)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "투명해도 내 위치를 알 수 있도록 내 몸 주위에 상자를 표시합니다.",
+		["Pick a Sound"] = "사운드 선택",
+		["Preview & Copy"] = "미리듣기와 복사",
+		["Sound (searchable)"] = "사운드 (검색 가능)",
+		["%d sounds to choose from. Type to filter."] = "총 %d개. 입력하면 필터링됩니다.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "선택한 사운드는 오른쪽 미리듣기로 재생하고, 복사로 ID를 복사할 수 있습니다. 이름이 없는 사운드는 Marketplace에서 이름을 찾으면 출력에 표시됩니다.",
+		["Volume"] = "볼륨",
+		["Loop"] = "반복 재생",
+		["When on, the previewed sound repeats."] = "켜면 미리듣기 사운드가 반복 재생됩니다.",
+		["↻ Reload .son (GitHub)"] = "↻ .son 다시 불러오기 (GitHub)",
+		[".son Reload"] = ".son 다시 불러오기",
+		["%d new sounds added (total %d)"] = "새 사운드 %d개가 추가되었습니다 (총 %d개)",
+		["No new sounds found (total %d)"] = "새 사운드가 없습니다 (총 %d개)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "GitHub에서 hit_kill_sounds.son을 다시 읽어 새 ID를 목록에 추가합니다.",
+		["▶ Preview (press again to stop)"] = "▶ 미리듣기 (다시 누르면 정지)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "선택한 사운드를 재생합니다. 재생 중에 다시 누르면 정지합니다.",
+		["■ Stop"] = "■ 정지",
+		["Stops the preview."] = "미리듣기를 정지합니다.",
+		["Copy ID only (no rbxassetid://)"] = "ID만 복사 (rbxassetid:// 없음)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "켜면 숫자 ID만, 끄면 rbxassetid://ID 형식으로 복사합니다.",
+		["Copy: rbxassetid://ID"] = "복사: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "선택한 사운드를 rbxassetid://ID 형식으로 복사합니다.",
+		["Custom ID (try sounds not in the list)"] = "사용자 지정 ID (목록에 없는 사운드용)",
+		["▶ Preview Custom ID"] = "▶ 사용자 지정 ID 미리듣기",
+		["Plays the sound for the ID entered above."] = "위에 입력한 ID의 사운드를 재생합니다.",
+		["Copy: Custom ID"] = "복사: 사용자 지정 ID",
+		["Copies the ID entered above with rbxassetid://."] = "위에 입력한 ID를 rbxassetid://와 함께 복사합니다.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "이름 없는 사운드 정보: 목록의 표시 이름은 ID 자체입니다. Marketplace에서 이름을 찾으면 \"ID = 이름\" 형식으로 출력됩니다.",
+		["No sound selected"] = "선택된 사운드 없음",
+		["Pick one from the dropdown, or enter a custom ID."] = "드롭다운에서 선택하거나 사용자 지정 ID를 입력하세요.",
+		["Stopped"] = "정지됨",
+		["Playing"] = "재생 중",
+		["Cannot copy"] = "복사할 수 없음",
+		["Select a sound first."] = "먼저 사운드를 선택하세요.",
+		["Copied"] = "복사됨",
+		["Copy failed"] = "복사 실패",
+		["setclipboard is not available here"] = "이 환경에서는 setclipboard를 사용할 수 없습니다",
+		["Printed the ID to the output:"] = "ID를 출력에 표시했습니다:",
+				["Vehicle"] = "차량",
+		["Rainbow Box"] = "무지개 상자",
+		["Box Color (when rainbow is off)"] = "상자 색상 (무지개 꺼짐 시)",
+		["Box Color"] = "상자 색상",
+		["Failed to load the vehicle model."] = "차량 모델을 불러오지 못했습니다.",
+				["Effect Type"] = "이펙트 종류",
+				["Show Joints"] = "관절 표시",
+		["Rainbow Joints"] = "무지개 관절",
+		["Joint Color"] = "관절 색상",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "투명한 동안에도 위치를 알 수 있도록 관절을 스켈레톤으로 표시합니다",
+		["Joint Color (when rainbow is off)"] = "관절 색상 (무지개 꺼짐 시)",
+				["Intro Music"] = "인트로 음악",
+		["Intro Song"] = "인트로 곡",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "허브가 시작될 때 한 번 재생됩니다. 곡 파일은 GitHub의 Script-Asset 저장소에서 다운로드됩니다",
+		["▶ Preview"] = "▶ 미리듣기",
+		["Proximity Environment"] = "근처 사람의 환경 반영",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "근처에 다른 스크립트 사용자가 있으면 그 사람의 비, 눈, 스카이박스, 셰이더가 나에게도 적용됩니다",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "이름 없는 사운드 정보: ID로 표시된 사운드의 이름을 자동으로 가져와 목록에 반영합니다",
+				["Headless"] = "헤드리스",
+		["Makes your head invisible. Local visual only."] = "머리를 투명하게 합니다. 본인에게만 보이는 시각 효과입니다.",
+		["Shows the horns picked below. Local visual only."] = "아래에서 선택한 뿔을 표시합니다. 본인에게만 보이는 시각 효과입니다.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "장착할 뿔의 종류입니다. 뿔이 켜져 있을 때 변경하면 바로 교체됩니다.",
+["Target not found."] = "대상을 찾을 수 없습니다.",
+		["Peer"] = "피어",
+		["Skybox Source"] = "스카이박스 소스",
+		["Profile Message"] = "프로필 메시지",
+		["Write a short bio"] = "자기소개를 입력",
+		["Peer Music"] = "피어 음악",
+		["Peer Music Volume"] = "피어 음악 볼륨",
+		["Peer Chat"] = "피어 채팅",
+		["Send"] = "보내기",
+		["Message"] = "메시지",
+		["No messages yet."] = "아직 메시지가 없습니다.",
+		["Peer Sync"] = "피어 동기화",
+		["Enable Peer Sync"] = "피어 동기화 켜기",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "같은 서버의 다른 사용자와 동기화 서버를 통해 이펙트 상태를 공유하고, 상대의 이펙트를 내 화면에 재현합니다.",
+		["HTTP requests are not supported by this executor."] = "이 이그제큐터는 HTTP 요청을 지원하지 않습니다.",
+		["Peer sync needs a server with a JobId."] = "피어 동기화에는 JobId가 있는 서버가 필요합니다.",
+		["Peers connected: %d"] = "연결된 피어: %d명",
+		["Not connected"] = "연결 안 됨",
+		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "내 화면에서만 나와 (선택 시) 전원이 대상의 아바타가 됩니다. 다른 사람에게는 보이지 않습니다.",
+		["Rain Sound Volume"] = "빗소리 볼륨",
+		["Rainbow (cycles through colors)"] = "무지개 (색상 순환)",
+		["Rainbow Halo"] = "무지개 헤일로",
+		["Rainbow Speed"] = "무지개 속도",
+		["Rainbow Trail"] = "무지개 트레일",
+		["Rainbow Wings"] = "무지개 날개",
+		["Refresh Counts"] = "인원 새로고침",
+		["Rejoin"] = "재참여",
+		["Resolution Stretch (vertical)"] = "해상도 스트레치 (세로)",
+		["Rotating Crosshair (screen center)"] = "회전 십자선 (화면 중앙)",
+		["Changes the UI language and reloads automatically."] = "UI 언어를 변경하고 자동으로 다시 로드합니다.",
+		["Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."] = "매 프레임 카메라 Y축을 조정해 화면을 세로로 늘립니다. 1.0 = 늘림 없음; 작을수록 더 늘어납니다.",
+		["Screen & Appearance"] = "화면 및 외형",
+		["Search Emotes"] = "이모트 검색",
+		["Search Emotes by Name"] = "이름으로 이모트 검색",
+		["Search Results (pick to set the ID)"] = "검색 결과 (선택하면 ID 설정)",
+		["Server"] = "서버",
+		["Server Hop"] = "서버 이동",
+		["Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."] = "캐릭터의 모든 파트를 ForceField 재질로 만듭니다. 로컬 시각 효과만; 끄면 원래 재질로 돌아갑니다.",
+		["Shader Preset"] = "셰이더 프리셋",
+		["Shaders & Weather"] = "셰이더 및 날씨",
+		["Show On-Screen Text (off by default)"] = "화면 텍스트 표시 (기본 꺼짐)",
+		["Skips to the next track if one is playing."] = "재생 중이면 다음 곡으로 건너뜁니다.",
+		["Snow"] = "눈",
+		["Snow Amount"] = "눈의 양",
+		["Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."] = "Tung Tung Tung Sahur, Brr Brr Patapim, 67 Brainrot 더미를 소환해 당신을 따라다니며 애니메이션을 따라 합니다. 로컬 전용.",
+		["Stretch Scale"] = "스트레치 배율",
+		["Teleport back into this same server"] = "같은 서버로 다시 텔레포트합니다",
+		["Teleport to a different public server"] = "다른 공개 서버로 텔레포트합니다",
+		["Teleporting to another server..."] = "다른 서버로 텔레포트 중...",
+		["Trail"] = "트레일",
+		["Trail Color"] = "트레일 색상",
+		["Trail Color (when rainbow is off)"] = "트레일 색상 (무지개 꺼짐 시)",
+		["Trail Length (lifetime)"] = "트레일 길이 (지속 시간)",
+		["Turning it off resets reflectance to 0 (including parts that originally had reflectance)."] = "끄면 반사가 0으로 초기화됩니다 (원래 반사가 있던 파트 포함).",
+		["Type the text to show"] = "표시할 텍스트 입력",
+		["UI Settings"] = "UI 설정",
+		["Unload"] = "언로드",
+		["User ID: "] = "사용자 ID: ",
+		["Visuals"] = "비주얼",
+		["Visuals + ForceField Material"] = "비주얼 + ForceField 재질",
+		["Web view is not available here, so the invite link was copied instead."] = "여기서는 웹 뷰를 사용할 수 없어 대신 초대 링크를 복사했습니다.",
+		["Web view is not available in this environment."] = "이 환경에서는 웹 뷰를 사용할 수 없습니다.",
+		["When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."] = "켜면 모든 UI 텍스트가 아케이드 폰트가 됩니다. 이미 바뀐 텍스트를 되돌리려면 재참여하세요.",
+		["Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."] = "머리 없음 기능이 착용할 뿔입니다. 켜진 상태에서 바꾸면 바로 교체됩니다.",
+		["Wing Amount"] = "날개 양",
+		["Wing Color (when rainbow is off)"] = "날개 색상 (무지개 꺼짐 시)",
+		["e.g. Gangnam"] = "예: Gangnam",
+		["setclipboard is not available in this environment."] = "이 환경에서는 setclipboard를 사용할 수 없습니다.",
+		["turtlemusic - Now Playing"] = "turtlemusic - 재생 중",
+		["unknown"] = "알 수 없음",
+		["⏭ Next Track"] = "⏭ 다음 곡",
+	},
+	zh = {
+		["Angel Color"] = "翅膀颜色",
+		["Angel Wings"] = "天使之翼",
+		["Applied live while Resolution Stretch is on."] = "分辨率拉伸开启时实时应用。",
+		["Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."] = "应用下方的后期处理预设。使用专属的 Lighting 特效，不影响游戏自身的特效。",
+		["Arcade Font for All UI Text"] = "所有界面文字使用街机字体",
+		["Audio asset ID"] = "音频素材ID",
+		["Brainrot Followers (3 dummies)"] = "Brainrot 跟随者（3个假人）",
+		["Cannot play in this environment: listfiles is not available."] = "此环境中无法播放：listfiles 不可用。",
+		["Copied the Job ID."] = "已复制作业ID。",
+		["Copied the Place ID."] = "已复制场所ID。",
+		["Copy Invite Link"] = "复制邀请链接",
+		["Copy Job ID"] = "复制作业ID",
+		["Copy Place ID"] = "复制场所ID",
+		["Copy this place's ID"] = "复制此场所的ID",
+		["Copy this server's Job ID"] = "复制此服务器的作业ID",
+		["Corner Radius"] = "圆角半径",
+		["Custom Cursor"] = "自定义光标",
+		["DPI Scale"] = "DPI 缩放",
+		["Discord Server"] = "Discord 服务器",
+		["Effects"] = "特效",
+		["Emote Animation ID"] = "表情动画ID",
+		["Emote Player"] = "表情播放器",
+		["Emote Speed"] = "表情速度",
+		["Emote catalog is not loaded yet."] = "表情目录尚未加载。",
+		["Emote catalog: %d emotes loaded. Search by name below."] = "表情目录：已加载 %d 个。可在下方按名称搜索。",
+		["Emote catalog: failed to load (manual ID still works)."] = "表情目录：加载失败（仍可手动输入ID）。",
+		["Emote catalog: loading..."] = "表情目录：加载中...",
+		["Enable Shader"] = "启用着色器",
+		["Executor: "] = "执行器：",
+		["FPS: "] = "FPS：",
+		["FPS: ..."] = "FPS：...",
+		["ForceField Material (whole character)"] = "力场材质（全身）",
+		["Gloss (max reflectance on all parts)"] = "光泽（所有部件反射最大）",
+		["Halo"] = "光环",
+		["Halo Amount"] = "光环数量",
+		["Halo Color"] = "光环颜色",
+		["Halo Color (when rainbow is off)"] = "光环颜色（彩虹关闭时）",
+		["Headless + Horns"] = "无头 + 角",
+		["Home"] = "主页",
+		["Horns"] = "角",
+		["Invite link copied: "] = "已复制邀请链接：",
+		["Job ID"] = "作业ID",
+		["Job ID: "] = "作业ID：",
+		["Language"] = "语言",
+		["Language saved. Reloading..."] = "语言已保存。正在重新加载...",
+		["Loading..."] = "加载中...",
+		["Loops rain ambience while Rain is on."] = "下雨开启时循环播放雨声。",
+		["Loops the emote animation below on your character. Turning it off stops the emote."] = "在你的角色上循环播放下方的表情动画。关闭后停止。",
+		["Makes your head invisible and adds the horns picked below. Local visual only."] = "让你的头隐形并添加下方选择的角。仅本地视觉效果。",
+		["Map: "] = "地图：",
+		["Map: ..."] = "地图：...",
+		["Members: "] = "成员：",
+		["Members: ..."] = "成员：...",
+		["Members: failed to load"] = "成员：加载失败",
+		["Menu"] = "菜单",
+		["Menu bind"] = "菜单按键",
+		["Menu keybind"] = "菜单快捷键",
+		["Music Volume"] = "音乐音量",
+		["No emotes matched that name."] = "没有与该名称匹配的表情。",
+		["No music files found in the turtlemusic folder."] = "turtlemusic 文件夹中没有音乐文件。",
+		["No other server was found."] = "未找到其他服务器。",
+		["Notification Side"] = "通知位置",
+		["On-Screen Text"] = "屏幕文字",
+		["Online: "] = "在线：",
+		["Online: ..."] = "在线：...",
+		["Online: failed to load"] = "在线：加载失败",
+		["Open Keybind Menu"] = "打开按键绑定菜单",
+		["Particle rain that follows you. Local visual only."] = "跟随你的粒子雨。仅本地视觉效果。",
+		["Particle snow that follows you. Local visual only."] = "跟随你的粒子雪。仅本地视觉效果。",
+		["Ping: "] = "延迟：",
+		["Ping: ..."] = "延迟：...",
+		["Place ID"] = "场所ID",
+		["Place ID: "] = "场所ID：",
+		["Play Emote"] = "播放表情",
+		["Play Music"] = "播放音乐",
+		["Player"] = "玩家",
+		["Players: %d / %d"] = "玩家：%d / %d",
+		["Players: ..."] = "玩家：...",
+		["Rain"] = "雨",
+		["Rain Amount"] = "雨量",
+		["Rain Sound"] = "雨声",
+		["Rain Sound ID"] = "雨声ID",
+		["Skybox"] = "天空盒",
+		["Custom Skybox"] = "自定义天空盒",
+		["Skybox Preset"] = "天空盒预设",
+		["Replaces the game's sky with the preset below. Turning it off restores the original sky."] = "将游戏的天空替换为下方预设。关闭后恢复原天空。",
+		["Failed to load the skybox images."] = "无法加载天空盒图片。",
+		["Copy Site URL"] = "复制网站链接",
+		["Site URL copied: "] = "网站链接已复制: ",
+		["Avatar Sync"] = "头像同步",
+		["Sync Target"] = "同步目标",
+		["Refresh Players"] = "刷新玩家列表",
+		["Enable Avatar Sync"] = "启用头像同步",
+		["Include Others"] = "同时更改其他玩家",
+		["Also change other players' avatars on your screen."] = "在你的屏幕上同时更改其他玩家的头像。",
+		["Restore Avatars"] = "还原头像",
+				["Sounds"] = "声音",
+		["Misc"] = "其他",
+		["Landing Effect"] = "落地特效",
+		["Shows a shockwave ring where you land after jumping or falling."] = "在跳跃或下落的落地点显示冲击波圆环。",
+		["Rainbow Landing"] = "彩虹落地特效",
+		["Landing Color (when rainbow is off)"] = "落地特效颜色（关闭彩虹时）",
+		["Landing Color"] = "落地特效颜色",
+		["Car Mode"] = "汽车模式",
+		["Hides your body and puts a car that follows you. Local visual only."] = "将你的身体变为透明，并显示一辆跟随你的汽车。仅本地可见。",
+		["Rainbow Car"] = "彩虹汽车",
+		["Car Color (when rainbow is off)"] = "汽车颜色（关闭彩虹时）",
+		["Car Color"] = "汽车颜色",
+		["Self Box (see your body)"] = "自身方框（显示身体位置）",
+		["Draws a box around your own body so you can see where you are while invisible."] = "在你的身体周围绘制一个方框，这样即使隐形也能看到自己的位置。",
+		["Pick a Sound"] = "选择声音",
+		["Preview & Copy"] = "预览与复制",
+		["Sound (searchable)"] = "声音（可搜索）",
+		["%d sounds to choose from. Type to filter."] = "共 %d 个。输入即可筛选。",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "用右侧的预览播放所选声音，用复制按钮复制 ID。没有名字的声音在 Marketplace 查到名字后会打印到输出中。",
+		["Volume"] = "音量",
+		["Loop"] = "循环",
+		["When on, the previewed sound repeats."] = "开启后，预览声音会循环播放。",
+		["↻ Reload .son (GitHub)"] = "↻ 重新加载 .son (GitHub)",
+		[".son Reload"] = ".son 重新加载",
+		["%d new sounds added (total %d)"] = "已添加 %d 个新声音（共 %d 个）",
+		["No new sounds found (total %d)"] = "没有发现新声音（共 %d 个）",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "从 GitHub 重新读取 hit_kill_sounds.son，并将新 ID 添加到列表中。",
+		["▶ Preview (press again to stop)"] = "▶ 预览（再按一次停止）",
+		["Plays the selected sound. Press again while it is playing to stop."] = "播放所选声音。播放时再按一次即可停止。",
+		["■ Stop"] = "■ 停止",
+		["Stops the preview."] = "停止预览。",
+		["Copy ID only (no rbxassetid://)"] = "仅复制 ID（不带 rbxassetid://）",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "开启时仅复制数字 ID，关闭时复制为 rbxassetid://ID 形式。",
+		["Copy: rbxassetid://ID"] = "复制: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "将所选声音复制为 rbxassetid://ID。",
+		["Custom ID (try sounds not in the list)"] = "自定义 ID（试试列表外的声音）",
+		["▶ Preview Custom ID"] = "▶ 预览自定义 ID",
+		["Plays the sound for the ID entered above."] = "播放上面输入的 ID 的声音。",
+		["Copy: Custom ID"] = "复制: 自定义 ID",
+		["Copies the ID entered above with rbxassetid://."] = "将上面输入的 ID 以 rbxassetid:// 形式复制。",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "关于未命名的声音：列表中显示的名称就是 ID 本身。在 Marketplace 找到名字后，会以“ID = 名称”的形式打印到输出中。",
+		["No sound selected"] = "未选择声音",
+		["Pick one from the dropdown, or enter a custom ID."] = "请从下拉列表中选择，或输入自定义 ID。",
+		["Stopped"] = "已停止",
+		["Playing"] = "播放中",
+		["Cannot copy"] = "无法复制",
+		["Select a sound first."] = "请先选择一个声音。",
+		["Copied"] = "已复制",
+		["Copy failed"] = "复制失败",
+		["setclipboard is not available here"] = "此环境无法使用 setclipboard",
+		["Printed the ID to the output:"] = "已将 ID 打印到输出:",
+				["Vehicle"] = "载具",
+		["Rainbow Box"] = "彩虹方框",
+		["Box Color (when rainbow is off)"] = "方框颜色（关闭彩虹时）",
+		["Box Color"] = "方框颜色",
+		["Failed to load the vehicle model."] = "无法加载载具模型。",
+				["Effect Type"] = "特效类型",
+				["Show Joints"] = "显示关节",
+		["Rainbow Joints"] = "关节彩虹",
+		["Joint Color"] = "关节颜色",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "在隐身时以骨骼形式显示关节，方便确认自己的位置",
+		["Joint Color (when rainbow is off)"] = "关节颜色（关闭彩虹时）",
+				["Intro Music"] = "开场音乐",
+		["Intro Song"] = "开场曲目",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "每次启动时播放一次。歌曲文件从 GitHub 的 Script-Asset 仓库下载",
+		["▶ Preview"] = "▶ 试听",
+		["Proximity Environment"] = "反映附近玩家的环境",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "当附近有其他脚本用户时，他们的雨、雪、天空盒和着色器会应用到你身上",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "关于未命名声音：以 ID 显示的声音会自动获取名称并反映到列表中",
+				["Headless"] = "无头",
+		["Makes your head invisible. Local visual only."] = "让头部不可见。仅本地视觉效果。",
+		["Shows the horns picked below. Local visual only."] = "显示下方选择的角。仅本地视觉效果。",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "要装备的角。在角开启时更改会立即切换。",
+["Target not found."] = "找不到同步目标。",
+		["Peer"] = "同伴",
+		["Skybox Source"] = "天空盒来源",
+		["Profile Message"] = "个人简介",
+		["Write a short bio"] = "写一句自我介绍",
+		["Peer Music"] = "同伴音乐",
+		["Peer Music Volume"] = "同伴音乐音量",
+		["Peer Chat"] = "同伴聊天",
+		["Send"] = "发送",
+		["Message"] = "消息",
+		["No messages yet."] = "暂无消息。",
+		["Peer Sync"] = "同伴同步",
+		["Enable Peer Sync"] = "启用同伴同步",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "通过同步服务器与本服务器的其他使用者共享特效状态，并在你的屏幕上再现对方的特效。",
+		["HTTP requests are not supported by this executor."] = "此执行器不支持 HTTP 请求。",
+		["Peer sync needs a server with a JobId."] = "同伴同步需要有 JobId 的服务器。",
+		["Peers connected: %d"] = "已连接的同伴: %d",
+		["Not connected"] = "未连接",
+		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "只在你的屏幕上，你（以及可选的所有人）会变成目标的头像。其他玩家看不到。",
+		["Rain Sound Volume"] = "雨声音量",
+		["Rainbow (cycles through colors)"] = "彩虹（颜色循环）",
+		["Rainbow Halo"] = "彩虹光环",
+		["Rainbow Speed"] = "彩虹速度",
+		["Rainbow Trail"] = "彩虹拖尾",
+		["Rainbow Wings"] = "彩虹之翼",
+		["Refresh Counts"] = "刷新人数",
+		["Rejoin"] = "重新加入",
+		["Resolution Stretch (vertical)"] = "分辨率拉伸（垂直）",
+		["Rotating Crosshair (screen center)"] = "旋转准星（屏幕中央）",
+		["Changes the UI language and reloads automatically."] = "更改界面语言并自动重新加载。",
+		["Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."] = "每帧缩放相机Y轴，垂直拉伸画面。1.0 = 不拉伸；数值越小拉伸越多。",
+		["Screen & Appearance"] = "画面与外观",
+		["Search Emotes"] = "搜索表情",
+		["Search Emotes by Name"] = "按名称搜索表情",
+		["Search Results (pick to set the ID)"] = "搜索结果（选择后设置ID）",
+		["Server"] = "服务器",
+		["Server Hop"] = "切换服务器",
+		["Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."] = "将角色所有部件设为力场材质。仅本地视觉效果；关闭后恢复原材质。",
+		["Shader Preset"] = "着色器预设",
+		["Shaders & Weather"] = "着色器与天气",
+		["Show On-Screen Text (off by default)"] = "显示屏幕文字（默认关闭）",
+		["Skips to the next track if one is playing."] = "如果正在播放，则跳到下一首。",
+		["Snow"] = "雪",
+		["Snow Amount"] = "雪量",
+		["Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."] = "生成 Tung Tung Tung Sahur、Brr Brr Patapim 和 67 Brainrot 假人，跟随你并模仿你的动画。仅本地可见。",
+		["Stretch Scale"] = "拉伸倍率",
+		["Teleport back into this same server"] = "传送回同一个服务器",
+		["Teleport to a different public server"] = "传送到另一个公共服务器",
+		["Teleporting to another server..."] = "正在传送到另一个服务器...",
+		["Trail"] = "拖尾",
+		["Trail Color"] = "拖尾颜色",
+		["Trail Color (when rainbow is off)"] = "拖尾颜色（彩虹关闭时）",
+		["Trail Length (lifetime)"] = "拖尾长度（持续时间）",
+		["Turning it off resets reflectance to 0 (including parts that originally had reflectance)."] = "关闭后反射重置为0（包括原本有反射的部件）。",
+		["Type the text to show"] = "输入要显示的文字",
+		["UI Settings"] = "界面设置",
+		["Unload"] = "卸载",
+		["User ID: "] = "用户ID：",
+		["Visuals"] = "视觉效果",
+		["Visuals + ForceField Material"] = "视觉效果 + 力场材质",
+		["Web view is not available here, so the invite link was copied instead."] = "此处无法使用网页视图，已改为复制邀请链接。",
+		["Web view is not available in this environment."] = "此环境中无法使用网页视图。",
+		["When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."] = "开启后所有界面文字变为街机字体。重新加入可恢复已更改的文字。",
+		["Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."] = "无头功能佩戴的角。开启时更改会立即更换。",
+		["Wing Amount"] = "翅膀数量",
+		["Wing Color (when rainbow is off)"] = "翅膀颜色（彩虹关闭时）",
+		["e.g. Gangnam"] = "例如：Gangnam",
+		["setclipboard is not available in this environment."] = "此环境中无法使用 setclipboard。",
+		["turtlemusic - Now Playing"] = "turtlemusic - 正在播放",
+		["unknown"] = "未知",
+		["⏭ Next Track"] = "⏭ 下一首",
+	},
+	es = {
+		["Angel Color"] = "Color de las alas",
+		["Angel Wings"] = "Alas de ángel",
+		["Applied live while Resolution Stretch is on."] = "Se aplica en vivo mientras el estiramiento está activo.",
+		["Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."] = "Aplica el preset de posprocesado de abajo. Usa sus propios efectos en Lighting; los del juego no se tocan.",
+		["Arcade Font for All UI Text"] = "Fuente Arcade para todo el texto de la IU",
+		["Audio asset ID"] = "ID del audio",
+		["Brainrot Followers (3 dummies)"] = "Seguidores Brainrot (3 maniquíes)",
+		["Cannot play in this environment: listfiles is not available."] = "No se puede reproducir en este entorno: listfiles no está disponible.",
+		["Copied the Job ID."] = "ID del servidor copiado.",
+		["Copied the Place ID."] = "ID del lugar copiado.",
+		["Copy Invite Link"] = "Copiar enlace de invitación",
+		["Copy Job ID"] = "Copiar ID del servidor",
+		["Copy Place ID"] = "Copiar ID del lugar",
+		["Copy this place's ID"] = "Copia el ID de este lugar",
+		["Copy this server's Job ID"] = "Copia el ID de este servidor",
+		["Corner Radius"] = "Radio de esquinas",
+		["Custom Cursor"] = "Cursor personalizado",
+		["DPI Scale"] = "Escala DPI",
+		["Discord Server"] = "Servidor de Discord",
+		["Effects"] = "Efectos",
+		["Emote Animation ID"] = "ID de la animación del emote",
+		["Emote Player"] = "Reproductor de emotes",
+		["Emote Speed"] = "Velocidad del emote",
+		["Emote catalog is not loaded yet."] = "El catálogo de emotes aún no se ha cargado.",
+		["Emote catalog: %d emotes loaded. Search by name below."] = "Catálogo de emotes: %d cargados. Busca por nombre abajo.",
+		["Emote catalog: failed to load (manual ID still works)."] = "Catálogo de emotes: error al cargar (el ID manual sigue funcionando).",
+		["Emote catalog: loading..."] = "Catálogo de emotes: cargando...",
+		["Enable Shader"] = "Activar shader",
+		["Executor: "] = "Ejecutor: ",
+		["FPS: "] = "FPS: ",
+		["FPS: ..."] = "FPS: ...",
+		["ForceField Material (whole character)"] = "Material ForceField (personaje entero)",
+		["Gloss (max reflectance on all parts)"] = "Brillo (reflectancia máxima en todo)",
+		["Halo"] = "Halo",
+		["Halo Amount"] = "Cantidad de halo",
+		["Halo Color"] = "Color del halo",
+		["Halo Color (when rainbow is off)"] = "Color del halo (sin arcoíris)",
+		["Headless + Horns"] = "Sin cabeza + cuernos",
+		["Home"] = "Inicio",
+		["Horns"] = "Cuernos",
+		["Invite link copied: "] = "Enlace de invitación copiado: ",
+		["Job ID"] = "ID del servidor",
+		["Job ID: "] = "ID del servidor: ",
+		["Language"] = "Idioma",
+		["Language saved. Reloading..."] = "Idioma guardado. Recargando...",
+		["Loading..."] = "Cargando...",
+		["Loops rain ambience while Rain is on."] = "Reproduce el ambiente de lluvia en bucle mientras la lluvia está activa.",
+		["Loops the emote animation below on your character. Turning it off stops the emote."] = "Reproduce en bucle la animación de emote de abajo en tu personaje. Al apagarlo se detiene.",
+		["Makes your head invisible and adds the horns picked below. Local visual only."] = "Hace tu cabeza invisible y añade los cuernos elegidos abajo. Solo visual local.",
+		["Map: "] = "Mapa: ",
+		["Map: ..."] = "Mapa: ...",
+		["Members: "] = "Miembros: ",
+		["Members: ..."] = "Miembros: ...",
+		["Members: failed to load"] = "Miembros: error al cargar",
+		["Menu"] = "Menú",
+		["Menu bind"] = "Tecla del menú",
+		["Menu keybind"] = "Tecla del menú",
+		["Music Volume"] = "Volumen de la música",
+		["No emotes matched that name."] = "Ningún emote coincide con ese nombre.",
+		["No music files found in the turtlemusic folder."] = "No se encontraron archivos de música en la carpeta turtlemusic.",
+		["No other server was found."] = "No se encontró otro servidor.",
+		["Notification Side"] = "Lado de notificaciones",
+		["On-Screen Text"] = "Texto en pantalla",
+		["Online: "] = "En línea: ",
+		["Online: ..."] = "En línea: ...",
+		["Online: failed to load"] = "En línea: error al cargar",
+		["Open Keybind Menu"] = "Abrir menú de teclas",
+		["Particle rain that follows you. Local visual only."] = "Lluvia de partículas que te sigue. Solo visual local.",
+		["Particle snow that follows you. Local visual only."] = "Nieve de partículas que te sigue. Solo visual local.",
+		["Ping: "] = "Ping: ",
+		["Ping: ..."] = "Ping: ...",
+		["Place ID"] = "ID del lugar",
+		["Place ID: "] = "ID del lugar: ",
+		["Play Emote"] = "Reproducir emote",
+		["Play Music"] = "Reproducir música",
+		["Player"] = "Jugador",
+		["Players: %d / %d"] = "Jugadores: %d / %d",
+		["Players: ..."] = "Jugadores: ...",
+		["Rain"] = "Lluvia",
+		["Rain Amount"] = "Cantidad de lluvia",
+		["Rain Sound"] = "Sonido de lluvia",
+		["Rain Sound ID"] = "ID del sonido de lluvia",
+		["Skybox"] = "Skybox",
+		["Custom Skybox"] = "Skybox personalizado",
+		["Skybox Preset"] = "Preset de skybox",
+		["Replaces the game's sky with the preset below. Turning it off restores the original sky."] = "Reemplaza el cielo del juego con el preset de abajo. Al apagarlo se restaura el cielo original.",
+		["Failed to load the skybox images."] = "No se pudieron cargar las imágenes del skybox.",
+		["Copy Site URL"] = "Copiar URL del sitio",
+		["Site URL copied: "] = "URL del sitio copiada: ",
+		["Avatar Sync"] = "Sincronizar avatar",
+		["Sync Target"] = "Objetivo de sincronización",
+		["Refresh Players"] = "Actualizar jugadores",
+		["Enable Avatar Sync"] = "Activar sincronización de avatar",
+		["Include Others"] = "Incluir a otros jugadores",
+		["Also change other players' avatars on your screen."] = "También cambia los avatares de otros jugadores en tu pantalla.",
+		["Restore Avatars"] = "Restaurar avatares",
+				["Sounds"] = "Sonidos",
+		["Misc"] = "Otros",
+		["Landing Effect"] = "Efecto de aterrizaje",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Muestra un anillo de onda expansiva donde aterrizas tras saltar o caer.",
+		["Rainbow Landing"] = "Aterrizaje arcoíris",
+		["Landing Color (when rainbow is off)"] = "Color de aterrizaje (sin arcoíris)",
+		["Landing Color"] = "Color de aterrizaje",
+		["Car Mode"] = "Modo coche",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Oculta tu cuerpo y muestra un coche que te sigue. Solo visual local.",
+		["Rainbow Car"] = "Coche arcoíris",
+		["Car Color (when rainbow is off)"] = "Color del coche (sin arcoíris)",
+		["Car Color"] = "Color del coche",
+		["Self Box (see your body)"] = "Caja propia (ver tu cuerpo)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Dibuja una caja alrededor de tu cuerpo para que veas dónde estás aunque seas invisible.",
+		["Pick a Sound"] = "Elige un sonido",
+		["Preview & Copy"] = "Vista previa y copia",
+		["Sound (searchable)"] = "Sonido (con búsqueda)",
+		["%d sounds to choose from. Type to filter."] = "%d sonidos para elegir. Escribe para filtrar.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Reproduce el sonido seleccionado con Vista previa a la derecha, o cópialo con Copiar. Los sonidos sin nombre se imprimen en la salida cuando se encuentra su nombre en el Marketplace.",
+		["Volume"] = "Volumen",
+		["Loop"] = "Bucle",
+		["When on, the previewed sound repeats."] = "Cuando está activado, el sonido de vista previa se repite.",
+		["↻ Reload .son (GitHub)"] = "↻ Recargar .son (GitHub)",
+		[".son Reload"] = "Recarga de .son",
+		["%d new sounds added (total %d)"] = "Se añadieron %d sonidos nuevos (total %d)",
+		["No new sounds found (total %d)"] = "No se encontraron sonidos nuevos (total %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Vuelve a leer hit_kill_sounds.son de GitHub y añade los ID nuevos a la lista.",
+		["▶ Preview (press again to stop)"] = "▶ Vista previa (pulsa de nuevo para parar)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Reproduce el sonido seleccionado. Pulsa de nuevo mientras suena para pararlo.",
+		["■ Stop"] = "■ Parar",
+		["Stops the preview."] = "Detiene la vista previa.",
+		["Copy ID only (no rbxassetid://)"] = "Copiar solo el ID (sin rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Activado: solo el ID numérico. Desactivado: en forma rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Copiar: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Copia el sonido seleccionado como rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "ID personalizado (prueba sonidos fuera de la lista)",
+		["▶ Preview Custom ID"] = "▶ Vista previa del ID personalizado",
+		["Plays the sound for the ID entered above."] = "Reproduce el sonido del ID introducido arriba.",
+		["Copy: Custom ID"] = "Copiar: ID personalizado",
+		["Copies the ID entered above with rbxassetid://."] = "Copia el ID introducido arriba con rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "Sobre los sonidos sin nombre: su nombre en la lista es el propio ID. Cuando se encuentra un nombre en el Marketplace, se imprime en la salida como \"ID = Nombre\".",
+		["No sound selected"] = "Ningún sonido seleccionado",
+		["Pick one from the dropdown, or enter a custom ID."] = "Elige uno de la lista o introduce un ID personalizado.",
+		["Stopped"] = "Detenido",
+		["Playing"] = "Reproduciendo",
+		["Cannot copy"] = "No se puede copiar",
+		["Select a sound first."] = "Primero selecciona un sonido.",
+		["Copied"] = "Copiado",
+		["Copy failed"] = "Error al copiar",
+		["setclipboard is not available here"] = "setclipboard no está disponible aquí",
+		["Printed the ID to the output:"] = "ID impreso en la salida:",
+				["Vehicle"] = "Vehículo",
+		["Rainbow Box"] = "Caja arcoíris",
+		["Box Color (when rainbow is off)"] = "Color de la caja (sin arcoíris)",
+		["Box Color"] = "Color de la caja",
+		["Failed to load the vehicle model."] = "No se pudo cargar el modelo del vehículo.",
+				["Effect Type"] = "Tipo de efecto",
+				["Show Joints"] = "Mostrar articulaciones",
+		["Rainbow Joints"] = "Articulaciones arcoíris",
+		["Joint Color"] = "Color de las articulaciones",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Dibuja tus articulaciones como un esqueleto para que veas dónde estás mientras eres invisible",
+		["Joint Color (when rainbow is off)"] = "Color de las articulaciones (sin arcoíris)",
+				["Intro Music"] = "Música de intro",
+		["Intro Song"] = "Canción de intro",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Se reproduce una vez al iniciar el hub. Las canciones se descargan del repositorio Script-Asset en GitHub",
+		["▶ Preview"] = "▶ Escuchar",
+		["Proximity Environment"] = "Reflejar ambiente cercano",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Cuando otro usuario del script está cerca, su lluvia, nieve, skybox y shader se aplican a ti",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre los sonidos sin nombre: los sonidos que se muestran como ID obtienen su nombre automáticamente y se actualiza la lista",
+				["Headless"] = "Sin cabeza",
+		["Makes your head invisible. Local visual only."] = "Hace tu cabeza invisible. Solo visual local.",
+		["Shows the horns picked below. Local visual only."] = "Muestra los cuernos elegidos abajo. Solo visual local.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Qué cuernos equipar. Cambiarlo con los cuernos activados los cambia al instante.",
+["Target not found."] = "Objetivo no encontrado.",
+		["Peer"] = "Pares",
+		["Skybox Source"] = "Origen del skybox",
+		["Profile Message"] = "Mensaje de perfil",
+		["Write a short bio"] = "Escribe una breve bio",
+		["Peer Music"] = "Música de pares",
+		["Peer Music Volume"] = "Volumen de música de pares",
+		["Peer Chat"] = "Chat entre pares",
+		["Send"] = "Enviar",
+		["Message"] = "Mensaje",
+		["No messages yet."] = "Aún no hay mensajes.",
+		["Peer Sync"] = "Sincronización entre pares",
+		["Enable Peer Sync"] = "Activar sincronización entre pares",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Comparte tu estado de efectos con otros usuarios del script en este servidor a través del servidor de sincronización y reproduce los suyos en tu pantalla.",
+		["HTTP requests are not supported by this executor."] = "Este ejecutor no admite solicitudes HTTP.",
+		["Peer sync needs a server with a JobId."] = "La sincronización entre pares necesita un servidor con JobId.",
+		["Peers connected: %d"] = "Pares conectados: %d",
+		["Not connected"] = "Sin conexión",
+		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "Solo en tu pantalla, tú (y opcionalmente todos) llevan el avatar del objetivo. Los demás no lo ven.",
+		["Rain Sound Volume"] = "Volumen del sonido de lluvia",
+		["Rainbow (cycles through colors)"] = "Arcoíris (cicla colores)",
+		["Rainbow Halo"] = "Halo arcoíris",
+		["Rainbow Speed"] = "Velocidad del arcoíris",
+		["Rainbow Trail"] = "Estela arcoíris",
+		["Rainbow Wings"] = "Alas arcoíris",
+		["Refresh Counts"] = "Actualizar conteos",
+		["Rejoin"] = "Volver a unirse",
+		["Resolution Stretch (vertical)"] = "Estiramiento de resolución (vertical)",
+		["Rotating Crosshair (screen center)"] = "Mira giratoria (centro de la pantalla)",
+		["Changes the UI language and reloads automatically."] = "Cambia el idioma de la IU y recarga automáticamente.",
+		["Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."] = "Escala el eje Y de la cámara cada frame, estirando la vista verticalmente. 1.0 = sin estirar; valores menores estiran más.",
+		["Screen & Appearance"] = "Pantalla y apariencia",
+		["Search Emotes"] = "Buscar emotes",
+		["Search Emotes by Name"] = "Buscar emotes por nombre",
+		["Search Results (pick to set the ID)"] = "Resultados (elige para fijar el ID)",
+		["Server"] = "Servidor",
+		["Server Hop"] = "Cambiar de servidor",
+		["Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."] = "Pone cada parte de tu personaje en material ForceField. Solo visual local; al apagarlo se restauran los materiales originales.",
+		["Shader Preset"] = "Preset de shader",
+		["Shaders & Weather"] = "Shaders y clima",
+		["Show On-Screen Text (off by default)"] = "Mostrar texto en pantalla (apagado por defecto)",
+		["Skips to the next track if one is playing."] = "Salta a la siguiente pista si hay una sonando.",
+		["Snow"] = "Nieve",
+		["Snow Amount"] = "Cantidad de nieve",
+		["Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."] = "Invoca maniquíes de Tung Tung Tung Sahur, Brr Brr Patapim y 67 Brainrot que te siguen y copian tus animaciones. Solo local.",
+		["Stretch Scale"] = "Escala de estiramiento",
+		["Teleport back into this same server"] = "Te teletransporta al mismo servidor",
+		["Teleport to a different public server"] = "Te teletransporta a otro servidor público",
+		["Teleporting to another server..."] = "Teletransportando a otro servidor...",
+		["Trail"] = "Estela",
+		["Trail Color"] = "Color de la estela",
+		["Trail Color (when rainbow is off)"] = "Color de la estela (sin arcoíris)",
+		["Trail Length (lifetime)"] = "Longitud de la estela (duración)",
+		["Turning it off resets reflectance to 0 (including parts that originally had reflectance)."] = "Al apagarlo, la reflectancia se reinicia a 0 (incluidas las partes que ya tenían).",
+		["Type the text to show"] = "Escribe el texto a mostrar",
+		["UI Settings"] = "Ajustes de IU",
+		["Unload"] = "Descargar",
+		["User ID: "] = "ID de usuario: ",
+		["Visuals"] = "Visuales",
+		["Visuals + ForceField Material"] = "Visuales + Material ForceField",
+		["Web view is not available here, so the invite link was copied instead."] = "La vista web no está disponible aquí, así que se copió el enlace de invitación.",
+		["Web view is not available in this environment."] = "La vista web no está disponible en este entorno.",
+		["When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."] = "Al activarlo, todo el texto de la IU se vuelve Arcade. Vuelve a unirte para restaurar el texto ya cambiado.",
+		["Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."] = "Qué cuernos equipa la función Sin cabeza. Cambiarlo con la función activa los cambia al instante.",
+		["Wing Amount"] = "Cantidad de alas",
+		["Wing Color (when rainbow is off)"] = "Color de las alas (sin arcoíris)",
+		["e.g. Gangnam"] = "ej. Gangnam",
+		["setclipboard is not available in this environment."] = "setclipboard no está disponible en este entorno.",
+		["turtlemusic - Now Playing"] = "turtlemusic - Reproduciendo",
+		["unknown"] = "desconocido",
+		["⏭ Next Track"] = "⏭ Siguiente pista",
+	},
+	pt = {
+		["Angel Color"] = "Cor das asas",
+		["Angel Wings"] = "Asas de anjo",
+		["Applied live while Resolution Stretch is on."] = "Aplicado ao vivo enquanto o alongamento está ativo.",
+		["Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."] = "Aplica o preset de pós-processamento abaixo. Usa efeitos próprios em Lighting; os do jogo não são tocados.",
+		["Arcade Font for All UI Text"] = "Fonte Arcade para todo o texto da IU",
+		["Audio asset ID"] = "ID do áudio",
+		["Brainrot Followers (3 dummies)"] = "Seguidores Brainrot (3 bonecos)",
+		["Cannot play in this environment: listfiles is not available."] = "Não é possível tocar neste ambiente: listfiles não está disponível.",
+		["Copied the Job ID."] = "ID do servidor copiado.",
+		["Copied the Place ID."] = "ID do local copiado.",
+		["Copy Invite Link"] = "Copiar link de convite",
+		["Copy Job ID"] = "Copiar ID do servidor",
+		["Copy Place ID"] = "Copiar ID do local",
+		["Copy this place's ID"] = "Copia o ID deste local",
+		["Copy this server's Job ID"] = "Copia o ID deste servidor",
+		["Corner Radius"] = "Raio dos cantos",
+		["Custom Cursor"] = "Cursor personalizado",
+		["DPI Scale"] = "Escala DPI",
+		["Discord Server"] = "Servidor do Discord",
+		["Effects"] = "Efeitos",
+		["Emote Animation ID"] = "ID da animação do emote",
+		["Emote Player"] = "Reprodutor de emotes",
+		["Emote Speed"] = "Velocidade do emote",
+		["Emote catalog is not loaded yet."] = "O catálogo de emotes ainda não foi carregado.",
+		["Emote catalog: %d emotes loaded. Search by name below."] = "Catálogo de emotes: %d carregados. Pesquise pelo nome abaixo.",
+		["Emote catalog: failed to load (manual ID still works)."] = "Catálogo de emotes: falha ao carregar (o ID manual ainda funciona).",
+		["Emote catalog: loading..."] = "Catálogo de emotes: carregando...",
+		["Enable Shader"] = "Ativar shader",
+		["Executor: "] = "Executor: ",
+		["FPS: "] = "FPS: ",
+		["FPS: ..."] = "FPS: ...",
+		["ForceField Material (whole character)"] = "Material ForceField (personagem inteiro)",
+		["Gloss (max reflectance on all parts)"] = "Brilho (reflexo máximo em tudo)",
+		["Halo"] = "Halo",
+		["Halo Amount"] = "Quantidade de halo",
+		["Halo Color"] = "Cor do halo",
+		["Halo Color (when rainbow is off)"] = "Cor do halo (sem arco-íris)",
+		["Headless + Horns"] = "Sem cabeça + chifres",
+		["Home"] = "Início",
+		["Horns"] = "Chifres",
+		["Invite link copied: "] = "Link de convite copiado: ",
+		["Job ID"] = "ID do servidor",
+		["Job ID: "] = "ID do servidor: ",
+		["Language"] = "Idioma",
+		["Language saved. Reloading..."] = "Idioma salvo. Recarregando...",
+		["Loading..."] = "Carregando...",
+		["Loops rain ambience while Rain is on."] = "Repete o ambiente de chuva enquanto a chuva está ativa.",
+		["Loops the emote animation below on your character. Turning it off stops the emote."] = "Repete a animação de emote abaixo no seu personagem. Desligar para o emote.",
+		["Makes your head invisible and adds the horns picked below. Local visual only."] = "Torna sua cabeça invisível e adiciona os chifres escolhidos abaixo. Apenas visual local.",
+		["Map: "] = "Mapa: ",
+		["Map: ..."] = "Mapa: ...",
+		["Members: "] = "Membros: ",
+		["Members: ..."] = "Membros: ...",
+		["Members: failed to load"] = "Membros: falha ao carregar",
+		["Menu"] = "Menu",
+		["Menu bind"] = "Tecla do menu",
+		["Menu keybind"] = "Atalho do menu",
+		["Music Volume"] = "Volume da música",
+		["No emotes matched that name."] = "Nenhum emote corresponde a esse nome.",
+		["No music files found in the turtlemusic folder."] = "Nenhum arquivo de música encontrado na pasta turtlemusic.",
+		["No other server was found."] = "Nenhum outro servidor foi encontrado.",
+		["Notification Side"] = "Lado das notificações",
+		["On-Screen Text"] = "Texto na tela",
+		["Online: "] = "Online: ",
+		["Online: ..."] = "Online: ...",
+		["Online: failed to load"] = "Online: falha ao carregar",
+		["Open Keybind Menu"] = "Abrir menu de atalhos",
+		["Particle rain that follows you. Local visual only."] = "Chuva de partículas que segue você. Apenas visual local.",
+		["Particle snow that follows you. Local visual only."] = "Neve de partículas que segue você. Apenas visual local.",
+		["Ping: "] = "Ping: ",
+		["Ping: ..."] = "Ping: ...",
+		["Place ID"] = "ID do local",
+		["Place ID: "] = "ID do local: ",
+		["Play Emote"] = "Reproduzir emote",
+		["Play Music"] = "Tocar música",
+		["Player"] = "Jogador",
+		["Players: %d / %d"] = "Jogadores: %d / %d",
+		["Players: ..."] = "Jogadores: ...",
+		["Rain"] = "Chuva",
+		["Rain Amount"] = "Quantidade de chuva",
+		["Rain Sound"] = "Som da chuva",
+		["Rain Sound ID"] = "ID do som da chuva",
+		["Skybox"] = "Skybox",
+		["Custom Skybox"] = "Skybox personalizado",
+		["Skybox Preset"] = "Preset de skybox",
+		["Replaces the game's sky with the preset below. Turning it off restores the original sky."] = "Substitui o céu do jogo pelo preset abaixo. Desligar restaura o céu original.",
+		["Failed to load the skybox images."] = "Não foi possível carregar as imagens do skybox.",
+		["Copy Site URL"] = "Copiar URL do site",
+		["Site URL copied: "] = "URL do site copiada: ",
+		["Avatar Sync"] = "Sincronizar avatar",
+		["Sync Target"] = "Alvo de sincronização",
+		["Refresh Players"] = "Atualizar jogadores",
+		["Enable Avatar Sync"] = "Ativar sincronização de avatar",
+		["Include Others"] = "Incluir outros jogadores",
+		["Also change other players' avatars on your screen."] = "Também muda os avatares de outros jogadores na sua tela.",
+		["Restore Avatars"] = "Restaurar avatares",
+				["Sounds"] = "Sons",
+		["Misc"] = "Outros",
+		["Landing Effect"] = "Efeito de pouso",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Mostra um anel de onda de choque onde você pousa após pular ou cair.",
+		["Rainbow Landing"] = "Pouso arco-íris",
+		["Landing Color (when rainbow is off)"] = "Cor do pouso (sem arco-íris)",
+		["Landing Color"] = "Cor do pouso",
+		["Car Mode"] = "Modo carro",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Oculta seu corpo e mostra um carro que te segue. Apenas visual local.",
+		["Rainbow Car"] = "Carro arco-íris",
+		["Car Color (when rainbow is off)"] = "Cor do carro (sem arco-íris)",
+		["Car Color"] = "Cor do carro",
+		["Self Box (see your body)"] = "Caixa própria (ver seu corpo)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Desenha uma caixa ao redor do seu corpo para você ver onde está mesmo invisível.",
+		["Pick a Sound"] = "Escolha um som",
+		["Preview & Copy"] = "Prévia e cópia",
+		["Sound (searchable)"] = "Som (pesquisável)",
+		["%d sounds to choose from. Type to filter."] = "%d sons para escolher. Digite para filtrar.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Toque o som selecionado com Prévia à direita, ou copie com Copiar. Sons sem nome são impressos na saída quando o nome é encontrado no Marketplace.",
+		["Volume"] = "Volume",
+		["Loop"] = "Repetir",
+		["When on, the previewed sound repeats."] = "Quando ativado, o som da prévia se repete.",
+		["↻ Reload .son (GitHub)"] = "↻ Recarregar .son (GitHub)",
+		[".son Reload"] = "Recarga do .son",
+		["%d new sounds added (total %d)"] = "%d novos sons adicionados (total %d)",
+		["No new sounds found (total %d)"] = "Nenhum som novo encontrado (total %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Relê hit_kill_sounds.son do GitHub e adiciona novos IDs à lista.",
+		["▶ Preview (press again to stop)"] = "▶ Prévia (pressione de novo para parar)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Toca o som selecionado. Pressione de novo enquanto toca para parar.",
+		["■ Stop"] = "■ Parar",
+		["Stops the preview."] = "Para a prévia.",
+		["Copy ID only (no rbxassetid://)"] = "Copiar só o ID (sem rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Ativado: só o ID numérico. Desativado: no formato rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Copiar: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Copia o som selecionado como rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "ID personalizado (teste sons fora da lista)",
+		["▶ Preview Custom ID"] = "▶ Prévia do ID personalizado",
+		["Plays the sound for the ID entered above."] = "Toca o som do ID inserido acima.",
+		["Copy: Custom ID"] = "Copiar: ID personalizado",
+		["Copies the ID entered above with rbxassetid://."] = "Copia o ID inserido acima com rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "Sobre sons sem nome: o nome exibido na lista é o próprio ID. Quando um nome é encontrado no Marketplace, ele é impresso na saída como \"ID = Nome\".",
+		["No sound selected"] = "Nenhum som selecionado",
+		["Pick one from the dropdown, or enter a custom ID."] = "Escolha um da lista ou insira um ID personalizado.",
+		["Stopped"] = "Parado",
+		["Playing"] = "Tocando",
+		["Cannot copy"] = "Não é possível copiar",
+		["Select a sound first."] = "Selecione um som primeiro.",
+		["Copied"] = "Copiado",
+		["Copy failed"] = "Falha ao copiar",
+		["setclipboard is not available here"] = "setclipboard não está disponível aqui",
+		["Printed the ID to the output:"] = "ID impresso na saída:",
+				["Vehicle"] = "Veículo",
+		["Rainbow Box"] = "Caixa arco-íris",
+		["Box Color (when rainbow is off)"] = "Cor da caixa (sem arco-íris)",
+		["Box Color"] = "Cor da caixa",
+		["Failed to load the vehicle model."] = "Falha ao carregar o modelo do veículo.",
+				["Effect Type"] = "Tipo de efeito",
+				["Show Joints"] = "Mostrar articulações",
+		["Rainbow Joints"] = "Articulações arco-íris",
+		["Joint Color"] = "Cor das articulações",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Desenha suas articulações como um esqueleto para você ver onde está enquanto invisível",
+		["Joint Color (when rainbow is off)"] = "Cor das articulações (sem arco-íris)",
+				["Intro Music"] = "Música de Introdução",
+		["Intro Song"] = "Música de introdução",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Toca uma vez ao iniciar o hub. As músicas são baixadas do repositório Script-Asset no GitHub",
+		["▶ Preview"] = "▶ Ouvir",
+		["Proximity Environment"] = "Refletir ambiente próximo",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Quando outro usuário do script está perto, a chuva, a neve, o skybox e o shader dele se aplicam a você",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "Sobre sons sem nome: sons exibidos como ID têm o nome buscado automaticamente e a lista é atualizada",
+				["Headless"] = "Sem cabeça",
+		["Makes your head invisible. Local visual only."] = "Torna sua cabeça invisível. Apenas visual local.",
+		["Shows the horns picked below. Local visual only."] = "Mostra os chifres escolhidos abaixo. Apenas visual local.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Quais chifres equipar. Alterar com os chifres ativados troca na hora.",
+["Target not found."] = "Alvo não encontrado.",
+		["Peer"] = "Pares",
+		["Skybox Source"] = "Origem do skybox",
+		["Profile Message"] = "Mensagem de perfil",
+		["Write a short bio"] = "Escreva uma bio curta",
+		["Peer Music"] = "Música de pares",
+		["Peer Music Volume"] = "Volume da música de pares",
+		["Peer Chat"] = "Chat entre pares",
+		["Send"] = "Enviar",
+		["Message"] = "Mensagem",
+		["No messages yet."] = "Ainda não há mensagens.",
+		["Peer Sync"] = "Sincronização entre pares",
+		["Enable Peer Sync"] = "Ativar sincronização entre pares",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Compartilha seu estado de efeitos com outros usuários do script neste servidor pelo servidor de sincronização e reproduz os deles na sua tela.",
+		["HTTP requests are not supported by this executor."] = "Este executor não suporta requisições HTTP.",
+		["Peer sync needs a server with a JobId."] = "A sincronização entre pares precisa de um servidor com JobId.",
+		["Peers connected: %d"] = "Pares conectados: %d",
+		["Not connected"] = "Não conectado",
+		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "Apenas na sua tela, você (e opcionalmente todos) usa o avatar do alvo. Os outros não veem.",
+		["Rain Sound Volume"] = "Volume do som da chuva",
+		["Rainbow (cycles through colors)"] = "Arco-íris (cicla cores)",
+		["Rainbow Halo"] = "Halo arco-íris",
+		["Rainbow Speed"] = "Velocidade do arco-íris",
+		["Rainbow Trail"] = "Rastro arco-íris",
+		["Rainbow Wings"] = "Asas arco-íris",
+		["Refresh Counts"] = "Atualizar contagens",
+		["Rejoin"] = "Entrar novamente",
+		["Resolution Stretch (vertical)"] = "Alongamento de resolução (vertical)",
+		["Rotating Crosshair (screen center)"] = "Mira giratória (centro da tela)",
+		["Changes the UI language and reloads automatically."] = "Muda o idioma da IU e recarrega automaticamente.",
+		["Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."] = "Escala o eixo Y da câmera a cada frame, esticando a vista verticalmente. 1.0 = sem esticar; valores menores esticam mais.",
+		["Screen & Appearance"] = "Tela e aparência",
+		["Search Emotes"] = "Pesquisar emotes",
+		["Search Emotes by Name"] = "Pesquisar emotes pelo nome",
+		["Search Results (pick to set the ID)"] = "Resultados (escolha para definir o ID)",
+		["Server"] = "Servidor",
+		["Server Hop"] = "Trocar de servidor",
+		["Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."] = "Define cada parte do seu personagem como material ForceField. Apenas visual local; desligar restaura os materiais originais.",
+		["Shader Preset"] = "Preset de shader",
+		["Shaders & Weather"] = "Shaders e clima",
+		["Show On-Screen Text (off by default)"] = "Mostrar texto na tela (desligado por padrão)",
+		["Skips to the next track if one is playing."] = "Pula para a próxima faixa se houver uma tocando.",
+		["Snow"] = "Neve",
+		["Snow Amount"] = "Quantidade de neve",
+		["Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."] = "Invoca bonecos Tung Tung Tung Sahur, Brr Brr Patapim e 67 Brainrot que seguem você e copiam suas animações. Apenas local.",
+		["Stretch Scale"] = "Escala de alongamento",
+		["Teleport back into this same server"] = "Teleporta de volta ao mesmo servidor",
+		["Teleport to a different public server"] = "Teleporta para outro servidor público",
+		["Teleporting to another server..."] = "Teleportando para outro servidor...",
+		["Trail"] = "Rastro",
+		["Trail Color"] = "Cor do rastro",
+		["Trail Color (when rainbow is off)"] = "Cor do rastro (sem arco-íris)",
+		["Trail Length (lifetime)"] = "Comprimento do rastro (duração)",
+		["Turning it off resets reflectance to 0 (including parts that originally had reflectance)."] = "Desligar redefine o reflexo para 0 (incluindo peças que já tinham reflexo).",
+		["Type the text to show"] = "Digite o texto a mostrar",
+		["UI Settings"] = "Config. de IU",
+		["Unload"] = "Descarregar",
+		["User ID: "] = "ID do usuário: ",
+		["Visuals"] = "Visuais",
+		["Visuals + ForceField Material"] = "Visuais + Material ForceField",
+		["Web view is not available here, so the invite link was copied instead."] = "A visualização web não está disponível aqui, então o link de convite foi copiado.",
+		["Web view is not available in this environment."] = "A visualização web não está disponível neste ambiente.",
+		["When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."] = "Quando ligado, todo o texto da IU vira Arcade. Entre novamente para restaurar o texto já alterado.",
+		["Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."] = "Quais chifres o recurso Sem cabeça equipa. Mudar com ele ligado troca os chifres na hora.",
+		["Wing Amount"] = "Quantidade de asas",
+		["Wing Color (when rainbow is off)"] = "Cor das asas (sem arco-íris)",
+		["e.g. Gangnam"] = "ex. Gangnam",
+		["setclipboard is not available in this environment."] = "setclipboard não está disponível neste ambiente.",
+		["turtlemusic - Now Playing"] = "turtlemusic - Tocando agora",
+		["unknown"] = "desconhecido",
+		["⏭ Next Track"] = "⏭ Próxima faixa",
+	},
+	ru = {
+		["Angel Color"] = "Цвет крыльев",
+		["Angel Wings"] = "Крылья ангела",
+		["Applied live while Resolution Stretch is on."] = "Применяется в реальном времени, пока растяжение включено.",
+		["Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."] = "Применяет пресет постобработки ниже. Использует свои эффекты в Lighting; эффекты игры не трогаются.",
+		["Arcade Font for All UI Text"] = "Шрифт Arcade для всего текста интерфейса",
+		["Audio asset ID"] = "ID аудио",
+		["Brainrot Followers (3 dummies)"] = "Фолловеры Brainrot (3 манекена)",
+		["Cannot play in this environment: listfiles is not available."] = "Нельзя воспроизвести в этой среде: listfiles недоступен.",
+		["Copied the Job ID."] = "ID сервера скопирован.",
+		["Copied the Place ID."] = "ID места скопирован.",
+		["Copy Invite Link"] = "Копировать ссылку-приглашение",
+		["Copy Job ID"] = "Копировать ID сервера",
+		["Copy Place ID"] = "Копировать ID места",
+		["Copy this place's ID"] = "Копирует ID этого места",
+		["Copy this server's Job ID"] = "Копирует ID этого сервера",
+		["Corner Radius"] = "Радиус углов",
+		["Custom Cursor"] = "Свой курсор",
+		["DPI Scale"] = "Масштаб DPI",
+		["Discord Server"] = "Сервер Discord",
+		["Effects"] = "Эффекты",
+		["Emote Animation ID"] = "ID анимации эмоции",
+		["Emote Player"] = "Плеер эмоций",
+		["Emote Speed"] = "Скорость эмоции",
+		["Emote catalog is not loaded yet."] = "Каталог эмоций ещё не загружен.",
+		["Emote catalog: %d emotes loaded. Search by name below."] = "Каталог эмоций: загружено %d. Ищите по имени ниже.",
+		["Emote catalog: failed to load (manual ID still works)."] = "Каталог эмоций: ошибка загрузки (ручной ID работает).",
+		["Emote catalog: loading..."] = "Каталог эмоций: загрузка...",
+		["Enable Shader"] = "Включить шейдер",
+		["Executor: "] = "Исполнитель: ",
+		["FPS: "] = "FPS: ",
+		["FPS: ..."] = "FPS: ...",
+		["ForceField Material (whole character)"] = "Материал ForceField (всё тело)",
+		["Gloss (max reflectance on all parts)"] = "Глянец (макс. отражение всех частей)",
+		["Halo"] = "Нимб",
+		["Halo Amount"] = "Количество нимба",
+		["Halo Color"] = "Цвет нимба",
+		["Halo Color (when rainbow is off)"] = "Цвет нимба (без радуги)",
+		["Headless + Horns"] = "Без головы + рога",
+		["Home"] = "Главная",
+		["Horns"] = "Рога",
+		["Invite link copied: "] = "Ссылка-приглашение скопирована: ",
+		["Job ID"] = "ID сервера",
+		["Job ID: "] = "ID сервера: ",
+		["Language"] = "Язык",
+		["Language saved. Reloading..."] = "Язык сохранён. Перезагрузка...",
+		["Loading..."] = "Загрузка...",
+		["Loops rain ambience while Rain is on."] = "Зацикливает звук дождя, пока дождь включён.",
+		["Loops the emote animation below on your character. Turning it off stops the emote."] = "Зацикливает анимацию эмоции ниже на вашем персонаже. Выключение останавливает её.",
+		["Makes your head invisible and adds the horns picked below. Local visual only."] = "Делает голову невидимой и добавляет рога, выбранные ниже. Только локальный визуал.",
+		["Map: "] = "Карта: ",
+		["Map: ..."] = "Карта: ...",
+		["Members: "] = "Участники: ",
+		["Members: ..."] = "Участники: ...",
+		["Members: failed to load"] = "Участники: ошибка загрузки",
+		["Menu"] = "Меню",
+		["Menu bind"] = "Клавиша меню",
+		["Menu keybind"] = "Бинд меню",
+		["Music Volume"] = "Громкость музыки",
+		["No emotes matched that name."] = "Эмоций с таким именем не найдено.",
+		["No music files found in the turtlemusic folder."] = "В папке turtlemusic нет музыкальных файлов.",
+		["No other server was found."] = "Другой сервер не найден.",
+		["Notification Side"] = "Сторона уведомлений",
+		["On-Screen Text"] = "Текст на экране",
+		["Online: "] = "Онлайн: ",
+		["Online: ..."] = "Онлайн: ...",
+		["Online: failed to load"] = "Онлайн: ошибка загрузки",
+		["Open Keybind Menu"] = "Открыть меню биндов",
+		["Particle rain that follows you. Local visual only."] = "Дождь из частиц, следующий за вами. Только локальный визуал.",
+		["Particle snow that follows you. Local visual only."] = "Снег из частиц, следующий за вами. Только локальный визуал.",
+		["Ping: "] = "Пинг: ",
+		["Ping: ..."] = "Пинг: ...",
+		["Place ID"] = "ID места",
+		["Place ID: "] = "ID места: ",
+		["Play Emote"] = "Играть эмоцию",
+		["Play Music"] = "Играть музыку",
+		["Player"] = "Игрок",
+		["Players: %d / %d"] = "Игроки: %d / %d",
+		["Players: ..."] = "Игроки: ...",
+		["Rain"] = "Дождь",
+		["Rain Amount"] = "Количество дождя",
+		["Rain Sound"] = "Звук дождя",
+		["Rain Sound ID"] = "ID звука дождя",
+		["Skybox"] = "Скайбокс",
+		["Custom Skybox"] = "Свой скайбокс",
+		["Skybox Preset"] = "Пресет скайбокса",
+		["Replaces the game's sky with the preset below. Turning it off restores the original sky."] = "Заменяет небо игры пресетом ниже. Выключение возвращает исходное небо.",
+		["Failed to load the skybox images."] = "Не удалось загрузить изображения скайбокса.",
+		["Copy Site URL"] = "Копировать URL сайта",
+		["Site URL copied: "] = "URL сайта скопирован: ",
+		["Avatar Sync"] = "Синхронизация аватара",
+		["Sync Target"] = "Цель синхронизации",
+		["Refresh Players"] = "Обновить список игроков",
+		["Enable Avatar Sync"] = "Включить синхронизацию аватара",
+		["Include Others"] = "Менять и других игроков",
+		["Also change other players' avatars on your screen."] = "Также меняет аватары других игроков на вашем экране.",
+		["Restore Avatars"] = "Вернуть аватары",
+				["Sounds"] = "Звуки",
+		["Misc"] = "Прочее",
+		["Landing Effect"] = "Эффект приземления",
+		["Shows a shockwave ring where you land after jumping or falling."] = "Показывает кольцо ударной волны в месте приземления после прыжка или падения.",
+		["Rainbow Landing"] = "Радужное приземление",
+		["Landing Color (when rainbow is off)"] = "Цвет приземления (когда радуга выкл.)",
+		["Landing Color"] = "Цвет приземления",
+		["Car Mode"] = "Режим машины",
+		["Hides your body and puts a car that follows you. Local visual only."] = "Скрывает ваше тело и показывает следующую за вами машину. Только локальный эффект.",
+		["Rainbow Car"] = "Радужная машина",
+		["Car Color (when rainbow is off)"] = "Цвет машины (когда радуга выкл.)",
+		["Car Color"] = "Цвет машины",
+		["Self Box (see your body)"] = "Своя рамка (видеть своё тело)",
+		["Draws a box around your own body so you can see where you are while invisible."] = "Рисует рамку вокруг вашего тела, чтобы вы видели, где находитесь, даже будучи невидимым.",
+		["Pick a Sound"] = "Выбор звука",
+		["Preview & Copy"] = "Прослушивание и копирование",
+		["Sound (searchable)"] = "Звук (с поиском)",
+		["%d sounds to choose from. Type to filter."] = "Всего звуков: %d. Введите текст для фильтра.",
+		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Воспроизведите выбранный звук кнопкой прослушивания справа или скопируйте его. Звуки без названия выводятся в консоль, когда их название находится в Marketplace.",
+		["Volume"] = "Громкость",
+		["Loop"] = "Зацикливание",
+		["When on, the previewed sound repeats."] = "Когда включено, звук при прослушивании повторяется.",
+		["↻ Reload .son (GitHub)"] = "↻ Перезагрузить .son (GitHub)",
+		[".son Reload"] = "Перезагрузка .son",
+		["%d new sounds added (total %d)"] = "Добавлено новых звуков: %d (всего %d)",
+		["No new sounds found (total %d)"] = "Новых звуков не найдено (всего %d)",
+		["Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."] = "Перечитывает hit_kill_sounds.son с GitHub и добавляет новые ID в список.",
+		["▶ Preview (press again to stop)"] = "▶ Прослушать (ещё раз — стоп)",
+		["Plays the selected sound. Press again while it is playing to stop."] = "Воспроизводит выбранный звук. Нажмите ещё раз во время воспроизведения, чтобы остановить.",
+		["■ Stop"] = "■ Стоп",
+		["Stops the preview."] = "Останавливает прослушивание.",
+		["Copy ID only (no rbxassetid://)"] = "Копировать только ID (без rbxassetid://)",
+		["When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."] = "Включено — только числовой ID. Выключено — в виде rbxassetid://ID.",
+		["Copy: rbxassetid://ID"] = "Копировать: rbxassetid://ID",
+		["Copies the selected sound as rbxassetid://ID."] = "Копирует выбранный звук в виде rbxassetid://ID.",
+		["Custom ID (try sounds not in the list)"] = "Свой ID (звуки не из списка)",
+		["▶ Preview Custom ID"] = "▶ Прослушать свой ID",
+		["Plays the sound for the ID entered above."] = "Воспроизводит звук по ID, введённому выше.",
+		["Copy: Custom ID"] = "Копировать: свой ID",
+		["Copies the ID entered above with rbxassetid://."] = "Копирует ID, введённый выше, с rbxassetid://.",
+		["About unnamed sounds: their display name in the list is the ID itself. When a Marketplace name is found, it is printed to the output as \"ID = Name\"."] = "О звуках без названия: в списке отображается сам ID. Когда название находится в Marketplace, оно выводится в консоль как «ID = Название».",
+		["No sound selected"] = "Звук не выбран",
+		["Pick one from the dropdown, or enter a custom ID."] = "Выберите из списка или введите свой ID.",
+		["Stopped"] = "Остановлено",
+		["Playing"] = "Воспроизведение",
+		["Cannot copy"] = "Нельзя скопировать",
+		["Select a sound first."] = "Сначала выберите звук.",
+		["Copied"] = "Скопировано",
+		["Copy failed"] = "Ошибка копирования",
+		["setclipboard is not available here"] = "setclipboard здесь недоступен",
+		["Printed the ID to the output:"] = "ID выведен в консоль:",
+				["Vehicle"] = "Транспорт",
+		["Rainbow Box"] = "Радужная рамка",
+		["Box Color (when rainbow is off)"] = "Цвет рамки (когда радуга выкл.)",
+		["Box Color"] = "Цвет рамки",
+		["Failed to load the vehicle model."] = "Не удалось загрузить модель транспорта.",
+				["Effect Type"] = "Тип эффекта",
+				["Show Joints"] = "Показывать суставы",
+		["Rainbow Joints"] = "Радужные суставы",
+		["Joint Color"] = "Цвет суставов",
+		["Draws your joints as a skeleton so you can see where you are while invisible."] = "Рисует ваши суставы в виде скелета, чтобы вы видели, где находитесь, пока невидимы",
+		["Joint Color (when rainbow is off)"] = "Цвет суставов (без радуги)",
+				["Intro Music"] = "Музыка интро",
+		["Intro Song"] = "Песня интро",
+		["Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."] = "Воспроизводится один раз при запуске хаба. Файлы песен загружаются из репозитория Script-Asset на GitHub",
+		["▶ Preview"] = "▶ Слушать",
+		["Proximity Environment"] = "Отражать окружение рядом",
+		["When another script user is near, their rain, snow, skybox and shader apply to you."] = "Когда другой пользователь скрипта рядом, его дождь, снег, скайбокс и шейдер применяются к вам",
+				["About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."] = "О звуках без названия: для звуков, отображаемых как ID, название получается автоматически и добавляется в список",
+				["Headless"] = "Без головы",
+		["Makes your head invisible. Local visual only."] = "Делает вашу голову невидимой. Только локальный визуальный эффект.",
+		["Shows the horns picked below. Local visual only."] = "Показывает рога, выбранные ниже. Только локальный визуальный эффект.",
+		["Which horns to equip. Changing this while Horns is on swaps the horns right away."] = "Какие рога надеть. Изменение при включённых рогах сразу меняет их.",
+["Target not found."] = "Цель не найдена.",
+		["Peer"] = "Игроки",
+		["Skybox Source"] = "Источник скайбокса",
+		["Profile Message"] = "Сообщение профиля",
+		["Write a short bio"] = "Напишите коротко о себе",
+		["Peer Music"] = "Музыка игроков",
+		["Peer Music Volume"] = "Громкость музыки игроков",
+		["Peer Chat"] = "Чат игроков",
+		["Send"] = "Отправить",
+		["Message"] = "Сообщение",
+		["No messages yet."] = "Пока нет сообщений.",
+		["Peer Sync"] = "Синхронизация между игроками",
+		["Enable Peer Sync"] = "Включить синхронизацию между игроками",
+		["Shares your effect state with other script users in this server through the sync server, and mirrors theirs on your screen."] = "Делится вашим состоянием эффектов с другими пользователями скрипта на этом сервере через сервер синхронизации и воспроизводит их эффекты на вашем экране.",
+		["HTTP requests are not supported by this executor."] = "Этот исполнитель не поддерживает HTTP-запросы.",
+		["Peer sync needs a server with a JobId."] = "Для синхронизации нужен сервер с JobId.",
+		["Peers connected: %d"] = "Подключено игроков: %d",
+		["Not connected"] = "Нет подключения",
+		["On your screen, you (and optionally everyone) wear the target's avatar. Other players don't see this."] = "Только на вашем экране вы (и при желании все) носите аватар цели. Другие этого не видят.",
+		["Rain Sound Volume"] = "Громкость звука дождя",
+		["Rainbow (cycles through colors)"] = "Радуга (переливание цветов)",
+		["Rainbow Halo"] = "Радужный нимб",
+		["Rainbow Speed"] = "Скорость радуги",
+		["Rainbow Trail"] = "Радужный шлейф",
+		["Rainbow Wings"] = "Радужные крылья",
+		["Refresh Counts"] = "Обновить счётчики",
+		["Rejoin"] = "Перезайти",
+		["Resolution Stretch (vertical)"] = "Растяжение разрешения (по вертикали)",
+		["Rotating Crosshair (screen center)"] = "Вращающийся прицел (центр экрана)",
+		["Changes the UI language and reloads automatically."] = "Меняет язык интерфейса и автоматически перезагружается.",
+		["Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."] = "Масштабирует ось Y камеры каждый кадр, растягивая вид по вертикали. 1.0 = без растяжения; чем меньше, тем сильнее.",
+		["Screen & Appearance"] = "Экран и внешний вид",
+		["Search Emotes"] = "Искать эмоции",
+		["Search Emotes by Name"] = "Поиск эмоций по имени",
+		["Search Results (pick to set the ID)"] = "Результаты (выбор задаст ID)",
+		["Server"] = "Сервер",
+		["Server Hop"] = "Смена сервера",
+		["Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."] = "Задаёт каждой части персонажа материал ForceField. Только локальный визуал; выключение возвращает исходные материалы.",
+		["Shader Preset"] = "Пресет шейдера",
+		["Shaders & Weather"] = "Шейдеры и погода",
+		["Show On-Screen Text (off by default)"] = "Показывать текст на экране (по умолчанию выкл.)",
+		["Skips to the next track if one is playing."] = "Переходит к следующему треку, если что-то играет.",
+		["Snow"] = "Снег",
+		["Snow Amount"] = "Количество снега",
+		["Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."] = "Создаёт манекенов Tung Tung Tung Sahur, Brr Brr Patapim и 67 Brainrot, которые следуют за вами и повторяют ваши анимации. Только локально.",
+		["Stretch Scale"] = "Масштаб растяжения",
+		["Teleport back into this same server"] = "Телепорт обратно на этот же сервер",
+		["Teleport to a different public server"] = "Телепорт на другой публичный сервер",
+		["Teleporting to another server..."] = "Телепорт на другой сервер...",
+		["Trail"] = "Шлейф",
+		["Trail Color"] = "Цвет шлейфа",
+		["Trail Color (when rainbow is off)"] = "Цвет шлейфа (без радуги)",
+		["Trail Length (lifetime)"] = "Длина шлейфа (время жизни)",
+		["Turning it off resets reflectance to 0 (including parts that originally had reflectance)."] = "Выключение сбрасывает отражение в 0 (включая части, у которых оно было).",
+		["Type the text to show"] = "Введите текст для показа",
+		["UI Settings"] = "Настройки интерфейса",
+		["Unload"] = "Выгрузить",
+		["User ID: "] = "ID пользователя: ",
+		["Visuals"] = "Визуал",
+		["Visuals + ForceField Material"] = "Визуал + материал ForceField",
+		["Web view is not available here, so the invite link was copied instead."] = "Веб-просмотр здесь недоступен, поэтому ссылка-приглашение была скопирована.",
+		["Web view is not available in this environment."] = "Веб-просмотр недоступен в этой среде.",
+		["When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."] = "Когда включено, весь текст интерфейса становится Arcade. Перезайдите, чтобы вернуть уже изменённый текст.",
+		["Which horns the Headless feature equips. Changing this while Headless is on swaps the horns right away."] = "Какие рога надевает функция «Без головы». Смена при включённой функции меняет рога сразу.",
+		["Wing Amount"] = "Количество крыльев",
+		["Wing Color (when rainbow is off)"] = "Цвет крыльев (без радуги)",
+		["e.g. Gangnam"] = "напр. Gangnam",
+		["setclipboard is not available in this environment."] = "setclipboard недоступен в этой среде.",
+		["turtlemusic - Now Playing"] = "turtlemusic - Сейчас играет",
+		["unknown"] = "неизвестно",
+		["⏭ Next Track"] = "⏭ Следующий трек",
+	},
+}
+
+local function t(text)
+	local dict = LOCALES[LANG]
+	if dict and dict[text] then
+		return dict[text]
+	end
+	return text
+end
+
+Library.ForceCheckbox = false
+Library.ShowToggleFrameInKeybinds = true
+
+local Players = game:GetService("Players")
+local SoundService = game:GetService("SoundService")
+
+local LocalPlayer = Players.LocalPlayer
+
+local VisualsAPI = {}
+
+----------------------------------------------------------------
+-- Obsidian UI
+----------------------------------------------------------------
+-- ESP / Aimbot tab strings (Japanese; other languages fall back to English)
+do
+	local ja = LOCALES.ja
+	if ja then
+		local pairsJa = {
+			["ESP"] = "ESP",
+			["Enable ESP"] = "ESPを有効化",
+			["Team Check (hide teammates)"] = "チームチェック（味方を除外）",
+			["Use Team Colors"] = "チームカラーを使う",
+			["Max Distance"] = "最大距離",
+			["Info ESP"] = "情報ESP",
+			["Name"] = "名前",
+			["Name Mode"] = "名前の表示",
+			["Player Icon"] = "プレイヤーアイコン",
+			["Icon Size"] = "アイコンサイズ",
+			["Distance"] = "距離",
+			["Health Bar"] = "体力バー",
+			["Text Size"] = "文字サイズ",
+			["Text Color"] = "文字の色",
+			["Box ESP"] = "ボックスESP",
+			["Box"] = "ボックス",
+			["Box Style"] = "ボックスの種類",
+			["Box Color"] = "ボックスの色",
+			["Thickness"] = "太さ",
+			["Outline"] = "アウトライン",
+			["Fill"] = "塗りつぶし",
+			["Fill Transparency"] = "塗りの透明度",
+			["Skeleton ESP"] = "スケルトンESP",
+			["Skeleton"] = "スケルトン",
+			["Skeleton Color"] = "スケルトンの色",
+			["Aimbot"] = "エイムボット",
+			["Enable Aimbot"] = "エイムボットを有効化",
+			["Aim Key"] = "エイムキー",
+			["Aim Method"] = "エイム方式",
+			["Target Part"] = "狙う部位",
+			["Smoothness (higher = faster)"] = "スムージング（大きいほど速い）",
+			["Uncalibrated. Tune per game."] = "未調整の値です。ゲームごとに調整してください。",
+			["Targeting"] = "ターゲット設定",
+			["FOV Radius"] = "FOV半径",
+			["Show FOV Circle"] = "FOV円を表示",
+			["FOV Color"] = "FOV円の色",
+			["Wall Check"] = "壁チェック",
+			["Lock Target While Held"] = "押している間ターゲット固定",
+			["Pause While Menu Open"] = "メニュー表示中は停止",
+			["Aimbot: off"] = "エイムボット: OFF",
+			["Aimbot: hold the aim key"] = "エイムボット: エイムキーを押してください",
+			["Aimbot: paused (window or menu)"] = "エイムボット: 停止中（ウィンドウ／メニュー）",
+			["Aimbot: no target"] = "エイムボット: ターゲットなし",
+			["Aimbot: no target (others %d | team %d, dead %d, off-screen %d, FOV %d, wall %d, range %d)"] = "エイムボット: ターゲットなし（他プレイヤー %d｜味方 %d、死亡 %d、画面外 %d、FOV外 %d、壁 %d、距離外 %d）",
+			["Aimbot: locked on %s"] = "エイムボット: %s をロック中",
+			["Hard Lock (snap to target)"] = "ハードロック（ターゲットに張り付く）",
+			["Keeps the view fixed on the target part every frame. Turn off to use Smoothness instead."] = "毎フレーム視点をターゲット部位に固定します。OFFにするとスムージングが使われます。",
+			["Limit to FOV"] = "FOV内に限定",
+			["Triggerbot"] = "トリガーボット",
+			["Enable Triggerbot"] = "トリガーボットを有効化",
+			["Presses the trigger key while your crosshair (screen center) is on an enemy."] = "照準（画面中央）が敵に乗っている間、指定したキーを押します。",
+			["Trigger Key"] = "押すキー",
+			["Key or mouse button to press: MouseButton1, MouseButton2, MouseButton3, or a KeyCode name such as E, F, Q, LeftShift."] = "押すキーまたはマウスボタン：MouseButton1、MouseButton2、MouseButton3、または E、F、Q、LeftShift などの KeyCode 名。",
+			["Trigger Mode"] = "トリガーの動作",
+			["Click taps the key repeatedly. Hold keeps it down while a target is under the crosshair."] = "Click はキーを連続で押します。Hold は照準に敵がいる間ずっと押し続けます。",
+			["Reaction Delay"] = "反応遅延",
+			["Click Interval"] = "クリック間隔",
+			["Trigger Range"] = "トリガー射程",
+			["Head Only"] = "頭のみ",
+			["Trigger: off"] = "トリガー: OFF",
+			["Trigger: paused (window or menu)"] = "トリガー: 停止中（ウィンドウ／メニュー）",
+			["Trigger: invalid key name"] = "トリガー: キー名が不正です",
+			["Trigger: waiting for a target"] = "トリガー: ターゲット待ち",
+			["Trigger: on %s"] = "トリガー: %s を捕捉",
+			["Player info, server tools and Discord"] = "プレイヤー情報、サーバー操作、Discord",
+			["Screen, sky, effects and other visuals"] = "画面、空、エフェクトなどの見た目の設定",
+			["Box, skeleton, name and health overlays"] = "ボックス、スケルトン、名前、体力の表示",
+			["Aim lock and triggerbot"] = "エイムロックとトリガーボット",
+			["Fly, speed, jump and other movement"] = "フライ、スピード、ジャンプなどの移動強化",
+			["Music and sound features"] = "音楽とサウンドの機能",
+			["Other utilities"] = "その他の便利機能",
+			["Menu, theme and config settings"] = "メニュー、テーマ、設定の保存",
+			["Aim Mode"] = "エイムモード",
+			["Always On"] = "常時ON",
+			["Hold Key"] = "キー長押し",
+			["Always On aims whenever the aimbot is enabled (like the reference script). Hold Key aims only while the aim key is held."] = "常時ON は、エイムボットが有効な間ずっと狙います（参考スクリプトと同じ）。キー長押しは、エイムキーを押している間だけ狙います。",
+			["Character"] = "キャラクター",
+			["Movement"] = "移動強化",
+			["Fly"] = "フライ",
+			["WASD / thumbstick to move, Space = up, Left Shift = down. Looking up or down while moving forward climbs or descends."] = "WASD／スティックで移動、Space で上昇、左Shift で下降。前進中にカメラを上下に向けると上昇・下降します。",
+			["Fly Speed"] = "フライ速度",
+			["Walk Speed"] = "歩行速度",
+			["Walk Speed Value"] = "歩行速度の値",
+			["Jump Power"] = "ジャンプ力",
+			["Jump Power Value"] = "ジャンプ力の値",
+			["Switches the humanoid to JumpPower mode while on, and restores it when off."] = "ONの間は JumpPower モードに切り替え、OFFで元に戻します。",
+			["Infinite Jump"] = "無限ジャンプ",
+			["Noclip"] = "ノークリップ",
+			["Turns off collisions on your character. Parts it changed are restored when turned off."] = "キャラクターの当たり判定を無効にします。OFFにすると変更したパーツを元に戻します。",
+			["Custom Gravity"] = "重力変更",
+			["Gravity Value"] = "重力の値",
+			["Roblox default is about 196."] = "Roblox の標準値は約196です。",
+			["Speed Glitch"] = "スピードグリッチ",
+			["Raises WalkSpeed only while you are airborne and moving. Grounded speed stays normal."] = "空中で移動している間だけ WalkSpeed を上げます。地上の速度は通常のままです。",
+			["Air Speed"] = "空中速度",
+			["Boost Air Speed"] = "ブースト時の空中速度",
+			["Boost Jump Power"] = "ブースト時のジャンプ力",
+			["Boost Duration"] = "ブースト時間",
+			["Boost Key"] = "ブーストキー",
+			["Speed Boost"] = "スピードブースト",
+			["Boost Now"] = "今すぐブースト",
+			["Boost: ready"] = "ブースト: 使用可能",
+			["Boost: %.1fs"] = "ブースト: %.1f秒",
+			["Camera rotates the camera directly. Mouse moves the cursor with mousemoverel (use it when the game overrides the camera)."] = "Camera はカメラを直接回転させます。Mouse は mousemoverel でカーソルを動かします（ゲームがカメラを上書きする場合に使用）。",
+		}
+		for key, value in pairs(pairsJa) do
+			ja[key] = value
+		end
+	end
+end
+
+local Window = Library:CreateWindow({
+	Title = t("Visuals"),
+	Footer = "Beijing visuals | V3.12.0",
+	Icon = 76562005298017,
+	AutoShow = true,
+	NotifySide = "Right",
+	ShowCustomCursor = true,
+})
+
+local Tabs = {
+	Home = Window:AddTab(t("Home"), "house", t("Player info, server tools and Discord")),
+	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Screen, sky, effects and other visuals")),
+	ESP = Window:AddTab(t("ESP"), "eye", t("Box, skeleton, name and health overlays")),
+	Aimbot = Window:AddTab(t("Aimbot"), "crosshair", t("Aim lock and triggerbot")),
+	Character = Window:AddTab(t("Character"), "user-round", t("Fly, speed, jump and other movement")),
+	Sounds = Window:AddTab(t("Sounds"), "music", t("Music and sound features")),
+	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Other utilities")),
+	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Menu, theme and config settings")),
+}
+
+Library:OnUnload(function()
+	if VisualsAPI.Cleanup then
+		VisualsAPI.Cleanup()
+	end
+	print("Unloaded!")
+end)
+
+----------------------------------------------------------------
+-- Misc tab: menu settings (moved out of UI Settings on 2026-12-03)
+----------------------------------------------------------------
+local MenuGroup = Tabs.Misc:AddLeftGroupbox(t("Menu"), "wrench")
+
+MenuGroup:AddToggle("KeybindMenuOpen", {
+	Default = Library.KeybindFrame.Visible,
+	Text = t("Open Keybind Menu"),
+	Callback = function(value)
+		Library.KeybindFrame.Visible = value
+	end,
+})
+
+MenuGroup:AddToggle("ShowCustomCursor", {
+	Text = t("Custom Cursor"),
+	Default = true,
+	Callback = function(Value)
+		Library.ShowCustomCursor = Value
+	end,
+})
+
+MenuGroup:AddDropdown("NotificationSide", {
+	Values = { "Left", "Right" },
+	Default = "Right",
+	Text = t("Notification Side"),
+	Callback = function(Value)
+		Library:SetNotifySide(Value)
+	end,
+})
+
+MenuGroup:AddDropdown("DPIDropdown", {
+	Values = { "50%", "75%", "100%", "125%", "150%", "175%", "200%" },
+	Default = "100%",
+	Text = t("DPI Scale"),
+	Callback = function(Value)
+		Value = Value:gsub("%%", "")
+		Library:SetDPIScale(tonumber(Value))
+	end,
+})
+
+MenuGroup:AddSlider("UICornerSlider", {
+	Text = t("Corner Radius"),
+	Default = Library.CornerRadius,
+	Min = 0,
+	Max = 20,
+	Rounding = 0,
+	Callback = function(value)
+		Window:SetCornerRadius(value)
+	end,
+})
+
+MenuGroup:AddDropdown("LanguageDropdown", {
+	Values = { "English", "日本語", "한국어", "中文 (简体)", "Español", "Português", "Русский" },
+	Default = LANG_NAMES[LANG],
+	Text = t("Language"),
+	Tooltip = t("Changes the UI language and reloads automatically."),
+	Callback = function(Value)
+		for code, name in pairs(LANG_NAMES) do
+			if name == Value and code ~= LANG then
+				saveLanguage(code)
+				Library:Notify({ Title = t("Language"), Description = t("Language saved. Reloading..."), Time = 3 })
+				task.spawn(function()
+					task.wait(0.6)
+					Library:Unload()
+					task.wait(0.3)
+					main()
+				end)
+			end
+		end
+	end,
+})
+
+MenuGroup:AddDivider()
+
+MenuGroup:AddLabel(t("Menu bind")):AddKeyPicker("MenuKeybind", {
+	Default = "RightShift",
+	NoUI = true,
+	Text = t("Menu keybind"),
+})
+
+MenuGroup:AddButton(t("Unload"), function()
+	Library:Unload()
+end)
+
+Library.ToggleKeybind = Options.MenuKeybind
+
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong" })
+
+ThemeManager:SetFolder("ObsidianVisuals")
+SaveManager:SetFolder("ObsidianVisuals/specific-game")
+SaveManager:SetSubFolder("specific-place")
+
+SaveManager:BuildConfigSection(Tabs["UI Settings"])
+ThemeManager:ApplyToTab(Tabs["UI Settings"])
+
+----------------------------------------------------------------
+-- Home tab: player info, Discord server stats, rejoin / server hop
+----------------------------------------------------------------
+local HttpService = game:GetService("HttpService")
+local TeleportService = game:GetService("TeleportService")
+
+local DISCORD_INVITE_CODE = "984vjKPkAq"
+local DISCORD_INVITE_URL = "https://discord.com/invite/" .. DISCORD_INVITE_CODE
+local INVITE_PAGE_URL = "https://kameniki.github.io/invite"
+
+local function formatCount(n)
+	local s = tostring(math.floor(tonumber(n) or 0))
+	return (s:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", ""))
+end
+
+local PlayerBox = Tabs.Home:AddLeftGroupbox(t("Player"), "user-round")
+
+PlayerBox:AddImage("PlayerAvatar", {
+	Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=420&h=420", LocalPlayer.UserId),
+	Height = 110,
+})
+
+PlayerBox:AddLabel({ Text = LocalPlayer.DisplayName, Size = 16 })
+PlayerBox:AddLabel("@" .. LocalPlayer.Name)
+PlayerBox:AddLabel(t("User ID: ") .. LocalPlayer.UserId)
+
+local executorName = "Unknown"
+pcall(function()
+	local name, version = identifyexecutor()
+	if name then
+		executorName = tostring(name)
+		if version then
+			executorName = executorName .. " " .. tostring(version)
+		end
+	end
+end)
+PlayerBox:AddLabel(t("Executor: ") .. executorName)
+
+local ServerBox = Tabs.Home:AddLeftGroupbox(t("Server"), "server")
+
+local universeId = nil
+pcall(function()
+	local body = game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. game.PlaceId .. "/universe")
+	local decoded = HttpService:JSONDecode(body)
+	if type(decoded) == "table" then
+		universeId = decoded.universeId
+	end
+end)
+
+if universeId then
+	ServerBox:AddImage("GameIcon", {
+		Image = string.format("rbxthumb://type=GameIcon&id=%d&w=512&h=512", universeId),
+		Height = 90,
+	})
+end
+
+local MapNameLabel = ServerBox:AddLabel({
+	Text = t("Map: ..."),
+	Size = 14,
+	DoesWrap = true,
+})
+
+task.spawn(function()
+	local placeName = nil
+	pcall(function()
+		local body = game:HttpGet("https://games.roblox.com/v1/games/multiget-place-details?placeIds=" .. game.PlaceId)
+		local decoded = HttpService:JSONDecode(body)
+		if type(decoded) == "table" and type(decoded[1]) == "table" and decoded[1].name then
+			placeName = decoded[1].name
+		end
+	end)
+	if not placeName and universeId then
+		pcall(function()
+			local body = game:HttpGet("https://games.roblox.com/v1/games?universeIds=" .. universeId)
+			local decoded = HttpService:JSONDecode(body)
+			if type(decoded) == "table" and type(decoded.data) == "table" and type(decoded.data[1]) == "table" then
+				placeName = decoded.data[1].name
+			end
+		end)
+	end
+	MapNameLabel:SetText(t("Map: ") .. (placeName or t("unknown")))
+end)
+
+ServerBox:AddLabel(t("Place ID: ") .. game.PlaceId)
+
+ServerBox:AddButton({
+	Text = t("Copy Place ID"),
+	Tooltip = t("Copy this place's ID"),
+	Func = function()
+		if setclipboard then
+			setclipboard(tostring(game.PlaceId))
+			Library:Notify({ Title = t("Place ID"), Description = t("Copied the Place ID."), Time = 3 })
+		else
+			Library:Notify({ Title = t("Place ID"), Description = t("setclipboard is not available in this environment."), Time = 4 })
+		end
+	end,
+})
+
+ServerBox:AddLabel({
+	Text = t("Job ID: ") .. game.JobId,
+	Size = 13,
+	DoesWrap = true,
+})
+
+ServerBox:AddButton({
+	Text = t("Copy Job ID"),
+	Tooltip = t("Copy this server's Job ID"),
+	Func = function()
+		if setclipboard then
+			setclipboard(game.JobId)
+			Library:Notify({ Title = t("Job ID"), Description = t("Copied the Job ID."), Time = 3 })
+		else
+			Library:Notify({ Title = t("Job ID"), Description = t("setclipboard is not available in this environment."), Time = 4 })
+		end
+	end,
+})
+
+ServerBox:AddDivider()
+
+local ServerPlayersLabel = ServerBox:AddLabel(t("Players: ..."))
+local ServerPingLabel = ServerBox:AddLabel(t("Ping: ..."))
+local ServerFpsLabel = ServerBox:AddLabel(t("FPS: ..."))
+
+ServerBox:AddDivider()
+
+ServerBox:AddButton({
+	Text = t("Rejoin"),
+	DoubleClick = true,
+	Tooltip = t("Teleport back into this same server"),
+	Func = function()
+		local ok = pcall(function()
+			TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+		end)
+		if not ok then
+			pcall(function()
+				TeleportService:Teleport(game.PlaceId, LocalPlayer)
+			end)
+		end
+	end,
+})
+
+ServerBox:AddButton({
+	Text = t("Server Hop"),
+	DoubleClick = true,
+	Tooltip = t("Teleport to a different public server"),
+	Func = function()
+		task.spawn(function()
+			local ok, body = pcall(function()
+				return game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")
+			end)
+			local data = nil
+			if ok and type(body) == "string" then
+				local dok, decoded = pcall(function()
+					return HttpService:JSONDecode(body)
+				end)
+				if dok then
+					data = decoded
+				end
+			end
+			local candidates = {}
+			if type(data) == "table" and type(data.data) == "table" then
+				for _, server in ipairs(data.data) do
+					if server.id ~= game.JobId and (tonumber(server.playing) or 0) < (tonumber(server.maxPlayers) or 0) then
+						table.insert(candidates, server.id)
+					end
+				end
+			end
+			if #candidates == 0 then
+				Library:Notify({ Title = t("Server Hop"), Description = t("No other server was found."), Time = 4 })
+				return
+			end
+			local target = candidates[math.random(1, #candidates)]
+			Library:Notify({ Title = t("Server Hop"), Description = t("Teleporting to another server..."), Time = 3 })
+			pcall(function()
+				TeleportService:TeleportToPlaceInstance(game.PlaceId, target, LocalPlayer)
+			end)
+		end)
+	end,
+})
+
+local DiscordBox = Tabs.Home:AddRightGroupbox(t("Discord Server"), "message-circle")
+
+local DiscordIconLabel = Instance.new("ImageLabel")
+DiscordIconLabel.Name = "DiscordServerIcon"
+DiscordIconLabel.BackgroundTransparency = 1
+DiscordIconLabel.AnchorPoint = Vector2.new(0.5, 0)
+DiscordIconLabel.Position = UDim2.new(0.5, 0, 0, 0)
+DiscordIconLabel.Size = UDim2.fromOffset(64, 64)
+DiscordIconLabel.Visible = false
+
+DiscordBox:AddUIPassthrough("DiscordServerIcon", {
+	Instance = DiscordIconLabel,
+	Height = 68,
+})
+
+local DiscordNameLabel = DiscordBox:AddLabel({ Text = t("Loading..."), Size = 15 })
+local DiscordMembersLabel = DiscordBox:AddLabel(t("Members: ..."))
+local DiscordOnlineLabel = DiscordBox:AddLabel(t("Online: ..."))
+
+local function refreshDiscordStats()
+	task.spawn(function()
+		local ok, body = pcall(function()
+			return game:HttpGet("https://discord.com/api/v9/invites/" .. DISCORD_INVITE_CODE .. "?with_counts=true")
+		end)
+		local data = nil
+		if ok and type(body) == "string" then
+			local dok, decoded = pcall(function()
+				return HttpService:JSONDecode(body)
+			end)
+			if dok then
+				data = decoded
+			end
+		end
+		if type(data) == "table" and type(data.guild) == "table" then
+			DiscordNameLabel:SetText(data.guild.name or "Discord Server")
+			DiscordMembersLabel:SetText(t("Members: ") .. formatCount(data.approximate_member_count))
+			DiscordOnlineLabel:SetText(t("Online: ") .. formatCount(data.approximate_presence_count))
+			if data.guild.id and data.guild.icon then
+				task.spawn(function()
+					local iconOk, png = pcall(function()
+						return game:HttpGet(string.format("https://cdn.discordapp.com/icons/%s/%s.png?size=256", data.guild.id, data.guild.icon))
+					end)
+					if iconOk and type(png) == "string" and png:sub(1, 4) == "\137PNG" and writefile and getcustomasset then
+						pcall(function()
+							if isfolder and makefolder and not isfolder("ObsidianVisuals") then
+								makefolder("ObsidianVisuals")
+							end
+							writefile("ObsidianVisuals/discord_icon.png", png)
+							DiscordIconLabel.Image = getcustomasset("ObsidianVisuals/discord_icon.png")
+							DiscordIconLabel.Visible = true
+						end)
+					end
+				end)
+			end
+		else
+			DiscordNameLabel:SetText(t("Discord Server"))
+			DiscordMembersLabel:SetText(t("Members: failed to load"))
+			DiscordOnlineLabel:SetText(t("Online: failed to load"))
+		end
+	end)
+end
+
+DiscordBox:AddButton({
+	Text = t("Copy Site URL"),
+	Func = function()
+		if setclipboard then
+			setclipboard(INVITE_PAGE_URL)
+			Library:Notify({ Title = t("Discord"), Description = t("Site URL copied: ") .. INVITE_PAGE_URL, Time = 3 })
+		else
+			Library:Notify({ Title = t("Discord"), Description = t("setclipboard is not available in this environment."), Time = 4 })
+		end
+	end,
+})
+
+DiscordBox:AddButton({
+	Text = t("Copy Invite Link"),
+	Func = function()
+		if setclipboard then
+			setclipboard(DISCORD_INVITE_URL)
+			Library:Notify({ Title = t("Discord"), Description = t("Invite link copied: ") .. DISCORD_INVITE_URL, Time = 3 })
+		else
+			Library:Notify({ Title = t("Discord"), Description = t("setclipboard is not available in this environment."), Time = 4 })
+		end
+	end,
+})
+
+DiscordBox:AddButton({
+	Text = t("Refresh Counts"),
+	Func = refreshDiscordStats,
+})
+
+refreshDiscordStats()
+
+local HomeRunService = game:GetService("RunService")
+local statsFrames = 0
+local statsFpsConnection = HomeRunService.RenderStepped:Connect(function()
+	statsFrames += 1
+end)
+task.spawn(function()
+	while not Library.Unloaded do
+		task.wait(1)
+		local fps = statsFrames
+		statsFrames = 0
+		pcall(function()
+			ServerPlayersLabel:SetText(string.format(t("Players: %d / %d"), #Players:GetPlayers(), Players.MaxPlayers))
+			ServerPingLabel:SetText(t("Ping: ") .. math.floor(LocalPlayer:GetNetworkPing() * 1000) .. " ms")
+			ServerFpsLabel:SetText(t("FPS: ") .. fps)
+		end)
+	end
+	statsFpsConnection:Disconnect()
+end)
+
+local BlackWhite = {
+	BackgroundColor = Color3.fromRGB(8, 8, 8),
+	MainColor = Color3.fromRGB(18, 18, 18),
+	AccentColor = Color3.fromRGB(255, 255, 255),
+	OutlineColor = Color3.fromRGB(55, 55, 55),
+	FontColor = Color3.fromRGB(245, 245, 245),
+	FontFace = Enum.Font.GothamBold,
+}
+
+Window:SetTheme(BlackWhite)
+Window:SetCornerRadius(14)
+
+print("[ObsidianVisuals] loaded")
+
+local visualsOk, visualsErr = pcall(function()
+----------------------------------------------------------------
+
+----------------------------------------------------------------
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local workspace_ = workspace
+
+local function tg(idx)
+	local t = Toggles[idx]
+	return t and t.Value or false
+end
+local function op(idx)
+	local o = Options[idx]
+	return o and o.Value or nil
+end
+
+local vState = {
+	hue = 0,
+	connections = {},
+	fontConn = nil,
+	glossConn = nil,
+	headlessConn = nil,
+	oldSpecular = nil,
+	emoteTrack = nil,
+	emoteChar = nil,
+	emoteAnim = nil,
+	emoteAnimId = nil,
+	emotePlayingId = nil,
+	shaderCC = nil,
+	shaderBloom = nil,
+	shaderSun = nil,
+	shaderDOF = nil,
+	shaderBlur = nil,
+	emoteCatalog = nil,
+	emoteCatalogStatus = t("Emote catalog: loading..."),
+	emoteStatusLabel = nil,
+}
+
+local function getCharParts()
+	local character = LocalPlayer.Character
+	if character
+		and character:FindFirstChild("HumanoidRootPart")
+		and character:FindFirstChild("Head")
+		and character:FindFirstChild("Humanoid")
+	then
+		return character, character.Head, character.HumanoidRootPart
+	end
+	return nil, nil, nil
+end
+
+-- ===== Halo =====
+local haloFolder = Instance.new("Folder")
+haloFolder.Name = "HKVisualsHalo"
+haloFolder.Parent = workspace_
+
+local haloPart = Instance.new("Part")
+haloPart.Name = "HaloPart"
+haloPart.Size = Vector3.new(2, 1, 1)
+haloPart.Material = Enum.Material.ForceField
+haloPart.Anchored = true
+haloPart.CanCollide = false
+haloPart.Transparency = 1
+haloPart.Parent = haloFolder
+
+local haloAttachment = Instance.new("Attachment")
+haloAttachment.CFrame = CFrame.new(
+	-0.25, 0.93, 0.25,
+	0.4689, -0.2499, -0.8471,
+	-0.1171, 0.933, -0.3401,
+	0.8754, 0.2587, 0.4082
+)
+haloAttachment.Visible = false
+haloAttachment.Parent = haloPart
+
+local function newHaloRing(size, name)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Name = name
+	pe.Texture = "rbxassetid://8819682608"
+	pe.Rate = 7
+	pe.Lifetime = NumberRange.new(1, 1)
+	pe.Speed = NumberRange.new(0.001, 0.001)
+	pe.RotSpeed = NumberRange.new(-400, 400)
+	pe.Rotation = NumberRange.new(0, 360)
+	pe.Size = size
+	pe.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.2, 0),
+		NumberSequenceKeypoint.new(0.8, 0),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	pe.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
+	pe.LightEmission = 1
+	pe.Brightness = 2
+	pe.SpreadAngle = Vector2.new(5, 5)
+	pe.LockedToPart = true
+	pe.Shape = Enum.ParticleEmitterShape.Box
+	pe.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	pe.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+	pe.Orientation = Enum.ParticleOrientation.VelocityPerpendicular
+	pe.Parent = haloAttachment
+	return pe
+end
+
+local haloRings = {
+	newHaloRing(NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 2.5),
+		NumberSequenceKeypoint.new(1, 3),
+	}), "Ring1"),
+	newHaloRing(NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 2),
+		NumberSequenceKeypoint.new(1, 3),
+	}), "Ring2"),
+}
+
+-- ===== Angel Wings =====
+local angelFolder = Instance.new("Folder")
+angelFolder.Name = "HKVisualsAngelWings"
+angelFolder.Parent = workspace_
+
+local angelPart = Instance.new("Part")
+angelPart.Name = "AngelRoot"
+angelPart.Size = Vector3.new(2, 2, 1)
+angelPart.Material = Enum.Material.ForceField
+angelPart.Anchored = true
+angelPart.CanCollide = false
+angelPart.Transparency = 1
+angelPart.Parent = angelFolder
+
+local attL = Instance.new("Attachment")
+attL.CFrame = CFrame.new(-1.012, 0.5, 0.852) * CFrame.Angles(0, 0.26179938779914941, 0)
+attL.Parent = angelPart
+
+local attR = Instance.new("Attachment")
+attR.CFrame = CFrame.new(1.167, 0.5, 0.852) * CFrame.Angles(0, -0.26179938779914941, 0)
+attR.Parent = angelPart
+
+local attCenter = Instance.new("Attachment")
+attCenter.CFrame = CFrame.new(0, 0.3, 0)
+attCenter.Parent = angelPart
+
+local function mkWingParticle(parent, emissionDirection)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Texture = "http://www.roblox.com/asset/?id=13267054240"
+	pe.Rate = 4
+	pe.Lifetime = NumberRange.new(1, 1)
+	pe.Speed = NumberRange.new(0.05, 0.05)
+	pe.RotSpeed = NumberRange.new(0, 0)
+	pe.Rotation = NumberRange.new(-15, -15)
+	pe.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 2.75),
+		NumberSequenceKeypoint.new(1, 3.5),
+	})
+	pe.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.944),
+		NumberSequenceKeypoint.new(0.2, 0),
+		NumberSequenceKeypoint.new(0.8, 0),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	pe.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
+	pe.LightEmission = 1
+	pe.Brightness = 1
+	pe.LockedToPart = true
+	pe.Shape = Enum.ParticleEmitterShape.Box
+	pe.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	pe.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+	pe.Orientation = Enum.ParticleOrientation.VelocityPerpendicular
+	pe.EmissionDirection = emissionDirection
+	pe.SpreadAngle = Vector2.new(0, 0)
+	pe.VelocitySpread = 0
+	pe.Parent = parent
+	return pe
+end
+
+local function mkAmbientParticle(parent)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Texture = "rbxassetid://11402221943"
+	pe.Rate = 5
+	pe.Lifetime = NumberRange.new(2, 2)
+	pe.Speed = NumberRange.new(0.5, 0.5)
+	pe.RotSpeed = NumberRange.new(0, 0)
+	pe.Rotation = NumberRange.new(0, 360)
+	pe.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 3),
+		NumberSequenceKeypoint.new(1, 4),
+	})
+	pe.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.5, 0.3),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	pe.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
+	pe.LightEmission = 1
+	pe.Brightness = 2
+	pe.LockedToPart = true
+	pe.Shape = Enum.ParticleEmitterShape.Box
+	pe.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	pe.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+	pe.Orientation = Enum.ParticleOrientation.FacingCamera
+	pe.EmissionDirection = Enum.NormalId.Top
+	pe.SpreadAngle = Vector2.new(180, 180)
+	pe.VelocitySpread = 180
+	pe.FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4
+	pe.FlipbookMode = Enum.ParticleFlipbookMode.OneShot
+	pe.Parent = parent
+	return pe
+end
+
+local wingParticles = {
+	mkWingParticle(attL, Enum.NormalId.Back),
+	mkWingParticle(attR, Enum.NormalId.Front),
+}
+local angelAmbient = mkAmbientParticle(attCenter)
+local angelList = { wingParticles[1], wingParticles[2], angelAmbient }
+
+-- ===== Trail =====
+local trailFolder = Instance.new("Folder")
+trailFolder.Name = "HKVisualsTrail"
+trailFolder.Parent = workspace_
+
+local trailRoot = Instance.new("Part")
+trailRoot.Name = "TrailRoot"
+trailRoot.Size = Vector3.new(0.1, 0.1, 0.1)
+trailRoot.Transparency = 1
+trailRoot.Anchored = true
+trailRoot.CanCollide = false
+trailRoot.Massless = true
+trailRoot.Parent = trailFolder
+
+local trailAtt0 = Instance.new("Attachment")
+trailAtt0.Position = Vector3.new(0, 0.5, 0)
+trailAtt0.Parent = trailRoot
+
+local trailAtt1 = Instance.new("Attachment")
+trailAtt1.Position = Vector3.new(0, -0.5, 0)
+trailAtt1.Parent = trailRoot
+
+local trail = Instance.new("Trail")
+trail.Attachment0 = trailAtt0
+trail.Attachment1 = trailAtt1
+trail.Lifetime = 0.4
+trail.MinLength = 0.01
+trail.FaceCamera = true
+trail.LightEmission = 1
+trail.LightInfluence = 0
+trail.Brightness = 2
+trail.WidthScale = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 1),
+	NumberSequenceKeypoint.new(0.4, 0.6),
+	NumberSequenceKeypoint.new(0.7, 0.25),
+	NumberSequenceKeypoint.new(1, 0),
+})
+trail.Transparency = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 0),
+	NumberSequenceKeypoint.new(0.5, 0.1),
+	NumberSequenceKeypoint.new(0.8, 0.5),
+	NumberSequenceKeypoint.new(1, 1),
+})
+trail.Color = ColorSequence.new(Color3.fromRGB(133, 220, 255))
+trail.Parent = trailRoot
+
+-- ===== Store Model Loader =====
+local noCollideGroupReady = false
+do
+	local PhysicsService = game:GetService("PhysicsService")
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup("OVNoCollide")
+	end)
+	noCollideGroupReady = pcall(function()
+		PhysicsService:CollisionGroupSetCollidable("OVNoCollide", "Default", false)
+		PhysicsService:CollisionGroupSetCollidable("OVNoCollide", "OVNoCollide", false)
+	end)
+end
+
+local function sanitizeLoadedModel(model)
+	local junk = {}
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("BaseScript") or inst:IsA("ModuleScript") or inst:IsA("Sound") then
+			table.insert(junk, inst)
+		end
+	end
+	for _, inst in ipairs(junk) do
+		inst:Destroy()
+	end
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("Seat") or inst:IsA("VehicleSeat") then
+			inst.Disabled = true
+		elseif inst:IsA("BasePart") then
+			inst.Anchored = true
+			inst.CanCollide = false
+			inst.CanTouch = false
+			inst.CanQuery = false
+			inst.CastShadow = false
+			if noCollideGroupReady then
+				inst.CollisionGroup = "OVNoCollide"
+			end
+		end
+	end
+end
+
+local function loadStoreModel(id, targetLongest)
+	local ok, objects = pcall(function()
+		return game:GetObjects("rbxassetid://" .. id)
+	end)
+	if not ok or not objects or not objects[1] then
+		return nil
+	end
+	local root = objects[1]
+	if root:IsA("BaseScript") or root:IsA("ModuleScript") then
+		return nil
+	end
+	local model = Instance.new("Model")
+	root.Parent = model
+	if root:IsA("BasePart") then
+		root.Anchored = true
+		root.CanCollide = false
+		root.CanTouch = false
+		root.CanQuery = false
+		root.CastShadow = false
+	end
+	sanitizeLoadedModel(model)
+	if not model:FindFirstChildWhichIsA("BasePart", true) then
+		model:Destroy()
+		return nil
+	end
+	if targetLongest then
+		local _, size = model:GetBoundingBox()
+		local longest = math.max(size.X, size.Z)
+		if longest > 0.1 then
+			local scale = targetLongest / longest
+			if scale < 0.98 or scale > 1.02 then
+				model:ScaleTo(scale)
+			end
+		end
+	end
+	local cf, size = model:GetBoundingBox()
+	local pivot = model:GetPivot()
+	model.WorldPivot = CFrame.new(cf.Position.X, cf.Position.Y - size.Y / 2, cf.Position.Z) * pivot.Rotation
+	return model
+end
+
+-- ===== Landing Effect =====
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local landingFolder = Instance.new("Folder")
+landingFolder.Name = "OVLandingFx"
+landingFolder.Parent = workspace_
+
+local landingState = { conn = nil, airStart = nil }
+
+-- Manji (the Buddhist 卍, upright orientation) built from flat neon bars on the ground plane.
+-- Seen from above: +X is right, +Z is down. Hooks: top arm -> left, right arm -> up, bottom arm -> right, left arm -> down.
+local function buildManjiTemplate()
+	local L, H, T = 2.8, 2.4, 0.55 -- arm half-length, hook length, bar thickness (studs)
+	local bars = {
+		{ 0, 0, T, 2 * L + T }, -- vertical bar: centerX, centerZ, sizeX, sizeZ
+		{ 0, 0, 2 * L + T, T }, -- horizontal bar
+		{ -H / 2, -L, H + T, T }, -- top arm hook
+		{ L, -H / 2, T, H + T }, -- right arm hook
+		{ H / 2, L, H + T, T }, -- bottom arm hook
+		{ -L, H / 2, T, H + T }, -- left arm hook
+	}
+	local model = Instance.new("Model")
+	for i, bar in ipairs(bars) do
+		local part = Instance.new("Part")
+		part.Name = "ManjiBar" .. i
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanTouch = false
+		part.CanQuery = false
+		part.CastShadow = false
+		part.Material = Enum.Material.Neon
+		part.Color = Color3.fromRGB(255, 200, 60)
+		part.Transparency = 0.25
+		part.Size = Vector3.new(bar[3], 0.12, bar[4])
+		part.CFrame = CFrame.new(bar[1], 0.06, bar[2])
+		part.Parent = model
+	end
+	model.WorldPivot = CFrame.new()
+	return model
+end
+
+local LANDING_PRESETS = {
+	{ Name = "Shockwave", Decal = 1057939775, Size = 5.3 },
+	{ Name = "Ring Shockwave", Decal = 4500693223, Size = 4.7 },
+	{ Name = "Energy Smash", Decal = 88003034413469, Size = 4.7 },
+	{ Name = "Magic Circle", Decal = 127817122, Size = 5.3 },
+	{ Name = "Star of David", Decal = 70837857350611, Size = 4.7 },
+	{ Name = "Ground Slam", Decal = 122061993685886, Size = 6 },
+	{ Name = "Flipbook Explosion", Decal = 12682465981, Size = 4.7 },
+	{ Name = "Crystal Explosion", Decal = 121256302388543, Size = 5.3 },
+	{ Name = "Light Explosion", Decal = 252246910, Size = 4.7 },
+	{ Name = "Fire Explosion", Decal = 113381948353149, Size = 4.7 },
+	{ Name = "Shockwave Particle", Decal = 132454830710191, Size = 5.3 },
+	{ Name = "Manji 卍", Build = buildManjiTemplate },
+}
+local landingFxTemplates = {}
+
+task.spawn(function()
+local function resolveDecalImage(decalId)
+	local ok, objs = pcall(function()
+		return game:GetObjects("rbxassetid://" .. decalId)
+	end)
+	if ok and objs and objs[1] then
+		local d = objs[1]:IsA("Decal") and objs[1] or objs[1]:FindFirstChildWhichIsA("Decal", true)
+		if d and d.Texture and d.Texture ~= "" then
+			local tex = d.Texture
+			for _, o in ipairs(objs) do
+				o:Destroy()
+			end
+			return tex
+		end
+	end
+	return "rbxassetid://" .. decalId
+end
+
+local function buildImageLandingTemplate(preset)
+	local size = preset.Size or 9
+	local model = Instance.new("Model")
+	local part = Instance.new("Part")
+	part.Name = "ImagePlane"
+	part.Size = Vector3.new(size, 0.1, size)
+	part.CFrame = CFrame.new(0, 0.05, 0)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CastShadow = false
+	part.Transparency = 1
+	part.Parent = model
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = Enum.NormalId.Top
+	gui.PixelsPerStud = 60
+	gui.Parent = part
+	local img = Instance.new("ImageLabel")
+	img.Size = UDim2.new(1, 0, 1, 0)
+	img.BackgroundTransparency = 1
+	img.ImageTransparency = 0.5
+	img.Image = resolveDecalImage(preset.Decal)
+	img.Parent = gui
+	model.WorldPivot = CFrame.new()
+	return model
+end
+
+	for _, preset in ipairs(LANDING_PRESETS) do
+		if preset.Decal then
+			landingFxTemplates[preset.Name] = buildImageLandingTemplate(preset)
+		elseif preset.Build then
+			local okBuild, builtModel = pcall(preset.Build)
+			if okBuild and builtModel then
+				landingFxTemplates[preset.Name] = builtModel
+			end
+		else
+			landingFxTemplates[preset.Name] = loadStoreModel(preset.Id)
+		end
+	end
+end)
+
+local function landingPresetNames()
+	local names = {}
+	for i, preset in ipairs(LANDING_PRESETS) do
+		names[i] = preset.Name
+	end
+	return names
+end
+
+local function landingColor()
+	return Color3.new(1, 1, 1)
+end
+
+local function landingGroundPosition(hrp, humanoid)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { LocalPlayer.Character }
+	local hit = workspace_:Raycast(hrp.Position, Vector3.new(0, -16, 0), params)
+	if hit then
+		return hit.Position
+	end
+	local hip = humanoid and humanoid.HipHeight or 2
+	return hrp.Position - Vector3.new(0, hip + hrp.Size.Y / 2, 0)
+end
+
+local function fadeOutAndDestroy(root, duration)
+	task.spawn(function()
+		if not root.Parent then
+			return
+		end
+		local parts = {}
+		local decals = {}
+		local emitters = {}
+		local lights = {}
+		local images = {}
+		for _, obj in ipairs(root:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				table.insert(parts, { obj = obj, t = obj.Transparency })
+			elseif obj:IsA("Decal") or obj:IsA("Texture") then
+				table.insert(decals, { obj = obj, t = obj.Transparency })
+			elseif obj:IsA("ParticleEmitter") then
+				obj.Enabled = false
+				table.insert(emitters, { obj = obj, seq = obj.Transparency })
+			elseif obj:IsA("Light") then
+				table.insert(lights, { obj = obj, b = obj.Brightness })
+			elseif obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
+				table.insert(images, { obj = obj, t = obj.ImageTransparency })
+			end
+		end
+		if root:IsA("BasePart") then
+			table.insert(parts, { obj = root, t = root.Transparency })
+		end
+		local steps = math.max(1, math.floor(duration / 0.05 + 0.5))
+		for i = 1, steps do
+			if not root.Parent then
+				return
+			end
+			local f = i / steps
+			for _, d in ipairs(parts) do
+				if d.obj.Parent then
+					d.obj.Transparency = d.t + (1 - d.t) * f
+				end
+			end
+			for _, d in ipairs(decals) do
+				if d.obj.Parent then
+					d.obj.Transparency = d.t + (1 - d.t) * f
+				end
+			end
+			for _, d in ipairs(emitters) do
+				if d.obj.Parent then
+					local kps = {}
+					for j, kp in ipairs(d.seq.Keypoints) do
+						kps[j] = NumberSequenceKeypoint.new(kp.Time, kp.Value + (1 - kp.Value) * f, kp.Envelope)
+					end
+					d.obj.Transparency = NumberSequence.new(kps)
+				end
+			end
+			for _, d in ipairs(lights) do
+				if d.obj.Parent then
+					d.obj.Brightness = d.b * (1 - f)
+				end
+			end
+			for _, d in ipairs(images) do
+				if d.obj.Parent then
+					d.obj.ImageTransparency = d.t + (1 - d.t) * f
+				end
+			end
+			if i < steps then
+				task.wait(duration / steps)
+			end
+		end
+		root:Destroy()
+	end)
+end
+
+local function playStoreLandingEffect(position, presetName)
+	presetName = presetName or op("LandingPreset") or "Shockwave"
+	local template = landingFxTemplates[presetName]
+	if not template then
+		return false
+	end
+	local clone = template:Clone()
+	clone.Parent = landingFolder
+	clone:PivotTo(CFrame.new(position))
+	for _, preset in ipairs(LANDING_PRESETS) do
+		if preset.Name == presetName and preset.Rot then
+			local rot = CFrame.Angles(math.rad(preset.Rot[1]), math.rad(preset.Rot[2]), math.rad(preset.Rot[3]))
+			local bboxCf = clone:GetBoundingBox()
+			local centerCf = CFrame.new(bboxCf.Position)
+			clone:PivotTo(centerCf * rot * centerCf:Inverse() * clone:GetPivot())
+			local newCf, newSize = clone:GetBoundingBox()
+			local dy = position.Y - (newCf.Position.Y - newSize.Y / 2)
+			if math.abs(dy) > 0.001 then
+				clone:PivotTo(clone:GetPivot() + Vector3.new(0, dy, 0))
+			end
+			break
+		end
+	end
+	for _, inst in ipairs(clone:GetDescendants()) do
+		if inst:IsA("ParticleEmitter") then
+			inst:Emit(inst:GetAttribute("EmitCount") or 25)
+		end
+	end
+	task.spawn(function()
+		task.wait(1.7)
+		fadeOutAndDestroy(clone, 0.8)
+	end)
+	return true
+end
+
+local function spawnPrimitiveLandingEffect(position)
+	local color = landingColor()
+	local ring = Instance.new("Part")
+	ring.Name = "LandingRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(0.16, 1.2, 1.2)
+	ring.CFrame = CFrame.new(position + Vector3.new(0, 0.14, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Color = color
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 0.25
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanTouch = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Parent = landingFolder
+	local tween = TweenService:Create(ring, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = Vector3.new(0.16, 8, 8),
+		Transparency = 1,
+	})
+	tween:Play()
+	Debris:AddItem(ring, 0.6)
+
+	local burstPart = Instance.new("Part")
+	burstPart.Name = "LandingBurst"
+	burstPart.Size = Vector3.new(0.4, 0.4, 0.4)
+	burstPart.CFrame = CFrame.new(position + Vector3.new(0, 0.3, 0))
+	burstPart.Transparency = 1
+	burstPart.Anchored = true
+	burstPart.CanCollide = false
+	burstPart.CanTouch = false
+	burstPart.CanQuery = false
+	burstPart.CastShadow = false
+	burstPart.Parent = landingFolder
+	local burst = Instance.new("ParticleEmitter")
+	burst.Color = ColorSequence.new(color)
+	burst.LightEmission = 1
+	burst.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	burst.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	burst.Lifetime = NumberRange.new(0.35, 0.6)
+	burst.Speed = NumberRange.new(8, 14)
+	burst.SpreadAngle = Vector2.new(180, 180)
+	burst.Rate = 0
+	burst.Parent = burstPart
+	burst:Emit(26)
+	local flash = Instance.new("PointLight")
+	flash.Color = color
+	flash.Brightness = 3
+	flash.Range = 13
+	flash.Parent = burstPart
+	task.spawn(function()
+		task.wait(0.2)
+		fadeOutAndDestroy(burstPart, 0.8)
+	end)
+end
+
+local function spawnLandingEffect(position)
+	local ok, played = pcall(playStoreLandingEffect, position)
+	if not (ok and played) then
+		spawnPrimitiveLandingEffect(position)
+	end
+end
+
+local function bindLandingCharacter(character)
+	if landingState.conn then
+		landingState.conn:Disconnect()
+		landingState.conn = nil
+	end
+	landingState.airStart = nil
+	local humanoid = character:WaitForChild("Humanoid", 5)
+	if not humanoid then
+		return
+	end
+	landingState.conn = humanoid.StateChanged:Connect(function(_, newState)
+		if newState == Enum.HumanoidStateType.Jumping or newState == Enum.HumanoidStateType.Freefall then
+			if not landingState.airStart then
+				landingState.airStart = os.clock()
+			end
+		elseif newState == Enum.HumanoidStateType.Landed then
+			local airTime = landingState.airStart and (os.clock() - landingState.airStart) or 0
+			landingState.airStart = nil
+			if airTime >= 0.25 and tg("LandingToggle") then
+				local hrp = character:FindFirstChild("HumanoidRootPart")
+				if hrp then
+					spawnLandingEffect(landingGroundPosition(hrp, humanoid))
+				end
+			end
+		end
+	end)
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(bindLandingCharacter))
+if LocalPlayer.Character then
+	task.spawn(bindLandingCharacter, LocalPlayer.Character)
+end
+
+-- ===== Car Mode =====
+local Car = {}
+do
+
+local CAR_PRESETS = {
+	{ Name = "Tank (Panzer IV)", Id = 1379706428, Yaw = 0, YawForce = 270 },
+	{ Name = "Sports Car", Id = 6433323089, Yaw = 0 },
+	{ Name = "Police Car", Id = 6418230807, Yaw = 0 },
+	{ Name = "Jeep", Id = 59524622, Yaw = 0 },
+	{ Name = "School Bus", Id = 1972763122, Yaw = 0 },
+	{ Name = "Pickup Truck", Id = 9562232802, Yaw = 0 },
+	{ Name = "Box Truck", Id = 7170735914, Yaw = 0, YawForce = 270 },
+	{ Name = "Race Car", Id = 1276294917, Yaw = 0 },
+	{ Name = "Limousine", Id = 4893597123, Yaw = 0 },
+	{ Name = "Monster Truck", Id = 6483099712, Yaw = 0 },
+}
+local CAR_PRESET_BY_NAME = {}
+for _, preset in ipairs(CAR_PRESETS) do
+	CAR_PRESET_BY_NAME[preset.Name] = preset
+end
+
+local function carPresetNames()
+	local names = {}
+	for i, preset in ipairs(CAR_PRESETS) do
+		names[i] = preset.Name
+	end
+	return names
+end
+
+local carState = { model = nil, presetName = nil, loading = false, transTimer = 0, yaw = 0 }
+local carOriginals = setmetatable({}, { __mode = "k" })
+
+local skeletonGui = Instance.new("ScreenGui")
+skeletonGui.Name = "OVJointSkeleton"
+skeletonGui.ResetOnSpawn = false
+skeletonGui.DisplayOrder = 50
+skeletonGui.Enabled = false
+skeletonGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local jointDots = {}
+local jointLines = {}
+
+local function getSkeletonDot(i)
+	local dot = jointDots[i]
+	if not dot then
+		dot = Instance.new("Frame")
+		dot.AnchorPoint = Vector2.new(0.5, 0.5)
+		dot.Size = UDim2.fromOffset(7, 7)
+		dot.BorderSizePixel = 0
+		dot.ZIndex = 2
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = dot
+		dot.Parent = skeletonGui
+		jointDots[i] = dot
+	end
+	return dot
+end
+
+local function getSkeletonLine(i)
+	local line = jointLines[i]
+	if not line then
+		line = Instance.new("Frame")
+		line.AnchorPoint = Vector2.new(0.5, 0.5)
+		line.BorderSizePixel = 0
+		line.ZIndex = 1
+		line.Parent = skeletonGui
+		jointLines[i] = line
+	end
+	return line
+end
+
+local skeletonCache = { char = nil, joints = {}, edges = {} }
+
+local function collectSkeleton(character)
+	local joints, edges = {}, {}
+	local byPart = {}
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("Motor6D") and inst.Part0 and inst.Part1 then
+			local entry = { m = inst }
+			joints[#joints + 1] = entry
+			for _, p in ipairs({ inst.Part0, inst.Part1 }) do
+				byPart[p] = byPart[p] or {}
+				table.insert(byPart[p], entry)
+			end
+		end
+	end
+	local seen = {}
+	for _, list in pairs(byPart) do
+		for i = 1, #list - 1 do
+			for j = i + 1, #list do
+				local a, b = list[i], list[j]
+				local key = tostring(a) .. "|" .. tostring(b)
+				if not seen[key] then
+					seen[key] = true
+					edges[#edges + 1] = { a, b }
+				end
+			end
+		end
+	end
+	return joints, edges
+end
+
+local function boxColor()
+	if tg("RainbowToggle") and tg("CarRainbow") then
+		return Color3.fromHSV(vState.hue, 0.85, 1)
+	end
+	return op("CarColor") or Color3.fromRGB(235, 64, 64)
+end
+
+local function applyCarTransparency()
+	local character = LocalPlayer.Character
+	if not character then
+		return
+	end
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("BasePart") or inst:IsA("Decal") then
+			if carOriginals[inst] == nil then
+				carOriginals[inst] = inst.Transparency
+			end
+			inst.Transparency = 1
+		end
+	end
+end
+
+local function restoreCarTransparency()
+	for inst, value in pairs(carOriginals) do
+		if inst and inst.Parent then
+			inst.Transparency = value
+		end
+	end
+end
+
+local function computeVehicleYaw(model)
+	local pivot = model:GetPivot()
+	local seat = model:FindFirstChildWhichIsA("VehicleSeat", true) or model:FindFirstChildWhichIsA("Seat", true)
+	if seat then
+		local d = pivot:ToObjectSpace(seat.CFrame).LookVector
+		d = Vector3.new(d.X, 0, d.Z)
+		if d.Magnitude > 0.01 then
+			d = d.Unit
+			return math.deg(math.atan2(d.Z, d.X)) + 90
+		end
+	end
+	local sum, count = Vector3.zero, 0
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("BasePart") and inst.Name:lower():find("headlight", 1, true) then
+			sum = sum + inst.Position
+			count = count + 1
+		end
+	end
+	if count > 0 then
+		local d = (sum / count) - pivot.Position
+		local dLocal = pivot:VectorToObjectSpace(pivot.Position + d)
+		dLocal = Vector3.new(dLocal.X, 0, dLocal.Z)
+		if dLocal.Magnitude > 0.05 then
+			dLocal = dLocal.Unit
+			return math.deg(math.atan2(dLocal.Z, dLocal.X)) + 90
+		end
+	end
+	return nil
+end
+
+local function ensureVehicle()
+	local want = op("CarPreset") or "Sports Car"
+	if carState.presetName == want and carState.model then
+		return
+	end
+	if carState.loading then
+		return
+	end
+	local preset = CAR_PRESET_BY_NAME[want]
+	if not preset then
+		return
+	end
+	carState.loading = true
+	task.spawn(function()
+		local model = loadStoreModel(preset.Id, 15)
+		carState.loading = false
+		if not model then
+			Library:Notify({ Title = t("Car Mode"), Description = t("Failed to load the vehicle model."), Time = 4 })
+			return
+		end
+		if (op("CarPreset") or "Sports Car") ~= want then
+			model:Destroy()
+			ensureVehicle()
+			return
+		end
+		if carState.model then
+			carState.model:Destroy()
+		end
+		carState.model = model
+		carState.presetName = want
+		carState.yaw = preset.YawForce or computeVehicleYaw(model) or preset.Yaw or 0
+		model.Name = "OVVehicle"
+		model.Parent = tg("CarToggle") and workspace_ or nil
+	end)
+end
+
+local function updateSkeleton(character)
+	if skeletonCache.char ~= character then
+		skeletonCache.char = character
+		skeletonCache.joints, skeletonCache.edges = collectSkeleton(character)
+	end
+	local camera = workspace.CurrentCamera
+	if not camera then
+		skeletonGui.Enabled = false
+		return
+	end
+	skeletonGui.Enabled = true
+	local color = boxColor()
+	local joints = skeletonCache.joints
+	local screen = {}
+	for i, entry in ipairs(joints) do
+		local m = entry.m
+		local dot = getSkeletonDot(i)
+		if m.Part0 and m.Part1 and m.Part0.Parent and m.Part1.Parent then
+			local worldPos = (m.Part0.CFrame * m.C0).Position
+			local sp, onScreen = camera:WorldToViewportPoint(worldPos)
+			if onScreen then
+				screen[entry] = sp
+				dot.Position = UDim2.fromOffset(sp.X, sp.Y)
+				dot.BackgroundColor3 = color
+				dot.Visible = true
+			else
+				dot.Visible = false
+			end
+		else
+			dot.Visible = false
+		end
+	end
+	for i = #joints + 1, #jointDots do
+		jointDots[i].Visible = false
+	end
+	local edges = skeletonCache.edges
+	for i, edge in ipairs(edges) do
+		local line = getSkeletonLine(i)
+		local a, b = screen[edge[1]], screen[edge[2]]
+		local shown = false
+		if a and b then
+			local dx, dy = b.X - a.X, b.Y - a.Y
+			local len = math.sqrt(dx * dx + dy * dy)
+			if len > 1 then
+				line.Position = UDim2.fromOffset((a.X + b.X) / 2, (a.Y + b.Y) / 2)
+				line.Size = UDim2.fromOffset(len, 2)
+				line.Rotation = math.deg(math.atan2(dy, dx))
+				line.BackgroundColor3 = color
+				line.Visible = true
+				shown = true
+			end
+		end
+		if not shown then
+			line.Visible = false
+		end
+	end
+	for i = #edges + 1, #jointLines do
+		jointLines[i].Visible = false
+	end
+end
+
+local function setCarMode(on)
+	if on then
+		ensureVehicle()
+		if carState.model then
+			carState.model.Parent = workspace_
+		end
+		applyCarTransparency()
+	else
+		if carState.model then
+			carState.model.Parent = nil
+		end
+		restoreCarTransparency()
+		skeletonGui.Enabled = false
+	end
+end
+
+local function updateCarVisual(dt)
+	if not tg("CarToggle") then
+		return
+	end
+	local character, _, hrp = getCharParts()
+	if not (character and hrp) then
+		return
+	end
+	carState.transTimer = carState.transTimer + dt
+	if carState.transTimer > 0.4 then
+		carState.transTimer = 0
+		applyCarTransparency()
+		local currentModel = carState.model
+		if currentModel then
+			for _, inst in ipairs(currentModel:GetDescendants()) do
+				if inst:IsA("BasePart") then
+					inst.CanCollide = false
+					inst.CanTouch = false
+					inst.CanQuery = false
+					if noCollideGroupReady then
+						inst.CollisionGroup = "OVNoCollide"
+					end
+				end
+			end
+		end
+	end
+	local model = carState.model
+	if model and model.Parent then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		local hip = humanoid and humanoid.HipHeight or 2
+		local feetY = hrp.Position.Y - (hip + hrp.Size.Y / 2)
+		local look = hrp.CFrame.LookVector
+		look = Vector3.new(look.X, 0, look.Z)
+		if look.Magnitude < 0.01 then
+			look = Vector3.new(0, 0, -1)
+		else
+			look = look.Unit
+		end
+		local origin = Vector3.new(hrp.Position.X, feetY, hrp.Position.Z)
+		local yaw = carState.yaw or 0
+		model:PivotTo(CFrame.lookAt(origin, origin + look) * CFrame.Angles(0, math.rad(yaw), 0))
+	end
+	if tg("CarBoxToggle") then
+		updateSkeleton(character)
+	else
+		skeletonGui.Enabled = false
+	end
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function()
+	task.wait(0.3)
+	if tg("CarToggle") then
+		applyCarTransparency()
+	end
+end))
+
+	Car.setMode = setCarMode
+	Car.ensure = ensureVehicle
+	Car.presetNames = carPresetNames
+	Car.update = updateCarVisual
+	Car.state = carState
+	Car.gui = skeletonGui
+	Car.presetsByName = CAR_PRESET_BY_NAME
+	Car.computeYaw = computeVehicleYaw
+end
+
+-- ===== Watermark text (default: larp.win) =====
+local wmGui = Instance.new("ScreenGui")
+wmGui.Name = "HKVisualsWatermark"
+wmGui.ResetOnSpawn = false
+wmGui.IgnoreGuiInset = true
+wmGui.DisplayOrder = 999
+wmGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local wmLabel = Instance.new("TextLabel")
+wmLabel.Name = "larp.win"
+wmLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+wmLabel.Position = UDim2.new(0.5, 0, 0.6, 0)
+wmLabel.Size = UDim2.new(0, 200, 0, 30)
+wmLabel.BackgroundTransparency = 1
+wmLabel.Text = "larp.win"
+wmLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+wmLabel.TextStrokeTransparency = 0
+wmLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+wmLabel.TextScaled = false
+wmLabel.TextSize = 20
+wmLabel.Font = Enum.Font.Arcade
+wmLabel.Parent = wmGui
+
+-- ===== Rotating Crosshair =====
+local crossGui = Instance.new("ScreenGui")
+crossGui.Name = "HKVisualsCrosshair"
+crossGui.ResetOnSpawn = false
+crossGui.IgnoreGuiInset = true
+crossGui.DisplayOrder = 1000
+crossGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local crossFrame = Instance.new("Frame")
+crossFrame.Name = "CrossContainer"
+crossFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+crossFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+crossFrame.Size = UDim2.new(0, 0, 0, 0)
+crossFrame.BackgroundTransparency = 1
+crossFrame.Parent = crossGui
+
+local CROSS_GAP = 12
+local CROSS_LEN = 18
+local CROSS_THICK = 3
+local crossBars = {}
+for i = 1, 4 do
+	local bar = Instance.new("Frame")
+	bar.Name = "Bar" .. i
+	bar.AnchorPoint = Vector2.new(0.5, 0.5)
+	bar.BorderSizePixel = 0
+	bar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	bar.Parent = crossFrame
+	crossBars[i] = bar
+end
+
+local crossAngle = 0
+local function layoutCross(rotationRad, color)
+	for i, bar in ipairs(crossBars) do
+		local angle = rotationRad + (i - 1) * (math.pi / 2)
+		local dist = CROSS_GAP + CROSS_LEN / 2
+		bar.Position = UDim2.new(0, math.cos(angle) * dist, 0, math.sin(angle) * dist)
+		bar.Size = UDim2.new(0, CROSS_LEN, 0, CROSS_THICK)
+		bar.Rotation = math.deg(angle)
+		bar.BackgroundColor3 = color
+	end
+end
+
+-- ===== Arcade Font (all UI text) =====
+local function applyArcadeFont(on)
+	if on then
+		if vState.fontConn then return end
+		local function applyFont(obj)
+			if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
+				return
+			end
+			local parent = obj.Parent
+			while parent do
+				if parent:IsA("ImageLabel") or parent:IsA("ImageButton") then
+					return
+				end
+				parent = parent.Parent
+			end
+			obj.Font = Enum.Font.Arcade
+		end
+		for _, obj in ipairs(game:GetDescendants()) do
+			applyFont(obj)
+		end
+		vState.fontConn = game.DescendantAdded:Connect(applyFont)
+		print("[HitKillSoundPlayer] Arcade font applied")
+	else
+		if vState.fontConn then
+			vState.fontConn:Disconnect()
+			vState.fontConn = nil
+		end
+		print("[HitKillSoundPlayer] Stopped following new UI for the Arcade font (already-applied text resets on rejoin)")
+	end
+end
+
+-- ===== Headless + Horns =====
+local HORNS = {
+	["Frozen Horns"] = 74891470,
+	["Poisoned Horns of the Toxic Wasteland"] = 1744060292,
+	["Fiery Horns of the Netherworld"] = 215718515,
+}
+local function currentHornsId()
+	local name = op("HornsDropdown")
+	return HORNS[name] or HORNS["Frozen Horns"]
+end
+local function equipHorns(character)
+	local head = character:WaitForChild("Head", 10)
+	if not head then return end
+
+	local old = character:FindFirstChild("FrozenHorns_Local")
+	if old then old:Destroy() end
+
+	local success, objects = pcall(function()
+		return game:GetObjects("rbxassetid://" .. currentHornsId())
+	end)
+	if not success or not objects or not objects[1] then
+		warn("[ObsidianVisuals] Could not load the selected horns")
+		return
+	end
+
+	local asset = objects[1]
+	local accessory = asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)
+	if not accessory then
+		asset:Destroy()
+		return
+	end
+	local handle = accessory:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
+		asset:Destroy()
+		return
+	end
+
+	accessory.Name = "FrozenHorns_Local"
+	accessory.Parent = character
+
+	for _, obj in ipairs(handle:GetChildren()) do
+		if obj:IsA("Weld") or obj:IsA("WeldConstraint") or obj:IsA("Motor6D") then
+			obj:Destroy()
+		end
+	end
+
+	handle.Anchored = false
+	handle.CanCollide = false
+	handle.Massless = true
+	handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
+
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = head
+	weld.Part1 = handle
+	weld.Parent = handle
+end
+
+local function removeHorns(character)
+	if not character then return end
+	local old = character:FindFirstChild("FrozenHorns_Local")
+	if old then old:Destroy() end
+end
+
+local function applyHeadFx(character, forceOff)
+	if not character then return end
+	local headlessOn = (not forceOff) and tg("HeadlessToggle")
+	local hornsOn = (not forceOff) and tg("HornsToggle")
+	local head = character:FindFirstChild("Head")
+	if head then
+		local target = headlessOn and 1 or 0
+		head.Transparency = target
+		head.LocalTransparencyModifier = target
+		for _, obj in ipairs(head:GetDescendants()) do
+			if obj:IsA("Decal") or obj:IsA("Texture") then
+				obj.Transparency = target
+			end
+		end
+	end
+	if hornsOn then
+		task.spawn(equipHorns, character)
+	else
+		removeHorns(character)
+	end
+end
+
+vState.headlessConn = LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	if tg("HeadlessToggle") or tg("HornsToggle") then
+		applyHeadFx(character)
+	end
+end)
+
+-- ===== Gloss (Reflectance) =====
+local function setGloss(on)
+	if on then
+		if vState.glossConn then return end
+		vState.oldSpecular = Lighting.EnvironmentSpecularScale
+		Lighting.EnvironmentSpecularScale = 1
+		local function apply(obj)
+			if obj:IsA("BasePart") then
+				obj.Reflectance = 1
+			end
+		end
+		for _, obj in ipairs(workspace_:GetDescendants()) do
+			apply(obj)
+		end
+		vState.glossConn = workspace_.DescendantAdded:Connect(apply)
+	else
+		if vState.glossConn then
+			vState.glossConn:Disconnect()
+			vState.glossConn = nil
+		end
+		if vState.oldSpecular ~= nil then
+			Lighting.EnvironmentSpecularScale = vState.oldSpecular
+			vState.oldSpecular = nil
+		end
+		for _, obj in ipairs(workspace_:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				obj.Reflectance = 0
+			end
+		end
+	end
+end
+
+-- ===== turtlemusic Playback =====
+local music = {
+	playing = false,
+	playlist = {},
+	index = 0,
+	sound = nil,
+	volume = 1,
+}
+
+-- ===== ForceField Material (whole character) =====
+local ffOriginals = setmetatable({}, { __mode = "k" })
+local ffDescConn = nil
+local ffCharConn = nil
+
+local function ffApplyPart(obj)
+	if obj:IsA("BasePart") then
+		if ffOriginals[obj] == nil then
+			ffOriginals[obj] = obj.Material
+		end
+		obj.Material = Enum.Material.ForceField
+	end
+end
+
+local function setForceField(on)
+	if on then
+		local function hookCharacter(character)
+			for _, obj in ipairs(character:GetDescendants()) do
+				ffApplyPart(obj)
+			end
+			if ffDescConn then
+				ffDescConn:Disconnect()
+			end
+			ffDescConn = character.DescendantAdded:Connect(ffApplyPart)
+		end
+		if LocalPlayer.Character then
+			hookCharacter(LocalPlayer.Character)
+		end
+		if not ffCharConn then
+			ffCharConn = LocalPlayer.CharacterAdded:Connect(function(character)
+				character:WaitForChild("HumanoidRootPart")
+				hookCharacter(character)
+			end)
+		end
+	else
+		if ffDescConn then
+			ffDescConn:Disconnect()
+			ffDescConn = nil
+		end
+		if ffCharConn then
+			ffCharConn:Disconnect()
+			ffCharConn = nil
+		end
+		for part, material in pairs(ffOriginals) do
+			if part and part.Parent then
+				part.Material = material
+			end
+		end
+		ffOriginals = setmetatable({}, { __mode = "k" })
+	end
+end
+
+-- ===== Resolution Stretch (camera Y scale, from the snippet shared by the user) =====
+local resConn = nil
+
+local function setResStretch(on)
+	if on then
+		if resConn then
+			resConn:Disconnect()
+		end
+		resConn = RunService.RenderStepped:Connect(function()
+			local camera = workspace_.CurrentCamera
+			if camera then
+				local scale = op("ResStretchScale") or 0.65
+				camera.CFrame = camera.CFrame * CFrame.new(
+					0, 0, 0,
+					1, 0, 0,
+					0, scale, 0,
+					0, 0, 1
+				)
+			end
+		end)
+	else
+		if resConn then
+			resConn:Disconnect()
+			resConn = nil
+		end
+	end
+end
+
+-- ===== Brainrot Followers (3 dummies that follow you and copy your animations) =====
+local AssetService = game:GetService("AssetService")
+
+local FOLLOWER_BUNDLES = {
+	{ Name = "SahurDummy", Id = 144713363604198, Offset = CFrame.new(3, 0, 0) },
+	{ Name = "PatapimDummy", Id = 108321067027541, Offset = CFrame.new(-3, 0, 0) },
+	{ Name = "Brainrot67Dummy", Id = 189020661701506, Offset = CFrame.new(0, 0, 4) },
+}
+
+local FOLLOWER_UPDATE_RATE = 1 / 30
+
+local FollowerDummies = {}
+local FollowerConnections = {}
+local FollowerSyncedTracks = {}
+local followerCharConn = nil
+
+local function followerCleanup()
+	for _, connection in ipairs(FollowerConnections) do
+		connection:Disconnect()
+	end
+	table.clear(FollowerConnections)
+
+	for _, data in pairs(FollowerDummies) do
+		if data.Model then
+			data.Model:Destroy()
+		end
+	end
+
+	for _, tracks in pairs(FollowerSyncedTracks) do
+		for _, track in pairs(tracks) do
+			pcall(function()
+				track:Stop(0)
+				track:Destroy()
+			end)
+		end
+	end
+
+	table.clear(FollowerDummies)
+	table.clear(FollowerSyncedTracks)
+end
+
+local ASSET_TYPE_BY_NUMBER = {
+	[8] = "Hat",
+	[17] = "Head",
+	[18] = "Face",
+	[27] = "Torso",
+	[28] = "RightArm",
+	[29] = "LeftArm",
+	[30] = "LeftLeg",
+	[31] = "RightLeg",
+	[41] = "HairAccessory",
+	[42] = "FaceAccessory",
+	[43] = "NeckAccessory",
+	[44] = "ShoulderAccessory",
+	[45] = "FrontAccessory",
+	[46] = "BackAccessory",
+	[47] = "WaistAccessory",
+	[79] = "DynamicHead",
+}
+
+local function assetTypeName(raw)
+	if raw == nil then
+		return nil
+	end
+	if typeof(raw) == "EnumItem" then
+		return raw.Name
+	end
+	local asNumber = tonumber(raw)
+	if asNumber then
+		return ASSET_TYPE_BY_NUMBER[asNumber]
+	end
+	return tostring(raw)
+end
+
+local function getBundleDescription(bundleId)
+	local details = AssetService:GetBundleDetailsAsync(bundleId)
+	local desc = Instance.new("HumanoidDescription")
+
+	local bodyParts = {
+		Head = "Head",
+		DynamicHead = "Head",
+		Torso = "Torso",
+		LeftArm = "LeftArm",
+		RightArm = "RightArm",
+		LeftLeg = "LeftLeg",
+		RightLeg = "RightLeg",
+		Face = "Face",
+	}
+
+	local accessories = {
+		Hat = "HatAccessory",
+		HairAccessory = "HairAccessory",
+		FaceAccessory = "FaceAccessory",
+		NeckAccessory = "NeckAccessory",
+		ShoulderAccessory = "ShouldersAccessory",
+		FrontAccessory = "FrontAccessory",
+		BackAccessory = "BackAccessory",
+		WaistAccessory = "WaistAccessory",
+	}
+
+	for _, item in ipairs(details.Items) do
+		if item.Type == "Asset" then
+			local assetType = assetTypeName(item.AssetType)
+			local assetId = tostring(item.Id)
+
+			if bodyParts[assetType] then
+				desc[bodyParts[assetType]] = tonumber(assetId)
+			elseif accessories[assetType] then
+				local property = accessories[assetType]
+				local current = desc[property]
+
+				desc[property] = current == ""
+					and assetId
+					or current .. "," .. assetId
+			end
+		end
+	end
+
+	return desc
+end
+
+local function createFollowerDummy(bundle)
+	local desc = getBundleDescription(bundle.Id)
+
+	local model = nil
+	local ok, created = pcall(function()
+		return Players:CreateHumanoidModelFromDescriptionAsync(
+			desc,
+			Enum.HumanoidRigType.R15
+		)
+	end)
+
+	if ok and created then
+		model = created
+	else
+		local char = LocalPlayer.Character
+		if char then
+			local clone = char:Clone()
+
+			for _, obj in ipairs(clone:GetDescendants()) do
+				if obj:IsA("Accessory")
+					or obj:IsA("Clothing")
+					or obj:IsA("ShirtGraphic")
+					or obj:IsA("BaseScript")
+					or obj:IsA("Tool")
+					or obj:IsA("Sound")
+				then
+					obj:Destroy()
+				end
+			end
+
+			clone.Parent = workspace
+
+			local hum = clone:FindFirstChildOfClass("Humanoid")
+			if hum then
+				pcall(function()
+					hum:ApplyDescription(desc)
+				end)
+			end
+
+			model = clone
+		end
+	end
+
+	desc:Destroy()
+
+	if not model then
+		error("Could not create a rig for bundle " .. tostring(bundle.Id))
+	end
+
+	model.Name = bundle.Name
+
+	local humanoid = model:FindFirstChildOfClass("Humanoid")
+	local root = model:FindFirstChild("HumanoidRootPart")
+
+	assert(humanoid and root, "Invalid dummy rig")
+
+	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	humanoid.BreakJointsOnDeath = false
+
+	for _, obj in ipairs(model:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			obj.CanCollide = false
+			obj.CanTouch = false
+			obj.CanQuery = false
+			obj.Massless = true
+		end
+	end
+
+	model.Parent = workspace
+
+	local animator = humanoid:FindFirstChildOfClass("Animator")
+
+	if not animator then
+		animator = Instance.new("Animator")
+		animator.Parent = humanoid
+	end
+
+	return {
+		Model = model,
+		Animator = animator,
+		Offset = bundle.Offset,
+	}
+end
+
+local function syncFollowerAnimations(sourceHumanoid, data)
+	local sourceAnimator = sourceHumanoid:FindFirstChildOfClass("Animator")
+
+	if not sourceAnimator or not data.Animator then
+		return
+	end
+
+	local active = {}
+	local tracks = FollowerSyncedTracks[data]
+
+	if not tracks then
+		tracks = {}
+		FollowerSyncedTracks[data] = tracks
+	end
+
+	for _, sourceTrack in ipairs(sourceAnimator:GetPlayingAnimationTracks()) do
+		local animation = sourceTrack.Animation
+
+		if animation and animation.AnimationId ~= "" then
+			active[sourceTrack] = true
+
+			local targetTrack = tracks[sourceTrack]
+
+			if not targetTrack then
+				local newAnimation = Instance.new("Animation")
+				newAnimation.AnimationId = animation.AnimationId
+
+				local success, result = pcall(function()
+					return data.Animator:LoadAnimation(newAnimation)
+				end)
+
+				newAnimation:Destroy()
+
+				if success then
+					targetTrack = result
+					tracks[sourceTrack] = targetTrack
+
+					targetTrack:Play(
+						0.1,
+						sourceTrack.WeightCurrent,
+						sourceTrack.Speed
+					)
+				end
+			end
+
+			if targetTrack then
+				targetTrack:AdjustSpeed(sourceTrack.Speed)
+				targetTrack:AdjustWeight(sourceTrack.WeightCurrent, 0.05)
+
+				if math.abs(targetTrack.TimePosition - sourceTrack.TimePosition) > 0.15 then
+					pcall(function()
+						targetTrack.TimePosition = sourceTrack.TimePosition
+					end)
+				end
+			end
+		end
+	end
+
+	for sourceTrack, targetTrack in pairs(tracks) do
+		if not active[sourceTrack] then
+			pcall(function()
+				targetTrack:Stop(0.15)
+				targetTrack:Destroy()
+			end)
+
+			tracks[sourceTrack] = nil
+		end
+	end
+end
+
+local function startFollowers(character)
+	followerCleanup()
+
+	local humanoid = character:WaitForChild("Humanoid")
+	local root = character:WaitForChild("HumanoidRootPart")
+
+	for _, bundle in ipairs(FOLLOWER_BUNDLES) do
+		local success, result = pcall(function()
+			return createFollowerDummy(bundle)
+		end)
+
+		if success then
+			FollowerDummies[bundle.Name] = result
+			print("[Follower] Created:", bundle.Name)
+		else
+			warn("[Follower] Creation failed:", bundle.Name, result)
+			Library:Notify({
+				Title = t("Brainrot Followers (3 dummies)"),
+				Description = bundle.Name .. ": " .. tostring(result):sub(1, 120),
+				Time = 6,
+			})
+		end
+	end
+
+	local elapsed = 0
+
+	table.insert(
+		FollowerConnections,
+		RunService.Heartbeat:Connect(function(dt)
+			if not character.Parent or humanoid.Health <= 0 then
+				followerCleanup()
+				return
+			end
+
+			for _, data in pairs(FollowerDummies) do
+				if data.Model and data.Model.Parent then
+					data.Model:PivotTo(root.CFrame * data.Offset)
+				end
+			end
+
+			elapsed += dt
+
+			if elapsed >= FOLLOWER_UPDATE_RATE then
+				elapsed = 0
+
+				for _, data in pairs(FollowerDummies) do
+					syncFollowerAnimations(humanoid, data)
+				end
+			end
+		end)
+	)
+
+	print("[Follower] All three characters initialized!")
+end
+
+local function setFollowers(on)
+	if on then
+		if LocalPlayer.Character then
+			task.spawn(startFollowers, LocalPlayer.Character)
+		end
+		if not followerCharConn then
+			followerCharConn = LocalPlayer.CharacterAdded:Connect(function(character)
+				task.spawn(startFollowers, character)
+			end)
+		end
+	else
+		if followerCharConn then
+			followerCharConn:Disconnect()
+			followerCharConn = nil
+		end
+		followerCleanup()
+	end
+end
+
+local function getMusicFiles()
+	local files = {}
+	if not listfiles then return files end
+	if makefolder and isfolder and not isfolder("turtlemusic") then
+		pcall(makefolder, "turtlemusic")
+	end
+	local ok, list = pcall(listfiles, "turtlemusic")
+	if not ok or not list then return files end
+	for _, path in ipairs(list) do
+		local lower = string.lower(path)
+		if lower:match("%.mp3$") or lower:match("%.ogg$") or lower:match("%.wav$")
+			or lower:match("%.flac$") or lower:match("%.m4a$") then
+			table.insert(files, path)
+		end
+	end
+	return files
+end
+
+-- ===== Fallback tracks (downloaded into the turtlemusic folder when it is empty) =====
+local FALLBACK_TRACKS = {
+	{ name = "MUSIC-1.mp3", url = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/MUSIC-1.mp3" },
+	{ name = "MUSIC-2.mp3", url = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/MUSIC-2.mp3" },
+	{ name = "MUSIC-3.mp3", url = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/MUSIC-3.mp3" },
+}
+local fallbackTried = false
+
+local function downloadFallbackMusic()
+	if not writefile then return end
+	if makefolder and isfolder and not isfolder("turtlemusic") then
+		pcall(makefolder, "turtlemusic")
+	end
+	for _, track in ipairs(FALLBACK_TRACKS) do
+		local ok, data = pcall(function()
+			return game:HttpGet(track.url)
+		end)
+		if ok and data and data ~= "" then
+			if pcall(writefile, "turtlemusic/" .. track.name, data) then
+				print("[ObsidianVisuals] turtlemusic: downloaded " .. track.name)
+			else
+				print("[ObsidianVisuals] turtlemusic: failed to save " .. track.name)
+			end
+		else
+			print("[ObsidianVisuals] turtlemusic: failed to download " .. track.name)
+		end
+	end
+end
+
+local function getSafeAsset(path)
+	if not (readfile and writefile and getcustomasset) then return nil end
+	local ext = path:match("%.([^%.]+)$") or "mp3"
+	local okRead, content = pcall(readfile, path)
+	if not okRead or not content then return nil end
+	local hash = 0
+	for i = 1, math.min(#content, 1000) do
+		hash = (hash * 31 + string.byte(content, i)) % 0xFFFFFFFF
+	end
+	local safeName = string.format("turtle_temp_%x.%s", hash, ext)
+	if not pcall(writefile, safeName, content) then return nil end
+	local okAsset, assetId = pcall(getcustomasset, safeName)
+	if okAsset and assetId then
+		if string.sub(assetId, 1, 11) == "rbxasset://" then
+			return assetId
+		end
+		return "rbxasset://" .. assetId
+	end
+	return nil
+end
+
+local playNextTrack
+
+local function stopMusic()
+	music.playing = false
+	if music.sound then
+		pcall(function()
+			music.sound:Stop()
+			music.sound:Destroy()
+		end)
+		music.sound = nil
+	end
+end
+
+playNextTrack = function()
+	if not music.playing then return end
+
+	if music.sound then
+		pcall(function()
+			music.sound:Stop()
+			music.sound:Destroy()
+		end)
+		music.sound = nil
+	end
+
+	if #music.playlist == 0 then
+		music.playlist = getMusicFiles()
+		if #music.playlist == 0 and not fallbackTried then
+			fallbackTried = true
+			downloadFallbackMusic()
+			music.playlist = getMusicFiles()
+		end
+		if #music.playlist == 0 then
+			Library:Notify({ Title = t("turtlemusic"), Description = t("No music files found in the turtlemusic folder."), Time = 4 })
+			music.playing = false
+			if Toggles.MusicToggle then Toggles.MusicToggle:SetValue(false) end
+			return
+		end
+		for i = #music.playlist, 2, -1 do
+			local j = math.random(i)
+			music.playlist[i], music.playlist[j] = music.playlist[j], music.playlist[i]
+		end
+		music.index = 0
+	end
+
+	music.index = music.index + 1
+	if music.index > #music.playlist then
+		music.playlist = getMusicFiles()
+		if #music.playlist == 0 then
+			music.playing = false
+			return
+		end
+		for i = #music.playlist, 2, -1 do
+			local j = math.random(i)
+			music.playlist[i], music.playlist[j] = music.playlist[j], music.playlist[i]
+		end
+		music.index = 1
+	end
+
+	local path = music.playlist[music.index]
+	local assetId = getSafeAsset(path)
+	if not assetId then
+		warn("[HitKillSoundPlayer] Failed to load asset: " .. tostring(path))
+		task.delay(1, playNextTrack)
+		return
+	end
+
+	local newSound = Instance.new("Sound")
+	newSound.Name = "TurtleMusic_" .. music.index
+	newSound.Volume = music.volume
+	newSound.Looped = false
+	newSound.SoundId = assetId
+	newSound.Parent = SoundService
+	music.sound = newSound
+
+	local okPlay = pcall(function() newSound:Play() end)
+	if not okPlay then
+		warn("[HitKillSoundPlayer] Failed to play: " .. tostring(path))
+		task.delay(1, playNextTrack)
+		return
+	end
+	print("[HitKillSoundPlayer] Playing: " .. path)
+	Library:Notify({ Title = t("turtlemusic - Now Playing"), Description = path, Time = 3 })
+
+	local advanced = false
+	local function advanceNext()
+		if advanced then return end
+		advanced = true
+		task.delay(0.1, playNextTrack)
+	end
+	newSound.Ended:Connect(advanceNext)
+	task.spawn(function()
+		task.wait(1)
+		while music.sound == newSound and music.playing do
+			local length = newSound.TimeLength
+			if length and length > 0 and newSound.TimePosition >= (length - 0.5) then
+				advanceNext()
+				break
+			end
+			task.wait(0.5)
+		end
+	end)
+end
+
+local function startMusic()
+	if not listfiles then
+		Library:Notify({ Title = t("turtlemusic"), Description = t("Cannot play in this environment: listfiles is not available."), Time = 4 })
+		if Toggles.MusicToggle then Toggles.MusicToggle:SetValue(false) end
+		return
+	end
+	music.playing = true
+	music.playlist = {}
+	music.index = 0
+	fallbackTried = false
+	task.spawn(playNextTrack)
+end
+
+-- ===== Startup song / intro music (song files live in the Script-Asset repo) =====
+local Intro = {}
+do
+
+local INTRO_REPO_RAW = "https://raw.githubusercontent.com/kameniki/Script-Asset/refs/heads/main/"
+local INTRO_LIST_API = "https://api.github.com/repos/kameniki/Script-Asset/contents/"
+local INTRO_DIR = "ObsidianVisuals/intro"
+local INTRO_CHOICE_FILE = "ObsidianVisuals/intro.txt"
+local INTRO_FALLBACK_FILES = {
+	"67.mp3",
+	"capcut-explosion-sound.mp3",
+	"dun-dun-dun-sound-effect-brass_8nFBccR.mp3",
+	"gay.mp3",
+	"huss-huss-huss_LEJDb5h.mp3",
+	"kids-saying-yay-sound-effect_3.mp3",
+	"metal-pipe-clang.mp3",
+	"yippee-meme-sound-effect.mp3",
+}
+local STARTUP_SONG_URL = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/wassup-beijing.mp3"
+local STARTUP_SONG_FILE = "wassup-beijing.mp3"
+local startupSong = nil
+
+local function introUrlEncode(name)
+	return (name:gsub("[^%w%-%.%_%~]", function(c)
+		return string.format("%%%02X", c:byte())
+	end))
+end
+
+local function ensureIntroFolders()
+	if makefolder and isfolder then
+		pcall(function()
+			if not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+			if not isfolder(INTRO_DIR) then
+				makefolder(INTRO_DIR)
+			end
+		end)
+	end
+end
+
+local function readIntroChoice()
+	if not (isfile and readfile) then
+		return nil
+	end
+	local ok, data = pcall(readfile, INTRO_CHOICE_FILE)
+	if ok and data then
+		local name = tostring(data):match("^%s*(.-)%s*$")
+		if name and name ~= "" then
+			return name
+		end
+	end
+	return nil
+end
+
+local function playIntroAsset(path)
+	if not getcustomasset then
+		return
+	end
+	local ok, asset = pcall(getcustomasset, path)
+	if not ok or not asset then
+		return
+	end
+	if startupSong then
+		startupSong:Destroy()
+		startupSong = nil
+	end
+	startupSong = Instance.new("Sound")
+	startupSong.Name = "StartupSong"
+	startupSong.SoundId = asset
+	startupSong.Volume = 1
+	startupSong.Parent = SoundService
+	startupSong:Play()
+end
+
+local function downloadIntroFile(name)
+	local path = INTRO_DIR .. "/" .. name
+	if isfile and isfile(path) then
+		return true
+	end
+	if not writefile then
+		return false
+	end
+	local ok, data = pcall(function()
+		return game:HttpGet(INTRO_REPO_RAW .. introUrlEncode(name))
+	end)
+	if not ok or not data or data == "" then
+		return false
+	end
+	ensureIntroFolders()
+	return pcall(writefile, path, data)
+end
+
+local function setIntroSong(name)
+	if (readIntroChoice() or "Default") == (name or "Default") then
+		return
+	end
+	ensureIntroFolders()
+	if not name or name == "Default" then
+		if delfile and isfile and isfile(INTRO_CHOICE_FILE) then
+			pcall(delfile, INTRO_CHOICE_FILE)
+		elseif writefile then
+			pcall(writefile, INTRO_CHOICE_FILE, "")
+		end
+		Library:Notify({ Title = t("Intro Music"), Description = t("Intro Song") .. ": Default", Time = 3 })
+		return
+	end
+	if writefile then
+		pcall(writefile, INTRO_CHOICE_FILE, name)
+	end
+	task.spawn(function()
+		downloadIntroFile(name)
+	end)
+	Library:Notify({ Title = t("Intro Music"), Description = t("Intro Song") .. ": " .. name, Time = 3 })
+end
+
+task.spawn(function()
+	if not (writefile and getcustomasset) then
+		print("[ObsidianVisuals] Startup song: writefile / getcustomasset is not available here")
+		return
+	end
+	local chosen = readIntroChoice()
+	if chosen then
+		if downloadIntroFile(chosen) then
+			playIntroAsset(INTRO_DIR .. "/" .. chosen)
+			return
+		end
+	end
+	local ok, data = pcall(function()
+		return game:HttpGet(STARTUP_SONG_URL)
+	end)
+	if not ok or not data or data == "" then
+		print("[ObsidianVisuals] Startup song: failed to download the mp3")
+		return
+	end
+	if not pcall(writefile, STARTUP_SONG_FILE, data) then
+		print("[ObsidianVisuals] Startup song: failed to write the mp3 file")
+		return
+	end
+	playIntroAsset(STARTUP_SONG_FILE)
+end)
+
+	Intro.readChoice = readIntroChoice
+	Intro.setSong = setIntroSong
+	Intro.download = downloadIntroFile
+	Intro.playAsset = playIntroAsset
+	Intro.defaultFile = STARTUP_SONG_FILE
+	Intro.defaultUrl = STARTUP_SONG_URL
+	Intro.fallbackFiles = INTRO_FALLBACK_FILES
+	Intro.listApi = INTRO_LIST_API
+	Intro.dir = INTRO_DIR
+	Intro.stop = function()
+		if startupSong then
+			startupSong:Destroy()
+			startupSong = nil
+		end
+	end
+end
+
+-- ===== Emote Player (ported from the user's emote script) =====
+
+local function getEmoteAnimation(id)
+	if vState.emoteAnim and vState.emoteAnimId == id then
+		return vState.emoteAnim
+	end
+	local ok, objs = pcall(function()
+		return game:GetObjects("rbxassetid://" .. tostring(id))
+	end)
+	if ok and objs and #objs > 0 then
+		local anim = objs[1]:FindFirstChildOfClass("Animation", true) or objs[1]
+		if anim and anim:IsA("Animation") then
+			vState.emoteAnim = anim
+			vState.emoteAnimId = id
+			return anim
+		end
+	end
+	return nil
+end
+
+local function stopEmote()
+	if vState.emoteTrack then
+		pcall(function()
+			vState.emoteTrack:Stop()
+		end)
+		vState.emoteTrack = nil
+	end
+	vState.emotePlayingId = nil
+end
+
+local function ensureEmote()
+	if not tg("EmoteToggle") then
+		stopEmote()
+		return
+	end
+
+	local id = tonumber(op("EmoteId")) or 77642313770606
+	local speed = op("EmoteSpeed") or 1
+
+	if vState.emotePlayingId ~= nil and vState.emotePlayingId ~= id then
+		stopEmote()
+	end
+
+	local char = LocalPlayer.Character
+	if not char then
+		return
+	end
+	if char ~= vState.emoteChar then
+		vState.emoteChar = char
+		vState.emoteTrack = nil
+		vState.emotePlayingId = nil
+	end
+
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum or hum.Health <= 0 then
+		stopEmote()
+		return
+	end
+	local animator = hum:FindFirstChildOfClass("Animator")
+	if not animator then
+		return
+	end
+
+	local anim = getEmoteAnimation(id)
+	if not anim then
+		return
+	end
+
+	local isPlaying = false
+	if vState.emoteTrack then
+		pcall(function()
+			isPlaying = vState.emoteTrack.IsPlaying
+		end)
+	end
+
+	if not isPlaying then
+		for _, tr in ipairs(animator:GetPlayingAnimationTracks()) do
+			pcall(function()
+				tr:Stop()
+			end)
+		end
+		local ok, tr = pcall(function()
+			return animator:LoadAnimation(anim)
+		end)
+		if ok and tr then
+			tr.Priority = Enum.AnimationPriority.Action4
+			tr.Looped = true
+			tr:Play()
+			pcall(function()
+				tr:AdjustSpeed(speed)
+			end)
+			vState.emoteTrack = tr
+			vState.emotePlayingId = id
+		end
+	else
+		pcall(function()
+			vState.emoteTrack:AdjustSpeed(speed)
+		end)
+	end
+end
+
+table.insert(vState.connections, RunService.Heartbeat:Connect(function()
+	pcall(ensureEmote)
+end))
+
+-- ===== Emote catalog (EmoteSniper.json) =====
+
+local EMOTE_CATALOG_URL = "https://raw.githubusercontent.com/7yd7/sniper-Emote/refs/heads/test/EmoteSniper.json"
+local EMOTE_RESULT_LIMIT = 20
+
+local function setEmoteStatus(text)
+	vState.emoteCatalogStatus = text
+	if vState.emoteStatusLabel then
+		pcall(function()
+			vState.emoteStatusLabel:SetText(text)
+		end)
+	end
+end
+
+local function searchEmoteCatalog(query)
+	local results = {}
+	local catalog = vState.emoteCatalog
+	if not catalog or not query or query == "" then
+		return results
+	end
+	local q = string.lower(query)
+	for _, entry in ipairs(catalog) do
+		if entry and entry.name and entry.id and string.find(string.lower(entry.name), q, 1, true) then
+			table.insert(results, entry.name .. " [" .. tostring(entry.id) .. "]")
+			if #results >= EMOTE_RESULT_LIMIT then
+				break
+			end
+		end
+	end
+	return results
+end
+
+task.spawn(function()
+	local ok, decoded = pcall(function()
+		local body = game:HttpGet(EMOTE_CATALOG_URL)
+		return game:GetService("HttpService"):JSONDecode(body)
+	end)
+	if ok and decoded and type(decoded.data) == "table" then
+		vState.emoteCatalog = decoded.data
+		setEmoteStatus(string.format(t("Emote catalog: %d emotes loaded. Search by name below."), #decoded.data))
+		print("[ObsidianVisuals] Emote catalog loaded: " .. tostring(#decoded.data) .. " emotes")
+	else
+		setEmoteStatus(t("Emote catalog: failed to load (manual ID still works)."))
+		warn("[ObsidianVisuals] Emote catalog failed to load")
+	end
+end)
+
+-- ===== Shaders (post-processing presets) =====
+
+local SHADER_PRESETS = {
+	Realistic = {
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.2, Contrast = 0.3, Brightness = 0.01,
+		BloomIntensity = 0.7, BloomSize = 38, BloomThreshold = 0.65,
+		SunIntensity = 0.14, SunSpread = 0.95,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 14, Brightness = 2.3, ExposureCompensation = 0.05 },
+		Atmo = { Density = 0.28, Haze = 1.2 },
+	},
+	Vibrant = {
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = 0.95, Contrast = 0.3, Brightness = 0.04,
+		BloomIntensity = 1.15, BloomSize = 48, BloomThreshold = 0.5,
+		SunIntensity = 0.2, SunSpread = 1,
+		DofFar = 0.3, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 12.5, Brightness = 2.6, ExposureCompensation = 0.1 },
+		Atmo = { Density = 0.25, Haze = 1, Glare = 0.2 },
+	},
+	Warm = {
+		Tint = Color3.fromRGB(255, 190, 128), Saturation = 0.38, Contrast = 0.18, Brightness = 0.03,
+		BloomIntensity = 0.85, BloomSize = 38, BloomThreshold = 0.6,
+		SunIntensity = 0.36, SunSpread = 1,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 16.8, Brightness = 2.3, ExposureCompensation = 0.08, OutdoorAmbient = Color3.fromRGB(150, 118, 88) },
+		Atmo = { Density = 0.32, Haze = 2.2, Color = Color3.fromRGB(232, 196, 160), Decay = Color3.fromRGB(196, 140, 90) },
+	},
+	Cold = {
+		Tint = Color3.fromRGB(148, 192, 255), Saturation = 0.24, Contrast = 0.26, Brightness = -0.01,
+		BloomIntensity = 0.75, BloomSize = 42, BloomThreshold = 0.55,
+		SunIntensity = 0.06, SunSpread = 0.9,
+		DofFar = 0.4, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 10, Brightness = 2.0, ExposureCompensation = 0, Ambient = Color3.fromRGB(82, 96, 122), OutdoorAmbient = Color3.fromRGB(108, 124, 150), FogColor = Color3.fromRGB(168, 194, 226), FogStart = 80, FogEnd = 700 },
+		Atmo = { Density = 0.38, Haze = 3, Color = Color3.fromRGB(192, 212, 242), Decay = Color3.fromRGB(140, 166, 204) },
+	},
+	Night = {
+		Tint = Color3.fromRGB(92, 116, 196), Saturation = 0.08, Contrast = 0.4, Brightness = -0.3,
+		BloomIntensity = 1.1, BloomSize = 34, BloomThreshold = 0.35,
+		SunIntensity = 0, SunSpread = 0.9,
+		DofFar = 0.45, DofFocus = 40, DofRadius = 30,
+		Lighting = { ClockTime = 2, Brightness = 1.1, ExposureCompensation = -0.15, Ambient = Color3.fromRGB(24, 27, 44), OutdoorAmbient = Color3.fromRGB(34, 40, 66), EnvironmentDiffuseScale = 0.25, EnvironmentSpecularScale = 0.5, FogColor = Color3.fromRGB(10, 12, 28), FogStart = 40, FogEnd = 450 },
+		Atmo = { Density = 0.45, Haze = 2.5, Color = Color3.fromRGB(64, 74, 114), Decay = Color3.fromRGB(24, 28, 54), Glare = 0 },
+	},
+	Vintage = {
+		Tint = Color3.fromRGB(255, 210, 148), Saturation = -0.55, Contrast = 0.24, Brightness = 0.02,
+		BloomIntensity = 0.55, BloomSize = 30, BloomThreshold = 0.7,
+		SunIntensity = 0.14, SunSpread = 1,
+		DofFar = 0.5, DofFocus = 35, DofRadius = 25, Blur = 1.5,
+		Lighting = { ClockTime = 15.5, Brightness = 2.1, ExposureCompensation = 0.05, FogColor = Color3.fromRGB(216, 192, 156), FogStart = 100, FogEnd = 650 },
+		Atmo = { Density = 0.36, Haze = 3, Color = Color3.fromRGB(224, 196, 152), Decay = Color3.fromRGB(182, 150, 108) },
+	},
+	Noir = {
+		Tint = Color3.fromRGB(255, 255, 255), Saturation = -1, Contrast = 0.6, Brightness = -0.02,
+		BloomIntensity = 0.6, BloomSize = 28, BloomThreshold = 0.6,
+		SunIntensity = 0, SunSpread = 0.9,
+		DofFar = 0.4, DofFocus = 40, DofRadius = 30,
+		Lighting = { ClockTime = 23.5, Brightness = 1.5, ExposureCompensation = 0, Ambient = Color3.fromRGB(58, 58, 58), OutdoorAmbient = Color3.fromRGB(80, 80, 80), FogColor = Color3.fromRGB(18, 18, 18), FogStart = 60, FogEnd = 520 },
+		Atmo = { Density = 0.42, Haze = 2, Color = Color3.fromRGB(150, 150, 150), Decay = Color3.fromRGB(40, 40, 40) },
+	},
+	Sunset = {
+		Tint = Color3.fromRGB(255, 158, 88), Saturation = 0.55, Contrast = 0.22, Brightness = 0.02,
+		BloomIntensity = 1.25, BloomSize = 52, BloomThreshold = 0.45,
+		SunIntensity = 0.45, SunSpread = 1,
+		DofFar = 0.35, DofFocus = 45, DofRadius = 35,
+		Lighting = { ClockTime = 17.8, Brightness = 2.2, ExposureCompensation = 0.1, OutdoorAmbient = Color3.fromRGB(152, 106, 74), FogColor = Color3.fromRGB(242, 172, 120), FogStart = 120, FogEnd = 850 },
+		Atmo = { Density = 0.3, Haze = 2.6, Color = Color3.fromRGB(255, 182, 122), Decay = Color3.fromRGB(255, 118, 58), Glare = 0.7 },
+	},
+	Dream = {
+		Tint = Color3.fromRGB(255, 203, 236), Saturation = 0.45, Contrast = -0.08, Brightness = 0.1,
+		BloomIntensity = 1.5, BloomSize = 64, BloomThreshold = 0.35,
+		SunIntensity = 0.22, SunSpread = 1,
+		DofFar = 0.7, DofFocus = 30, DofRadius = 20, Blur = 2.5,
+		Lighting = { ClockTime = 18.2, Brightness = 2.4, ExposureCompensation = 0.12, FogColor = Color3.fromRGB(255, 202, 232), FogStart = 90, FogEnd = 560 },
+		Atmo = { Density = 0.36, Haze = 3.6, Color = Color3.fromRGB(255, 192, 222), Decay = Color3.fromRGB(255, 150, 202), Glare = 0.4 },
+	},
+}
+
+local function ensureShaderEffects()
+	if vState.shaderCC and vState.shaderCC.Parent then
+		return
+	end
+	for _, name in ipairs({ "OVShaderCC", "OVShaderBloom", "OVShaderSun", "OVShaderDOF", "OVShaderBlur" }) do
+		local old = Lighting:FindFirstChild(name)
+		if old then
+			old:Destroy()
+		end
+	end
+	local cc = Instance.new("ColorCorrectionEffect")
+	cc.Name = "OVShaderCC"
+	cc.Parent = Lighting
+	local bloom = Instance.new("BloomEffect")
+	bloom.Name = "OVShaderBloom"
+	bloom.Parent = Lighting
+	local sun = Instance.new("SunRaysEffect")
+	sun.Name = "OVShaderSun"
+	sun.Parent = Lighting
+	local dof = Instance.new("DepthOfFieldEffect")
+	dof.Name = "OVShaderDOF"
+	dof.Parent = Lighting
+	local blur = Instance.new("BlurEffect")
+	blur.Name = "OVShaderBlur"
+	blur.Parent = Lighting
+	vState.shaderCC = cc
+	vState.shaderBloom = bloom
+	vState.shaderSun = sun
+	vState.shaderDOF = dof
+	vState.shaderBlur = blur
+end
+
+local shaderSnapshot = nil
+local shaderOwnAtmo = nil
+
+local SHADER_LIGHTING_PROPS = {
+	"ClockTime", "Brightness", "ExposureCompensation", "Ambient", "OutdoorAmbient",
+	"EnvironmentDiffuseScale", "EnvironmentSpecularScale", "FogColor", "FogStart", "FogEnd",
+}
+local SHADER_EFFECT_PROPS = {
+	ColorCorrectionEffect = { "TintColor", "Saturation", "Contrast", "Brightness", "Enabled" },
+	BloomEffect = { "Intensity", "Size", "Threshold", "Enabled" },
+	SunRaysEffect = { "Intensity", "Spread", "Enabled" },
+	DepthOfFieldEffect = { "FarIntensity", "NearIntensity", "FocusDistance", "InFocusRadius", "Enabled" },
+	BlurEffect = { "Size", "Enabled" },
+}
+local SHADER_EFFECT_NEUTRAL = {
+	ColorCorrectionEffect = { TintColor = Color3.fromRGB(255, 255, 255), Saturation = 0, Contrast = 0, Brightness = 0 },
+	BloomEffect = { Intensity = 0 },
+	SunRaysEffect = { Intensity = 0 },
+	DepthOfFieldEffect = { FarIntensity = 0, NearIntensity = 0 },
+	BlurEffect = { Size = 0 },
+}
+local SHADER_ATMO_PROPS = { "Density", "Haze", "Color", "Decay", "Glare", "Offset" }
+
+local function snapshotShaderEnvironment()
+	if shaderSnapshot then
+		return
+	end
+	local snap = { lighting = {}, effects = {}, atmoProps = nil }
+	for _, prop in ipairs(SHADER_LIGHTING_PROPS) do
+		snap.lighting[prop] = Lighting[prop]
+	end
+	for _, child in ipairs(Lighting:GetChildren()) do
+		local props = SHADER_EFFECT_PROPS[child.ClassName]
+		if props and child.Name:sub(1, 8) ~= "OVShader" then
+			local saved = {}
+			for _, prop in ipairs(props) do
+				saved[prop] = child[prop]
+			end
+			snap.effects[child] = saved
+		end
+	end
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atmo and atmo.Name ~= "OVShaderAtmo" then
+		local saved = {}
+		for _, prop in ipairs(SHADER_ATMO_PROPS) do
+			saved[prop] = atmo[prop]
+		end
+		snap.atmoProps = saved
+	end
+	shaderSnapshot = snap
+end
+
+local function restoreShaderEnvironment(clearSnapshot)
+	if shaderSnapshot then
+		for prop, value in pairs(shaderSnapshot.lighting) do
+			pcall(function()
+				Lighting[prop] = value
+			end)
+		end
+		for inst, saved in pairs(shaderSnapshot.effects) do
+			if inst and inst.Parent then
+				for prop, value in pairs(saved) do
+					pcall(function()
+						inst[prop] = value
+					end)
+				end
+			end
+		end
+		if shaderSnapshot.atmoProps then
+			local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+			if atmo and atmo.Name ~= "OVShaderAtmo" then
+				for prop, value in pairs(shaderSnapshot.atmoProps) do
+					pcall(function()
+						atmo[prop] = value
+					end)
+				end
+			end
+		end
+	end
+	if shaderOwnAtmo then
+		shaderOwnAtmo:Destroy()
+		shaderOwnAtmo = nil
+	end
+	if clearSnapshot then
+		shaderSnapshot = nil
+	end
+end
+
+local function neutralizeGameEffects()
+	if not shaderSnapshot then
+		return
+	end
+	for inst in pairs(shaderSnapshot.effects) do
+		if inst and inst.Parent then
+			local neutral = SHADER_EFFECT_NEUTRAL[inst.ClassName]
+			if neutral then
+				for prop, value in pairs(neutral) do
+					pcall(function()
+						inst[prop] = value
+					end)
+				end
+			end
+		end
+	end
+end
+
+local function getShaderAtmosphere()
+	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
+	if atmo and atmo.Name ~= "OVShaderAtmo" then
+		return atmo
+	end
+	if shaderOwnAtmo and shaderOwnAtmo.Parent then
+		return shaderOwnAtmo
+	end
+	local created = Instance.new("Atmosphere")
+	created.Name = "OVShaderAtmo"
+	created.Parent = Lighting
+	shaderOwnAtmo = created
+	return created
+end
+
+local function applyPresetEnvironment(preset)
+	if preset.Lighting then
+		for prop, value in pairs(preset.Lighting) do
+			pcall(function()
+				Lighting[prop] = value
+			end)
+		end
+	end
+	if preset.Atmo then
+		local atmo = getShaderAtmosphere()
+		for prop, value in pairs(preset.Atmo) do
+			pcall(function()
+				atmo[prop] = value
+			end)
+		end
+	end
+end
+
+local function applyShaderImpl(on, presetName)
+	local preset = SHADER_PRESETS[presetName or "Realistic"]
+	if not on or not preset then
+		for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
+			if vState[key] then
+				vState[key].Enabled = false
+			end
+		end
+		restoreShaderEnvironment(true)
+		return
+	end
+	snapshotShaderEnvironment()
+	restoreShaderEnvironment(false)
+	neutralizeGameEffects()
+	ensureShaderEffects()
+	local cc, bloom, sun = vState.shaderCC, vState.shaderBloom, vState.shaderSun
+	local dof, blur = vState.shaderDOF, vState.shaderBlur
+	cc.TintColor = preset.Tint
+	cc.Saturation = preset.Saturation
+	cc.Contrast = preset.Contrast
+	cc.Brightness = preset.Brightness
+	cc.Enabled = true
+	bloom.Intensity = preset.BloomIntensity
+	bloom.Size = preset.BloomSize
+	bloom.Threshold = preset.BloomThreshold
+	bloom.Enabled = true
+	sun.Intensity = preset.SunIntensity
+	sun.Spread = preset.SunSpread
+	sun.Enabled = preset.SunIntensity > 0
+	local dofFar = preset.DofFar or 0
+	local dofNear = preset.DofNear or 0
+	dof.FarIntensity = dofFar
+	dof.NearIntensity = dofNear
+	dof.FocusDistance = preset.DofFocus or 45
+	dof.InFocusRadius = preset.DofRadius or 35
+	dof.Enabled = dofFar > 0 or dofNear > 0
+	local blurSize = preset.Blur or 0
+	blur.Size = blurSize
+	blur.Enabled = blurSize > 0
+	applyPresetEnvironment(preset)
+end
+
+local function applyShader()
+	applyShaderImpl(tg("ShaderToggle"), op("ShaderPreset") or "Realistic")
+end
+
+local function removeShader()
+	restoreShaderEnvironment(true)
+	for _, key in ipairs({ "shaderCC", "shaderBloom", "shaderSun", "shaderDOF", "shaderBlur" }) do
+		if vState[key] then
+			vState[key]:Destroy()
+			vState[key] = nil
+		end
+	end
+end
+
+-- ===== Weather (rain / snow) =====
+
+local RAIN_TEXTURE = "rbxassetid://97568157179715"
+local SNOW_TEXTURE = ""
+
+local weatherFolder = Instance.new("Folder")
+weatherFolder.Name = "HKVisualsWeather"
+weatherFolder.Parent = workspace_
+
+local weatherPart = Instance.new("Part")
+weatherPart.Name = "WeatherPart"
+weatherPart.Size = Vector3.new(90, 1, 90)
+weatherPart.Anchored = true
+weatherPart.CanCollide = false
+weatherPart.CanTouch = false
+weatherPart.CanQuery = false
+weatherPart.CastShadow = false
+weatherPart.Transparency = 1
+weatherPart.Parent = weatherFolder
+
+local snowPart = Instance.new("Part")
+snowPart.Name = "SnowPart"
+snowPart.Size = Vector3.new(50, 1, 50)
+snowPart.Anchored = true
+snowPart.CanCollide = false
+snowPart.CanTouch = false
+snowPart.CanQuery = false
+snowPart.CastShadow = false
+snowPart.Transparency = 1
+snowPart.Parent = weatherFolder
+
+local rainEmitter = Instance.new("ParticleEmitter")
+rainEmitter.Name = "Rain"
+rainEmitter.Texture = RAIN_TEXTURE
+rainEmitter.Orientation = Enum.ParticleOrientation.VelocityParallel
+rainEmitter.Rate = 600
+rainEmitter.Lifetime = NumberRange.new(0.45, 0.7)
+rainEmitter.Speed = NumberRange.new(55, 70)
+rainEmitter.EmissionDirection = Enum.NormalId.Bottom
+rainEmitter.SpreadAngle = Vector2.new(4, 4)
+rainEmitter.Size = NumberSequence.new(0.55)
+rainEmitter.Transparency = NumberSequence.new(0.35)
+rainEmitter.Color = ColorSequence.new(Color3.fromRGB(190, 210, 255))
+rainEmitter.LightEmission = 0.3
+rainEmitter.Enabled = false
+rainEmitter.Parent = weatherPart
+
+local snowEmitter = Instance.new("ParticleEmitter")
+snowEmitter.Name = "Snow"
+if SNOW_TEXTURE ~= "" then
+	snowEmitter.Texture = SNOW_TEXTURE
+end
+snowEmitter.Rate = 400
+snowEmitter.Lifetime = NumberRange.new(4, 7)
+snowEmitter.Speed = NumberRange.new(3, 6)
+snowEmitter.Acceleration = Vector3.new(0, -1.5, 0)
+snowEmitter.EmissionDirection = Enum.NormalId.Bottom
+snowEmitter.SpreadAngle = Vector2.new(15, 15)
+snowEmitter.Size = NumberSequence.new(0.55)
+snowEmitter.Transparency = NumberSequence.new(0.05)
+snowEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+snowEmitter.LightEmission = 0.4
+snowEmitter.Enabled = false
+snowEmitter.Parent = snowPart
+
+-- ===== Rain sound =====
+
+local RAIN_SOUND_ID = 9064263922
+local rainSound = nil
+
+local function setRainSound(on)
+	if on then
+		local id = RAIN_SOUND_ID
+		if not rainSound then
+			rainSound = Instance.new("Sound")
+			rainSound.Name = "OVRainSound"
+			rainSound.Looped = true
+			rainSound.Parent = game:GetService("SoundService")
+		end
+		local want = "rbxassetid://" .. tostring(id)
+		if rainSound.SoundId ~= want then
+			rainSound.SoundId = want
+		end
+		rainSound.Volume = (op("RainSoundVolume") or 50) / 100
+		if not rainSound.IsPlaying then
+			rainSound:Play()
+		end
+	elseif rainSound and rainSound.IsPlaying then
+		rainSound:Stop()
+	end
+end
+
+local function destroyRainSound()
+	if rainSound then
+		rainSound:Stop()
+		rainSound:Destroy()
+		rainSound = nil
+	end
+end
+
+-- ===== Skybox changer =====
+
+local SKYBOX_BASE = "https://raw.githubusercontent.com/kameniki/kameniki.github.io/refs/heads/main/"
+local SKYBOX_SETS = {
+	owner = {
+		kind = "url",
+		faces = {
+			Bk = SKYBOX_BASE .. "back.png",
+			Ft = SKYBOX_BASE .. "front.png",
+			Lf = SKYBOX_BASE .. "left.png",
+			Rt = SKYBOX_BASE .. "right.png",
+			Up = SKYBOX_BASE .. "up.png",
+			Dn = SKYBOX_BASE .. "down.png",
+		},
+	},
+
+	Space = {
+		kind = "id",
+		faces = {
+			Bk = 149397692,
+			Ft = 149397697,
+			Lf = 149397684,
+			Rt = 149397688,
+			Up = 149397702,
+			Dn = 149397686,
+		},
+	},
+	Night = {
+		kind = "id",
+		faces = {
+			Bk = 12064107,
+			Ft = 12064121,
+			Lf = 12063984,
+			Rt = 12064115,
+			Up = 12064131,
+			Dn = 12064152,
+		},
+	},
+
+	["Purple Nebula"] = {
+		kind = "id",
+		faces = { Bk = 159454299, Ft = 159454293, Lf = 159454286, Rt = 159454300, Up = 159454288, Dn = 159454296 },
+	},
+	Christmas = {
+		kind = "id",
+		faces = { Bk = 155657655, Ft = 155657609, Lf = 155657671, Rt = 155657619, Up = 155674931, Dn = 155674246 },
+	},
+	Tattletail = {
+		kind = "id",
+		faces = { Bk = 140303809601361, Ft = 123928107244181, Lf = 75856428387182, Rt = 104710795412949, Up = 120327360847306, Dn = 120327360847306 },
+	},
+	Clouds = {
+		kind = "id",
+		faces = { Bk = 225469345, Ft = 225469359, Lf = 225469364, Rt = 225469372, Up = 225469380, Dn = 225469349 },
+	},
+	Sunrise = {
+		kind = "id",
+		faces = { Bk = 600830446, Ft = 600832720, Lf = 600886090, Rt = 600833862, Up = 600835177, Dn = 600831635 },
+	},
+	["Dark Storms"] = {
+		kind = "id",
+		faces = { Bk = 150283828, Ft = 150283781, Lf = 150283702, Rt = 150283748, Up = 150283877, Dn = 150283728 },
+	},
+	["Pink Daylight"] = {
+		kind = "id",
+		faces = { Bk = 271042516, Ft = 271042556, Lf = 271042310, Rt = 271042467, Up = 271077958, Dn = 271077243 },
+	},
+	["Morning Glow"] = {
+		kind = "id",
+		faces = { Bk = 1417494030, Ft = 1417494253, Lf = 1417494402, Rt = 1417494499, Up = 1417494643, Dn = 1417494146 },
+	},
+	["Setting Sun"] = {
+		kind = "id",
+		faces = { Bk = 626460377, Ft = 626460513, Lf = 626473032, Rt = 626458639, Up = 626460625, Dn = 626460216 },
+	},
+	["Fade Blue"] = {
+		kind = "id",
+		faces = { Bk = 153695414, Ft = 153695452, Lf = 153695320, Rt = 153695383, Up = 153695471, Dn = 153695352 },
+	},
+	["Elegant Morning"] = {
+		kind = "id",
+		faces = { Bk = 153767241, Ft = 153767266, Lf = 153767200, Rt = 153767231, Up = 153767288, Dn = 153767216 },
+	},
+	Neptune = {
+		kind = "id",
+		faces = { Bk = 218955819, Ft = 218954524, Lf = 218958493, Rt = 218957134, Up = 218950090, Dn = 218953419 },
+	},
+	Redshift = {
+		kind = "id",
+		faces = { Bk = 401664839, Ft = 401664960, Lf = 401664881, Rt = 401664901, Up = 401664936, Dn = 401664862 },
+	},
+	["Aesthetic Night"] = {
+		kind = "id",
+		faces = { Bk = 1045964490, Ft = 1045964655, Lf = 1045964655, Rt = 1045964655, Up = 1045962969, Dn = 1045964368 },
+	},
+	GoldenHiveSky = {
+		kind = "id",
+		faces = { Bk = 94794171422863, Ft = 94794171422863, Lf = 94794171422863, Rt = 94794171422863, Up = 94794171422863, Dn = 94794171422863 },
+	},
+
+	Planet = {
+		kind = "id",
+		faces = { Bk = 11844076072, Ft = 11844067209, Lf = 11844063543, Rt = 11844058446, Up = 11844053742, Dn = 11844069700 },
+	},
+	["Night Sky"] = {
+		kind = "id",
+		faces = { Bk = 15536110634, Ft = 15536116141, Lf = 15536114370, Rt = 15536118762, Up = 15536117282, Dn = 15536112543 },
+	},
+	["Day Sky"] = {
+		kind = "id",
+		faces = { Bk = 9544505500, Ft = 9544504852, Lf = 9544547694, Rt = 9544547542, Up = 9544547398, Dn = 9544547905 },
+	},
+	["Construction Site"] = {
+		kind = "id",
+		faces = { Bk = 133184290, Ft = 133184318, Lf = 133184299, Rt = 133184333, Up = 133184341, Dn = 133184311 },
+	},
+	["Red Sky"] = {
+		kind = "id",
+		faces = { Bk = 1012890, Ft = 1012887, Lf = 1012889, Rt = 1012888, Up = 1014449, Dn = 1012891 },
+	},
+	["Half Rain"] = {
+		kind = "id",
+		faces = { Bk = 4495864450, Ft = 4495865458, Lf = 4495866035, Rt = 4495866584, Up = 4495867486, Dn = 4495864887 },
+	},
+	["Rain Sky"] = {
+		kind = "id",
+		faces = { Bk = 4498828382, Ft = 4498829917, Lf = 4498830911, Rt = 4498830417, Up = 4498831746, Dn = 4498828812 },
+	},
+	Daytime = {
+		kind = "id",
+		faces = { Bk = 153258865, Ft = 153258844, Lf = 153258851, Rt = 153259421, Up = 153259943, Dn = 153259937 },
+	},
+	["Black Ice"] = {
+		kind = "id",
+		faces = { Bk = 6444884337, Ft = 6444884337, Lf = 6444884337, Rt = 6444884337, Up = 6412503613, Dn = 6444884785 },
+	},
+	["Evening Sky"] = {
+		kind = "id",
+		faces = { Bk = 16136021536, Ft = 16136021536, Lf = 16136021536, Rt = 16136021536, Up = 16136023362, Dn = 16136025360 },
+	},
+	["Starry Night"] = {
+		kind = "id",
+		faces = { Bk = 147590803, Ft = 147590803, Lf = 147590803, Rt = 147590803, Up = 147590803, Dn = 147590803 },
+	},
+	Storm = {
+		kind = "id",
+		faces = { Bk = 10258337305, Ft = 10258337305, Lf = 10258337305, Rt = 10258337305, Up = 10258337305, Dn = 10258337305 },
+	},
+}
+local SKYBOX_FACE_PROPS = {
+	Bk = "SkyboxBk",
+	Ft = "SkyboxFt",
+	Lf = "SkyboxLf",
+	Rt = "SkyboxRt",
+	Up = "SkyboxUp",
+	Dn = "SkyboxDn",
+}
+
+local skyState = {
+	sky = nil,
+	parked = nil,
+	applying = false,
+	appliedName = nil,
+}
+
+local function ensureSkyboxFolder(path)
+	if isfolder and makefolder and not isfolder(path) then
+		pcall(makefolder, path)
+	end
+end
+
+local function fetchSkyboxFaces(setName, set)
+	if set.kind == "id" then
+		local faces = {}
+		for faceKey, id in pairs(set.faces) do
+			faces[faceKey] = "rbxassetid://" .. tostring(id)
+		end
+		return faces
+	end
+	if not (writefile and getcustomasset) then
+		return nil
+	end
+	ensureSkyboxFolder("ObsidianVisuals")
+	ensureSkyboxFolder("ObsidianVisuals/skybox")
+	ensureSkyboxFolder("ObsidianVisuals/skybox/" .. setName)
+	local faces = {}
+	for faceKey, url in pairs(set.faces) do
+		local path = "ObsidianVisuals/skybox/" .. setName .. "/" .. faceKey .. ".png"
+		if not (isfile and isfile(path)) then
+			local ok, body = pcall(function()
+				return game:HttpGet(url)
+			end)
+			if not ok or type(body) ~= "string" or body:sub(1, 4) ~= "\137PNG" then
+				return nil
+			end
+			local wok = pcall(writefile, path, body)
+			if not wok then
+				return nil
+			end
+		end
+		local aok, asset = pcall(getcustomasset, path)
+		if not aok or not asset then
+			return nil
+		end
+		faces[faceKey] = asset
+	end
+	return faces
+end
+
+local function removeSkybox()
+	if skyState.sky then
+		skyState.sky:Destroy()
+		skyState.sky = nil
+	end
+	if skyState.parked then
+		skyState.parked.Parent = Lighting
+		skyState.parked = nil
+	end
+	skyState.appliedName = nil
+	skyState.appliedFrom = nil
+end
+
+local function applySkybox(setNameOverride, fromTag)
+	local setName = setNameOverride or op("SkyboxPreset") or "owner"
+	local set = SKYBOX_SETS[setName]
+	if not set then
+		removeSkybox()
+		return
+	end
+	if not setNameOverride and not tg("SkyboxToggle") then
+		removeSkybox()
+		return
+	end
+	if skyState.applying or (skyState.appliedName == setName and skyState.appliedFrom == fromTag) then
+		return
+	end
+	skyState.applying = true
+	task.spawn(function()
+		local ok, faces = pcall(fetchSkyboxFaces, setName, set)
+		skyState.applying = false
+		if not ok or not faces then
+			Library:Notify({ Title = t("Skybox"), Description = t("Failed to load the skybox images."), Time = 4 })
+			return
+		end
+		if fromTag then
+			if skyState.desiredFrom ~= fromTag or skyState.desiredName ~= setName then
+				return
+			end
+		elseif not tg("SkyboxToggle") then
+			return
+		end
+		removeSkybox()
+		local existing = Lighting:FindFirstChildOfClass("Sky")
+		if existing then
+			skyState.parked = existing
+			existing.Parent = nil
+		end
+		local sky = Instance.new("Sky")
+		sky.Name = "OVSkybox"
+		for faceKey, prop in pairs(SKYBOX_FACE_PROPS) do
+			sky[prop] = faces[faceKey]
+		end
+		sky.Parent = Lighting
+		skyState.sky = sky
+		skyState.appliedName = setName
+		skyState.appliedFrom = fromTag
+	end)
+end
+
+-- ===== Skybox selection (Peer Sync removed; only the local Custom Skybox toggle/preset remain) =====
+local function updateDesiredSkybox()
+	local desiredName = nil
+	if tg("SkyboxToggle") then
+		desiredName = op("SkyboxPreset") or "owner"
+	end
+	skyState.desiredName = desiredName
+	skyState.desiredFrom = nil
+	if not desiredName then
+		if skyState.appliedName then
+			removeSkybox()
+		end
+	elseif skyState.appliedName ~= desiredName or skyState.appliedFrom ~= nil then
+		applySkybox()
+	end
+end
+
+----------------------------------------------------------------
+-- Visuals tab UI
+----------------------------------------------------------------
+----------------------------------------------------------------
+
+----------------------------------------------------------------
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local SND_PRESETS = {
+	{"AR2 Head", "2062016772"},
+	{"AR2 Body", "2062015952"},
+	{"AR2 Limb", "6659353525"},
+	{"BB HitM", "4645745735"},
+	{"BB Kill", "2636743632"},
+	{"PD Head", "4585351098"},
+	{"PD Body", "4585364605"},
+	{"Neverlose", "6607204501"},
+	{"Gamesense", "4817809188"},
+	{"Baimware", "3124331820"},
+	{"Steve", "4965083997"},
+	{"Body", "3213738472"},
+	{"Ding", "7149516994"},
+	{"Mario", "2815207981"},
+	{"Mario 2", "5709456554"},
+	{"Minecraft", "4018616850"},
+	{"Among Us", "5700183626"},
+	{"Button", "12221967"},
+	{"Oof", "4792539171"},
+	{"Sparkle", "132463144859699"},
+	{"Osu", "7149919358"},
+	{"Osu Combobreak", "3547118594"},
+	{"Bambi", "8437203821"},
+	{"Click", "8053704437"},
+	{"Snow", "6455527632"},
+	{"Stone", "3581383408"},
+	{"Rust", "5043539486"},
+	{"Splat", "12222152"},
+	{"Bell", "6534947240"},
+	{"Slime", "6916371803"},
+	{"Saber", "8415678813"},
+	{"Bat", "3333907347"},
+	{"Bubble", "6534947588"},
+	{"Pick", "1347140027"},
+	{"Pop", "18803667669"},
+	{"EmptyGun", "203691822"},
+	{"Bamboo", "3769434519"},
+	{"Stomp", "200632875"},
+	{"Bag", "364942410"},
+	{"Hitmarker", "1129547534"},
+	{"LaserSlash", "199145497"},
+	{"RailGunF", "199145534"},
+	{"Bruh", "4275842574"},
+	{"Crit", "296102734"},
+	{"Bonk", "3765689841"},
+	{"Clink", "711751971"},
+	{"CoD", "160432334"},
+	{"Lazer Beam", "130791043"},
+	{"Windows", "9066167010"},
+	{"HL Med Kit", "4720445506"},
+	{"HL Door", "4996094887"},
+	{"HL Crowbar", "546410481"},
+	{"HL Revolver", "1678424590"},
+	{"HL Elevator", "237877850"},
+	{"TF2 HitSound", "3455144981"},
+	{"TF2", "8255306220"},
+	{"TF2 Squasher", "3466981613"},
+	{"TF2 Retro", "3466984142"},
+	{"TF2 Space", "3466982899"},
+	{"TF2 Vortex", "3466980212"},
+	{"TF2 Beepo", "3466987025"},
+	{"TF2 Pow", "679798995"},
+	{"TF2 You Suck", "1058417264"},
+	{"Quake Hitsound", "4868633804"},
+	{"Fart", "131314452"},
+	{"Fart2", "6367774932"},
+	{"FortniteGuns", "3008769599"},
+	{"Crickets", "2101148"},
+	{"ScreamingKid", "5980352978"},
+	{"BitchBot Body", "3744371342"},
+	{"Minecraft Experience", "1053296915"},
+	{"BameWare", "7898991882"},
+	{"Fatality", "7347423703"},
+	{"Fatality MKX", "6721975770"},
+	{"Fatality Original", "158012252"},
+	{"Doublekill 1", "1950547222"},
+	{"Doublekill 2", "130819307"},
+	{"Killing Spree 1", "723054723"},
+	{"Killing Spree 2", "937898383"},
+	{"Sit Dog", "7349055654"},
+	{"Csgo", "5764885315"},
+	{"Bop", "8829676038"},
+	{"Grenade Hit", "5684745272"},
+	{"KillTrocity", "6818544945"},
+	{"Double Kill", "6818527307"},
+	{"Triple kill", "6818526855"},
+	{"Over Kill", "6818526995"},
+	{"Kill Tacular", "6818527070"},
+	{"Kill Imanjaro", "6818527258"},
+	{"Kill Tastrophe", "6818526916"},
+	{"Kill Pocalypse", "6818527144"},
+	{"Kill Ionaire", "6818527200"},
+	{"Killing Spree", "6822465178"},
+	{"Killing Frenzy", "6822465319"},
+	{"Carrier Kill", "7139067012"},
+	{"Clutch Kill", "7379106527"},
+	{"Taco Bell", "5689199277"},
+	{"Kombat", "8527433497"},
+	{"Headshot", "8418469749"},
+	{"Elevator", "8322227967"},
+	{"79347646107717", "79347646107717"},
+	{"130990339683290", "130990339683290"},
+	{"138750331387064", "138750331387064"},
+	{"133749572213659", "133749572213659"},
+	{"94970221280272", "94970221280272"},
+	{"114361503583259", "114361503583259"},
+	{"136585577123891", "136585577123891"},
+	{"140095282951107", "140095282951107"},
+	{"135478009117226", "135478009117226"},
+	{"124373733066783", "124373733066783"},
+	{"140084776912218", "140084776912218"},
+	{"3267691010", "3267691010"},
+	{"5176930264", "5176930264"},
+	{"1255040462", "1255040462"},
+	{"5633695679", "5633695679"},
+	{"3997129949", "3997129949"},
+	{"5143383166", "5143383166"},
+	{"6607204928", "6607204928"},
+	{"6534948092", "6534948092"},
+	{"マンボー", "72270862303024"},
+	{"弱いもん五条悟", "7147847068"},
+	{"サーターアンダギー", "135097031120155"},
+	{"4764109000", "4764109000"},
+	{"103966419660274", "103966419660274"},
+	{"90763320252335", "90763320252335"},
+	{"おまえ精神状態おかしいよ", "111995072401284"},
+}
+
+local SON_URL = "https://raw.githubusercontent.com/kameniki/Tomato/refs/heads/main/hit_kill_sounds.son"
+
+local function fetchSonIds()
+	local ok, body = pcall(function()
+		return game:HttpGet(SON_URL)
+	end)
+	if not ok or not body or body == "" then
+		print("[ObsidianVisuals] Failed to load! Could not load the .son file")
+		return nil
+	end
+	local ids = {}
+	for id in string.gmatch(body, "%d+") do
+		table.insert(ids, id)
+	end
+	return ids
+end
+
+local presetSeen = {}
+for _, p in ipairs(SND_PRESETS) do
+	presetSeen[p[2]] = true
+end
+
+local sndNames = { cacheFile = "ObsidianVisuals/sound_names.txt", cache = {} }
+if isfile and readfile then
+	local ok, data = pcall(readfile, sndNames.cacheFile)
+	if ok and data and data ~= "" then
+		local okDecode, decoded = pcall(function()
+			return HttpService:JSONDecode(data)
+		end)
+		if okDecode and type(decoded) == "table" then
+			sndNames.cache = decoded
+		end
+	end
+end
+for _, p in ipairs(SND_PRESETS) do
+	if p[1] == p[2] and sndNames.cache[p[2]] then
+		p[1] = sndNames.cache[p[2]]
+	end
+end
+
+sndNames.save = function()
+	if not writefile then
+		return
+	end
+	if makefolder and isfolder then
+		pcall(function()
+			if not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+		end)
+	end
+	pcall(function()
+		writefile(sndNames.cacheFile, HttpService:JSONEncode(sndNames.cache))
+	end)
+end
+
+local function mergeSonIds()
+	local ids = fetchSonIds()
+	if not ids then
+		return 0
+	end
+	local added = 0
+	for _, id in ipairs(ids) do
+		if not presetSeen[id] then
+			presetSeen[id] = true
+			table.insert(SND_PRESETS, { id, id })
+			added = added + 1
+		end
+	end
+	return added
+end
+
+local function buildSoundDropdownValues()
+	local values = {}
+	for i, p in ipairs(SND_PRESETS) do
+		values[i] = string.format("%03d. %s [%s]", i, p[1], p[2])
+	end
+	return values
+end
+
+local nameLookedUp = {}
+sndNames.refresh = function()
+	if not Options.SoundDropdown then
+		return
+	end
+	local current = op("SoundDropdown")
+	local idx = current and tonumber(string.match(current, "^(%d+)%."))
+	Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+	if idx and SND_PRESETS[idx] then
+		Options.SoundDropdown:SetValue(string.format("%03d. %s [%s]", idx, SND_PRESETS[idx][1], SND_PRESETS[idx][2]))
+	end
+end
+
+local function lookupSoundNames()
+	local changed = false
+	for _, preset in ipairs(SND_PRESETS) do
+		local name, id = preset[1], preset[2]
+		if name == id and not nameLookedUp[id] then
+			nameLookedUp[id] = true
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(tonumber(id), Enum.InfoType.Asset)
+			end)
+			if ok and info and info.Name and info.Name ~= "" then
+				preset[1] = info.Name
+				sndNames.cache[id] = info.Name
+				changed = true
+				print("[ObsidianVisuals] " .. id .. " = " .. info.Name)
+			else
+				print("[ObsidianVisuals] Failed to fetch song name for ID: " .. id)
+			end
+			task.wait(0.2)
+		end
+	end
+	if changed then
+		sndNames.save()
+		sndNames.refresh()
+	end
+end
+
+local function soundIdFromLabel(label)
+	return string.match(label, "%[(%d+)%]$")
+end
+
+local function soundNameFromLabel(label)
+	local name = string.match(label, "^%d+%. (.+) %[%d+%]$")
+	return name or label
+end
+
+local sndPreview = Instance.new("Sound")
+sndPreview.Name = "OVSoundPreview"
+sndPreview.Volume = 0.7
+sndPreview.Parent = SoundService
+
+local sndVolume = 0.7
+local sndNowPlayingId = nil
+
+local function stopSoundPreview()
+	sndPreview:Stop()
+	sndNowPlayingId = nil
+end
+
+local function playSoundPreview(id, name)
+	if not id or id == "" then
+		Library:Notify({ Title = t("No sound selected"), Description = t("Pick one from the dropdown, or enter a custom ID."), Time = 3 })
+		return
+	end
+	if sndNowPlayingId == id and sndPreview.IsPlaying then
+		stopSoundPreview()
+		Library:Notify({ Title = t("Stopped"), Description = (name or id), Time = 2 })
+		return
+	end
+	sndPreview.SoundId = "rbxassetid://" .. id
+	sndPreview.Volume = sndVolume
+	sndPreview:Play()
+	sndNowPlayingId = id
+	Library:Notify({ Title = t("Playing"), Description = (name or id) .. " (" .. id .. ")", Time = 3 })
+end
+
+local function copySoundId(id, name)
+	if not id or id == "" then
+		Library:Notify({ Title = t("Cannot copy"), Description = t("Select a sound first."), Time = 3 })
+		return
+	end
+	local text = tg("BareIdCopy") and tostring(id) or ("rbxassetid://" .. id)
+	if setclipboard then
+		local ok = pcall(setclipboard, text)
+		if ok then
+			Library:Notify({ Title = t("Copied"), Description = text, Time = 3 })
+		else
+			Library:Notify({ Title = t("Copy failed"), Description = text, Time = 3 })
+		end
+	else
+		print(text)
+		Library:Notify({ Title = t("setclipboard is not available here"), Description = t("Printed the ID to the output:") .. " " .. text, Time = 4 })
+	end
+end
+
+local function selectedSoundId()
+	local value = op("SoundDropdown")
+	if not value then
+		return nil, nil
+	end
+	return soundIdFromLabel(value), soundNameFromLabel(value)
+end
+
+local function cleanupSounds()
+	stopSoundPreview()
+	sndPreview:Destroy()
+end
+
+local PickBox = Tabs.Sounds:AddLeftGroupbox(t("Pick a Sound"), "boxes")
+
+PickBox:AddDropdown("SoundDropdown", {
+	Values = buildSoundDropdownValues(),
+	Default = 1,
+	Multi = false,
+	Text = t("Sound (searchable)"),
+	Tooltip = string.format(t("%d sounds to choose from. Type to filter."), #SND_PRESETS),
+	Searchable = true,
+	MaxVisibleDropdownItems = 12,
+	Callback = function(Value)
+		print("[ObsidianVisuals] Selected: " .. tostring(Value))
+	end,
+})
+
+PickBox:AddLabel(t("Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."), true)
+
+PickBox:AddSlider("SoundVolumeSlider", {
+	Text = t("Volume"),
+	Default = 70,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Callback = function(Value)
+		sndVolume = Value / 100
+		sndPreview.Volume = sndVolume
+	end,
+})
+
+PickBox:AddToggle("SoundLoopToggle", {
+	Text = t("Loop"),
+	Default = false,
+	Tooltip = t("When on, the previewed sound repeats."),
+	Callback = function(Value)
+		sndPreview.Looped = Value
+	end,
+})
+
+PickBox:AddButton({
+	Text = t("↻ Reload .son (GitHub)"),
+	Func = function()
+		local added = mergeSonIds()
+		if added > 0 then
+			Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+			Library:Notify({ Title = t(".son Reload"), Description = string.format(t("%d new sounds added (total %d)"), added, #SND_PRESETS), Time = 4 })
+			task.spawn(lookupSoundNames)
+		else
+			Library:Notify({ Title = t(".son Reload"), Description = string.format(t("No new sounds found (total %d)"), #SND_PRESETS), Time = 3 })
+		end
+	end,
+	Tooltip = t("Re-reads hit_kill_sounds.son from GitHub and adds any new IDs to the list."),
+})
+
+local PlayBox = Tabs.Sounds:AddRightGroupbox(t("Preview & Copy"), "play")
+
+local SoundPlayButton = PlayBox:AddButton({
+	Text = t("▶ Preview (press again to stop)"),
+	Func = function()
+		local id, name = selectedSoundId()
+		playSoundPreview(id, name)
+	end,
+	Tooltip = t("Plays the selected sound. Press again while it is playing to stop."),
+})
+
+SoundPlayButton:AddButton({
+	Text = t("■ Stop"),
+	Func = function()
+		stopSoundPreview()
+	end,
+	Tooltip = t("Stops the preview."),
+})
+
+PlayBox:AddToggle("BareIdCopy", {
+	Text = t("Copy ID only (no rbxassetid://)"),
+	Default = false,
+	Tooltip = t("When on, only the numeric ID is copied. When off, it copies in rbxassetid://ID form."),
+})
+
+PlayBox:AddButton({
+	Text = t("Copy: rbxassetid://ID"),
+	Func = function()
+		local id, name = selectedSoundId()
+		copySoundId(id, name)
+	end,
+	Tooltip = t("Copies the selected sound as rbxassetid://ID."),
+})
+
+PlayBox:AddDivider()
+
+PlayBox:AddInput("CustomSoundId", {
+	Default = "",
+	Numeric = true,
+	Finished = false,
+	Text = t("Custom ID (try sounds not in the list)"),
+	Placeholder = "e.g. 2062016772",
+	Callback = function(Value)
+		print("[ObsidianVisuals] Custom ID: " .. tostring(Value))
+	end,
+})
+
+PlayBox:AddButton({
+	Text = t("▶ Preview Custom ID"),
+	Func = function()
+		local raw = op("CustomSoundId") or ""
+		local id = tostring(raw):match("(%d+)")
+		playSoundPreview(id, id)
+	end,
+	Tooltip = t("Plays the sound for the ID entered above."),
+})
+
+PlayBox:AddButton({
+	Text = t("Copy: Custom ID"),
+	Func = function()
+		local raw = op("CustomSoundId") or ""
+		local id = tostring(raw):match("(%d+)")
+		copySoundId(id, id)
+	end,
+	Tooltip = t("Copies the ID entered above with rbxassetid://."),
+})
+
+PlayBox:AddDivider()
+
+PlayBox:AddLabel(t("About unnamed sounds: sounds shown as their ID get their name fetched automatically and added to the list."), true)
+
+sndPreview.Ended:Connect(function()
+	sndNowPlayingId = nil
+end)
+
+task.spawn(function()
+	local added = mergeSonIds()
+	if added > 0 then
+		print("[ObsidianVisuals] .son: added " .. added .. " new sounds (total " .. #SND_PRESETS .. ")")
+		if Options.SoundDropdown then
+			Options.SoundDropdown:SetValues(buildSoundDropdownValues())
+		end
+	end
+	lookupSoundNames()
+end)
+
+local MusicBox = Tabs.Sounds:AddRightGroupbox("turtlemusic", "music")
+
+MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
+
+MusicBox:AddToggle("MusicToggle", {
+	Text = t("Play Music"),
+	Default = false,
+	Callback = function(Value)
+		if Value then
+			startMusic()
+		else
+			stopMusic()
+		end
+	end,
+})
+
+MusicBox:AddButton({
+	Text = t("⏭ Next Track"),
+	Func = function()
+		if music.playing then
+			playNextTrack()
+		end
+	end,
+	Tooltip = t("Skips to the next track if one is playing."),
+})
+
+MusicBox:AddSlider("MusicVolume", {
+	Text = t("Music Volume"),
+	Default = 100,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Callback = function(Value)
+		music.volume = Value / 100
+		if music.sound then
+			music.sound.Volume = music.volume
+		end
+	end,
+})
+
+
+local FxBox = Tabs.Visuals:AddLeftGroupbox(t("Effects"), "sparkles")
+
+FxBox:AddToggle("RainbowToggle", {
+	Text = t("Rainbow (cycles through colors)"),
+	Default = true,
+})
+
+FxBox:AddSlider("RainbowSpeed", {
+	Text = t("Rainbow Speed"),
+	Default = 0.5,
+	Min = 0.1,
+	Max = 3,
+	Rounding = 1,
+})
+
+FxBox:AddDivider()
+
+FxBox:AddToggle("HaloToggle", {
+	Text = t("Halo"),
+	Default = true,
+})
+
+FxBox:AddToggle("HaloRainbow", {
+	Text = t("Rainbow Halo"),
+	Default = true,
+})
+
+FxBox:AddLabel(t("Halo Color (when rainbow is off)")):AddColorPicker("HaloColor", {
+	Default = Color3.fromRGB(133, 220, 255),
+	Title = t("Halo Color"),
+})
+
+FxBox:AddSlider("HaloRate", {
+	Text = t("Halo Amount"),
+	Default = 7,
+	Min = 1,
+	Max = 30,
+	Rounding = 0,
+	Callback = function(Value)
+		for _, pe in ipairs(haloRings) do
+			pe.Rate = Value
+		end
+	end,
+})
+
+FxBox:AddDivider()
+
+FxBox:AddToggle("AngelToggle", {
+	Text = t("Angel Wings"),
+	Default = true,
+})
+
+FxBox:AddToggle("AngelRainbow", {
+	Text = t("Rainbow Wings"),
+	Default = true,
+})
+
+FxBox:AddLabel(t("Wing Color (when rainbow is off)")):AddColorPicker("AngelColor", {
+	Default = Color3.fromRGB(133, 220, 255),
+	Title = t("Angel Color"),
+})
+
+FxBox:AddSlider("AngelRate", {
+	Text = t("Wing Amount"),
+	Default = 4,
+	Min = 1,
+	Max = 20,
+	Rounding = 0,
+	Callback = function(Value)
+		for _, pe in ipairs(wingParticles) do
+			pe.Rate = Value
+		end
+	end,
+})
+
+FxBox:AddDivider()
+
+FxBox:AddToggle("TrailToggle", {
+	Text = t("Trail"),
+	Default = true,
+})
+
+FxBox:AddToggle("TrailRainbow", {
+	Text = t("Rainbow Trail"),
+	Default = true,
+})
+
+FxBox:AddLabel(t("Trail Color (when rainbow is off)")):AddColorPicker("TrailColor", {
+	Default = Color3.fromRGB(133, 220, 255),
+	Title = t("Trail Color"),
+})
+
+FxBox:AddSlider("TrailLifetime", {
+	Text = t("Trail Length (lifetime)"),
+	Default = 0.4,
+	Min = 0.1,
+	Max = 2,
+	Rounding = 1,
+	Callback = function(Value)
+		trail.Lifetime = Value
+	end,
+})
+
+FxBox:AddToggle("LandingToggle", {
+	Text = t("Landing Effect"),
+	Default = false,
+	Tooltip = t("Shows a shockwave ring where you land after jumping or falling."),
+})
+
+FxBox:AddDropdown("LandingPreset", {
+	Values = landingPresetNames(),
+	Default = "Shockwave",
+	Multi = false,
+	Text = t("Effect Type"),
+})
+
+FxBox:AddDivider()
+
+FxBox:AddToggle("FollowersToggle", {
+	Text = t("Brainrot Followers (3 dummies)"),
+	Default = false,
+	Tooltip = t("Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."),
+	Callback = function(Value)
+		setFollowers(Value)
+	end,
+})
+
+local EmoteBox = Tabs.Visuals:AddLeftGroupbox(t("Emote Player"), "smile")
+
+EmoteBox:AddToggle("EmoteToggle", {
+	Text = t("Play Emote"),
+	Default = false,
+	Tooltip = t("Loops the emote animation below on your character. Turning it off stops the emote."),
+	Callback = function(Value)
+		if not Value then
+			stopEmote()
+		end
+	end,
+})
+
+EmoteBox:AddInput("EmoteId", {
+	Default = "77642313770606",
+	Numeric = true,
+	Finished = true,
+	Text = t("Emote Animation ID"),
+	Placeholder = "77642313770606",
+})
+
+EmoteBox:AddSlider("EmoteSpeed", {
+	Text = t("Emote Speed"),
+	Default = 1,
+	Min = 0.1,
+	Max = 3,
+	Rounding = 1,
+})
+
+EmoteBox:AddDivider()
+
+local emoteStatusLabel = EmoteBox:AddLabel({
+	Text = vState.emoteCatalogStatus,
+	Size = 13,
+	DoesWrap = true,
+})
+vState.emoteStatusLabel = emoteStatusLabel
+
+EmoteBox:AddInput("EmoteSearch", {
+	Default = "",
+	Numeric = false,
+	Finished = false,
+	Text = t("Search Emotes by Name"),
+	Placeholder = t("e.g. Gangnam"),
+})
+
+EmoteBox:AddButton({
+	Text = t("Search Emotes"),
+	Func = function()
+		if not vState.emoteCatalog then
+			Library:Notify(t("Emote catalog is not loaded yet."), 3)
+			return
+		end
+		local results = searchEmoteCatalog(op("EmoteSearch"))
+		if #results == 0 then
+			Library:Notify(t("No emotes matched that name."), 3)
+		end
+		Options.EmoteResults:SetValues(results)
+	end,
+})
+
+EmoteBox:AddDropdown("EmoteResults", {
+	Values = {},
+	Text = t("Search Results (pick to set the ID)"),
+	Callback = function(Value)
+		local id = type(Value) == "string" and Value:match("%[(%d+)%]")
+		if id and Options.EmoteId then
+			Options.EmoteId:SetValue(id)
+		end
+	end,
+})
+
+local ScreenBox = Tabs.Visuals:AddRightGroupbox(t("Screen & Appearance"), "eye")
+
+ScreenBox:AddToggle("WatermarkToggle", {
+	Text = t("Show On-Screen Text (off by default)"),
+	Default = false,
+})
+
+ScreenBox:AddInput("WatermarkText", {
+	Default = "larp.win",
+	Numeric = false,
+	Finished = false,
+	Text = t("On-Screen Text"),
+	Placeholder = t("Type the text to show"),
+	Callback = function(Value)
+		if Value and Value ~= "" then
+			wmLabel.Text = Value
+		end
+	end,
+})
+
+ScreenBox:AddToggle("CrosshairToggle", {
+	Text = t("Rotating Crosshair (screen center)"),
+	Default = true,
+})
+
+ScreenBox:AddToggle("ArcadeFontToggle", {
+	Text = t("Arcade Font for All UI Text"),
+	Default = false,
+	Tooltip = t("When on, all UI text becomes Arcade. Rejoin to restore text that was already changed."),
+	Callback = function(Value)
+		applyArcadeFont(Value)
+	end,
+})
+
+ScreenBox:AddToggle("HeadlessToggle", {
+	Text = t("Headless"),
+	Default = false,
+	Tooltip = t("Makes your head invisible. Local visual only."),
+	Callback = function()
+		if LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
+		end
+	end,
+})
+
+ScreenBox:AddToggle("HornsToggle", {
+	Text = t("Horns"),
+	Default = true,
+	Tooltip = t("Shows the horns picked below. Local visual only."),
+	Callback = function()
+		if LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
+		end
+	end,
+})
+
+ScreenBox:AddDropdown("HornsDropdown", {
+	Values = { "Frozen Horns", "Poisoned Horns of the Toxic Wasteland", "Fiery Horns of the Netherworld" },
+	Default = "Frozen Horns",
+	Text = t("Horns"),
+	Tooltip = t("Which horns to equip. Changing this while Horns is on swaps the horns right away."),
+	Callback = function()
+		if tg("HornsToggle") and LocalPlayer.Character then
+			applyHeadFx(LocalPlayer.Character)
+		end
+	end,
+})
+
+ScreenBox:AddToggle("GlossToggle", {
+	Text = t("Gloss (max reflectance on all parts)"),
+	Default = false,
+	Tooltip = t("Turning it off resets reflectance to 0 (including parts that originally had reflectance)."),
+	Callback = function(Value)
+		setGloss(Value)
+	end,
+})
+
+ScreenBox:AddToggle("ForceFieldToggle", {
+	Text = t("ForceField Material (whole character)"),
+	Default = false,
+	Tooltip = t("Sets every part of your character to the ForceField material. Local visual only; turning it off restores the original materials."),
+	Callback = function(Value)
+		setForceField(Value)
+	end,
+})
+
+ScreenBox:AddToggle("ResStretchToggle", {
+	Text = t("Resolution Stretch (vertical)"),
+	Default = false,
+	Tooltip = t("Scales the camera's Y axis every frame, stretching the view vertically. 1.0 = no stretch; smaller values stretch more."),
+	Callback = function(Value)
+		setResStretch(Value)
+	end,
+})
+
+ScreenBox:AddSlider("ResStretchScale", {
+	Text = t("Stretch Scale"),
+	Default = 0.65,
+	Min = 0.1,
+	Max = 1,
+	Rounding = 2,
+	Tooltip = t("Applied live while Resolution Stretch is on."),
+})
+
+local CarBox = Tabs.Visuals:AddRightGroupbox(t("Car Mode"), "car")
+
+CarBox:AddToggle("CarToggle", {
+	Text = t("Car Mode"),
+	Default = false,
+	Tooltip = t("Hides your body and puts a car that follows you. Local visual only."),
+	Callback = function(Value)
+		Car.setMode(Value)
+	end,
+})
+
+CarBox:AddDropdown("CarPreset", {
+	Values = Car.presetNames(),
+	Default = "Sports Car",
+	Multi = false,
+	Text = t("Vehicle"),
+	Callback = function(Value)
+		if tg("CarToggle") then
+			Car.ensure()
+		end
+	end,
+})
+
+CarBox:AddToggle("CarRainbow", {
+	Text = t("Rainbow Joints"),
+	Default = true,
+})
+
+CarBox:AddLabel(t("Joint Color (when rainbow is off)")):AddColorPicker("CarColor", {
+	Default = Color3.fromRGB(235, 64, 64),
+	Title = t("Joint Color"),
+})
+
+CarBox:AddToggle("CarBoxToggle", {
+	Text = t("Show Joints"),
+	Default = true,
+	Tooltip = t("Draws your joints as a skeleton so you can see where you are while invisible."),
+})
+
+local ShaderBox = Tabs.Visuals:AddRightGroupbox(t("Shaders & Weather"), "cloud-rain")
+
+ShaderBox:AddToggle("ShaderToggle", {
+	Text = t("Enable Shader"),
+	Default = false,
+	Tooltip = t("Applies the post-processing preset below. Uses its own effects in Lighting; the game's own effects are untouched."),
+	Callback = function()
+		applyShader()
+	end,
+})
+
+ShaderBox:AddDropdown("ShaderPreset", {
+	Values = { "Realistic", "Vibrant", "Warm", "Cold", "Night", "Vintage", "Noir", "Sunset", "Dream" },
+	Default = "Realistic",
+	Text = t("Shader Preset"),
+	Callback = function()
+		applyShader()
+	end,
+})
+
+ShaderBox:AddDivider()
+
+ShaderBox:AddToggle("RainToggle", {
+	Text = t("Rain"),
+	Default = false,
+	Tooltip = t("Particle rain that follows you. Local visual only."),
+})
+
+ShaderBox:AddSlider("RainAmount", {
+	Text = t("Rain Amount"),
+	Default = 600,
+	Min = 100,
+	Max = 1500,
+	Rounding = 0,
+})
+
+ShaderBox:AddToggle("SnowToggle", {
+	Text = t("Snow"),
+	Default = false,
+	Tooltip = t("Particle snow that follows you. Local visual only."),
+})
+
+ShaderBox:AddSlider("SnowAmount", {
+	Text = t("Snow Amount"),
+	Default = 400,
+	Min = 50,
+	Max = 1200,
+	Rounding = 0,
+})
+
+ShaderBox:AddDivider()
+
+ShaderBox:AddToggle("RainSoundToggle", {
+	Text = t("Rain Sound"),
+	Default = true,
+	Tooltip = t("Loops rain ambience while Rain is on."),
+})
+
+ShaderBox:AddSlider("RainSoundVolume", {
+	Text = t("Rain Sound Volume"),
+	Default = 50,
+	Min = 0,
+	Max = 100,
+	Rounding = 0,
+	Suffix = "%",
+})
+
+local SkyBox = Tabs.Visuals:AddRightGroupbox(t("Skybox"), "image")
+
+SkyBox:AddToggle("SkyboxToggle", {
+	Text = t("Custom Skybox"),
+	Default = false,
+	Tooltip = t("Replaces the game's sky with the preset below. Turning it off restores the original sky."),
+	Callback = function()
+		updateDesiredSkybox()
+	end,
+})
+
+local skyboxNames = {}
+for name in pairs(SKYBOX_SETS) do
+	table.insert(skyboxNames, name)
+end
+table.sort(skyboxNames)
+
+SkyBox:AddDropdown("SkyboxPreset", {
+	Values = skyboxNames,
+	Default = "owner",
+	Text = t("Skybox Preset"),
+	Callback = function()
+		updateDesiredSkybox()
+	end,
+})
+
+local IntroBox = Tabs.Misc:AddRightGroupbox(t("Intro Music"), "music")
+
+IntroBox:AddLabel(t("Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."), true)
+
+local introDropdown = IntroBox:AddDropdown("IntroSong", {
+	Values = { "Default" },
+	Default = Intro.readChoice() or "Default",
+	Multi = false,
+	Text = t("Intro Song"),
+	Callback = function(Value)
+		Intro.setSong(Value)
+	end,
+})
+
+IntroBox:AddButton({
+	Text = t("▶ Preview"),
+	Func = function()
+		local name = op("IntroSong") or "Default"
+		task.spawn(function()
+			if name ~= "Default" then
+				if Intro.download(name) then
+					Intro.playAsset(Intro.dir .. "/" .. name)
+				end
+			else
+				if not (isfile and isfile(Intro.defaultFile)) then
+					local ok, data = pcall(function()
+						return game:HttpGet(Intro.defaultUrl)
+					end)
+					if ok and data and data ~= "" then
+						pcall(writefile, Intro.defaultFile, data)
+					end
+				end
+				Intro.playAsset(Intro.defaultFile)
+			end
+		end)
+	end,
+	Tooltip = t("Plays the sound for the ID entered above."),
+})
+
+task.spawn(function()
+	local names = {}
+	local seen = {}
+	local function addName(n)
+		if n and not seen[n] then
+			seen[n] = true
+			table.insert(names, n)
+		end
+	end
+	for _, n in ipairs(Intro.fallbackFiles) do
+		addName(n)
+	end
+	local ok, body = pcall(function()
+		return game:HttpGet(Intro.listApi)
+	end)
+	if ok and body and body ~= "" then
+		local okDecode, decoded = pcall(function()
+			return HttpService:JSONDecode(body)
+		end)
+		if okDecode and type(decoded) == "table" then
+			names = {}
+			seen = {}
+			for _, item in ipairs(decoded) do
+				if type(item) == "table" and item.type == "file" and type(item.name) == "string" then
+					local lower = item.name:lower()
+					if lower:match("%.mp3$") or lower:match("%.ogg$") or lower:match("%.wav$") or lower:match("%.flac$") or lower:match("%.m4a$") then
+						addName(item.name)
+					end
+				end
+			end
+		end
+	end
+	table.sort(names)
+	local values = { "Default" }
+	for _, n in ipairs(names) do
+		table.insert(values, n)
+	end
+	introDropdown:SetValues(values)
+	local saved = Intro.readChoice()
+	if saved and seen[saved] then
+		introDropdown:SetValue(saved)
+	end
+end)
+
+SaveManager:LoadAutoloadConfig()
+
+----------------------------------------------------------------
+-- Main loop (effect positions and colors)
+----------------------------------------------------------------
+table.insert(vState.connections, RunService.RenderStepped:Connect(function(deltaTime)
+	local rainbowOn = tg("RainbowToggle")
+	if rainbowOn then
+		vState.hue = (vState.hue + (op("RainbowSpeed") or 0.5) * deltaTime) % 1
+	end
+	local rainbowColor = Color3.fromHSV(vState.hue, 0.85, 1)
+
+	wmGui.Enabled = tg("WatermarkToggle")
+	local wmText = op("WatermarkText")
+	if wmText and wmText ~= "" and wmLabel.Text ~= wmText then
+		wmLabel.Text = wmText
+	end
+	wmLabel.TextColor3 = rainbowOn and rainbowColor or Color3.fromRGB(255, 255, 255)
+
+	crossGui.Enabled = tg("CrosshairToggle")
+	if crossGui.Enabled then
+		crossAngle = (crossAngle + 2 * deltaTime) % (math.pi * 2)
+		layoutCross(crossAngle, rainbowOn and rainbowColor or Color3.fromRGB(255, 255, 255))
+	end
+
+	local character, head, hrp = getCharParts()
+	if not (character and head and hrp) then
+		return
+	end
+
+	local haloOn = tg("HaloToggle")
+	for _, pe in ipairs(haloRings) do
+		pe.Enabled = haloOn
+	end
+	if haloOn then
+		haloPart.CFrame = CFrame.new(head.Position.X, head.Position.Y + 1.5, head.Position.Z)
+		local c = (rainbowOn and tg("HaloRainbow")) and rainbowColor or (op("HaloColor") or Color3.fromRGB(133, 220, 255))
+		for _, pe in ipairs(haloRings) do
+			pe.Color = ColorSequence.new(c)
+		end
+	end
+
+	local angelOn = tg("AngelToggle")
+	for _, pe in ipairs(angelList) do
+		pe.Enabled = angelOn
+	end
+	if angelOn then
+		angelPart.CFrame = hrp.CFrame
+		local c = (rainbowOn and tg("AngelRainbow")) and rainbowColor or (op("AngelColor") or Color3.fromRGB(133, 220, 255))
+		for _, pe in ipairs(angelList) do
+			pe.Color = ColorSequence.new(c)
+		end
+	end
+
+	local trailOn = tg("TrailToggle")
+	trail.Enabled = trailOn
+	if trailOn then
+		trailRoot.CFrame = hrp.CFrame
+		local c = (rainbowOn and tg("TrailRainbow")) and rainbowColor or (op("TrailColor") or Color3.fromRGB(133, 220, 255))
+		trail.Color = ColorSequence.new(c)
+	end
+
+	local rainOn = tg("RainToggle")
+	local snowOn = tg("SnowToggle")
+	local rainAmt = op("RainAmount") or 600
+	local snowAmt = op("SnowAmount") or 400
+	rainEmitter.Enabled = rainOn
+	snowEmitter.Enabled = snowOn
+	if rainOn or snowOn then
+		rainEmitter.Rate = rainAmt
+		snowEmitter.Rate = snowAmt
+		local cam = workspace_.CurrentCamera
+		local focusPos = (cam and cam.CFrame.Position) or hrp.Position
+		local weatherCFrame = CFrame.new(focusPos.X, focusPos.Y + 18, focusPos.Z)
+		weatherPart.CFrame = weatherCFrame
+		snowPart.CFrame = weatherCFrame
+	end
+	Car.update(deltaTime)
+	setRainSound(rainOn and tg("RainSoundToggle"))
+end))
+
+----------------------------------------------------------------
+-- ESP tab: GUI box + skeleton. No Highlight, no Drawing API.
+-- Coordinates: Roblox world is Y-up, studs. Screen is viewport pixels
+-- (ScreenGui.IgnoreGuiInset = true, so WorldToViewportPoint maps 1:1 to GUI offsets).
+-- All state lives inside this block; VisualsAPI.ESPCleanup undoes everything.
+----------------------------------------------------------------
+xpcall(function()
+	local BOX_ASPECT = 0.55 -- width / height of the box. UNCALIBRATED, tuned for default R6/R15 proportions
+	local BOTTOM_SMOOTH = 0.25 -- 0..1 per frame; smooths the foot-bottom jitter while animations play
+	local BONE_POOL_SIZE = 14 -- R15 uses 14 bones, R6 uses 10
+
+	-- Bone spec: { partA, kA, partB, kB }. k = 0 -> part center, k = +1 / -1 -> top / bottom end along the part's local Y.
+	local BONES_R15 = {
+		{ "Head", 0, "UpperTorso", 0 },
+		{ "UpperTorso", 0, "LowerTorso", 0 },
+		{ "UpperTorso", 0, "LeftUpperArm", 0 },
+		{ "LeftUpperArm", 0, "LeftLowerArm", 0 },
+		{ "LeftLowerArm", 0, "LeftHand", 0 },
+		{ "UpperTorso", 0, "RightUpperArm", 0 },
+		{ "RightUpperArm", 0, "RightLowerArm", 0 },
+		{ "RightLowerArm", 0, "RightHand", 0 },
+		{ "LowerTorso", 0, "LeftUpperLeg", 0 },
+		{ "LeftUpperLeg", 0, "LeftLowerLeg", 0 },
+		{ "LeftLowerLeg", 0, "LeftFoot", 0 },
+		{ "LowerTorso", 0, "RightUpperLeg", 0 },
+		{ "RightUpperLeg", 0, "RightLowerLeg", 0 },
+		{ "RightLowerLeg", 0, "RightFoot", 0 },
+	}
+	local BONES_R6 = {
+		{ "Head", 0, "Torso", 1 },
+		{ "Torso", 1, "Torso", -1 },
+		{ "Torso", 1, "Left Arm", 1 },
+		{ "Left Arm", 1, "Left Arm", -1 },
+		{ "Torso", 1, "Right Arm", 1 },
+		{ "Right Arm", 1, "Right Arm", -1 },
+		{ "Torso", -1, "Left Leg", 1 },
+		{ "Left Leg", 1, "Left Leg", -1 },
+		{ "Torso", -1, "Right Leg", 1 },
+		{ "Right Leg", 1, "Right Leg", -1 },
+	}
+	local FEET_R15 = { "LeftFoot", "RightFoot" }
+	local FEET_R6 = { "Left Leg", "Right Leg" }
+
+	-- ===== Container GUI (hidden from the game when the executor supports gethui) =====
+	local guiParent = (gethui and gethui()) or game:GetService("CoreGui")
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "ESP_" .. tostring(math.random(100000, 999999))
+	screenGui.ResetOnSpawn = false
+	screenGui.IgnoreGuiInset = true
+	screenGui.DisplayOrder = 1 -- below the Obsidian menu
+	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	screenGui.Parent = guiParent
+
+	local entries = {} -- [Player] = entry
+	local conns = {}
+
+	-- ===== Pure helpers =====
+	local function isFiniteVector3(v)
+		return v.X == v.X and v.Y == v.Y and v.Z == v.Z
+			and math.abs(v.X) < 1e7 and math.abs(v.Y) < 1e7 and math.abs(v.Z) < 1e7
+	end
+
+	-- Returns a pixel position, or nil when the point is behind the camera or not finite.
+	local function project(camera, position)
+		local screen = camera:WorldToViewportPoint(position)
+		local x, y, z = screen.X, screen.Y, screen.Z
+		if z <= 0 or x ~= x or y ~= y or math.abs(x) > 1e5 or math.abs(y) > 1e5 then
+			return nil
+		end
+		return Vector2.new(x, y)
+	end
+
+	local function boneEndpoint(part, k)
+		if k == 0 then
+			return part.Position
+		end
+		return part.CFrame:PointToWorldSpace(Vector3.new(0, k * part.Size.Y * 0.5, 0))
+	end
+
+	-- ===== GUI element helpers =====
+	local function newFrame(parent, anchor)
+		local frame = Instance.new("Frame")
+		frame.Active = false
+		frame.BorderSizePixel = 0
+		frame.BackgroundColor3 = Color3.new(1, 1, 1)
+		frame.AnchorPoint = anchor
+		frame.Visible = false
+		frame.Parent = parent
+		return frame
+	end
+
+	local function newStroke(frame)
+		local stroke = Instance.new("UIStroke")
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.LineJoinMode = Enum.LineJoinMode.Miter
+		stroke.Thickness = 1
+		stroke.Parent = frame
+		return stroke
+	end
+
+	-- Draws a line between two pixel points using a rotated 1-frame line.
+	local function setLine(frame, a, b, color, thickness)
+		local delta = b - a
+		local length = delta.Magnitude
+		if length < 1 then
+			frame.Visible = false
+			return false
+		end
+		local mid = (a + b) * 0.5
+		frame.BackgroundColor3 = color
+		frame.Size = UDim2.fromOffset(math.ceil(length), thickness)
+		frame.Position = UDim2.fromOffset(math.floor(mid.X + 0.5), math.floor(mid.Y + 0.5))
+		frame.Rotation = math.deg(math.atan2(delta.Y, delta.X))
+		frame.Visible = true
+		return true
+	end
+
+	local function newText(parent, anchor)
+		local label = Instance.new("TextLabel")
+		label.Active = false
+		label.BackgroundTransparency = 1
+		label.AnchorPoint = anchor
+		label.Size = UDim2.fromOffset(260, 14)
+		label.Font = Enum.Font.GothamMedium
+		label.TextSize = 13
+		label.TextColor3 = Color3.new(1, 1, 1)
+		label.TextStrokeColor3 = Color3.new(0, 0, 0)
+		label.TextStrokeTransparency = 0.3
+		label.TextXAlignment = Enum.TextXAlignment.Center
+		label.ZIndex = 5
+		label.Visible = false
+		label.Parent = parent
+		return label
+	end
+
+	local function displayText(player, mode)
+		if mode == "Username" then
+			return player.Name
+		end
+		if mode == "Both" and player.DisplayName ~= player.Name then
+			return player.DisplayName .. " (@" .. player.Name .. ")"
+		end
+		return player.DisplayName
+	end
+
+	local function setRect(frame, x, y, w, h, color)
+		frame.BackgroundColor3 = color
+		frame.Position = UDim2.fromOffset(x, y)
+		frame.Size = UDim2.fromOffset(w, h)
+		frame.Visible = true
+	end
+
+	-- ===== Per-player drawing entry =====
+	local function createEntry(player)
+		local folder = Instance.new("Folder")
+		folder.Name = tostring(player.UserId)
+		folder.Parent = screenGui
+
+		local entry = {
+			folder = folder,
+			char = nil,
+			parts = {},
+			bottomOff = nil, -- smoothed (footBottomY - hrpY)
+			shown = false,
+		}
+
+		entry.outline = newFrame(folder, Vector2.zero)
+		entry.outline.BackgroundTransparency = 1
+		entry.outline.ZIndex = 1
+		entry.outlineStroke = newStroke(entry.outline)
+		entry.outlineStroke.Color = Color3.new(0, 0, 0)
+
+		entry.box = newFrame(folder, Vector2.zero)
+		entry.box.ZIndex = 2
+		entry.boxStroke = newStroke(entry.box)
+
+		entry.corners = {}
+		for i = 1, 8 do
+			local frame = newFrame(folder, Vector2.zero)
+			frame.ZIndex = 3
+			entry.corners[i] = frame
+		end
+
+		entry.nameLabel = newText(folder, Vector2.new(0.5, 1))
+		entry.distLabel = newText(folder, Vector2.new(0.5, 0))
+
+		-- AvatarHeadShot thumbnail, same rbxthumb form the hub already uses for the Home tab avatar.
+		local icon = Instance.new("ImageLabel")
+		icon.Active = false
+		icon.BackgroundColor3 = Color3.new(0, 0, 0)
+		icon.BackgroundTransparency = 0.5
+		icon.BorderSizePixel = 0
+		icon.AnchorPoint = Vector2.new(0.5, 1)
+		icon.Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", player.UserId)
+		icon.ZIndex = 5
+		icon.Visible = false
+		icon.Parent = folder
+		local iconCorner = Instance.new("UICorner")
+		iconCorner.CornerRadius = UDim.new(1, 0)
+		iconCorner.Parent = icon
+		entry.icon = icon
+
+		entry.hpBack = newFrame(folder, Vector2.zero)
+		entry.hpBack.BackgroundColor3 = Color3.new(0, 0, 0)
+		entry.hpBack.BackgroundTransparency = 0.4
+		entry.hpBack.ZIndex = 5
+		entry.hpFill = newFrame(folder, Vector2.new(0, 1))
+		entry.hpFill.ZIndex = 6
+
+		entry.bones = {}
+		for i = 1, BONE_POOL_SIZE do
+			local frame = newFrame(folder, Vector2.new(0.5, 0.5))
+			frame.ZIndex = 4
+			entry.bones[i] = frame
+		end
+
+		entries[player] = entry
+	end
+
+	local function hideBox(entry)
+		entry.outline.Visible = false
+		entry.box.Visible = false
+		for i = 1, 8 do
+			entry.corners[i].Visible = false
+		end
+	end
+
+	local function hideInfo(entry)
+		entry.nameLabel.Visible = false
+		entry.distLabel.Visible = false
+		entry.icon.Visible = false
+		entry.hpBack.Visible = false
+		entry.hpFill.Visible = false
+	end
+
+	local function hideEntry(entry)
+		hideBox(entry)
+		hideInfo(entry)
+		for i = 1, BONE_POOL_SIZE do
+			entry.bones[i].Visible = false
+		end
+		entry.shown = false
+	end
+
+	-- Cached part lookup; re-resolves when the part was removed or replaced.
+	local function getPart(entry, character, name)
+		local part = entry.parts[name]
+		if part and part.Parent == character then
+			return part
+		end
+		part = character:FindFirstChild(name)
+		if part and part:IsA("BasePart") then
+			entry.parts[name] = part
+			return part
+		end
+		entry.parts[name] = nil
+		return nil
+	end
+
+	local function teamsInPlay()
+		local seen, count = {}, 0
+		for _, player in ipairs(Players:GetPlayers()) do
+			local team = player.Team
+			if team ~= nil and not seen[team] then
+				seen[team] = true
+				count = count + 1
+			end
+		end
+		return count >= 2
+	end
+
+	local function readSettings()
+		return {
+			enabled = tg("ESP_Enabled"),
+			teamCheck = tg("ESP_TeamCheck") and teamsInPlay(),
+			teamColors = tg("ESP_TeamColors"),
+			maxDistance = op("ESP_MaxDistance") or 1500,
+			box = tg("ESP_Box"),
+			boxStyle = op("ESP_BoxStyle") or "Full",
+			boxColor = op("ESP_BoxColor") or Color3.fromRGB(255, 60, 60),
+			boxThickness = op("ESP_BoxThickness") or 1,
+			boxOutline = tg("ESP_BoxOutline"),
+			boxFill = tg("ESP_BoxFill"),
+			fillTransparency = op("ESP_FillTransparency") or 0.85,
+			skeleton = tg("ESP_Skeleton"),
+			skeletonColor = op("ESP_SkeletonColor") or Color3.fromRGB(255, 255, 255),
+			skeletonThickness = op("ESP_SkeletonThickness") or 1,
+			name = tg("ESP_Name"),
+			nameMode = op("ESP_NameMode") or "Display Name",
+			icon = tg("ESP_Icon"),
+			iconSize = op("ESP_IconSize") or 28,
+			distance = tg("ESP_Distance"),
+			health = tg("ESP_Health"),
+			textSize = op("ESP_TextSize") or 13,
+			textColor = op("ESP_TextColor") or Color3.fromRGB(255, 255, 255),
+		}
+	end
+
+	-- Draws one player. Returns true when the player passed all checks (elements may still be individually off).
+	local function updateEntry(player, entry, camera, cfg, viewport, camPos)
+		local character = player.Character
+		if not character then
+			return false
+		end
+		if entry.char ~= character then
+			entry.char = character
+			entry.parts = {}
+			entry.bottomOff = nil
+		end
+
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or humanoid.Health <= 0 then
+			return false
+		end
+		local hrp = getPart(entry, character, "HumanoidRootPart")
+		local head = getPart(entry, character, "Head")
+		if not hrp or not head then
+			return false
+		end
+		local hrpPos = hrp.Position
+		if not isFiniteVector3(hrpPos) then
+			return false
+		end
+		if (hrpPos - camPos).Magnitude > cfg.maxDistance then
+			return false
+		end
+		if cfg.teamCheck and player.Team ~= nil and LocalPlayer.Team ~= nil and player.Team == LocalPlayer.Team then
+			return false
+		end
+
+		local isR15 = humanoid.RigType == Enum.HumanoidRigType.R15
+		local boxColor = cfg.boxColor
+		local skeletonColor = cfg.skeletonColor
+		if cfg.teamColors and player.Team ~= nil then
+			local teamColor = player.TeamColor.Color
+			boxColor = teamColor
+			skeletonColor = teamColor
+		end
+
+		-- ----- Screen geometry shared by box, name, icon, distance and health bar -----
+		local distance = (hrpPos - camPos).Magnitude
+		local gx, gy, gw, gh = nil, nil, nil, nil
+		if cfg.box or cfg.name or cfg.icon or cfg.distance or cfg.health then
+			local lowest = nil
+			for _, name in ipairs(isR15 and FEET_R15 or FEET_R6) do
+				local foot = getPart(entry, character, name)
+				if foot then
+					local bottom = foot.Position.Y - foot.Size.Y * 0.5
+					if lowest == nil or bottom < lowest then
+						lowest = bottom
+					end
+				end
+			end
+			local target = (lowest or (hrpPos.Y - 3)) - hrpPos.Y
+			if entry.bottomOff then
+				entry.bottomOff = entry.bottomOff + (target - entry.bottomOff) * BOTTOM_SMOOTH
+			else
+				entry.bottomOff = target
+			end
+
+			local topY = head.Position.Y + head.Size.Y * 0.5 + 0.1
+			local top = project(camera, Vector3.new(hrpPos.X, topY, hrpPos.Z))
+			local bottom = project(camera, Vector3.new(hrpPos.X, hrpPos.Y + entry.bottomOff, hrpPos.Z))
+			if top and bottom then
+				local h = math.floor(bottom.Y - top.Y + 0.5)
+				if h >= 4 and h <= viewport.Y * 4 then
+					local w = math.floor(h * BOX_ASPECT + 0.5)
+					local x = math.floor((top.X + bottom.X) * 0.5 - w * 0.5 + 0.5)
+					local y = math.floor(top.Y + 0.5)
+					if not (x + w < 0 or x > viewport.X or y + h < 0 or y > viewport.Y) then
+						gx, gy, gw, gh = x, y, w, h
+					end
+				end
+			end
+		end
+
+		-- ----- Box -----
+		if gx and cfg.box then
+			local x, y, w, h = gx, gy, gw, gh
+			local th = math.max(1, math.floor(cfg.boxThickness + 0.5))
+			local isFull = cfg.boxStyle ~= "Corner"
+
+			entry.box.Position = UDim2.fromOffset(x, y)
+			entry.box.Size = UDim2.fromOffset(w, h)
+			entry.box.BackgroundColor3 = boxColor
+			entry.box.BackgroundTransparency = cfg.boxFill and cfg.fillTransparency or 1
+			entry.boxStroke.Color = boxColor
+			entry.boxStroke.Thickness = th
+			entry.boxStroke.Enabled = isFull
+			entry.box.Visible = isFull or cfg.boxFill
+
+			entry.outline.Position = UDim2.fromOffset(x, y)
+			entry.outline.Size = UDim2.fromOffset(w, h)
+			entry.outlineStroke.Thickness = th + 2
+			entry.outline.Visible = isFull and cfg.boxOutline
+
+			if isFull then
+				for i = 1, 8 do
+					entry.corners[i].Visible = false
+				end
+			else
+				local c = math.max(th * 2, math.floor(math.min(w, h) * 0.25))
+				c = math.min(c, math.floor(math.min(w, h) * 0.5))
+				local k = entry.corners
+				setRect(k[1], x, y, c, th, boxColor) -- top-left
+				setRect(k[2], x, y, th, c, boxColor)
+				setRect(k[3], x + w - c, y, c, th, boxColor) -- top-right
+				setRect(k[4], x + w - th, y, th, c, boxColor)
+				setRect(k[5], x, y + h - th, c, th, boxColor) -- bottom-left
+				setRect(k[6], x, y + h - c, th, c, boxColor)
+				setRect(k[7], x + w - c, y + h - th, c, th, boxColor) -- bottom-right
+				setRect(k[8], x + w - th, y + h - c, th, c, boxColor)
+			end
+		else
+			hideBox(entry)
+		end
+
+		-- ----- Name, icon, distance, health bar -----
+		hideInfo(entry)
+		if gx then
+			local cx = gx + math.floor(gw * 0.5)
+			local textSize = math.floor(cfg.textSize + 0.5)
+			local cursorY = gy - 2
+
+			if cfg.name then
+				local label = entry.nameLabel
+				label.Text = displayText(player, cfg.nameMode)
+				label.TextSize = textSize
+				label.TextColor3 = cfg.textColor
+				label.Size = UDim2.fromOffset(260, textSize + 2)
+				label.Position = UDim2.fromOffset(cx, cursorY)
+				label.Visible = true
+				cursorY = cursorY - (textSize + 4)
+			end
+
+			if cfg.icon then
+				local size = math.floor(cfg.iconSize + 0.5)
+				entry.icon.Size = UDim2.fromOffset(size, size)
+				entry.icon.Position = UDim2.fromOffset(cx, cursorY)
+				entry.icon.Visible = true
+			end
+
+			if cfg.distance then
+				local label = entry.distLabel
+				label.Text = string.format("%d studs", math.floor(distance + 0.5))
+				label.TextSize = textSize
+				label.TextColor3 = cfg.textColor
+				label.Size = UDim2.fromOffset(260, textSize + 2)
+				label.Position = UDim2.fromOffset(cx, gy + gh + 2)
+				label.Visible = true
+			end
+
+			if cfg.health then
+				local maxHealth = math.max(humanoid.MaxHealth, 1)
+				local ratio = math.clamp(humanoid.Health / maxHealth, 0, 1)
+				local barX = gx - 7
+				entry.hpBack.Position = UDim2.fromOffset(barX - 1, gy - 1)
+				entry.hpBack.Size = UDim2.fromOffset(4, gh + 2)
+				entry.hpBack.Visible = true
+				entry.hpFill.BackgroundColor3 = Color3.fromHSV(ratio * 0.33, 1, 1)
+				entry.hpFill.Position = UDim2.fromOffset(barX, gy + gh)
+				entry.hpFill.Size = UDim2.fromOffset(2, math.max(1, math.floor(gh * ratio + 0.5)))
+				entry.hpFill.Visible = true
+			end
+		end
+
+		-- ----- Skeleton -----
+		local used = 0
+		if cfg.skeleton then
+			local th = math.max(1, math.floor(cfg.skeletonThickness + 0.5))
+			for _, bone in ipairs(isR15 and BONES_R15 or BONES_R6) do
+				if used >= BONE_POOL_SIZE then
+					break
+				end
+				local partA = getPart(entry, character, bone[1])
+				local partB = getPart(entry, character, bone[3])
+				if partA and partB then
+					local a = project(camera, boneEndpoint(partA, bone[2]))
+					local b = project(camera, boneEndpoint(partB, bone[4]))
+					if a and b and setLine(entry.bones[used + 1], a, b, skeletonColor, th) then
+						used += 1
+					end
+				end
+			end
+		end
+		for i = used + 1, BONE_POOL_SIZE do
+			entry.bones[i].Visible = false
+		end
+
+		entry.shown = true
+		return true
+	end
+
+	-- ===== Render loop =====
+	local renderName = "ESP_Render_" .. tostring(math.random(100000, 999999))
+	local errorReported = false
+
+	local function onRender()
+		local camera = workspace_.CurrentCamera
+		if not camera then
+			return
+		end
+		local cfg = readSettings()
+		if not cfg.enabled then
+			for _, entry in pairs(entries) do
+				if entry.shown then
+					hideEntry(entry)
+				end
+			end
+			return
+		end
+		local viewport = camera.ViewportSize
+		local camPos = camera.CFrame.Position
+		for player, entry in pairs(entries) do
+			local ok, result = pcall(updateEntry, player, entry, camera, cfg, viewport, camPos)
+			if not (ok and result) then
+				if not ok and not errorReported then
+					errorReported = true
+					warn("[ObsidianVisuals][ESP] " .. tostring(result))
+				end
+				if entry.shown then
+					hideEntry(entry)
+				end
+			end
+		end
+	end
+
+	-- ===== Player tracking =====
+	local function addPlayer(player)
+		if player ~= LocalPlayer and not entries[player] then
+			createEntry(player)
+		end
+	end
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		addPlayer(player)
+	end
+	table.insert(conns, Players.PlayerAdded:Connect(addPlayer))
+	table.insert(conns, Players.PlayerRemoving:Connect(function(player)
+		local entry = entries[player]
+		if entry then
+			entry.folder:Destroy()
+			entries[player] = nil
+		end
+	end))
+
+	-- Run after the aimbot step (RenderPriority.Last) so projections use the final camera of this frame.
+	RunService:BindToRenderStep(renderName, Enum.RenderPriority.Last.Value + 10, onRender)
+
+	VisualsAPI.ESPCleanup = function()
+		pcall(function()
+			RunService:UnbindFromRenderStep(renderName)
+		end)
+		for _, conn in ipairs(conns) do
+			conn:Disconnect()
+		end
+		table.clear(conns)
+		table.clear(entries)
+		screenGui:Destroy()
+	end
+
+	-- ===== Obsidian UI =====
+	local EspBox = Tabs.ESP:AddLeftGroupbox(t("ESP"), "eye")
+
+	local enableToggle = EspBox:AddToggle("ESP_Enabled", {
+		Text = t("Enable ESP"),
+		Default = true,
+	})
+	if enableToggle then
+		pcall(function()
+			enableToggle:AddKeyPicker("ESP_Key", {
+				Default = "None",
+				Mode = "Toggle",
+				SyncToggleState = true,
+				Text = t("ESP"),
+				NoUI = false,
+			})
+		end)
+	end
+
+	EspBox:AddToggle("ESP_TeamCheck", {
+		Text = t("Team Check (hide teammates)"),
+		Default = true,
+	})
+
+	EspBox:AddToggle("ESP_TeamColors", {
+		Text = t("Use Team Colors"),
+		Default = false,
+	})
+
+	EspBox:AddSlider("ESP_MaxDistance", {
+		Text = t("Max Distance"),
+		Default = 1500,
+		Min = 50,
+		Max = 5000,
+		Rounding = 0,
+		Suffix = " studs",
+	})
+
+	local InfoBox = Tabs.ESP:AddLeftGroupbox(t("Info ESP"), "user-round")
+
+	InfoBox:AddToggle("ESP_Name", {
+		Text = t("Name"),
+		Default = true,
+	})
+
+	InfoBox:AddDropdown("ESP_NameMode", {
+		Values = { "Display Name", "Username", "Both" },
+		Default = "Display Name",
+		Text = t("Name Mode"),
+	})
+
+	InfoBox:AddToggle("ESP_Icon", {
+		Text = t("Player Icon"),
+		Default = true,
+	})
+
+	InfoBox:AddSlider("ESP_IconSize", {
+		Text = t("Icon Size"),
+		Default = 28,
+		Min = 16,
+		Max = 64,
+		Rounding = 0,
+		Suffix = " px",
+	})
+
+	InfoBox:AddToggle("ESP_Distance", {
+		Text = t("Distance"),
+		Default = true,
+	})
+
+	InfoBox:AddToggle("ESP_Health", {
+		Text = t("Health Bar"),
+		Default = true,
+	})
+
+	InfoBox:AddSlider("ESP_TextSize", {
+		Text = t("Text Size"),
+		Default = 13,
+		Min = 10,
+		Max = 24,
+		Rounding = 0,
+	})
+
+	InfoBox:AddLabel(t("Text Color")):AddColorPicker("ESP_TextColor", {
+		Default = Color3.fromRGB(255, 255, 255),
+		Title = t("Text Color"),
+	})
+
+	local BoxBox = Tabs.ESP:AddRightGroupbox(t("Box ESP"), "square")
+
+	BoxBox:AddToggle("ESP_Box", {
+		Text = t("Box"),
+		Default = true,
+	})
+
+	BoxBox:AddDropdown("ESP_BoxStyle", {
+		Values = { "Full", "Corner" },
+		Default = "Full",
+		Text = t("Box Style"),
+	})
+
+	BoxBox:AddLabel(t("Box Color")):AddColorPicker("ESP_BoxColor", {
+		Default = Color3.fromRGB(255, 60, 60),
+		Title = t("Box Color"),
+	})
+
+	BoxBox:AddSlider("ESP_BoxThickness", {
+		Text = t("Thickness"),
+		Default = 1,
+		Min = 1,
+		Max = 4,
+		Rounding = 0,
+	})
+
+	BoxBox:AddToggle("ESP_BoxOutline", {
+		Text = t("Outline"),
+		Default = true,
+	})
+
+	BoxBox:AddToggle("ESP_BoxFill", {
+		Text = t("Fill"),
+		Default = false,
+	})
+
+	BoxBox:AddSlider("ESP_FillTransparency", {
+		Text = t("Fill Transparency"),
+		Default = 0.85,
+		Min = 0,
+		Max = 1,
+		Rounding = 2,
+	})
+
+	local SkeletonBox = Tabs.ESP:AddRightGroupbox(t("Skeleton ESP"), "bone")
+
+	SkeletonBox:AddToggle("ESP_Skeleton", {
+		Text = t("Skeleton"),
+		Default = true,
+	})
+
+	SkeletonBox:AddLabel(t("Skeleton Color")):AddColorPicker("ESP_SkeletonColor", {
+		Default = Color3.fromRGB(255, 255, 255),
+		Title = t("Skeleton Color"),
+	})
+
+	SkeletonBox:AddSlider("ESP_SkeletonThickness", {
+		Text = t("Thickness"),
+		Default = 1,
+		Min = 1,
+		Max = 4,
+		Rounding = 0,
+	})
+end, function(err)
+	warn("[ObsidianVisuals] ESP failed to initialize: " .. tostring(err))
+end)
+
+----------------------------------------------------------------
+-- Aimbot tab. Camera method rotates the camera toward the target; Mouse method uses mousemoverel.
+-- Crosshair is assumed to be at the screen center (FOV circle is drawn there).
+-- Coordinates: Roblox world Y-up studs; screen = viewport pixels (IgnoreGuiInset = true).
+----------------------------------------------------------------
+xpcall(function()
+	local UserInputService = game:GetService("UserInputService")
+
+	local PART_SETS = {
+		Head = { "Head", "HumanoidRootPart" },
+		Torso = { "UpperTorso", "Torso", "HumanoidRootPart" },
+		HumanoidRootPart = { "HumanoidRootPart" },
+	}
+
+	-- ===== FOV circle (plain GUI) =====
+	local guiParent = (gethui and gethui()) or game:GetService("CoreGui")
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "AIM_" .. tostring(math.random(100000, 999999))
+	screenGui.ResetOnSpawn = false
+	screenGui.IgnoreGuiInset = true
+	screenGui.DisplayOrder = 1
+	screenGui.Parent = guiParent
+
+	local circle = Instance.new("Frame")
+	circle.Active = false
+	circle.AnchorPoint = Vector2.new(0.5, 0.5)
+	circle.Position = UDim2.fromScale(0.5, 0.5)
+	circle.BackgroundTransparency = 1
+	circle.Visible = false
+	circle.Parent = screenGui
+	local circleCorner = Instance.new("UICorner")
+	circleCorner.CornerRadius = UDim.new(1, 0)
+	circleCorner.Parent = circle
+	local circleStroke = Instance.new("UIStroke")
+	circleStroke.Thickness = 1.5
+	circleStroke.Parent = circle
+
+	-- ===== State =====
+	local currentTarget = nil
+	local residualX, residualY = 0, 0 -- fractional mouse movement carried between frames
+	local windowFocused = true -- UserInputService.WindowFocused is an event, so focus is tracked by hand
+	local conns = {}
+	local statusLabel = nil
+	local lastStatusText = nil
+
+	local MOUSE_BUTTONS = {
+		MB1 = Enum.UserInputType.MouseButton1,
+		MB2 = Enum.UserInputType.MouseButton2,
+		MB3 = Enum.UserInputType.MouseButton3,
+	}
+	local stepName = "AIM_Step_" .. tostring(math.random(100000, 999999))
+
+	-- ===== Pure helpers =====
+	local function isFiniteVector3(v)
+		return v.X == v.X and v.Y == v.Y and v.Z == v.Z
+			and math.abs(v.X) < 1e7 and math.abs(v.Y) < 1e7 and math.abs(v.Z) < 1e7
+	end
+
+	local function frameAlpha(smoothness, dt)
+		return math.clamp(smoothness * dt * 60, 0, 1)
+	end
+
+	-- Team check only makes sense when at least two different teams exist (FFA games often put everyone on one team).
+	local function teamsInPlay()
+		local seen, count = {}, 0
+		for _, player in ipairs(Players:GetPlayers()) do
+			local team = player.Team
+			if team ~= nil and not seen[team] then
+				seen[team] = true
+				count = count + 1
+			end
+		end
+		return count >= 2
+	end
+
+	local function readSettings()
+		return {
+			enabled = tg("Aim_Enabled"),
+			mode = op("Aim_Mode") or "Always On",
+			method = op("Aim_Method") or "Camera",
+			part = op("Aim_Part") or "Head",
+			smoothness = op("Aim_Smoothness") or 0.2,
+			useFov = tg("Aim_UseFov"),
+			hardLock = tg("Aim_HardLock"),
+			fov = op("Aim_FOV") or 300,
+			showFov = tg("Aim_ShowFov"),
+			fovColor = op("Aim_FovColor") or Color3.fromRGB(255, 255, 255),
+			maxDistance = op("Aim_MaxDistance") or 1500,
+			teamCheck = tg("Aim_TeamCheck") and teamsInPlay(),
+			wallCheck = tg("Aim_WallCheck"),
+			sticky = tg("Aim_Sticky"),
+			pauseInMenu = tg("Aim_PauseInMenu"),
+		}
+	end
+
+	local function isKeyHeld()
+		local picker = Options.Aim_Key
+		if not picker then
+			return false
+		end
+		-- 1) Obsidian's own state
+		local ok, state = pcall(function()
+			return picker:GetState()
+		end)
+		if ok and state == true then
+			return true
+		end
+		-- 2) Direct read of the bound key, in case GetState behaves differently in this build
+		local value = picker.Value
+		if typeof(value) == "string" and value ~= "None" then
+			if UserInputService:GetFocusedTextBox() then
+				return false
+			end
+			local button = MOUSE_BUTTONS[value]
+			if button then
+				return UserInputService:IsMouseButtonPressed(button)
+			end
+			local keyOk, keyCode = pcall(function()
+				return Enum.KeyCode[value]
+			end)
+			if keyOk and keyCode then
+				return UserInputService:IsKeyDown(keyCode)
+			end
+		end
+		return false
+	end
+
+	-- ===== Target logic =====
+	local function findAimPart(character, partKey)
+		for _, name in ipairs(PART_SETS[partKey] or PART_SETS.Head) do
+			local part = character:FindFirstChild(name)
+			if part and part:IsA("BasePart") then
+				return part
+			end
+		end
+		return nil
+	end
+
+	-- Ray from the camera to the target. Parts that cannot block a shot (CanCollide off or almost invisible) are skipped.
+	local function isVisible(camera, part, character)
+		local origin = camera.CFrame.Position
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.IgnoreWater = true
+		local exclude = {}
+		if LocalPlayer.Character then
+			table.insert(exclude, LocalPlayer.Character)
+		end
+		for _ = 1, 6 do
+			params.FilterDescendantsInstances = exclude
+			local result = workspace_:Raycast(origin, part.Position - origin, params)
+			if result == nil then
+				return true
+			end
+			local hit = result.Instance
+			if hit:IsDescendantOf(character) then
+				return true
+			end
+			if hit.CanCollide == false or hit.Transparency >= 0.95 then
+				table.insert(exclude, hit)
+			else
+				return false
+			end
+		end
+		return false
+	end
+
+	-- Returns (part, pixelDistanceFromCenter, nil) for a valid candidate, or (nil, math.huge, reason).
+	local function evaluate(camera, player, center, cfg)
+		if player == LocalPlayer then
+			return nil, math.huge, "self"
+		end
+		if cfg.teamCheck and player.Team ~= nil and LocalPlayer.Team ~= nil and player.Team == LocalPlayer.Team then
+			return nil, math.huge, "team"
+		end
+		local character = player.Character
+		if not character then
+			return nil, math.huge, "nochar"
+		end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or humanoid.Health <= 0 then
+			return nil, math.huge, "dead"
+		end
+		local part = findAimPart(character, cfg.part)
+		if not part or not isFiniteVector3(part.Position) then
+			return nil, math.huge, "nopart"
+		end
+		if (part.Position - camera.CFrame.Position).Magnitude > cfg.maxDistance then
+			return nil, math.huge, "range"
+		end
+		local screen, onScreen = camera:WorldToViewportPoint(part.Position)
+		if not onScreen or screen.Z <= 0 then
+			return nil, math.huge, "offscreen"
+		end
+		local pixelDistance = (Vector2.new(screen.X, screen.Y) - center).Magnitude
+		if cfg.useFov and pixelDistance > cfg.fov then
+			return nil, math.huge, "fov"
+		end
+		if cfg.wallCheck and not isVisible(camera, part, character) then
+			return nil, math.huge, "wall"
+		end
+		return part, pixelDistance, nil
+	end
+
+	-- Returns (player or nil, rejectionCounts). rejectionCounts explains why candidates were skipped.
+	local function pickTarget(camera, center, cfg)
+		if cfg.sticky and currentTarget then
+			local part = evaluate(camera, currentTarget, center, cfg)
+			if part then
+				return currentTarget, nil
+			end
+		end
+		local best, bestDistance = nil, math.huge
+		local reasons = {}
+		for _, player in ipairs(Players:GetPlayers()) do
+			local part, pixelDistance, reason = evaluate(camera, player, center, cfg)
+			if part and pixelDistance < bestDistance then
+				best, bestDistance = player, pixelDistance
+			elseif reason then
+				reasons[reason] = (reasons[reason] or 0) + 1
+			end
+		end
+		return best, reasons
+	end
+
+	local function setStatus(text)
+		if text ~= lastStatusText then
+			lastStatusText = text
+			if statusLabel then
+				statusLabel:SetText(text)
+			end
+		end
+	end
+
+	-- ===== Per-frame step =====
+	local function onStep(dt)
+		local cfg = readSettings()
+		local camera = workspace_.CurrentCamera
+		if not camera then
+			return
+		end
+		local viewport = camera.ViewportSize
+		local center = Vector2.new(viewport.X * 0.5, viewport.Y * 0.5)
+
+		circle.Visible = cfg.enabled and cfg.showFov and cfg.useFov
+		if circle.Visible then
+			circle.Size = UDim2.fromOffset(cfg.fov * 2, cfg.fov * 2)
+			circleStroke.Color = cfg.fovColor
+		end
+
+		if not cfg.enabled then
+			currentTarget = nil
+			residualX, residualY = 0, 0
+			setStatus(t("Aimbot: off"))
+			return
+		end
+		if cfg.mode == "Hold Key" and not isKeyHeld() then
+			currentTarget = nil
+			residualX, residualY = 0, 0
+			setStatus(t("Aimbot: hold the aim key"))
+			return
+		end
+		if not windowFocused or (cfg.pauseInMenu and Library.Toggled == true) then
+			currentTarget = nil
+			residualX, residualY = 0, 0
+			setStatus(t("Aimbot: paused (window or menu)"))
+			return
+		end
+
+		local target, reasons = pickTarget(camera, center, cfg)
+		currentTarget = target
+		if not target or not target.Character then
+			residualX, residualY = 0, 0
+			local r = reasons or {}
+			setStatus(string.format(
+				t("Aimbot: no target (others %d | team %d, dead %d, off-screen %d, FOV %d, wall %d, range %d)"),
+				#Players:GetPlayers() - 1,
+				r.team or 0, r.dead or 0, r.offscreen or 0, r.fov or 0, r.wall or 0, r.range or 0
+			))
+			return
+		end
+		local part = findAimPart(target.Character, cfg.part)
+		if not part then
+			currentTarget = nil
+			return
+		end
+		setStatus(string.format(t("Aimbot: locked on %s"), target.DisplayName))
+
+		-- Hard lock snaps to the target every frame; otherwise smoothness controls the speed.
+		local alpha = cfg.hardLock and 1 or frameAlpha(cfg.smoothness, dt)
+		if cfg.method == "Mouse" and mousemoverel then
+			local screen = camera:WorldToViewportPoint(part.Position)
+			residualX = residualX + (screen.X - center.X) * alpha
+			residualY = residualY + (screen.Y - center.Y) * alpha
+			local moveX = math.modf(residualX) -- integer part, truncated toward zero
+			local moveY = math.modf(residualY)
+			residualX = residualX - moveX
+			residualY = residualY - moveY
+			if moveX ~= 0 or moveY ~= 0 then
+				mousemoverel(moveX, moveY)
+			end
+		else
+			local origin = camera.CFrame.Position
+			local goal = CFrame.lookAt(origin, part.Position)
+			camera.CFrame = alpha >= 1 and goal or camera.CFrame:Lerp(goal, alpha)
+		end
+	end
+
+	-- ===== Triggerbot: press the chosen key while the crosshair (screen center) is on an enemy =====
+	local VirtualInputManager = nil
+	pcall(function()
+		VirtualInputManager = game:GetService("VirtualInputManager")
+	end)
+
+	local triggerName = "AIM_Trigger_" .. tostring(math.random(100000, 999999))
+	local activeSpec = nil -- input currently held down by the triggerbot
+	local holding = false -- true when the held input comes from Hold mode
+	local onTargetSince = nil
+	local lastShot = 0
+	local specCacheText, specCache = nil, nil
+	local triggerStatusLabel = nil
+	local lastTriggerStatus = nil
+
+	local MOUSE_NAMES = {
+		mousebutton1 = 1, mb1 = 1, lmb = 1, leftclick = 1, mouse1 = 1,
+		mousebutton2 = 2, mb2 = 2, rmb = 2, rightclick = 2, mouse2 = 2,
+		mousebutton3 = 3, mb3 = 3, mmb = 3, middleclick = 3, mouse3 = 3,
+	}
+
+	-- Text -> { kind = "mouse", button = n } or { kind = "key", keyCode = Enum.KeyCode }; nil when unknown.
+	local function parseInputSpec(text)
+		local name = string.gsub(tostring(text or ""), "%s+", "")
+		if name == "" then
+			return nil
+		end
+		local mouseButton = MOUSE_NAMES[string.lower(name)]
+		if mouseButton then
+			return { kind = "mouse", button = mouseButton }
+		end
+		local candidates = { name, string.upper(name), string.upper(string.sub(name, 1, 1)) .. string.sub(name, 2) }
+		for _, candidate in ipairs(candidates) do
+			local ok, keyCode = pcall(function()
+				return Enum.KeyCode[candidate]
+			end)
+			if ok and keyCode and keyCode ~= Enum.KeyCode.Unknown then
+				return { kind = "key", keyCode = keyCode }
+			end
+		end
+		return nil
+	end
+
+	local function getSpec()
+		local text = op("TB_Key") or "MouseButton1"
+		if text ~= specCacheText then
+			specCacheText = text
+			specCache = parseInputSpec(text)
+		end
+		return specCache -- nil when the text is not a valid key
+	end
+
+	local function sendInput(spec, isDown)
+		pcall(function()
+			if spec.kind == "mouse" then
+				if spec.button == 1 and mouse1press and mouse1release then
+					if isDown then
+						mouse1press()
+					else
+						mouse1release()
+					end
+				elseif VirtualInputManager then
+					local location = UserInputService:GetMouseLocation()
+					VirtualInputManager:SendMouseButtonEvent(location.X, location.Y, spec.button - 1, isDown, game, 0)
+				end
+			elseif VirtualInputManager then
+				VirtualInputManager:SendKeyEvent(isDown, spec.keyCode, false, game)
+			end
+		end)
+	end
+
+	local function releaseActive()
+		if activeSpec then
+			local spec = activeSpec
+			activeSpec = nil
+			holding = false
+			sendInput(spec, false)
+		end
+	end
+
+	local function pressActive(spec, isHold)
+		if activeSpec then
+			return
+		end
+		activeSpec = spec
+		holding = isHold
+		sendInput(spec, true)
+	end
+
+	local function setTriggerStatus(text)
+		if text ~= lastTriggerStatus then
+			lastTriggerStatus = text
+			if triggerStatusLabel then
+				triggerStatusLabel:SetText(text)
+			end
+		end
+	end
+
+	-- Ray through the screen center. Parts that cannot block a shot are skipped.
+	-- Returns (player, hitPart) when the first solid thing hit belongs to a player's character, else nil.
+	local function traceCenter(camera, maxDistance)
+		local viewport = camera.ViewportSize
+		local ray = camera:ViewportPointToRay(viewport.X * 0.5, viewport.Y * 0.5)
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.IgnoreWater = true
+		local exclude = {}
+		if LocalPlayer.Character then
+			table.insert(exclude, LocalPlayer.Character)
+		end
+		for _ = 1, 8 do
+			params.FilterDescendantsInstances = exclude
+			local result = workspace_:Raycast(ray.Origin, ray.Direction * maxDistance, params)
+			if result == nil then
+				return nil, nil
+			end
+			local hit = result.Instance
+			-- Climb to the model that holds a Humanoid (accessories are nested deeper).
+			local character = nil
+			local cursor = hit:FindFirstAncestorOfClass("Model")
+			while cursor do
+				if cursor:FindFirstChildOfClass("Humanoid") then
+					character = cursor
+					break
+				end
+				cursor = cursor:FindFirstAncestorOfClass("Model")
+			end
+			if character then
+				return Players:GetPlayerFromCharacter(character), hit
+			end
+			if hit.CanCollide == false or hit.Transparency >= 0.95 then
+				table.insert(exclude, hit)
+			else
+				return nil, nil
+			end
+		end
+		return nil, nil
+	end
+
+	local function triggerStep()
+		if not tg("TB_Enabled") then
+			releaseActive()
+			onTargetSince = nil
+			setTriggerStatus(t("Trigger: off"))
+			return
+		end
+		if not windowFocused or (tg("Aim_PauseInMenu") and Library.Toggled == true) then
+			releaseActive()
+			onTargetSince = nil
+			setTriggerStatus(t("Trigger: paused (window or menu)"))
+			return
+		end
+		local spec = getSpec()
+		if not spec then
+			releaseActive()
+			onTargetSince = nil
+			setTriggerStatus(t("Trigger: invalid key name"))
+			return
+		end
+		local camera = workspace_.CurrentCamera
+		if not camera then
+			return
+		end
+
+		local player, hit = traceCenter(camera, op("TB_Range") or 500)
+		local valid = false
+		if player and hit and player ~= LocalPlayer then
+			local character = player.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			valid = humanoid ~= nil and humanoid.Health > 0
+			if valid and tg("TB_TeamCheck") and teamsInPlay() and player.Team ~= nil
+				and LocalPlayer.Team ~= nil and player.Team == LocalPlayer.Team then
+				valid = false
+			end
+			if valid and tg("TB_HeadOnly") and hit.Name ~= "Head" then
+				valid = false
+			end
+		end
+
+		local now = os.clock()
+		if not valid then
+			onTargetSince = nil
+			setTriggerStatus(t("Trigger: waiting for a target"))
+			if activeSpec and holding then
+				releaseActive()
+			end
+			return
+		end
+
+		onTargetSince = onTargetSince or now
+		setTriggerStatus(string.format(t("Trigger: on %s"), player.DisplayName))
+		if (now - onTargetSince) * 1000 < (op("TB_Delay") or 0) then
+			return
+		end
+
+		if (op("TB_Mode") or "Click") == "Hold" then
+			if activeSpec and activeSpec ~= spec then
+				releaseActive()
+			end
+			pressActive(spec, true)
+		else
+			if activeSpec and holding then
+				releaseActive() -- switched from Hold to Click while held
+			end
+			if now - lastShot >= (op("TB_Interval") or 120) / 1000 then
+				lastShot = now
+				pressActive(spec, false)
+				task.delay(0.03, releaseActive)
+			end
+		end
+	end
+
+	-- Hard lock is also re-applied from the RenderStepped event (same hook the reference script uses),
+	-- so games that write the camera from their own RenderStepped handler cannot undo it.
+	local function reapplyLock()
+		local target = currentTarget
+		if not target or not target.Character then
+			return
+		end
+		if not (tg("Aim_Enabled") and tg("Aim_HardLock")) then
+			return
+		end
+		if (op("Aim_Method") or "Camera") == "Mouse" then
+			return
+		end
+		local camera = workspace_.CurrentCamera
+		if not camera then
+			return
+		end
+		local part = findAimPart(target.Character, op("Aim_Part") or "Head")
+		if part and isFiniteVector3(part.Position) then
+			camera.CFrame = CFrame.lookAt(camera.CFrame.Position, part.Position)
+		end
+	end
+	table.insert(conns, RunService.RenderStepped:Connect(reapplyLock))
+
+	table.insert(conns, UserInputService.WindowFocused:Connect(function()
+		windowFocused = true
+	end))
+	table.insert(conns, UserInputService.WindowFocusReleased:Connect(function()
+		windowFocused = false
+	end))
+
+	-- Runs at the very end of the render steps so game camera scripts cannot overwrite the aim.
+	-- The ESP step is bound after this one, so boxes are drawn with the final camera.
+	RunService:BindToRenderStep(stepName, Enum.RenderPriority.Last.Value, onStep)
+	-- The trigger ray uses the camera after the aim step has moved it.
+	RunService:BindToRenderStep(triggerName, Enum.RenderPriority.Last.Value + 1, triggerStep)
+
+	VisualsAPI.AimbotCleanup = function()
+		pcall(function()
+			RunService:UnbindFromRenderStep(stepName)
+		end)
+		pcall(function()
+			RunService:UnbindFromRenderStep(triggerName)
+		end)
+		releaseActive() -- never leave a key or mouse button held down
+		for _, conn in ipairs(conns) do
+			conn:Disconnect()
+		end
+		table.clear(conns)
+		currentTarget = nil
+		screenGui:Destroy()
+	end
+
+	-- ===== Obsidian UI =====
+	local AimBox = Tabs.Aimbot:AddLeftGroupbox(t("Aimbot"), "crosshair")
+
+	AimBox:AddToggle("Aim_Enabled", {
+		Text = t("Enable Aimbot"),
+		Default = true, -- only acts while the aim key is held
+	})
+
+	statusLabel = AimBox:AddLabel(t("Aimbot: hold the aim key"))
+
+	AimBox:AddToggle("Aim_HardLock", {
+		Text = t("Hard Lock (snap to target)"),
+		Default = true,
+		Tooltip = t("Keeps the view fixed on the target part every frame. Turn off to use Smoothness instead."),
+	})
+
+	AimBox:AddDropdown("Aim_Mode", {
+		Values = { "Always On", "Hold Key" },
+		Default = "Always On",
+		Text = t("Aim Mode"),
+		Tooltip = t("Always On aims whenever the aimbot is enabled (like the reference script). Hold Key aims only while the aim key is held."),
+	})
+
+	AimBox:AddLabel(t("Aim Key")):AddKeyPicker("Aim_Key", {
+		Default = "MB2",
+		Mode = "Hold",
+		Text = t("Aimbot"),
+		NoUI = false,
+	})
+
+	AimBox:AddDropdown("Aim_Method", {
+		Values = { "Camera", "Mouse" },
+		Default = "Camera",
+		Text = t("Aim Method"),
+		Tooltip = t("Camera rotates the camera directly. Mouse moves the cursor with mousemoverel (use it when the game overrides the camera)."),
+	})
+
+	AimBox:AddDropdown("Aim_Part", {
+		Values = { "Head", "Torso", "HumanoidRootPart" },
+		Default = "Head",
+		Text = t("Target Part"),
+	})
+
+	AimBox:AddSlider("Aim_Smoothness", {
+		Text = t("Smoothness (higher = faster)"),
+		Default = 0.2,
+		Min = 0.01,
+		Max = 1,
+		Rounding = 2,
+		Tooltip = t("Uncalibrated. Tune per game."),
+	})
+
+	local FilterBox = Tabs.Aimbot:AddRightGroupbox(t("Targeting"), "target")
+
+	FilterBox:AddToggle("Aim_UseFov", {
+		Text = t("Limit to FOV"),
+		Default = true,
+	})
+
+	FilterBox:AddSlider("Aim_FOV", {
+		Text = t("FOV Radius"),
+		Default = 120,
+		Min = 10,
+		Max = 450,
+		Rounding = 0,
+		Suffix = " px",
+	})
+
+	FilterBox:AddToggle("Aim_ShowFov", {
+		Text = t("Show FOV Circle"),
+		Default = true,
+	})
+
+	FilterBox:AddLabel(t("FOV Color")):AddColorPicker("Aim_FovColor", {
+		Default = Color3.fromRGB(255, 255, 255),
+		Title = t("FOV Color"),
+	})
+
+	FilterBox:AddSlider("Aim_MaxDistance", {
+		Text = t("Max Distance"),
+		Default = 1500,
+		Min = 50,
+		Max = 5000,
+		Rounding = 0,
+		Suffix = " studs",
+	})
+
+	FilterBox:AddToggle("Aim_TeamCheck", {
+		Text = t("Team Check (hide teammates)"),
+		Default = true,
+	})
+
+	FilterBox:AddToggle("Aim_WallCheck", {
+		Text = t("Wall Check"),
+		Default = false,
+	})
+
+	FilterBox:AddToggle("Aim_Sticky", {
+		Text = t("Lock Target While Held"),
+		Default = false,
+	})
+
+	FilterBox:AddToggle("Aim_PauseInMenu", {
+		Text = t("Pause While Menu Open"),
+		Default = false,
+	})
+	local TriggerBox = Tabs.Aimbot:AddLeftGroupbox(t("Triggerbot"), "mouse-pointer-click")
+
+	local triggerToggle = TriggerBox:AddToggle("TB_Enabled", {
+		Text = t("Enable Triggerbot"),
+		Default = false,
+		Tooltip = t("Presses the trigger key while your crosshair (screen center) is on an enemy."),
+	})
+	if triggerToggle then
+		pcall(function()
+			triggerToggle:AddKeyPicker("TB_ToggleKey", {
+				Default = "None",
+				Mode = "Toggle",
+				SyncToggleState = true,
+				Text = t("Triggerbot"),
+				NoUI = false,
+			})
+		end)
+	end
+
+	TriggerBox:AddInput("TB_Key", {
+		Default = "MouseButton1",
+		Text = t("Trigger Key"),
+		Placeholder = "MouseButton1 / MouseButton2 / E / F ...",
+		Tooltip = t("Key or mouse button to press: MouseButton1, MouseButton2, MouseButton3, or a KeyCode name such as E, F, Q, LeftShift."),
+		Finished = false,
+	})
+
+	TriggerBox:AddDropdown("TB_Mode", {
+		Values = { "Click", "Hold" },
+		Default = "Click",
+		Text = t("Trigger Mode"),
+		Tooltip = t("Click taps the key repeatedly. Hold keeps it down while a target is under the crosshair."),
+	})
+
+	TriggerBox:AddSlider("TB_Delay", {
+		Text = t("Reaction Delay"),
+		Default = 0,
+		Min = 0,
+		Max = 500,
+		Rounding = 0,
+		Suffix = " ms",
+	})
+
+	TriggerBox:AddSlider("TB_Interval", {
+		Text = t("Click Interval"),
+		Default = 120,
+		Min = 30,
+		Max = 1000,
+		Rounding = 0,
+		Suffix = " ms",
+	})
+
+	TriggerBox:AddSlider("TB_Range", {
+		Text = t("Trigger Range"),
+		Default = 500,
+		Min = 50,
+		Max = 2000,
+		Rounding = 0,
+		Suffix = " studs",
+	})
+
+	TriggerBox:AddToggle("TB_HeadOnly", {
+		Text = t("Head Only"),
+		Default = false,
+	})
+
+	TriggerBox:AddToggle("TB_TeamCheck", {
+		Text = t("Team Check (hide teammates)"),
+		Default = true,
+	})
+
+	triggerStatusLabel = TriggerBox:AddLabel(t("Trigger: off"))
+end, function(err)
+	warn("[ObsidianVisuals] Aimbot failed to initialize: " .. tostring(err))
+end)
+
+----------------------------------------------------------------
+-- Character tab: Fly, Walk Speed, Jump Power, Infinite Jump, Noclip, Gravity, Speed Glitch (+ Boost).
+-- Every value we override is captured first and restored when the feature turns off or the hub unloads.
+-- World is Y-up, studs; velocities are studs/second.
+----------------------------------------------------------------
+xpcall(function()
+	local UserInputService = game:GetService("UserInputService")
+
+	local owned = setmetatable({}, { __mode = "k" }) -- [Humanoid] = { [propName] = originalValue }
+	local noclipParts = {} -- [BasePart] = true for parts whose CanCollide we turned off
+	local originalGravity = nil
+	local boostUntil = 0
+	local lastStatusText = nil
+	local statusLabel = nil
+	local stepName = "CHR_Step_" .. tostring(math.random(100000, 999999))
+	local steppedConn = nil
+	local jumpConn = nil
+
+	-- ===== Property ownership: capture the original once, restore on release =====
+	local function setOwned(humanoid, prop, value)
+		local record = owned[humanoid]
+		if not record then
+			record = {}
+			owned[humanoid] = record
+		end
+		if record[prop] == nil then
+			record[prop] = humanoid[prop]
+		end
+		if humanoid[prop] ~= value then
+			humanoid[prop] = value
+		end
+	end
+
+	local function releaseOwned(humanoid, prop)
+		local record = owned[humanoid]
+		if record and record[prop] ~= nil then
+			humanoid[prop] = record[prop]
+			record[prop] = nil
+		end
+	end
+
+	local function releaseAll(humanoid)
+		-- JumpPower first, then the UseJumpPower flag it depends on.
+		releaseOwned(humanoid, "JumpPower")
+		releaseOwned(humanoid, "UseJumpPower")
+		releaseOwned(humanoid, "WalkSpeed")
+	end
+
+	local function getCharacterParts()
+		local character = LocalPlayer.Character
+		if not character then
+			return nil, nil
+		end
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		if humanoid and humanoid.Health > 0 and hrp and hrp:IsA("BasePart") then
+			return humanoid, hrp
+		end
+		return nil, nil
+	end
+
+	local function restoreNoclip()
+		for part in pairs(noclipParts) do
+			if part.Parent then
+				part.CanCollide = true
+			end
+			noclipParts[part] = nil
+		end
+	end
+
+	local function triggerBoost()
+		if not tg("SG_Enabled") then
+			return
+		end
+		local now = os.clock()
+		if now < boostUntil then
+			return -- already boosting (same behavior as the original script)
+		end
+		boostUntil = now + (op("SG_BoostTime") or 8)
+	end
+
+	-- ===== Per-frame step =====
+	local function onStep(dt)
+		-- Gravity is world state, independent of the character.
+		if tg("MV_Gravity") then
+			if originalGravity == nil then
+				originalGravity = workspace_.Gravity
+			end
+			workspace_.Gravity = op("MV_GravityValue") or 50
+		elseif originalGravity ~= nil then
+			workspace_.Gravity = originalGravity
+			originalGravity = nil
+		end
+
+		local now = os.clock()
+		local remaining = boostUntil - now
+		local statusText
+		if remaining > 0 then
+			statusText = string.format(t("Boost: %.1fs"), remaining)
+		else
+			statusText = t("Boost: ready")
+		end
+		if statusText ~= lastStatusText then
+			lastStatusText = statusText
+			if statusLabel then
+				statusLabel:SetText(statusText)
+			end
+		end
+
+		local humanoid, hrp = getCharacterParts()
+		if not humanoid then
+			return
+		end
+
+		-- ----- Speed Glitch: raise WalkSpeed only while airborne and moving; grounded speed stays normal -----
+		local wantSpeed, wantJump = nil, nil
+		if tg("SG_Enabled") then
+			local state = humanoid:GetState()
+			local airborne = state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.Freefall
+			local boosting = remaining > 0
+			if airborne and humanoid.MoveDirection.Magnitude > 0 then
+				wantSpeed = boosting and (op("SG_BoostSpeed") or 500) or (op("SG_AirSpeed") or 200)
+			end
+			if boosting then
+				wantJump = op("SG_BoostJump") or 100
+			end
+		end
+
+		-- ----- Plain Walk Speed / Jump Power (used when the glitch is not driving them) -----
+		if wantSpeed == nil and tg("MV_Speed") then
+			wantSpeed = op("MV_SpeedValue") or 50
+		end
+		if wantJump == nil and tg("MV_Jump") then
+			wantJump = op("MV_JumpValue") or 100
+		end
+
+		if wantSpeed then
+			setOwned(humanoid, "WalkSpeed", wantSpeed)
+		else
+			releaseOwned(humanoid, "WalkSpeed")
+		end
+		if wantJump then
+			setOwned(humanoid, "UseJumpPower", true)
+			setOwned(humanoid, "JumpPower", wantJump)
+		else
+			releaseOwned(humanoid, "JumpPower")
+			releaseOwned(humanoid, "UseJumpPower")
+		end
+
+		-- ----- Fly: velocity override, camera-relative (keyboard and mobile thumbstick via MoveDirection) -----
+		if tg("MV_Fly") then
+			local camera = workspace_.CurrentCamera
+			if camera then
+				local speed = op("MV_FlySpeed") or 60
+				local look = camera.CFrame.LookVector
+				local move = humanoid.MoveDirection
+				local flatLook = Vector3.new(look.X, 0, look.Z)
+				local forward = 0
+				if flatLook.Magnitude > 1e-3 then
+					forward = move:Dot(flatLook.Unit)
+				end
+				local vertical = 0
+				if UserInputService:GetFocusedTextBox() == nil then
+					if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+						vertical = vertical + 1
+					end
+					if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then
+						vertical = vertical - 1
+					end
+				end
+				local direction = move + Vector3.new(0, look.Y * forward + vertical, 0)
+				if direction.Magnitude > 1 then
+					direction = direction.Unit
+				end
+				hrp.AssemblyLinearVelocity = direction * speed
+				hrp.AssemblyAngularVelocity = Vector3.zero
+			end
+		end
+	end
+
+	-- Runs just after the default camera update so the fly direction uses this frame's camera.
+	RunService:BindToRenderStep(stepName, Enum.RenderPriority.Camera.Value + 1, onStep)
+
+	-- ===== Noclip (Stepped: before physics, so the humanoid does not re-enable collisions) =====
+	steppedConn = RunService.Stepped:Connect(function()
+		if tg("MV_Noclip") then
+			local character = LocalPlayer.Character
+			if character then
+				for _, part in ipairs(character:GetDescendants()) do
+					if part:IsA("BasePart") and part.CanCollide then
+						part.CanCollide = false
+						noclipParts[part] = true
+					end
+				end
+			end
+		else
+			restoreNoclip()
+		end
+	end)
+
+	-- ===== Infinite Jump =====
+	jumpConn = UserInputService.JumpRequest:Connect(function()
+		if not tg("MV_InfJump") then
+			return
+		end
+		local humanoid = getCharacterParts()
+		if humanoid then
+			humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+	end)
+
+	VisualsAPI.CharacterCleanup = function()
+		pcall(function()
+			RunService:UnbindFromRenderStep(stepName)
+		end)
+		if steppedConn then
+			steppedConn:Disconnect()
+			steppedConn = nil
+		end
+		if jumpConn then
+			jumpConn:Disconnect()
+			jumpConn = nil
+		end
+		restoreNoclip()
+		if originalGravity ~= nil then
+			workspace_.Gravity = originalGravity
+			originalGravity = nil
+		end
+		for humanoid in pairs(owned) do
+			releaseAll(humanoid)
+		end
+		table.clear(owned)
+	end
+
+	-- ===== Obsidian UI =====
+	-- Toggle with an optional hotkey. If this Obsidian build lacks Toggle:AddKeyPicker the toggle still works.
+	local function addToggle(box, idx, info, keyIdx, keyDefault, keyText)
+		local toggle = box:AddToggle(idx, info)
+		if toggle and keyIdx then
+			pcall(function()
+				toggle:AddKeyPicker(keyIdx, {
+					Default = keyDefault,
+					Mode = "Toggle",
+					SyncToggleState = true,
+					Text = keyText,
+					NoUI = false,
+				})
+			end)
+		end
+		return toggle
+	end
+
+	local MoveBox = Tabs.Character:AddLeftGroupbox(t("Movement"), "user-round")
+
+	addToggle(MoveBox, "MV_Fly", {
+		Text = t("Fly"),
+		Default = false,
+		Tooltip = t("WASD / thumbstick to move, Space = up, Left Shift = down. Looking up or down while moving forward climbs or descends."),
+	}, "MV_FlyKey", "None", t("Fly"))
+
+	MoveBox:AddSlider("MV_FlySpeed", {
+		Text = t("Fly Speed"),
+		Default = 60,
+		Min = 10,
+		Max = 300,
+		Rounding = 0,
+		Suffix = " studs/s",
+	})
+
+	MoveBox:AddDivider()
+
+	MoveBox:AddToggle("MV_Speed", {
+		Text = t("Walk Speed"),
+		Default = false,
+	})
+
+	MoveBox:AddSlider("MV_SpeedValue", {
+		Text = t("Walk Speed Value"),
+		Default = 50,
+		Min = 16,
+		Max = 500,
+		Rounding = 0,
+	})
+
+	MoveBox:AddToggle("MV_Jump", {
+		Text = t("Jump Power"),
+		Default = false,
+		Tooltip = t("Switches the humanoid to JumpPower mode while on, and restores it when off."),
+	})
+
+	MoveBox:AddSlider("MV_JumpValue", {
+		Text = t("Jump Power Value"),
+		Default = 100,
+		Min = 50,
+		Max = 500,
+		Rounding = 0,
+	})
+
+	MoveBox:AddDivider()
+
+	addToggle(MoveBox, "MV_InfJump", {
+		Text = t("Infinite Jump"),
+		Default = false,
+	}, "MV_InfJumpKey", "None", t("Infinite Jump"))
+
+	addToggle(MoveBox, "MV_Noclip", {
+		Text = t("Noclip"),
+		Default = false,
+		Tooltip = t("Turns off collisions on your character. Parts it changed are restored when turned off."),
+	}, "MV_NoclipKey", "None", t("Noclip"))
+
+	MoveBox:AddToggle("MV_Gravity", {
+		Text = t("Custom Gravity"),
+		Default = false,
+	})
+
+	MoveBox:AddSlider("MV_GravityValue", {
+		Text = t("Gravity Value"),
+		Default = 50,
+		Min = 0,
+		Max = 196,
+		Rounding = 0,
+		Tooltip = t("Roblox default is about 196."),
+	})
+
+	local SpeedBox = Tabs.Character:AddRightGroupbox(t("Speed Glitch"), "zap")
+
+	addToggle(SpeedBox, "SG_Enabled", {
+		Text = t("Speed Glitch"),
+		Default = false,
+		Tooltip = t("Raises WalkSpeed only while you are airborne and moving. Grounded speed stays normal."),
+	}, "SG_Key", "R", t("Speed Glitch"))
+
+	SpeedBox:AddSlider("SG_AirSpeed", {
+		Text = t("Air Speed"),
+		Default = 200,
+		Min = 16,
+		Max = 500,
+		Rounding = 0,
+	})
+
+	SpeedBox:AddSlider("SG_BoostSpeed", {
+		Text = t("Boost Air Speed"),
+		Default = 500,
+		Min = 16,
+		Max = 1000,
+		Rounding = 0,
+	})
+
+	SpeedBox:AddSlider("SG_BoostJump", {
+		Text = t("Boost Jump Power"),
+		Default = 100,
+		Min = 50,
+		Max = 300,
+		Rounding = 0,
+	})
+
+	SpeedBox:AddSlider("SG_BoostTime", {
+		Text = t("Boost Duration"),
+		Default = 8,
+		Min = 1,
+		Max = 30,
+		Rounding = 1,
+		Suffix = " s",
+	})
+
+	local boostKeyLabel = SpeedBox:AddLabel(t("Boost Key"))
+	pcall(function()
+		boostKeyLabel:AddKeyPicker("SG_BoostKey", {
+			Default = "F",
+			Mode = "Toggle",
+			Text = t("Speed Boost"),
+			NoUI = false,
+		})
+	end)
+	pcall(function()
+		Options.SG_BoostKey:OnClick(triggerBoost)
+	end)
+
+	SpeedBox:AddButton({
+		Text = t("Boost Now"),
+		Func = triggerBoost,
+	})
+
+	statusLabel = SpeedBox:AddLabel(t("Boost: ready"))
+end, function(err)
+	warn("[ObsidianVisuals] Character module failed to initialize: " .. tostring(err))
+end)
+
+function VisualsAPI.Cleanup()
+	if VisualsAPI.CharacterCleanup then
+		VisualsAPI.CharacterCleanup()
+	end
+	if VisualsAPI.AimbotCleanup then
+		VisualsAPI.AimbotCleanup()
+	end
+	if VisualsAPI.ESPCleanup then
+		VisualsAPI.ESPCleanup()
+	end
+	for _, conn in ipairs(vState.connections) do
+		conn:Disconnect()
+	end
+	vState.connections = {}
+	applyArcadeFont(false)
+	if vState.headlessConn then
+		vState.headlessConn:Disconnect()
+		vState.headlessConn = nil
+	end
+	applyHeadFx(LocalPlayer.Character, true)
+	setGloss(false)
+	setForceField(false)
+	setResStretch(false)
+	setFollowers(false)
+	stopEmote()
+	cleanupSounds()
+	if landingState.conn then
+		landingState.conn:Disconnect()
+		landingState.conn = nil
+	end
+	Car.setMode(false)
+	removeShader()
+	destroyRainSound()
+	removeSkybox()
+	stopMusic()
+	Intro.stop()
+	haloFolder:Destroy()
+	angelFolder:Destroy()
+	trailFolder:Destroy()
+	weatherFolder:Destroy()
+	landingFolder:Destroy()
+	if Car.state.model then
+		Car.state.model:Destroy()
+	end
+	Car.gui:Destroy()
+	wmGui:Destroy()
+	crossGui:Destroy()
+end
+end)
+if not visualsOk then
+	warn("[ObsidianVisuals] Visuals failed to initialize: " .. tostring(visualsErr))
+end
+
+Library:Toggle(true)
+
+end
+
+main()
