@@ -308,6 +308,18 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "この環境では setclipboard が使えません。",
 		["turtlemusic - Now Playing"] = "turtlemusic - 再生中",
 		["unknown"] = "不明",
+		["Teleport"] = "テレポート",
+		["Auto Reload on Teleport"] = "テレポート時に自動再実行",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "別の場所やサーバーへテレポートした後にこのスクリプトを再実行します。OFFにすると今後のキュー追加は止まりますが、既にキューに入っているコードは1回だけ実行されます。",
+		["Custom Queue Code"] = "カスタムキューコード",
+		["Auto Queue Custom Code"] = "カスタムコードを自動でキュー",
+		["Queue Now"] = "今すぐキューに入れる",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "キューに入れたコードはテレポート後に実行されます。自動キューがONなら、このスクリプトが読み込まれるたびに再度キューに入ります。",
+		["Teleport Queue"] = "テレポートキュー",
+		["Script queued. It will re-run after teleport."] = "スクリプトをキューに入れました。テレポート後に再実行されます。",
+		["Code queued for teleport."] = "コードをテレポート用キューに入れました。",
+		["queue_on_teleport is not supported by this executor."] = "このexecutorはqueue_on_teleportに対応していません。",
+		["Enter code first."] = "先にコードを入力してください。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -550,6 +562,18 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "이 환경에서는 setclipboard를 사용할 수 없습니다.",
 		["turtlemusic - Now Playing"] = "turtlemusic - 재생 중",
 		["unknown"] = "알 수 없음",
+		["Teleport"] = "텔레포트",
+		["Auto Reload on Teleport"] = "텔레포트 시 자동 재실행",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "다른 장소나 서버로 텔레포트한 뒤 이 스크립트를 다시 실행합니다. 끄면 이후 큐 추가는 멈추지만, 이미 큐에 들어간 코드는 한 번 실행됩니다.",
+		["Custom Queue Code"] = "사용자 큐 코드",
+		["Auto Queue Custom Code"] = "사용자 코드 자동 큐",
+		["Queue Now"] = "지금 큐에 넣기",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "큐에 넣은 코드는 텔레포트 후 실행됩니다. 자동 큐가 켜져 있으면 이 스크립트가 로드될 때마다 다시 큐에 들어갑니다.",
+		["Teleport Queue"] = "텔레포트 큐",
+		["Script queued. It will re-run after teleport."] = "스크립트를 큐에 넣었습니다. 텔레포트 후 다시 실행됩니다.",
+		["Code queued for teleport."] = "코드를 텔레포트 큐에 넣었습니다。",
+		["queue_on_teleport is not supported by this executor."] = "이 익스큐터는 queue_on_teleport를 지원하지 않습니다.",
+		["Enter code first."] = "먼저 코드를 입력하세요.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -792,6 +816,18 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "此环境中无法使用 setclipboard。",
 		["turtlemusic - Now Playing"] = "turtlemusic - 正在播放",
 		["unknown"] = "未知",
+		["Teleport"] = "传送",
+		["Auto Reload on Teleport"] = "传送时自动重新运行",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "传送到其他地点或服务器后重新运行此脚本。关闭后将停止继续加入队列，但已加入队列的代码仍会运行一次。",
+		["Custom Queue Code"] = "自定义队列代码",
+		["Auto Queue Custom Code"] = "自动加入自定义代码",
+		["Queue Now"] = "立即加入队列",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "加入队列的代码将在传送后运行。开启自动加入后，每次加载此脚本都会再次加入队列。",
+		["Teleport Queue"] = "传送队列",
+		["Script queued. It will re-run after teleport."] = "脚本已加入队列，传送后将重新运行。",
+		["Code queued for teleport."] = "代码已加入传送队列。",
+		["queue_on_teleport is not supported by this executor."] = "此执行器不支持 queue_on_teleport。",
+		["Enter code first."] = "请先输入代码。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1034,6 +1070,18 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "setclipboard no está disponible en este entorno.",
 		["turtlemusic - Now Playing"] = "turtlemusic - Reproduciendo",
 		["unknown"] = "desconocido",
+		["Teleport"] = "Teletransporte",
+		["Auto Reload on Teleport"] = "Recargar al teletransportarse",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "Vuelve a ejecutar este script tras teletransportarte a otro lugar o servidor. Al desactivarlo se deja de añadir a la cola, pero el código ya encolado se ejecutará una vez.",
+		["Custom Queue Code"] = "Código personalizado en cola",
+		["Auto Queue Custom Code"] = "Encolar código automáticamente",
+		["Queue Now"] = "Añadir a la cola ahora",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "El código en cola se ejecuta tras el teletransporte. Con la cola automática activada, se vuelve a encolar cada vez que se carga este script.",
+		["Teleport Queue"] = "Cola de teletransporte",
+		["Script queued. It will re-run after teleport."] = "Script en cola. Se ejecutará tras el teletransporte.",
+		["Code queued for teleport."] = "Código en cola para el teletransporte.",
+		["queue_on_teleport is not supported by this executor."] = "Este executor no admite queue_on_teleport.",
+		["Enter code first."] = "Primero introduce el código.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1276,6 +1324,18 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "setclipboard não está disponível neste ambiente.",
 		["turtlemusic - Now Playing"] = "turtlemusic - Tocando agora",
 		["unknown"] = "desconhecido",
+		["Teleport"] = "Teletransporte",
+		["Auto Reload on Teleport"] = "Recarregar ao teletransportar",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "Executa este script novamente após o teletransporte para outro lugar ou servidor. Desativar interrompe novas adições à fila, mas o código já na fila ainda será executado uma vez.",
+		["Custom Queue Code"] = "Código personalizado da fila",
+		["Auto Queue Custom Code"] = "Enfileirar código automaticamente",
+		["Queue Now"] = "Adicionar à fila agora",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "O código na fila é executado após o teletransporte. Com a fila automática ativada, ele volta à fila sempre que este script é carregado.",
+		["Teleport Queue"] = "Fila de teletransporte",
+		["Script queued. It will re-run after teleport."] = "Script na fila. Será executado após o teletransporte.",
+		["Code queued for teleport."] = "Código na fila para o teletransporte.",
+		["queue_on_teleport is not supported by this executor."] = "Este executor não suporta queue_on_teleport.",
+		["Enter code first."] = "Insira o código primeiro.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1518,6 +1578,18 @@ local LOCALES = {
 		["setclipboard is not available in this environment."] = "setclipboard недоступен в этой среде.",
 		["turtlemusic - Now Playing"] = "turtlemusic - Сейчас играет",
 		["unknown"] = "неизвестно",
+		["Teleport"] = "Телепорт",
+		["Auto Reload on Teleport"] = "Перезапуск при телепортации",
+		["Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."] = "Повторно запускает этот скрипт после телепортации в другое место или на сервер. Отключение останавливает добавление в очередь, но уже добавленный код всё равно выполнится один раз.",
+		["Custom Queue Code"] = "Свой код для очереди",
+		["Auto Queue Custom Code"] = "Автоматически добавлять свой код",
+		["Queue Now"] = "Добавить в очередь сейчас",
+		["Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."] = "Код из очереди выполняется после телепортации. При включённом автодобавлении он снова добавляется в очередь при каждой загрузке скрипта.",
+		["Teleport Queue"] = "Очередь телепортации",
+		["Script queued. It will re-run after teleport."] = "Скрипт добавлен в очередь и запустится после телепортации.",
+		["Code queued for teleport."] = "Код добавлен в очередь телепортации.",
+		["queue_on_teleport is not supported by this executor."] = "Этот экзекутор не поддерживает queue_on_teleport.",
+		["Enter code first."] = "Сначала введите код.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1545,7 +1617,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.12.0",
+	Footer = "Beijing visuals | V3.13.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7174,10 +7246,145 @@ task.spawn(function()
 	end
 end)
 
+----------------------------------------------------------------
+-- Misc tab: teleport queue (queue_on_teleport)
+----------------------------------------------------------------
+VisualsAPI.TeleportQueue = {}
+
+VisualsAPI.TeleportQueue.selfCode = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()'
+
+function VisualsAPI.TeleportQueue.resolve()
+	if type(queue_on_teleport) == "function" then
+		return queue_on_teleport
+	end
+	if type(queueonteleport) == "function" then
+		return queueonteleport
+	end
+	if type(syn) == "table" and type(syn.queue_on_teleport) == "function" then
+		return syn.queue_on_teleport
+	end
+	return nil
+end
+
+function VisualsAPI.TeleportQueue.genv()
+	if type(getgenv) == "function" then
+		local ok, env = pcall(getgenv)
+		if ok and type(env) == "table" then
+			return env
+		end
+	end
+	return _G
+end
+
+function VisualsAPI.TeleportQueue.notify(desc)
+	Library:Notify({ Title = t("Teleport Queue"), Description = desc, Time = 4 })
+end
+
+-- Returns "queued", "already" (deduped for this server), or false.
+function VisualsAPI.TeleportQueue.enqueue(code, flagKey)
+	local env = VisualsAPI.TeleportQueue.genv()
+	local jobId = game.JobId
+	if flagKey and jobId ~= "" and env[flagKey] == jobId then
+		return "already"
+	end
+	local qot = VisualsAPI.TeleportQueue.resolve()
+	if not qot then
+		return false
+	end
+	local ok = pcall(qot, code)
+	if not ok then
+		return false
+	end
+	if flagKey and jobId ~= "" then
+		env[flagKey] = jobId
+	end
+	return "queued"
+end
+
+function VisualsAPI.TeleportQueue.report(status, queuedText)
+	if status == "queued" then
+		VisualsAPI.TeleportQueue.notify(queuedText)
+	elseif status == false then
+		local env = VisualsAPI.TeleportQueue.genv()
+		if env.__BVQueueUnsupportedJob ~= game.JobId then
+			env.__BVQueueUnsupportedJob = game.JobId
+			VisualsAPI.TeleportQueue.notify(t("queue_on_teleport is not supported by this executor."))
+		end
+	end
+end
+
+function VisualsAPI.TeleportQueue.queueSelf(notify)
+	local status = VisualsAPI.TeleportQueue.enqueue(VisualsAPI.TeleportQueue.selfCode, "__BVQueuedSelfJob")
+	if notify then
+		VisualsAPI.TeleportQueue.report(status, t("Script queued. It will re-run after teleport."))
+	end
+	return status
+end
+
+function VisualsAPI.TeleportQueue.queueCustom(notify, dedupe)
+	local code = op("QueueCodeInput")
+	if not code or code:match("^%s*$") then
+		if notify then
+			VisualsAPI.TeleportQueue.notify(t("Enter code first."))
+		end
+		return false
+	end
+	local status = VisualsAPI.TeleportQueue.enqueue(code, dedupe and "__BVQueuedCodeJob" or nil)
+	if notify then
+		VisualsAPI.TeleportQueue.report(status, t("Code queued for teleport."))
+	end
+	return status
+end
+
+VisualsAPI.TeleportQueue.box = Tabs.Misc:AddLeftGroupbox(t("Teleport"), "repeat")
+
+VisualsAPI.TeleportQueue.box:AddToggle("AutoReloadTeleport", {
+	Text = t("Auto Reload on Teleport"),
+	Default = true,
+	Tooltip = t("Re-runs this script after teleporting to another place or server. Turning this off stops future queueing, but code already queued will still run once."),
+	Callback = function(Value)
+		if Value then
+			VisualsAPI.TeleportQueue.queueSelf(true)
+		end
+	end,
+})
+
+VisualsAPI.TeleportQueue.box:AddLabel(t("Queued code runs after teleporting. With auto queue on, the code is queued again each time this script loads."), true)
+
+VisualsAPI.TeleportQueue.box:AddInput("QueueCodeInput", {
+	Text = t("Custom Queue Code"),
+	Placeholder = 'print("hello")',
+	Finished = false,
+})
+
+VisualsAPI.TeleportQueue.box:AddToggle("AutoQueueCustomCode", {
+	Text = t("Auto Queue Custom Code"),
+	Default = false,
+	Callback = function(Value)
+		if Value then
+			VisualsAPI.TeleportQueue.queueCustom(true, true)
+		end
+	end,
+})
+
+VisualsAPI.TeleportQueue.box:AddButton({
+	Text = t("Queue Now"),
+	Func = function()
+		VisualsAPI.TeleportQueue.queueCustom(true, false)
+	end,
+})
+
 SaveManager:LoadAutoloadConfig()
 
 if tg("PeerSyncToggle") then
 	startPeerSync()
+end
+
+if tg("AutoReloadTeleport") then
+	VisualsAPI.TeleportQueue.queueSelf(true)
+end
+if tg("AutoQueueCustomCode") then
+	VisualsAPI.TeleportQueue.queueCustom(false, true)
 end
 
 ----------------------------------------------------------------
