@@ -320,6 +320,10 @@ local LOCALES = {
 		["Code queued for teleport."] = "コードをテレポート用キューに入れました。",
 		["queue_on_teleport is not supported by this executor."] = "このexecutorはqueue_on_teleportに対応していません。",
 		["Enter code first."] = "先にコードを入力してください。",
+		["Meme"] = "ミーム",
+		["Spawn as Character"] = "キャラクターとして生まれる",
+		["Character"] = "キャラクター",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "自分のキャラクターを透明にして、その位置にブレインロットのダミーを配置し、アニメーションを真似させます。ローカルのみ。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -574,6 +578,10 @@ local LOCALES = {
 		["Code queued for teleport."] = "코드를 텔레포트 큐에 넣었습니다。",
 		["queue_on_teleport is not supported by this executor."] = "이 익스큐터는 queue_on_teleport를 지원하지 않습니다.",
 		["Enter code first."] = "먼저 코드를 입력하세요.",
+		["Meme"] = "밈",
+		["Spawn as Character"] = "캐릭터로 스폰",
+		["Character"] = "캐릭터",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "자신의 캐릭터를 투명하게 만들고 그 위치에 브레인롯 더미를 배치해 애니메이션을 따라 합니다. 로컬 전용.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -828,6 +836,10 @@ local LOCALES = {
 		["Code queued for teleport."] = "代码已加入传送队列。",
 		["queue_on_teleport is not supported by this executor."] = "此执行器不支持 queue_on_teleport。",
 		["Enter code first."] = "请先输入代码。",
+		["Meme"] = "迷因",
+		["Spawn as Character"] = "以角色身份生成",
+		["Character"] = "角色",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "将你的角色变透明，并在其位置放置 Brainrot 假人模仿你的动画。仅本地可见。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1082,6 +1094,10 @@ local LOCALES = {
 		["Code queued for teleport."] = "Código en cola para el teletransporte.",
 		["queue_on_teleport is not supported by this executor."] = "Este executor no admite queue_on_teleport.",
 		["Enter code first."] = "Primero introduce el código.",
+		["Meme"] = "Meme",
+		["Spawn as Character"] = "Aparecer como personaje",
+		["Character"] = "Personaje",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "Oculta tu personaje y pone un maniquí Brainrot en su lugar, copiando tus animaciones. Solo local.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1336,6 +1352,10 @@ local LOCALES = {
 		["Code queued for teleport."] = "Código na fila para o teletransporte.",
 		["queue_on_teleport is not supported by this executor."] = "Este executor não suporta queue_on_teleport.",
 		["Enter code first."] = "Insira o código primeiro.",
+		["Meme"] = "Meme",
+		["Spawn as Character"] = "Nascer como personagem",
+		["Character"] = "Personagem",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "Esconde seu personagem e coloca um boneco Brainrot no lugar, copiando suas animações. Apenas local.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1590,6 +1610,10 @@ local LOCALES = {
 		["Code queued for teleport."] = "Код добавлен в очередь телепортации.",
 		["queue_on_teleport is not supported by this executor."] = "Этот экзекутор не поддерживает queue_on_teleport.",
 		["Enter code first."] = "Сначала введите код.",
+		["Meme"] = "Мем",
+		["Spawn as Character"] = "Появиться персонажем",
+		["Character"] = "Персонаж",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "Скрывает вашего персонажа и ставит на его место манекен Brainrot, повторяющий ваши анимации. Только локально.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1617,7 +1641,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.13.0",
+	Footer = "Beijing visuals | V3.14.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1627,6 +1651,7 @@ local Window = Library:CreateWindow({
 local Tabs = {
 	Home = Window:AddTab(t("Home"), "house"),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles"),
+	Meme = Window:AddTab(t("Meme"), "laugh"),
 	Sounds = Window:AddTab(t("Sounds"), "music"),
 	Peer = Window:AddTab(t("Peer"), "network"),
 	Misc = Window:AddTab(t("Misc"), "layout-grid"),
@@ -6761,17 +6786,6 @@ FxBox:AddDropdown("LandingPreset", {
 	Text = t("Effect Type"),
 })
 
-FxBox:AddDivider()
-
-FxBox:AddToggle("FollowersToggle", {
-	Text = t("Brainrot Followers (3 dummies)"),
-	Default = false,
-	Tooltip = t("Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."),
-	Callback = function(Value)
-		setFollowers(Value)
-	end,
-})
-
 local EmoteBox = Tabs.Visuals:AddLeftGroupbox(t("Emote Player"), "smile")
 
 EmoteBox:AddToggle("EmoteToggle", {
@@ -6955,6 +6969,9 @@ CarBox:AddToggle("CarToggle", {
 	Default = false,
 	Tooltip = t("Hides your body and puts a car that follows you. Local visual only."),
 	Callback = function(Value)
+		if Value and Toggles.SpawnAsToggle and tg("SpawnAsToggle") then
+			Toggles.SpawnAsToggle:SetValue(false)
+		end
 		Car.setMode(Value)
 	end,
 })
@@ -7247,6 +7264,202 @@ task.spawn(function()
 end)
 
 ----------------------------------------------------------------
+-- Meme tab: Brainrot Followers + Spawn as Character
+----------------------------------------------------------------
+VisualsAPI.SpawnAs = {
+	bundles = {
+		["Tung Tung Tung Sahur"] = 144713363604198,
+		["Brr Brr Patapim"] = 108321067027541,
+		["67 Brainrot"] = 189020661701506,
+	},
+	data = nil,
+	conn = nil,
+	charConn = nil,
+	originals = setmetatable({}, { __mode = "k" }),
+	generation = 0,
+}
+
+function VisualsAPI.SpawnAs.applyTransparency()
+	local character = LocalPlayer.Character
+	if not character then
+		return
+	end
+	for _, inst in ipairs(character:GetDescendants()) do
+		if inst:IsA("BasePart") or inst:IsA("Decal") then
+			if VisualsAPI.SpawnAs.originals[inst] == nil then
+				VisualsAPI.SpawnAs.originals[inst] = inst.Transparency
+			end
+			inst.Transparency = 1
+		end
+	end
+end
+
+function VisualsAPI.SpawnAs.restoreTransparency()
+	for inst, value in pairs(VisualsAPI.SpawnAs.originals) do
+		if inst and inst.Parent then
+			inst.Transparency = value
+		end
+	end
+	table.clear(VisualsAPI.SpawnAs.originals)
+end
+
+function VisualsAPI.SpawnAs.cleanupDummy()
+	if VisualsAPI.SpawnAs.conn then
+		VisualsAPI.SpawnAs.conn:Disconnect()
+		VisualsAPI.SpawnAs.conn = nil
+	end
+	local data = VisualsAPI.SpawnAs.data
+	if data then
+		local tracks = FollowerSyncedTracks[data]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[data] = nil
+		end
+		if data.Model then
+			data.Model:Destroy()
+		end
+		VisualsAPI.SpawnAs.data = nil
+	end
+end
+
+function VisualsAPI.SpawnAs.start(character)
+	VisualsAPI.SpawnAs.generation += 1
+	local generation = VisualsAPI.SpawnAs.generation
+	VisualsAPI.SpawnAs.cleanupDummy()
+	VisualsAPI.SpawnAs.applyTransparency()
+
+	local humanoid = character:WaitForChild("Humanoid")
+	local root = character:WaitForChild("HumanoidRootPart")
+
+	local name = op("SpawnAsCharacter") or "Tung Tung Tung Sahur"
+	local bundleId = VisualsAPI.SpawnAs.bundles[name] or 144713363604198
+
+	local success, result = pcall(function()
+		return createFollowerDummy({ Name = "SpawnAsDummy", Id = bundleId, Offset = CFrame.new() })
+	end)
+
+	if generation ~= VisualsAPI.SpawnAs.generation or not tg("SpawnAsToggle") then
+		if success and result and result.Model then
+			result.Model:Destroy()
+		end
+		return
+	end
+
+	if not success then
+		warn("[SpawnAs] Creation failed:", name, result)
+		Library:Notify({
+			Title = t("Spawn as Character"),
+			Description = name .. ": " .. tostring(result):sub(1, 120),
+			Time = 6,
+		})
+		return
+	end
+
+	local data = result
+	VisualsAPI.SpawnAs.data = data
+
+	-- Align feet: the dummy pivot sits at its HRP center, so offset by the
+	-- hip-height difference between the dummy and the character.
+	local yOffset = 0
+	local dummyHumanoid = data.Model:FindFirstChildOfClass("Humanoid")
+	local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
+	if dummyHumanoid and dummyRoot then
+		yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2)
+			- (humanoid.HipHeight + root.Size.Y / 2)
+	end
+
+	VisualsAPI.SpawnAs.applyTransparency()
+
+	local elapsed = 0
+	local transTimer = 0
+	VisualsAPI.SpawnAs.conn = RunService.Heartbeat:Connect(function(dt)
+		if not character.Parent or humanoid.Health <= 0 then
+			VisualsAPI.SpawnAs.cleanupDummy()
+			return
+		end
+		if data.Model and data.Model.Parent then
+			data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
+		end
+		transTimer += dt
+		if transTimer > 0.4 then
+			transTimer = 0
+			VisualsAPI.SpawnAs.applyTransparency()
+		end
+		elapsed += dt
+		if elapsed >= FOLLOWER_UPDATE_RATE then
+			elapsed = 0
+			syncFollowerAnimations(humanoid, data)
+		end
+	end)
+end
+
+function VisualsAPI.SpawnAs.set(on)
+	if on then
+		if tg("CarToggle") and Toggles.CarToggle then
+			Toggles.CarToggle:SetValue(false)
+		end
+		if LocalPlayer.Character then
+			task.spawn(VisualsAPI.SpawnAs.start, LocalPlayer.Character)
+		end
+		if not VisualsAPI.SpawnAs.charConn then
+			VisualsAPI.SpawnAs.charConn = LocalPlayer.CharacterAdded:Connect(function(character)
+				task.wait(0.3)
+				if tg("SpawnAsToggle") then
+					VisualsAPI.SpawnAs.start(character)
+				end
+			end)
+		end
+	else
+		VisualsAPI.SpawnAs.generation += 1
+		if VisualsAPI.SpawnAs.charConn then
+			VisualsAPI.SpawnAs.charConn:Disconnect()
+			VisualsAPI.SpawnAs.charConn = nil
+		end
+		VisualsAPI.SpawnAs.cleanupDummy()
+		VisualsAPI.SpawnAs.restoreTransparency()
+	end
+end
+
+VisualsAPI.SpawnAs.followersBox = Tabs.Meme:AddLeftGroupbox(t("Brainrot Followers (3 dummies)"), "users")
+
+VisualsAPI.SpawnAs.followersBox:AddToggle("FollowersToggle", {
+	Text = t("Brainrot Followers (3 dummies)"),
+	Default = false,
+	Tooltip = t("Spawns Tung Tung Tung Sahur, Brr Brr Patapim and 67 Brainrot dummies that follow you and copy your animations. Local only."),
+	Callback = function(Value)
+		setFollowers(Value)
+	end,
+})
+
+VisualsAPI.SpawnAs.box = Tabs.Meme:AddRightGroupbox(t("Spawn as Character"), "ghost")
+
+VisualsAPI.SpawnAs.box:AddToggle("SpawnAsToggle", {
+	Text = t("Spawn as Character"),
+	Default = false,
+	Tooltip = t("Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."),
+	Callback = function(Value)
+		VisualsAPI.SpawnAs.set(Value)
+	end,
+})
+
+VisualsAPI.SpawnAs.box:AddDropdown("SpawnAsCharacter", {
+	Values = { "Tung Tung Tung Sahur", "Brr Brr Patapim", "67 Brainrot" },
+	Default = "Tung Tung Tung Sahur",
+	Multi = false,
+	Text = t("Character"),
+	Callback = function(Value)
+		if tg("SpawnAsToggle") and LocalPlayer.Character then
+			task.spawn(VisualsAPI.SpawnAs.start, LocalPlayer.Character)
+		end
+	end,
+})
+
+----------------------------------------------------------------
 -- Misc tab: teleport queue (queue_on_teleport)
 ----------------------------------------------------------------
 VisualsAPI.TeleportQueue = {}
@@ -7487,6 +7700,7 @@ function VisualsAPI.Cleanup()
 	setForceField(false)
 	setResStretch(false)
 	setFollowers(false)
+	if VisualsAPI.SpawnAs then VisualsAPI.SpawnAs.set(false) end
 	stopEmote()
 	cleanupSounds()
 	if landingState.conn then
