@@ -1695,7 +1695,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.19.0",
+	Footer = "Beijing visuals | V3.19.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7823,7 +7823,7 @@ VisualsAPI.SpawnAs.box:AddSlider("SpawnAsSpinSpeed", {
 	Text = t("Spin Speed"),
 	Default = 90,
 	Min = 10,
-	Max = 360,
+	Max = 1440,
 	Rounding = 0,
 })
 
