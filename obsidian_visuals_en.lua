@@ -1677,7 +1677,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.16.0",
+	Footer = "Beijing visuals | V3.17.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7411,6 +7411,7 @@ VisualsAPI.SpawnAs = {
 		["Tung Tung Tung Sahur"] = 144713363604198,
 		["Brr Brr Patapim"] = 108321067027541,
 		["67 Brainrot"] = 189020661701506,
+		["Brown Chicken"] = 105418763457273,
 	},
 	data = nil,
 	conn = nil,
@@ -7667,7 +7668,7 @@ VisualsAPI.SpawnAs.box:AddToggle("SpawnAsToggle", {
 })
 
 VisualsAPI.SpawnAs.box:AddDropdown("SpawnAsCharacter", {
-	Values = { "Tung Tung Tung Sahur", "Brr Brr Patapim", "67 Brainrot" },
+	Values = { "Tung Tung Tung Sahur", "Brr Brr Patapim", "67 Brainrot", "Brown Chicken" },
 	Default = "Tung Tung Tung Sahur",
 	Multi = false,
 	Text = t("Character"),
