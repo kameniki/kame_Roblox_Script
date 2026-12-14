@@ -1725,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.2",
+	Footer = "Beijing visuals | V3.22.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7205,12 +7205,27 @@ function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
 			local v = humanoid:FindFirstChild(name)
 			return v and v.Value or 1
 		end
-		desc.HeightScale = scaleValue("BodyHeightScale")
-		desc.WidthScale = scaleValue("BodyWidthScale")
-		desc.DepthScale = scaleValue("BodyDepthScale")
+		local isR15 = humanoid.RigType == Enum.HumanoidRigType.R15
+		local scaleFactor = 1
+		if isR15 then
+			local legLength = 0
+			for _, partName in ipairs({ "RightUpperLeg", "RightLowerLeg", "RightFoot" }) do
+				local part = character:FindFirstChild(partName)
+				if part then
+					legLength += part.Size.Y
+				end
+			end
+			if legLength <= 0 then
+				legLength = 2.6
+			end
+			scaleFactor = legLength / 1.3
+		end
+		desc.HeightScale = scaleValue("BodyHeightScale") * scaleFactor
+		desc.WidthScale = scaleValue("BodyWidthScale") * scaleFactor
+		desc.DepthScale = scaleValue("BodyDepthScale") * scaleFactor
 		desc.HeadScale = scaleValue("HeadScale")
 		local ok, model = pcall(function()
-			return Players:CreateHumanoidModelFromDescriptionAsync(desc, humanoid.RigType)
+			return Players:CreateHumanoidModelFromDescriptionAsync(desc, Enum.HumanoidRigType.R6)
 		end)
 		desc:Destroy()
 		if state.generation ~= generation or player.Character ~= character then
@@ -7239,13 +7254,13 @@ function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
 		dummyHumanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 		dummyHumanoid.BreakJointsOnDeath = false
 		local keepParts = {}
+		local legPartBySide = {}
 		for side, selected in pairs(sides) do
 			if selected then
-				for _, partName in ipairs(VisualsAPI.KorbloxLegs.legPartNames(side)) do
-					local part = model:FindFirstChild(partName)
-					if part then
-						keepParts[part] = true
-					end
+				local part = model:FindFirstChild(side .. " Leg")
+				if part then
+					keepParts[part] = true
+					legPartBySide[side] = part
 				end
 			end
 		end
@@ -7296,10 +7311,20 @@ function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
 					part.Transparency = target
 				end
 			end
-			animTimer += dt
-			if animTimer >= FOLLOWER_UPDATE_RATE then
-				animTimer = 0
-				syncFollowerAnimations(hum, data)
+			if isR15 then
+				for side, legPart in pairs(legPartBySide) do
+					local thigh = char:FindFirstChild(side .. "UpperLeg")
+					if thigh then
+						local hipCFrame = thigh.CFrame * CFrame.new(0, thigh.Size.Y / 2, 0)
+						legPart.CFrame = hipCFrame * CFrame.new(0, -legPart.Size.Y / 2, 0)
+					end
+				end
+			else
+				animTimer += dt
+				if animTimer >= FOLLOWER_UPDATE_RATE then
+					animTimer = 0
+					syncFollowerAnimations(hum, data)
+				end
 			end
 		end)
 	end)
