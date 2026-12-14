@@ -336,6 +336,8 @@ local LOCALES = {
 		["Accessories"] = "アクセサリー",
 		["Equip catalog accessories on your character. Local only."] = "キャラクターにカタログのアクセサリーを装着します。自分の画面のみ。",
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "キャラクターにカタログのアクセサリーを装着します。このスクリプトを使っているピアにも見えます。",
+		["Korblox Legs"] = "コルブロックスの足",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Korblox Deathspeakerの足を装着します。このスクリプトを使っているピアにも見えます。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -606,6 +608,8 @@ local LOCALES = {
 		["Accessories"] = "액세서리",
 		["Equip catalog accessories on your character. Local only."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 내 화면에만 보입니다.",
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
+		["Korblox Legs"] = "코르블록스 다리",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Korblox Deathspeaker 다리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -876,6 +880,8 @@ local LOCALES = {
 		["Accessories"] = "配饰",
 		["Equip catalog accessories on your character. Local only."] = "给角色佩戴目录配饰。仅自己可见。",
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "给角色佩戴目录配饰。使用此脚本的同伴也能看到。",
+		["Korblox Legs"] = "Korblox 腿",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "佩戴 Korblox Deathspeaker 的腿。使用此脚本的同伴也能看到。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1146,6 +1152,8 @@ local LOCALES = {
 		["Accessories"] = "Accesorios",
 		["Equip catalog accessories on your character. Local only."] = "Equipa accesorios del catálogo en tu personaje. Solo local.",
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipa accesorios del catálogo en tu personaje. Los pares con este script también los ven.",
+		["Korblox Legs"] = "Piernas Korblox",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Equipa las piernas de Korblox Deathspeaker. Los pares con este script también las ven.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1416,6 +1424,8 @@ local LOCALES = {
 		["Accessories"] = "Acessórios",
 		["Equip catalog accessories on your character. Local only."] = "Equipe acessórios do catálogo no seu personagem. Apenas local.",
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipe acessórios do catálogo no seu personagem. Pares com este script também veem.",
+		["Korblox Legs"] = "Pernas Korblox",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Equipe as pernas do Korblox Deathspeaker. Pares com este script também veem.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1686,6 +1696,8 @@ local LOCALES = {
 		["Accessories"] = "Аксессуары",
 		["Equip catalog accessories on your character. Local only."] = "Надевает аксессуары из каталога на персонажа. Только локально.",
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Надевает аксессуары из каталога на персонажа. Пиры с этим скриптом тоже их видят.",
+		["Korblox Legs"] = "Ноги Korblox",
+		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Надевает ноги Korblox Deathspeaker. Пиры с этим скриптом тоже их видят.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1713,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.21.0",
+	Footer = "Beijing visuals | V3.22.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2505,10 +2517,59 @@ local LANDING_PRESETS = {
 	{ Name = "Light Explosion", Decal = 252246910, Size = 4.7 },
 	{ Name = "Fire Explosion", Decal = 113381948353149, Size = 4.7 },
 	{ Name = "Shockwave Particle", Decal = 132454830710191, Size = 5.3 },
+	{ Name = "Manji", CustomImage = "manji", Size = 5.3 },
 }
 local landingFxTemplates = {}
 
 task.spawn(function()
+local CUSTOM_LANDING_IMAGES = {
+	manji = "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",
+}
+local customLandingImageCache = {}
+local function decodeBase64(data)
+	local chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	local lookup = {}
+	for i = 1, #chars do
+		lookup[chars:sub(i, i)] = i - 1
+	end
+	local out = {}
+	local buffer, bits = 0, 0
+	for i = 1, #data do
+		local v = lookup[data:sub(i, i)]
+		if v then
+			buffer = buffer * 64 + v
+			bits += 6
+			if bits >= 8 then
+				bits -= 8
+				table.insert(out, string.char(math.floor(buffer / 2 ^ bits) % 256))
+				buffer = buffer % 2 ^ bits
+			end
+		end
+	end
+	return table.concat(out)
+end
+local function customLandingImage(name)
+	if customLandingImageCache[name] then
+		return customLandingImageCache[name]
+	end
+	local b64 = CUSTOM_LANDING_IMAGES[name]
+	if not b64 or not (writefile and getcustomasset) then
+		return nil
+	end
+	local ok, asset = pcall(function()
+		if makefolder and isfolder and not isfolder("ObsidianVisuals") then
+			makefolder("ObsidianVisuals")
+		end
+		writefile("ObsidianVisuals/landing_" .. name .. ".png", decodeBase64(b64))
+		return getcustomasset("ObsidianVisuals/landing_" .. name .. ".png")
+	end)
+	if ok and asset then
+		customLandingImageCache[name] = asset
+		return asset
+	end
+	return nil
+end
+
 local function resolveDecalImage(decalId)
 	local ok, objs = pcall(function()
 		return game:GetObjects("rbxassetid://" .. decalId)
@@ -2548,14 +2609,14 @@ local function buildImageLandingTemplate(preset)
 	img.Size = UDim2.new(1, 0, 1, 0)
 	img.BackgroundTransparency = 1
 	img.ImageTransparency = 0.5
-	img.Image = resolveDecalImage(preset.Decal)
+	img.Image = preset.CustomImage and (customLandingImage(preset.CustomImage) or "") or resolveDecalImage(preset.Decal)
 	img.Parent = gui
 	model.WorldPivot = CFrame.new()
 	return model
 end
 
 	for _, preset in ipairs(LANDING_PRESETS) do
-		if preset.Decal then
+		if preset.Decal or preset.CustomImage then
 			landingFxTemplates[preset.Name] = buildImageLandingTemplate(preset)
 		else
 			landingFxTemplates[preset.Name] = loadStoreModel(preset.Id)
@@ -3238,73 +3299,10 @@ local function applyArcadeFont(on)
 	end
 end
 
--- ===== Headless + Horns =====
-local HORNS = {
-	["Frozen Horns"] = 74891470,
-	["Poisoned Horns of the Toxic Wasteland"] = 1744060292,
-	["Fiery Horns of the Netherworld"] = 215718515,
-}
-local function currentHornsId()
-	local name = op("HornsDropdown")
-	return HORNS[name] or HORNS["Frozen Horns"]
-end
-local function equipHorns(character)
-	local head = character:WaitForChild("Head", 10)
-	if not head then return end
-
-	local old = character:FindFirstChild("FrozenHorns_Local")
-	if old then old:Destroy() end
-
-	local success, objects = pcall(function()
-		return game:GetObjects("rbxassetid://" .. currentHornsId())
-	end)
-	if not success or not objects or not objects[1] then
-		warn("[ObsidianVisuals] Could not load the selected horns")
-		return
-	end
-
-	local asset = objects[1]
-	local accessory = asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)
-	if not accessory then
-		asset:Destroy()
-		return
-	end
-	local handle = accessory:FindFirstChild("Handle")
-	if not handle or not handle:IsA("BasePart") then
-		asset:Destroy()
-		return
-	end
-
-	accessory.Name = "FrozenHorns_Local"
-	accessory.Parent = character
-
-	for _, obj in ipairs(handle:GetChildren()) do
-		if obj:IsA("Weld") or obj:IsA("WeldConstraint") or obj:IsA("Motor6D") then
-			obj:Destroy()
-		end
-	end
-
-	handle.Anchored = false
-	handle.CanCollide = false
-	handle.Massless = true
-	handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
-
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = head
-	weld.Part1 = handle
-	weld.Parent = handle
-end
-
-local function removeHorns(character)
-	if not character then return end
-	local old = character:FindFirstChild("FrozenHorns_Local")
-	if old then old:Destroy() end
-end
-
+-- ===== Headless =====
 local function applyHeadFx(character, forceOff)
 	if not character then return end
 	local headlessOn = (not forceOff) and tg("HeadlessToggle")
-	local hornsOn = (not forceOff) and tg("HornsToggle")
 	local head = character:FindFirstChild("Head")
 	if head then
 		local target = headlessOn and 1 or 0
@@ -3316,16 +3314,11 @@ local function applyHeadFx(character, forceOff)
 			end
 		end
 	end
-	if hornsOn then
-		task.spawn(equipHorns, character)
-	else
-		removeHorns(character)
-	end
 end
 
 vState.headlessConn = LocalPlayer.CharacterAdded:Connect(function(character)
 	task.wait(0.5)
-	if tg("HeadlessToggle") or tg("HornsToggle") then
+	if tg("HeadlessToggle") then
 		applyHeadFx(character)
 	end
 end)
@@ -5160,8 +5153,6 @@ local function myPeerState()
 			forcefield = tg("ForceFieldToggle"),
 			rainbow = tg("RainbowToggle"),
 			headless = tg("HeadlessToggle"),
-			horns = tg("HornsToggle"),
-			hornId = currentHornsId(),
 			brainrot = tg("FollowersToggle"),
 			gloss = tg("GlossToggle"),
 			hc = colorArr(op("HaloColor")),
@@ -5184,6 +5175,7 @@ local function myPeerState()
 			spinSpeed = op("SpawnAsSpinSpeed") or 90,
 		},
 		accessories = VisualsAPI.Accessories and VisualsAPI.Accessories.selectedIds() or {},
+		korblox = VisualsAPI.KorbloxLegs and VisualsAPI.KorbloxLegs.choice or "None",
 		env = {
 			rain = tg("RainToggle"),
 			rainAmt = op("RainAmount") or 600,
@@ -5440,63 +5432,6 @@ peerState.setHeadHidden = function(rig, character, hidden)
 	end
 end
 
-local function peerEquipHorns(rig, character, hornId)
-	task.spawn(function()
-		local head = character:WaitForChild("Head", 10)
-		if not head or not rig.hornsWanted then
-			return
-		end
-		local old = character:FindFirstChild("OVPeerHorns")
-		if old then
-			old:Destroy()
-		end
-		local success, objects = pcall(function()
-			return game:GetObjects("rbxassetid://" .. hornId)
-		end)
-		if not success or not objects or not objects[1] then
-			return
-		end
-		local asset = objects[1]
-		local accessory = asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)
-		if not accessory then
-			asset:Destroy()
-			return
-		end
-		local handle = accessory:FindFirstChild("Handle")
-		if not handle or not handle:IsA("BasePart") then
-			asset:Destroy()
-			return
-		end
-		accessory.Name = "OVPeerHorns"
-		accessory.Parent = character
-		for _, obj in ipairs(handle:GetChildren()) do
-			if obj:IsA("Weld") or obj:IsA("WeldConstraint") or obj:IsA("Motor6D") then
-				obj:Destroy()
-			end
-		end
-		handle.Anchored = false
-		handle.CanCollide = false
-		handle.Massless = true
-		handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = head
-		weld.Part1 = handle
-		weld.Parent = handle
-		rig.hornId = hornId
-	end)
-end
-
-local function peerRemoveHorns(rig, character)
-	if not character then
-		return
-	end
-	local old = character:FindFirstChild("OVPeerHorns")
-	if old then
-		old:Destroy()
-	end
-	rig.hornId = nil
-end
-
 local function stopPeerBrainrot(rig)
 	rig.brainrotWanted = false
 	if rig.brainrotConn then
@@ -5590,7 +5525,6 @@ local function removePeerRig(userId)
 	rig.musicTrack = nil
 	local rigPlayer = AVPlayers:GetPlayerByUserId(userId)
 	if rigPlayer and rigPlayer.Character then
-		peerRemoveHorns(rig, rigPlayer.Character)
 		peerState.setHeadHidden(rig, rigPlayer.Character, false)
 	end
 	stopPeerBrainrot(rig)
@@ -5599,6 +5533,11 @@ local function removePeerRig(userId)
 	if rig.accCtx and VisualsAPI.Accessories then
 		VisualsAPI.Accessories.removeAll(rig.accCtx)
 		rig.accCtx = nil
+	end
+	if rig.korbloxState and VisualsAPI.KorbloxLegs and rigPlayer then
+		VisualsAPI.KorbloxLegs.applyTo(rigPlayer, "None", rig.korbloxState, nil)
+		rig.korbloxState = nil
+		rig.korbloxChoice = nil
 	end
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
@@ -5754,46 +5693,9 @@ local function startPeerCar(rig, presetName)
 	end)
 end
 
-function VisualsAPI.followHorns(character, accessoryName, dummyHead)
-	local horns = character and character:FindFirstChild(accessoryName)
-	local handle = horns and horns:FindFirstChild("Handle")
-	if not handle or not dummyHead then
-		return false
-	end
-	if not handle.Anchored then
-		for _, obj in ipairs(handle:GetChildren()) do
-			if obj:IsA("WeldConstraint") or obj:IsA("Weld") or obj:IsA("Motor6D") then
-				obj:Destroy()
-			end
-		end
-		handle.Anchored = true
-		handle.CanCollide = false
-		handle.Massless = true
-	end
-	handle.CFrame = dummyHead.CFrame * CFrame.new(0, 1.2, 0)
-	return true
-end
-
-function VisualsAPI.restoreHorns(character, accessoryName)
-	local horns = character and character:FindFirstChild(accessoryName)
-	local handle = horns and horns:FindFirstChild("Handle")
-	local head = character and character:FindFirstChild("Head")
-	if handle and head and handle.Anchored then
-		handle.Anchored = false
-		handle.CanCollide = false
-		handle.Massless = true
-		handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = head
-		weld.Part1 = handle
-		weld.Parent = handle
-	end
-end
-
 function peerState.peerSpawnBody(rig, character, on)
 	if on then
 		rig.spawnOriginals = rig.spawnOriginals or setmetatable({}, { __mode = "k" })
-		local horns = character:FindFirstChild("OVPeerHorns")
 		local accRoots = {}
 		for _, child in ipairs(character:GetChildren()) do
 			if child:IsA("Accessory") and child.Name:sub(1, 16) == "OVPeerAccessory_" then
@@ -5802,7 +5704,7 @@ function peerState.peerSpawnBody(rig, character, on)
 		end
 		for _, obj in ipairs(character:GetDescendants()) do
 			if obj:IsA("BasePart") or obj:IsA("Decal") then
-				local keepVisible = horns and obj:IsDescendantOf(horns)
+				local keepVisible = false
 				if not keepVisible then
 					local node = obj
 					while node and node ~= character do
@@ -5862,12 +5764,6 @@ function peerState.stopPeerSpawn(rig, player)
 	end
 	if player and player.Character then
 		peerState.peerSpawnBody(rig, player.Character, false)
-	end
-	if rig.spawnHornsDetached then
-		rig.spawnHornsDetached = false
-		if player then
-			VisualsAPI.restoreHorns(player.Character, "OVPeerHorns")
-		end
 	end
 	if rig.accCtx and VisualsAPI.Accessories then
 		VisualsAPI.Accessories.restore(rig.accCtx)
@@ -5947,9 +5843,6 @@ function peerState.startPeerSpawn(rig, player, characterName)
 				end
 				if dummyHead then
 					rig.haloPart.CFrame = CFrame.new(dummyHead.Position.X, dummyHead.Position.Y + 1.5, dummyHead.Position.Z)
-					if VisualsAPI.followHorns(character, "OVPeerHorns", dummyHead) then
-						rig.spawnHornsDetached = true
-					end
 				end
 				if rig.accCtx and VisualsAPI.Accessories then
 					VisualsAPI.Accessories.followDummy(rig.accCtx, data.Model)
@@ -5995,19 +5888,39 @@ local function applyPeerFx(rig, player, state)
 		end
 	end
 
-	local hornsOn = state.fx.horns
-	if hornsOn == nil then
-		hornsOn = state.fx.headless
-	end
-	rig.hornsWanted = hornsOn == true
 	if char then
 		peerState.setHeadHidden(rig, char, state.fx.headless == true)
-		if hornsOn then
-			if rig.hornId ~= (state.fx.hornId or 74891470) then
-				peerEquipHorns(rig, char, state.fx.hornId or 74891470)
-			end
-		else
-			peerRemoveHorns(rig, char)
+	end
+
+	if VisualsAPI.KorbloxLegs then
+		local korbloxChoice = state.korblox or "None"
+		if rig.korbloxChoice ~= korbloxChoice then
+			rig.korbloxChoice = korbloxChoice
+			rig.korbloxState = rig.korbloxState or {}
+			VisualsAPI.KorbloxLegs.applyTo(player, korbloxChoice, rig.korbloxState, function()
+				local c = player.Character
+				if not c then
+					return
+				end
+				if rig.fx.headless then
+					peerState.setHeadHidden(rig, c, true)
+				end
+				if rig.fx.forcefield then
+					peerForceField(rig, c, true)
+				end
+				if rig.fx.gloss then
+					peerState.applyGloss(rig, c, true)
+				end
+				if rig.spawnCharacter then
+					peerState.peerSpawnBody(rig, c, true)
+				end
+				if rig.carPreset then
+					peerCarBody(rig, c, true)
+				end
+				if rig.accCtx and VisualsAPI.Accessories then
+					VisualsAPI.Accessories.respawnReequip(rig.accCtx)
+				end
+			end)
 		end
 	end
 
@@ -6191,9 +6104,6 @@ local function peerFrameLoop()
 				if rig.fx.headless then
 					peerState.setHeadHidden(rig, char, true)
 				end
-				if rig.hornsWanted then
-					peerEquipHorns(rig, char, rig.fx.hornId or 74891470)
-				end
 				if rig.carPreset then
 					peerCarBody(rig, char, true)
 				end
@@ -6202,6 +6112,25 @@ local function peerFrameLoop()
 				end
 				if rig.accCtx and VisualsAPI.Accessories then
 					VisualsAPI.Accessories.respawnReequip(rig.accCtx)
+				end
+				if rig.korbloxChoice and rig.korbloxChoice ~= "None" and VisualsAPI.KorbloxLegs then
+					rig.korbloxState = rig.korbloxState or {}
+					rig.korbloxState.originals = nil
+					VisualsAPI.KorbloxLegs.applyTo(player, rig.korbloxChoice, rig.korbloxState, function()
+						local c = player.Character
+						if not c then
+							return
+						end
+						if rig.fx.headless then
+							peerState.setHeadHidden(rig, c, true)
+						end
+						if rig.spawnCharacter then
+							peerState.peerSpawnBody(rig, c, true)
+						end
+						if rig.accCtx and VisualsAPI.Accessories then
+							VisualsAPI.Accessories.respawnReequip(rig.accCtx)
+						end
+					end)
 				end
 			end
 		end
@@ -6404,8 +6333,6 @@ local function stateSignature(s)
 		tostring(fx.forcefield),
 		tostring(fx.rainbow),
 		tostring(fx.headless),
-		tostring(fx.horns),
-		tostring(fx.hornId),
 		tostring(fx.brainrot),
 		tostring(fx.gloss),
 		fx.hc and table.concat(fx.hc, ",") or "",
@@ -6421,6 +6348,7 @@ local function stateSignature(s)
 		tostring(s.spawn and s.spawn.spin),
 		tostring(s.spawn and s.spawn.spinSpeed),
 		table.concat(s.accessories or {}, ","),
+		s.korblox or "None",
 		tostring(s.env and s.env.rain),
 		tostring(s.env and s.env.rainAmt),
 		tostring(s.env and s.env.snow),
@@ -7184,6 +7112,122 @@ ScreenBox:AddToggle("ArcadeFontToggle", {
 	end,
 })
 
+----------------------------------------------------------------
+-- Korblox Deathspeaker legs (Right / Left / Both, peer-synced)
+----------------------------------------------------------------
+VisualsAPI.KorbloxLegs = {
+	rightId = 139607718,
+	leftId = 139607673,
+	choice = "None",
+	localState = {},
+}
+
+function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, afterApply)
+	if not player then
+		return
+	end
+	state.generation = (state.generation or 0) + 1
+	local generation = state.generation
+	task.spawn(function()
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not humanoid then
+			return
+		end
+		if choice == "None" and not state.originals then
+			state.appliedChoice = "None"
+			return
+		end
+		local ok, desc = pcall(function()
+			return humanoid:GetAppliedDescription()
+		end)
+		if not ok or not desc or state.generation ~= generation then
+			return
+		end
+		if not state.originals then
+			state.originals = {
+				RightLeg = desc.RightLeg,
+				LeftLeg = desc.LeftLeg,
+				RightUpperLeg = desc.RightUpperLeg,
+				RightLowerLeg = desc.RightLowerLeg,
+				RightFoot = desc.RightFoot,
+				LeftUpperLeg = desc.LeftUpperLeg,
+				LeftLowerLeg = desc.LeftLowerLeg,
+				LeftFoot = desc.LeftFoot,
+			}
+		end
+		local o = state.originals
+		if choice == "Right" or choice == "Both" then
+			desc.RightLeg = VisualsAPI.KorbloxLegs.rightId
+			desc.RightUpperLeg = 0
+			desc.RightLowerLeg = 0
+			desc.RightFoot = 0
+		else
+			desc.RightLeg = o.RightLeg
+			desc.RightUpperLeg = o.RightUpperLeg
+			desc.RightLowerLeg = o.RightLowerLeg
+			desc.RightFoot = o.RightFoot
+		end
+		if choice == "Left" or choice == "Both" then
+			desc.LeftLeg = VisualsAPI.KorbloxLegs.leftId
+			desc.LeftUpperLeg = 0
+			desc.LeftLowerLeg = 0
+			desc.LeftFoot = 0
+		else
+			desc.LeftLeg = o.LeftLeg
+			desc.LeftUpperLeg = o.LeftUpperLeg
+			desc.LeftLowerLeg = o.LeftLowerLeg
+			desc.LeftFoot = o.LeftFoot
+		end
+		local applied = pcall(function()
+			humanoid:ApplyDescriptionAsync(desc)
+		end)
+		if state.generation ~= generation then
+			return
+		end
+		if applied then
+			state.appliedChoice = choice
+			if choice == "None" then
+				state.originals = nil
+			end
+			if afterApply then
+				afterApply()
+			end
+		end
+	end)
+end
+
+function VisualsAPI.KorbloxLegs.afterApplyLocal()
+	local character = LocalPlayer.Character
+	if character then
+		applyHeadFx(character)
+	end
+	if tg("ForceFieldToggle") then
+		setForceField(false)
+		setForceField(true)
+	end
+	if tg("GlossToggle") then
+		setGloss(false)
+		setGloss(true)
+	end
+	if VisualsAPI.Accessories then
+		VisualsAPI.Accessories.respawnReequip(VisualsAPI.Accessories.ctx)
+	end
+end
+
+function VisualsAPI.KorbloxLegs.setChoice(choice)
+	VisualsAPI.KorbloxLegs.choice = choice or "None"
+	VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.afterApplyLocal)
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	if VisualsAPI.KorbloxLegs.choice ~= "None" then
+		VisualsAPI.KorbloxLegs.localState.originals = nil
+		VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.afterApplyLocal)
+	end
+end))
+
 ScreenBox:AddToggle("HeadlessToggle", {
 	Text = t("Headless"),
 	Default = false,
@@ -7195,26 +7239,18 @@ ScreenBox:AddToggle("HeadlessToggle", {
 	end,
 })
 
-ScreenBox:AddToggle("HornsToggle", {
-	Text = t("Horns"),
-	Default = true,
-	Tooltip = t("Shows the horns picked below. Local visual only."),
-	Callback = function()
-		if LocalPlayer.Character then
-			applyHeadFx(LocalPlayer.Character)
-		end
-	end,
-})
-
-ScreenBox:AddDropdown("HornsDropdown", {
-	Values = { "Frozen Horns", "Poisoned Horns of the Toxic Wasteland", "Fiery Horns of the Netherworld" },
-	Default = "Frozen Horns",
-	Text = t("Horns"),
-	Tooltip = t("Which horns to equip. Changing this while Horns is on swaps the horns right away."),
-	Callback = function()
-		if tg("HornsToggle") and LocalPlayer.Character then
-			applyHeadFx(LocalPlayer.Character)
-		end
+ScreenBox:AddDropdown("KorbloxLegsDropdown", {
+	Values = { "None", "Right", "Left", "Both" },
+	Default = "None",
+	Text = t("Korblox Legs"),
+	Tooltip = t("Equip the Korblox Deathspeaker legs. Peers running this script see them too."),
+	ValueImages = {
+		["Right"] = "rbxthumb://type=BundleThumbnail&id=192&w=150&h=150",
+		["Left"] = "rbxthumb://type=BundleThumbnail&id=192&w=150&h=150",
+		["Both"] = "rbxthumb://type=BundleThumbnail&id=192&w=150&h=150",
+	},
+	Callback = function(Value)
+		VisualsAPI.KorbloxLegs.setChoice(Value)
 	end,
 })
 
@@ -7595,7 +7631,6 @@ function VisualsAPI.SpawnAs.applyTransparency()
 	if not character then
 		return
 	end
-	local horns = character:FindFirstChild("FrozenHorns_Local")
 	local accRoots = {}
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Accessory") and child.Name:sub(1, 12) == "OVAccessory_" then
@@ -7604,7 +7639,7 @@ function VisualsAPI.SpawnAs.applyTransparency()
 	end
 	for _, inst in ipairs(character:GetDescendants()) do
 		if inst:IsA("BasePart") or inst:IsA("Decal") then
-			local keepVisible = horns and inst:IsDescendantOf(horns)
+			local keepVisible = false
 			if not keepVisible then
 				local node = inst
 				while node and node ~= character do
@@ -7693,10 +7728,6 @@ function VisualsAPI.SpawnAs.start(character)
 			Time = 6,
 		})
 		VisualsAPI.SpawnAs.restoreTransparency()
-		if VisualsAPI.SpawnAs.hornsDetached then
-			VisualsAPI.SpawnAs.hornsDetached = false
-			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
-		end
 		if VisualsAPI.Accessories then
 			VisualsAPI.Accessories.restore(VisualsAPI.Accessories.ctx)
 		end
@@ -7739,9 +7770,6 @@ function VisualsAPI.SpawnAs.start(character)
 			end
 			if dummyHead then
 				haloPart.CFrame = CFrame.new(dummyHead.Position.X, dummyHead.Position.Y + 1.5, dummyHead.Position.Z)
-				if VisualsAPI.followHorns(character, "FrozenHorns_Local", dummyHead) then
-					VisualsAPI.SpawnAs.hornsDetached = true
-				end
 			end
 			if VisualsAPI.Accessories then
 				VisualsAPI.Accessories.followDummy(VisualsAPI.Accessories.ctx, data.Model)
@@ -7785,10 +7813,6 @@ function VisualsAPI.SpawnAs.set(on)
 		end
 		VisualsAPI.SpawnAs.cleanupDummy()
 		VisualsAPI.SpawnAs.restoreTransparency()
-		if VisualsAPI.SpawnAs.hornsDetached then
-			VisualsAPI.SpawnAs.hornsDetached = false
-			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
-		end
 		if VisualsAPI.Accessories then
 			VisualsAPI.Accessories.restore(VisualsAPI.Accessories.ctx)
 		end
@@ -8025,8 +8049,19 @@ end
 
 function VisualsAPI.Accessories.equip(ctx, name)
 	local id = VisualsAPI.Accessories.items[name]
-	if not id or ctx.equipped[name] then
+	if not id then
 		return
+	end
+	local existing = ctx.equipped[name]
+	if existing then
+		local character = ctx.player and ctx.player.Character
+		if existing.loading or (existing.accessory and character and existing.accessory:IsDescendantOf(character)) then
+			return
+		end
+		if existing.accessory then
+			existing.accessory:Destroy()
+		end
+		ctx.equipped[name] = nil
 	end
 	ctx.equipped[name] = { loading = true }
 	ctx.loadTokens[name] = (ctx.loadTokens[name] or 0) + 1
@@ -8044,6 +8079,20 @@ function VisualsAPI.Accessories.equip(ctx, name)
 			return
 		end
 		local character = ctx.player and ctx.player.Character
+		if character then
+			character:WaitForChild("Head", 5)
+			if ctx.loadTokens[name] ~= token or not ctx.selected[name] or (ctx.player and ctx.player.Character ~= character) then
+				if success and objects then
+					for _, obj in ipairs(objects) do
+						obj:Destroy()
+					end
+				end
+				if ctx.equipped[name] and ctx.equipped[name].loading then
+					ctx.equipped[name] = nil
+				end
+				return
+			end
+		end
 		local asset = success and objects and objects[1] or nil
 		local accessory = asset and (asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)) or nil
 		local handle = accessory and accessory:FindFirstChild("Handle") or nil
@@ -8162,8 +8211,12 @@ function VisualsAPI.Accessories.restore(ctx)
 end
 
 function VisualsAPI.Accessories.respawnReequip(ctx)
+	local character = ctx.player and ctx.player.Character
 	for name, entry in pairs(ctx.equipped) do
-		if not entry.accessory or not entry.accessory.Parent then
+		if not entry.accessory or not character or not entry.accessory:IsDescendantOf(character) then
+			if entry.accessory then
+				entry.accessory:Destroy()
+			end
 			ctx.equipped[name] = nil
 		end
 	end
@@ -8464,6 +8517,7 @@ function VisualsAPI.Cleanup()
 	setFollowers(false)
 	if VisualsAPI.SpawnAs then VisualsAPI.SpawnAs.set(false) end
 	if VisualsAPI.Accessories then VisualsAPI.Accessories.removeAll(VisualsAPI.Accessories.ctx) end
+	if VisualsAPI.KorbloxLegs and VisualsAPI.KorbloxLegs.choice ~= "None" then VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, "None", VisualsAPI.KorbloxLegs.localState, nil) end
 	stopEmote()
 	cleanupSounds()
 	if landingState.conn then
