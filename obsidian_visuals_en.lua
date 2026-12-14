@@ -1725,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.0",
+	Footer = "Beijing visuals | V3.22.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7119,7 +7119,7 @@ VisualsAPI.KorbloxLegs = {
 	rightId = 139607718,
 	leftId = 139607673,
 	choice = "None",
-	localState = {},
+	localState = { notify = true },
 }
 
 function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, afterApply)
@@ -7148,40 +7148,21 @@ function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, afterApply)
 			state.originals = {
 				RightLeg = desc.RightLeg,
 				LeftLeg = desc.LeftLeg,
-				RightUpperLeg = desc.RightUpperLeg,
-				RightLowerLeg = desc.RightLowerLeg,
-				RightFoot = desc.RightFoot,
-				LeftUpperLeg = desc.LeftUpperLeg,
-				LeftLowerLeg = desc.LeftLowerLeg,
-				LeftFoot = desc.LeftFoot,
 			}
 		end
 		local o = state.originals
-		if choice == "Right" or choice == "Both" then
-			desc.RightLeg = VisualsAPI.KorbloxLegs.rightId
-			desc.RightUpperLeg = 0
-			desc.RightLowerLeg = 0
-			desc.RightFoot = 0
-		else
-			desc.RightLeg = o.RightLeg
-			desc.RightUpperLeg = o.RightUpperLeg
-			desc.RightLowerLeg = o.RightLowerLeg
-			desc.RightFoot = o.RightFoot
-		end
-		if choice == "Left" or choice == "Both" then
-			desc.LeftLeg = VisualsAPI.KorbloxLegs.leftId
-			desc.LeftUpperLeg = 0
-			desc.LeftLowerLeg = 0
-			desc.LeftFoot = 0
-		else
-			desc.LeftLeg = o.LeftLeg
-			desc.LeftUpperLeg = o.LeftUpperLeg
-			desc.LeftLowerLeg = o.LeftLowerLeg
-			desc.LeftFoot = o.LeftFoot
-		end
-		local applied = pcall(function()
+		desc.RightLeg = (choice == "Right" or choice == "Both") and VisualsAPI.KorbloxLegs.rightId or o.RightLeg
+		desc.LeftLeg = (choice == "Left" or choice == "Both") and VisualsAPI.KorbloxLegs.leftId or o.LeftLeg
+		local applied, applyErr = pcall(function()
 			humanoid:ApplyDescriptionAsync(desc)
 		end)
+		if not applied and state.notify then
+			Library:Notify({
+				Title = t("Korblox Legs"),
+				Description = tostring(applyErr),
+				Time = 6,
+			})
+		end
 		if state.generation ~= generation then
 			return
 		end
