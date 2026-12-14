@@ -1725,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.3",
+	Footer = "Beijing visuals | V3.22.4",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7218,7 +7218,7 @@ function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
 			if legLength <= 0 then
 				legLength = 2.6
 			end
-			scaleFactor = legLength / 1.3
+			scaleFactor = legLength / 1.55
 		end
 		desc.HeightScale = scaleValue("BodyHeightScale") * scaleFactor
 		desc.WidthScale = scaleValue("BodyWidthScale") * scaleFactor
@@ -7311,19 +7311,18 @@ function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
 					part.Transparency = target
 				end
 			end
-			if isR15 then
-				for side, legPart in pairs(legPartBySide) do
+			for side, legPart in pairs(legPartBySide) do
+				if isR15 then
 					local thigh = char:FindFirstChild(side .. "UpperLeg")
 					if thigh then
 						local hipCFrame = thigh.CFrame * CFrame.new(0, thigh.Size.Y / 2, 0)
 						legPart.CFrame = hipCFrame * CFrame.new(0, -legPart.Size.Y / 2, 0)
 					end
-				end
-			else
-				animTimer += dt
-				if animTimer >= FOLLOWER_UPDATE_RATE then
-					animTimer = 0
-					syncFollowerAnimations(hum, data)
+				else
+					local realLeg = char:FindFirstChild(side .. " Leg")
+					if realLeg then
+						legPart.CFrame = realLeg.CFrame * CFrame.new(0, 0.3, 0)
+					end
 				end
 			end
 		end)
