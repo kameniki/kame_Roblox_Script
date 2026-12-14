@@ -323,7 +323,7 @@ local LOCALES = {
 		["Meme"] = "ミーム",
 		["Spawn as Character"] = "キャラクターとして生まれる",
 		["Character"] = "キャラクター",
-		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "自分のキャラクターを透明にして、その位置にブレインロットのダミーを配置し、アニメーションを真似させます。ローカルのみ。",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "自分のキャラクターを透明にして、その位置にブレインロットのダミーを配置し、アニメーションを真似させます。このスクリプトを使っている相手からも見えます。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -581,7 +581,7 @@ local LOCALES = {
 		["Meme"] = "밈",
 		["Spawn as Character"] = "캐릭터로 스폰",
 		["Character"] = "캐릭터",
-		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "자신의 캐릭터를 투명하게 만들고 그 위치에 브레인롯 더미를 배치해 애니메이션을 따라 합니다. 로컬 전용.",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "자신의 캐릭터를 투명하게 만들고 그 위치에 브레인롯 더미를 배치해 애니메이션을 따라 합니다. 이 스크립트를 쓰는 상대에게도 보입니다.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -839,7 +839,7 @@ local LOCALES = {
 		["Meme"] = "迷因",
 		["Spawn as Character"] = "以角色身份生成",
 		["Character"] = "角色",
-		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "将你的角色变透明，并在其位置放置 Brainrot 假人模仿你的动画。仅本地可见。",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "将你的角色变透明，并在其位置放置 Brainrot 假人模仿你的动画。使用此脚本的其他玩家也能看到。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1097,7 +1097,7 @@ local LOCALES = {
 		["Meme"] = "Meme",
 		["Spawn as Character"] = "Aparecer como personaje",
 		["Character"] = "Personaje",
-		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "Oculta tu personaje y pone un maniquí Brainrot en su lugar, copiando tus animaciones. Solo local.",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Oculta tu personaje y pone un maniquí Brainrot en su lugar, copiando tus animaciones. Quienes usen este script también lo verán.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1355,7 +1355,7 @@ local LOCALES = {
 		["Meme"] = "Meme",
 		["Spawn as Character"] = "Nascer como personagem",
 		["Character"] = "Personagem",
-		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "Esconde seu personagem e coloca um boneco Brainrot no lugar, copiando suas animações. Apenas local.",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Esconde seu personagem e coloca um boneco Brainrot no lugar, copiando suas animações. Quem usa este script também vê.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1613,7 +1613,7 @@ local LOCALES = {
 		["Meme"] = "Мем",
 		["Spawn as Character"] = "Появиться персонажем",
 		["Character"] = "Персонаж",
-		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."] = "Скрывает вашего персонажа и ставит на его место манекен Brainrot, повторяющий ваши анимации. Только локально.",
+		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Скрывает вашего персонажа и ставит на его место манекен Brainrot, повторяющий ваши анимации. Другие пользователи скрипта тоже это увидят.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1641,7 +1641,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.14.0",
+	Footer = "Beijing visuals | V3.15.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5081,6 +5081,10 @@ local function myPeerState()
 			on = tg("CarToggle"),
 			preset = op("CarPreset") or "Sports Car",
 		},
+		spawn = {
+			on = tg("SpawnAsToggle"),
+			character = op("SpawnAsCharacter") or "Tung Tung Tung Sahur",
+		},
 		env = {
 			rain = tg("RainToggle"),
 			rainAmt = op("RainAmount") or 600,
@@ -5489,6 +5493,7 @@ local function removePeerRig(userId)
 	end
 	stopPeerBrainrot(rig)
 	stopPeerCar(rig, rigPlayer)
+	peerState.stopPeerSpawn(rig, rigPlayer)
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
@@ -5643,6 +5648,129 @@ local function startPeerCar(rig, presetName)
 	end)
 end
 
+function peerState.peerSpawnBody(rig, character, on)
+	if on then
+		rig.spawnOriginals = rig.spawnOriginals or setmetatable({}, { __mode = "k" })
+		for _, obj in ipairs(character:GetDescendants()) do
+			if obj:IsA("BasePart") or obj:IsA("Decal") then
+				if rig.spawnOriginals[obj] == nil then
+					rig.spawnOriginals[obj] = obj.Transparency
+				end
+				obj.Transparency = 1
+			end
+		end
+	else
+		if rig.spawnOriginals then
+			for part, value in pairs(rig.spawnOriginals) do
+				if part and part.Parent then
+					part.Transparency = value
+				end
+			end
+			rig.spawnOriginals = setmetatable({}, { __mode = "k" })
+		end
+	end
+end
+
+function peerState.stopPeerSpawn(rig, player)
+	rig.spawnWanted = false
+	rig.spawnCharacter = nil
+	if rig.spawnConn then
+		rig.spawnConn:Disconnect()
+		rig.spawnConn = nil
+	end
+	if rig.spawnData then
+		local tracks = FollowerSyncedTracks[rig.spawnData]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[rig.spawnData] = nil
+		end
+		if rig.spawnData.Model then
+			rig.spawnData.Model:Destroy()
+		end
+		rig.spawnData = nil
+	end
+	if player and player.Character then
+		peerState.peerSpawnBody(rig, player.Character, false)
+	end
+end
+
+function peerState.startPeerSpawn(rig, player, characterName)
+	if rig.spawnCharacter == characterName and (rig.spawnData or rig.spawnSpawning) then
+		return
+	end
+	if rig.spawnConn then
+		rig.spawnConn:Disconnect()
+		rig.spawnConn = nil
+	end
+	if rig.spawnData then
+		local tracks = FollowerSyncedTracks[rig.spawnData]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[rig.spawnData] = nil
+		end
+		if rig.spawnData.Model then
+			rig.spawnData.Model:Destroy()
+		end
+		rig.spawnData = nil
+	end
+	rig.spawnWanted = true
+	rig.spawnCharacter = characterName
+	rig.spawnSpawning = true
+	task.spawn(function()
+		local bundleId = (VisualsAPI.SpawnAs and VisualsAPI.SpawnAs.bundles[characterName]) or 144713363604198
+		local success, result = pcall(function()
+			return createFollowerDummy({ Name = "OVPeerSpawnDummy", Id = bundleId, Offset = CFrame.new() })
+		end)
+		rig.spawnSpawning = false
+		if not rig.spawnWanted or rig.spawnCharacter ~= characterName or peerState.rigs[player.UserId] ~= rig then
+			if success and result and result.Model then
+				result.Model:Destroy()
+			end
+			return
+		end
+		if not success or not result then
+			rig.spawnCharacter = nil
+			return
+		end
+		local data = result
+		rig.spawnData = data
+		local dummyHumanoid = data.Model:FindFirstChildOfClass("Humanoid")
+		local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
+		local elapsed = 0
+		rig.spawnConn = RunService.Heartbeat:Connect(function(dt)
+			local character = player.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if not humanoid or not root then
+				return
+			end
+			if data.Model and data.Model.Parent then
+				local yOffset = 0
+				if dummyHumanoid and dummyRoot then
+					yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2)
+						- (humanoid.HipHeight + root.Size.Y / 2)
+				end
+				data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
+			end
+			elapsed += dt
+			if elapsed >= FOLLOWER_UPDATE_RATE then
+				elapsed = 0
+				syncFollowerAnimations(humanoid, data)
+			end
+		end)
+	end)
+end
+
 local function applyPeerFx(rig, player, state)
 	rig.fx = state.fx or {}
 	if rig.tagLabel and state.executor then
@@ -5702,6 +5830,15 @@ local function applyPeerFx(rig, player, state)
 		end
 	else
 		stopPeerCar(rig, player)
+	end
+
+	if state.spawn and state.spawn.on and not (state.car and state.car.on) then
+		peerState.startPeerSpawn(rig, player, state.spawn.character or "Tung Tung Tung Sahur")
+		if char then
+			peerState.peerSpawnBody(rig, char, true)
+		end
+	else
+		peerState.stopPeerSpawn(rig, player)
 	end
 
 	local m = state.music
@@ -5844,6 +5981,9 @@ local function peerFrameLoop()
 				end
 				if rig.carPreset then
 					peerCarBody(rig, char, true)
+				end
+				if rig.spawnCharacter then
+					peerState.peerSpawnBody(rig, char, true)
 				end
 			end
 		end
@@ -6057,6 +6197,8 @@ local function stateSignature(s)
 		s.skybox.preset,
 		tostring(s.car and s.car.on),
 		s.car and s.car.preset or "",
+		tostring(s.spawn and s.spawn.on),
+		s.spawn and s.spawn.character or "",
 		tostring(s.env and s.env.rain),
 		tostring(s.env and s.env.rainAmt),
 		tostring(s.env and s.env.snow),
@@ -7441,7 +7583,7 @@ VisualsAPI.SpawnAs.box = Tabs.Meme:AddRightGroupbox(t("Spawn as Character"), "gh
 VisualsAPI.SpawnAs.box:AddToggle("SpawnAsToggle", {
 	Text = t("Spawn as Character"),
 	Default = false,
-	Tooltip = t("Hides your character and puts a Brainrot dummy in its place, copying your animations. Local only."),
+	Tooltip = t("Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."),
 	Callback = function(Value)
 		VisualsAPI.SpawnAs.set(Value)
 	end,
