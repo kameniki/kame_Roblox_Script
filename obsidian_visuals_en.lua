@@ -335,6 +335,7 @@ local LOCALES = {
 		["Spin Speed"] = "回転速度",
 		["Accessories"] = "アクセサリー",
 		["Equip catalog accessories on your character. Local only."] = "キャラクターにカタログのアクセサリーを装着します。自分の画面のみ。",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "キャラクターにカタログのアクセサリーを装着します。このスクリプトを使っているピアにも見えます。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -604,6 +605,7 @@ local LOCALES = {
 		["Spin Speed"] = "회전 속도",
 		["Accessories"] = "액세서리",
 		["Equip catalog accessories on your character. Local only."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 내 화면에만 보입니다.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -873,6 +875,7 @@ local LOCALES = {
 		["Spin Speed"] = "旋转速度",
 		["Accessories"] = "配饰",
 		["Equip catalog accessories on your character. Local only."] = "给角色佩戴目录配饰。仅自己可见。",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "给角色佩戴目录配饰。使用此脚本的同伴也能看到。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1142,6 +1145,7 @@ local LOCALES = {
 		["Spin Speed"] = "Velocidad de giro",
 		["Accessories"] = "Accesorios",
 		["Equip catalog accessories on your character. Local only."] = "Equipa accesorios del catálogo en tu personaje. Solo local.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipa accesorios del catálogo en tu personaje. Los pares con este script también los ven.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1411,6 +1415,7 @@ local LOCALES = {
 		["Spin Speed"] = "Velocidade de giro",
 		["Accessories"] = "Acessórios",
 		["Equip catalog accessories on your character. Local only."] = "Equipe acessórios do catálogo no seu personagem. Apenas local.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipe acessórios do catálogo no seu personagem. Pares com este script também veem.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1680,6 +1685,7 @@ local LOCALES = {
 		["Spin Speed"] = "Скорость вращения",
 		["Accessories"] = "Аксессуары",
 		["Equip catalog accessories on your character. Local only."] = "Надевает аксессуары из каталога на персонажа. Только локально.",
+		["Equip catalog accessories on your character. Peers running this script see them too."] = "Надевает аксессуары из каталога на персонажа. Пиры с этим скриптом тоже их видят.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1707,7 +1713,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.20.0",
+	Footer = "Beijing visuals | V3.21.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5177,6 +5183,7 @@ local function myPeerState()
 			spin = tg("SpawnAsSpin"),
 			spinSpeed = op("SpawnAsSpinSpeed") or 90,
 		},
+		accessories = VisualsAPI.Accessories and VisualsAPI.Accessories.selectedIds() or {},
 		env = {
 			rain = tg("RainToggle"),
 			rainAmt = op("RainAmount") or 600,
@@ -5589,6 +5596,10 @@ local function removePeerRig(userId)
 	stopPeerBrainrot(rig)
 	stopPeerCar(rig, rigPlayer)
 	peerState.stopPeerSpawn(rig, rigPlayer)
+	if rig.accCtx and VisualsAPI.Accessories then
+		VisualsAPI.Accessories.removeAll(rig.accCtx)
+		rig.accCtx = nil
+	end
 	for part, material in pairs(rig.ffOriginals) do
 		if part and part.Parent then
 			part.Material = material
@@ -5783,9 +5794,26 @@ function peerState.peerSpawnBody(rig, character, on)
 	if on then
 		rig.spawnOriginals = rig.spawnOriginals or setmetatable({}, { __mode = "k" })
 		local horns = character:FindFirstChild("OVPeerHorns")
+		local accRoots = {}
+		for _, child in ipairs(character:GetChildren()) do
+			if child:IsA("Accessory") and child.Name:sub(1, 16) == "OVPeerAccessory_" then
+				accRoots[child] = true
+			end
+		end
 		for _, obj in ipairs(character:GetDescendants()) do
 			if obj:IsA("BasePart") or obj:IsA("Decal") then
-				if horns and obj:IsDescendantOf(horns) then
+				local keepVisible = horns and obj:IsDescendantOf(horns)
+				if not keepVisible then
+					local node = obj
+					while node and node ~= character do
+						if accRoots[node] then
+							keepVisible = true
+							break
+						end
+						node = node.Parent
+					end
+				end
+				if keepVisible then
 					if obj.Transparency ~= 0 then
 						obj.Transparency = 0
 					end
@@ -5840,6 +5868,9 @@ function peerState.stopPeerSpawn(rig, player)
 		if player then
 			VisualsAPI.restoreHorns(player.Character, "OVPeerHorns")
 		end
+	end
+	if rig.accCtx and VisualsAPI.Accessories then
+		VisualsAPI.Accessories.restore(rig.accCtx)
 	end
 end
 
@@ -5920,6 +5951,9 @@ function peerState.startPeerSpawn(rig, player, characterName)
 						rig.spawnHornsDetached = true
 					end
 				end
+				if rig.accCtx and VisualsAPI.Accessories then
+					VisualsAPI.Accessories.followDummy(rig.accCtx, data.Model)
+				end
 			end
 			VisualsAPI.enforceNoCollide(data.Model)
 			elapsed += dt
@@ -5992,6 +6026,24 @@ local function applyPeerFx(rig, player, state)
 		stopPeerCar(rig, player)
 	end
 
+	if VisualsAPI.Accessories then
+		if not rig.accCtx then
+			rig.accCtx = VisualsAPI.Accessories.newContext(player, "OVPeerAccessory_")
+			rig.accCtx.onEquipped = function()
+				if rig.accCtx and rig.accCtx.following and rig.spawnData and rig.spawnData.Model then
+					VisualsAPI.Accessories.followDummy(rig.accCtx, rig.spawnData.Model)
+				end
+			end
+		end
+		local wanted = {}
+		for _, id in ipairs(state.accessories or {}) do
+			local name = VisualsAPI.Accessories.byId[id]
+			if name then
+				wanted[name] = true
+			end
+		end
+		VisualsAPI.Accessories.setSelected(rig.accCtx, wanted)
+	end
 	if state.spawn and state.spawn.on and not (state.car and state.car.on) then
 		rig.spawnYaw = state.spawn.yaw or 0
 		rig.spawnSpin = state.spawn.spin == true
@@ -6147,6 +6199,9 @@ local function peerFrameLoop()
 				end
 				if rig.spawnCharacter then
 					peerState.peerSpawnBody(rig, char, true)
+				end
+				if rig.accCtx and VisualsAPI.Accessories then
+					VisualsAPI.Accessories.respawnReequip(rig.accCtx)
 				end
 			end
 		end
@@ -6365,6 +6420,7 @@ local function stateSignature(s)
 		tostring(s.spawn and s.spawn.yaw),
 		tostring(s.spawn and s.spawn.spin),
 		tostring(s.spawn and s.spawn.spinSpeed),
+		table.concat(s.accessories or {}, ","),
 		tostring(s.env and s.env.rain),
 		tostring(s.env and s.env.rainAmt),
 		tostring(s.env and s.env.snow),
@@ -7642,7 +7698,7 @@ function VisualsAPI.SpawnAs.start(character)
 			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
 		end
 		if VisualsAPI.Accessories then
-			VisualsAPI.Accessories.restore()
+			VisualsAPI.Accessories.restore(VisualsAPI.Accessories.ctx)
 		end
 		return
 	end
@@ -7688,7 +7744,7 @@ function VisualsAPI.SpawnAs.start(character)
 				end
 			end
 			if VisualsAPI.Accessories then
-				VisualsAPI.Accessories.followDummy(data.Model)
+				VisualsAPI.Accessories.followDummy(VisualsAPI.Accessories.ctx, data.Model)
 			end
 		end
 		VisualsAPI.enforceNoCollide(data.Model)
@@ -7734,7 +7790,7 @@ function VisualsAPI.SpawnAs.set(on)
 			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
 		end
 		if VisualsAPI.Accessories then
-			VisualsAPI.Accessories.restore()
+			VisualsAPI.Accessories.restore(VisualsAPI.Accessories.ctx)
 		end
 	end
 end
@@ -7880,12 +7936,41 @@ VisualsAPI.Accessories = {
 		["Gold Clockwork Headphones"] = 16477149823,
 		["Verdant Crown"] = 13241836994,
 		["Violet Valkyrie"] = 1402432199,
+		["Frozen Horns"] = 74891470,
+		["Poisoned Horns of the Toxic Wasteland"] = 1744060292,
+		["Fiery Horns of the Netherworld"] = 215718515,
 	},
-	selected = {},
-	equipped = {},
-	loadTokens = {},
-	following = false,
+	byId = {},
 }
+
+for name, id in pairs(VisualsAPI.Accessories.items) do
+	VisualsAPI.Accessories.byId[id] = name
+end
+
+function VisualsAPI.Accessories.newContext(player, prefix)
+	return {
+		player = player,
+		prefix = prefix,
+		selected = {},
+		equipped = {},
+		loadTokens = {},
+		following = false,
+		notify = false,
+		onEquipped = nil,
+	}
+end
+
+function VisualsAPI.Accessories.selectedIds()
+	local ids = {}
+	for name in pairs(VisualsAPI.Accessories.ctx.selected) do
+		local id = VisualsAPI.Accessories.items[name]
+		if id then
+			table.insert(ids, id)
+		end
+	end
+	table.sort(ids)
+	return ids
+end
 
 function VisualsAPI.Accessories.findAttachment(model, name)
 	if not model or not name then
@@ -7914,8 +7999,8 @@ function VisualsAPI.Accessories.stripOutsideWelds(entry)
 	end
 end
 
-function VisualsAPI.Accessories.weldToCharacter(entry)
-	local character = LocalPlayer.Character
+function VisualsAPI.Accessories.weldToCharacter(ctx, entry)
+	local character = ctx.player and ctx.player.Character
 	local handle = entry.handle
 	if not character or not handle or not handle.Parent then
 		return
@@ -7938,19 +8023,19 @@ function VisualsAPI.Accessories.weldToCharacter(entry)
 	weld.Parent = handle
 end
 
-function VisualsAPI.Accessories.equip(name)
+function VisualsAPI.Accessories.equip(ctx, name)
 	local id = VisualsAPI.Accessories.items[name]
-	if not id or VisualsAPI.Accessories.equipped[name] then
+	if not id or ctx.equipped[name] then
 		return
 	end
-	VisualsAPI.Accessories.equipped[name] = { loading = true }
-	VisualsAPI.Accessories.loadTokens[name] = (VisualsAPI.Accessories.loadTokens[name] or 0) + 1
-	local token = VisualsAPI.Accessories.loadTokens[name]
+	ctx.equipped[name] = { loading = true }
+	ctx.loadTokens[name] = (ctx.loadTokens[name] or 0) + 1
+	local token = ctx.loadTokens[name]
 	task.spawn(function()
 		local success, objects = pcall(function()
 			return game:GetObjects("rbxassetid://" .. id)
 		end)
-		if VisualsAPI.Accessories.loadTokens[name] ~= token or not VisualsAPI.Accessories.selected[name] then
+		if ctx.loadTokens[name] ~= token or not ctx.selected[name] then
 			if success and objects then
 				for _, obj in ipairs(objects) do
 					obj:Destroy()
@@ -7958,7 +8043,7 @@ function VisualsAPI.Accessories.equip(name)
 			end
 			return
 		end
-		local character = LocalPlayer.Character
+		local character = ctx.player and ctx.player.Character
 		local asset = success and objects and objects[1] or nil
 		local accessory = asset and (asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)) or nil
 		local handle = accessory and accessory:FindFirstChild("Handle") or nil
@@ -7966,15 +8051,17 @@ function VisualsAPI.Accessories.equip(name)
 			if asset then
 				asset:Destroy()
 			end
-			VisualsAPI.Accessories.equipped[name] = nil
-			Library:Notify({
-				Title = t("Accessories"),
-				Description = name .. ": " .. tostring(objects),
-				Time = 5,
-			})
+			ctx.equipped[name] = nil
+			if ctx.notify then
+				Library:Notify({
+					Title = t("Accessories"),
+					Description = name .. ": " .. tostring(objects),
+					Time = 5,
+				})
+			end
 			return
 		end
-		accessory.Name = "OVAccessory_" .. name
+		accessory.Name = ctx.prefix .. name
 		for _, inst in ipairs(accessory:GetDescendants()) do
 			if inst:IsA("BasePart") then
 				inst.CanCollide = false
@@ -7994,31 +8081,31 @@ function VisualsAPI.Accessories.equip(name)
 			offset = (handleAtt and charAtt) and handleAtt.CFrame:Inverse() or nil,
 		}
 		accessory.Parent = character
-		VisualsAPI.Accessories.equipped[name] = entry
-		VisualsAPI.Accessories.weldToCharacter(entry)
-		if VisualsAPI.Accessories.following and VisualsAPI.SpawnAs.data and VisualsAPI.SpawnAs.data.Model then
-			VisualsAPI.Accessories.followDummy(VisualsAPI.SpawnAs.data.Model)
+		ctx.equipped[name] = entry
+		VisualsAPI.Accessories.weldToCharacter(ctx, entry)
+		if ctx.onEquipped then
+			ctx.onEquipped()
 		end
 	end)
 end
 
-function VisualsAPI.Accessories.unequip(name)
-	VisualsAPI.Accessories.loadTokens[name] = (VisualsAPI.Accessories.loadTokens[name] or 0) + 1
-	local entry = VisualsAPI.Accessories.equipped[name]
-	VisualsAPI.Accessories.equipped[name] = nil
+function VisualsAPI.Accessories.unequip(ctx, name)
+	ctx.loadTokens[name] = (ctx.loadTokens[name] or 0) + 1
+	local entry = ctx.equipped[name]
+	ctx.equipped[name] = nil
 	if entry and entry.accessory then
 		entry.accessory:Destroy()
 	end
 end
 
-function VisualsAPI.Accessories.removeAll()
-	for name in pairs(VisualsAPI.Accessories.equipped) do
-		VisualsAPI.Accessories.unequip(name)
+function VisualsAPI.Accessories.removeAll(ctx)
+	for name in pairs(ctx.equipped) do
+		VisualsAPI.Accessories.unequip(ctx, name)
 	end
-	VisualsAPI.Accessories.following = false
+	ctx.following = false
 end
 
-function VisualsAPI.Accessories.setSelected(value)
+function VisualsAPI.Accessories.setSelected(ctx, value)
 	local selected = {}
 	if type(value) == "table" then
 		for k, v in pairs(value) do
@@ -8029,19 +8116,19 @@ function VisualsAPI.Accessories.setSelected(value)
 			end
 		end
 	end
-	VisualsAPI.Accessories.selected = selected
+	ctx.selected = selected
 	for name in pairs(VisualsAPI.Accessories.items) do
-		if selected[name] and not VisualsAPI.Accessories.equipped[name] then
-			VisualsAPI.Accessories.equip(name)
-		elseif not selected[name] and VisualsAPI.Accessories.equipped[name] then
-			VisualsAPI.Accessories.unequip(name)
+		if selected[name] and not ctx.equipped[name] then
+			VisualsAPI.Accessories.equip(ctx, name)
+		elseif not selected[name] and ctx.equipped[name] then
+			VisualsAPI.Accessories.unequip(ctx, name)
 		end
 	end
 end
 
-function VisualsAPI.Accessories.followDummy(dummyModel)
-	VisualsAPI.Accessories.following = true
-	for _, entry in pairs(VisualsAPI.Accessories.equipped) do
+function VisualsAPI.Accessories.followDummy(ctx, dummyModel)
+	ctx.following = true
+	for _, entry in pairs(ctx.equipped) do
 		local handle = entry.handle
 		if handle and handle.Parent then
 			if not handle.Anchored then
@@ -8062,41 +8149,70 @@ function VisualsAPI.Accessories.followDummy(dummyModel)
 	end
 end
 
-function VisualsAPI.Accessories.restore()
-	if not VisualsAPI.Accessories.following then
+function VisualsAPI.Accessories.restore(ctx)
+	if not ctx.following then
 		return
 	end
-	VisualsAPI.Accessories.following = false
-	for _, entry in pairs(VisualsAPI.Accessories.equipped) do
+	ctx.following = false
+	for _, entry in pairs(ctx.equipped) do
 		if entry.handle and entry.handle.Parent then
-			VisualsAPI.Accessories.weldToCharacter(entry)
+			VisualsAPI.Accessories.weldToCharacter(ctx, entry)
 		end
+	end
+end
+
+function VisualsAPI.Accessories.respawnReequip(ctx)
+	for name, entry in pairs(ctx.equipped) do
+		if not entry.accessory or not entry.accessory.Parent then
+			ctx.equipped[name] = nil
+		end
+	end
+	ctx.following = false
+	for name in pairs(ctx.selected) do
+		VisualsAPI.Accessories.equip(ctx, name)
+	end
+end
+
+VisualsAPI.Accessories.ctx = VisualsAPI.Accessories.newContext(LocalPlayer, "OVAccessory_")
+VisualsAPI.Accessories.ctx.notify = true
+VisualsAPI.Accessories.ctx.onEquipped = function()
+	local ctx = VisualsAPI.Accessories.ctx
+	if ctx.following and VisualsAPI.SpawnAs.data and VisualsAPI.SpawnAs.data.Model then
+		VisualsAPI.Accessories.followDummy(ctx, VisualsAPI.SpawnAs.data.Model)
 	end
 end
 
 table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function(character)
 	task.wait(0.5)
-	for name, entry in pairs(VisualsAPI.Accessories.equipped) do
-		if not entry.accessory or not entry.accessory.Parent then
-			VisualsAPI.Accessories.equipped[name] = nil
-		end
-	end
-	VisualsAPI.Accessories.following = false
-	for name in pairs(VisualsAPI.Accessories.selected) do
-		VisualsAPI.Accessories.equip(name)
-	end
+	VisualsAPI.Accessories.respawnReequip(VisualsAPI.Accessories.ctx)
 end))
 
 VisualsAPI.Accessories.box = Tabs.Character:AddRightGroupbox(t("Accessories"), "crown")
 
 VisualsAPI.Accessories.box:AddDropdown("AccessorySelect", {
-	Values = { "Wings of Duality", "Ice Valkyrie", "Clockwork's Shades", "The Ice Crown", "Dominus Aureus", "Lord of the Federation", "8-Bit Royal Crown", "Shaggy", "Gold Clockwork Headphones", "Verdant Crown", "Violet Valkyrie" },
+	Values = { "Wings of Duality", "Ice Valkyrie", "Clockwork's Shades", "The Ice Crown", "Dominus Aureus", "Lord of the Federation", "8-Bit Royal Crown", "Shaggy", "Gold Clockwork Headphones", "Verdant Crown", "Violet Valkyrie", "Frozen Horns", "Poisoned Horns of the Toxic Wasteland", "Fiery Horns of the Netherworld" },
 	Default = {},
 	Multi = true,
 	Text = t("Accessories"),
-	Tooltip = t("Equip catalog accessories on your character. Local only."),
+	Tooltip = t("Equip catalog accessories on your character. Peers running this script see them too."),
+	ValueImages = {
+		["Wings of Duality"] = "rbxthumb://type=Asset&id=493489765&w=150&h=150",
+		["Ice Valkyrie"] = "rbxthumb://type=Asset&id=4390891467&w=150&h=150",
+		["Clockwork's Shades"] = "rbxthumb://type=Asset&id=11748356&w=150&h=150",
+		["The Ice Crown"] = "rbxthumb://type=Asset&id=1323384&w=150&h=150",
+		["Dominus Aureus"] = "rbxthumb://type=Asset&id=138932314&w=150&h=150",
+		["Lord of the Federation"] = "rbxthumb://type=Asset&id=88885069&w=150&h=150",
+		["8-Bit Royal Crown"] = "rbxthumb://type=Asset&id=10159600649&w=150&h=150",
+		["Shaggy"] = "rbxthumb://type=Asset&id=20573078&w=150&h=150",
+		["Gold Clockwork Headphones"] = "rbxthumb://type=Asset&id=16477149823&w=150&h=150",
+		["Verdant Crown"] = "rbxthumb://type=Asset&id=13241836994&w=150&h=150",
+		["Violet Valkyrie"] = "rbxthumb://type=Asset&id=1402432199&w=150&h=150",
+		["Frozen Horns"] = "rbxthumb://type=Asset&id=74891470&w=150&h=150",
+		["Poisoned Horns of the Toxic Wasteland"] = "rbxthumb://type=Asset&id=1744060292&w=150&h=150",
+		["Fiery Horns of the Netherworld"] = "rbxthumb://type=Asset&id=215718515&w=150&h=150",
+	},
 	Callback = function(Value)
-		VisualsAPI.Accessories.setSelected(Value)
+		VisualsAPI.Accessories.setSelected(VisualsAPI.Accessories.ctx, Value)
 	end,
 })
 
@@ -8232,7 +8348,7 @@ VisualsAPI.TeleportQueue.box:AddButton({
 SaveManager:LoadAutoloadConfig()
 
 if VisualsAPI.Accessories and Options.AccessorySelect then
-	VisualsAPI.Accessories.setSelected(Options.AccessorySelect.Value)
+	VisualsAPI.Accessories.setSelected(VisualsAPI.Accessories.ctx, Options.AccessorySelect.Value)
 end
 
 if tg("PeerSyncToggle") then
@@ -8347,7 +8463,7 @@ function VisualsAPI.Cleanup()
 	setResStretch(false)
 	setFollowers(false)
 	if VisualsAPI.SpawnAs then VisualsAPI.SpawnAs.set(false) end
-	if VisualsAPI.Accessories then VisualsAPI.Accessories.removeAll() end
+	if VisualsAPI.Accessories then VisualsAPI.Accessories.removeAll(VisualsAPI.Accessories.ctx) end
 	stopEmote()
 	cleanupSounds()
 	if landingState.conn then
