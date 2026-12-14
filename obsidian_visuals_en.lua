@@ -333,6 +333,8 @@ local LOCALES = {
 		["Rotation Offset"] = "回転オフセット",
 		["Spin"] = "回転",
 		["Spin Speed"] = "回転速度",
+		["Accessories"] = "アクセサリー",
+		["Equip catalog accessories on your character. Local only."] = "キャラクターにカタログのアクセサリーを装着します。自分の画面のみ。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -600,6 +602,8 @@ local LOCALES = {
 		["Rotation Offset"] = "회전 오프셋",
 		["Spin"] = "회전",
 		["Spin Speed"] = "회전 속도",
+		["Accessories"] = "액세서리",
+		["Equip catalog accessories on your character. Local only."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 내 화면에만 보입니다.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -867,6 +871,8 @@ local LOCALES = {
 		["Rotation Offset"] = "旋转偏移",
 		["Spin"] = "旋转",
 		["Spin Speed"] = "旋转速度",
+		["Accessories"] = "配饰",
+		["Equip catalog accessories on your character. Local only."] = "给角色佩戴目录配饰。仅自己可见。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1134,6 +1140,8 @@ local LOCALES = {
 		["Rotation Offset"] = "Desplazamiento de rotación",
 		["Spin"] = "Girar",
 		["Spin Speed"] = "Velocidad de giro",
+		["Accessories"] = "Accesorios",
+		["Equip catalog accessories on your character. Local only."] = "Equipa accesorios del catálogo en tu personaje. Solo local.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1401,6 +1409,8 @@ local LOCALES = {
 		["Rotation Offset"] = "Deslocamento de rotação",
 		["Spin"] = "Girar",
 		["Spin Speed"] = "Velocidade de giro",
+		["Accessories"] = "Acessórios",
+		["Equip catalog accessories on your character. Local only."] = "Equipe acessórios do catálogo no seu personagem. Apenas local.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1668,6 +1678,8 @@ local LOCALES = {
 		["Rotation Offset"] = "Смещение поворота",
 		["Spin"] = "Вращение",
 		["Spin Speed"] = "Скорость вращения",
+		["Accessories"] = "Аксессуары",
+		["Equip catalog accessories on your character. Local only."] = "Надевает аксессуары из каталога на персонажа. Только локально.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1695,7 +1707,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.19.1",
+	Footer = "Beijing visuals | V3.20.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7528,9 +7540,26 @@ function VisualsAPI.SpawnAs.applyTransparency()
 		return
 	end
 	local horns = character:FindFirstChild("FrozenHorns_Local")
+	local accRoots = {}
+	for _, child in ipairs(character:GetChildren()) do
+		if child:IsA("Accessory") and child.Name:sub(1, 12) == "OVAccessory_" then
+			accRoots[child] = true
+		end
+	end
 	for _, inst in ipairs(character:GetDescendants()) do
 		if inst:IsA("BasePart") or inst:IsA("Decal") then
-			if horns and inst:IsDescendantOf(horns) then
+			local keepVisible = horns and inst:IsDescendantOf(horns)
+			if not keepVisible then
+				local node = inst
+				while node and node ~= character do
+					if accRoots[node] then
+						keepVisible = true
+						break
+					end
+					node = node.Parent
+				end
+			end
+			if keepVisible then
 				if inst.Transparency ~= 0 then
 					inst.Transparency = 0
 				end
@@ -7612,6 +7641,9 @@ function VisualsAPI.SpawnAs.start(character)
 			VisualsAPI.SpawnAs.hornsDetached = false
 			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
 		end
+		if VisualsAPI.Accessories then
+			VisualsAPI.Accessories.restore()
+		end
 		return
 	end
 
@@ -7655,6 +7687,9 @@ function VisualsAPI.SpawnAs.start(character)
 					VisualsAPI.SpawnAs.hornsDetached = true
 				end
 			end
+			if VisualsAPI.Accessories then
+				VisualsAPI.Accessories.followDummy(data.Model)
+			end
 		end
 		VisualsAPI.enforceNoCollide(data.Model)
 		transTimer += dt
@@ -7697,6 +7732,9 @@ function VisualsAPI.SpawnAs.set(on)
 		if VisualsAPI.SpawnAs.hornsDetached then
 			VisualsAPI.SpawnAs.hornsDetached = false
 			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
+		end
+		if VisualsAPI.Accessories then
+			VisualsAPI.Accessories.restore()
 		end
 	end
 end
@@ -7826,6 +7864,242 @@ VisualsAPI.SpawnAs.box:AddSlider("SpawnAsSpinSpeed", {
 	Max = 1440,
 	Rounding = 0,
 })
+----------------------------------------------------------------
+-- Character tab: Accessories (catalog items, multi-select)
+----------------------------------------------------------------
+VisualsAPI.Accessories = {
+	items = {
+		["Wings of Duality"] = 493489765,
+		["Ice Valkyrie"] = 4390891467,
+		["Clockwork's Shades"] = 11748356,
+		["The Ice Crown"] = 1323384,
+		["Dominus Aureus"] = 138932314,
+		["Lord of the Federation"] = 88885069,
+		["8-Bit Royal Crown"] = 10159600649,
+		["Shaggy"] = 20573078,
+		["Gold Clockwork Headphones"] = 16477149823,
+		["Verdant Crown"] = 13241836994,
+		["Violet Valkyrie"] = 1402432199,
+	},
+	selected = {},
+	equipped = {},
+	loadTokens = {},
+	following = false,
+}
+
+function VisualsAPI.Accessories.findAttachment(model, name)
+	if not model or not name then
+		return nil
+	end
+	for _, inst in ipairs(model:GetDescendants()) do
+		if inst:IsA("Attachment") and inst.Name == name then
+			local part = inst.Parent
+			if part and part:IsA("BasePart") and part.Parent == model then
+				return inst
+			end
+		end
+	end
+	return nil
+end
+
+function VisualsAPI.Accessories.stripOutsideWelds(entry)
+	local handle = entry.handle
+	for _, obj in ipairs(handle:GetChildren()) do
+		if obj:IsA("WeldConstraint") or obj:IsA("Weld") or obj:IsA("Motor6D") then
+			local other = obj.Part0 == handle and obj.Part1 or obj.Part0
+			if not other or not other:IsDescendantOf(entry.accessory) then
+				obj:Destroy()
+			end
+		end
+	end
+end
+
+function VisualsAPI.Accessories.weldToCharacter(entry)
+	local character = LocalPlayer.Character
+	local handle = entry.handle
+	if not character or not handle or not handle.Parent then
+		return
+	end
+	VisualsAPI.Accessories.stripOutsideWelds(entry)
+	local charAtt = VisualsAPI.Accessories.findAttachment(character, entry.attName)
+	local targetPart = charAtt and charAtt.Parent or character:FindFirstChild("Head")
+	if not targetPart then
+		return
+	end
+	handle.Anchored = false
+	if charAtt and entry.offset then
+		handle.CFrame = charAtt.WorldCFrame * entry.offset
+	else
+		handle.CFrame = targetPart.CFrame * CFrame.new(0, 1.2, 0)
+	end
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = targetPart
+	weld.Part1 = handle
+	weld.Parent = handle
+end
+
+function VisualsAPI.Accessories.equip(name)
+	local id = VisualsAPI.Accessories.items[name]
+	if not id or VisualsAPI.Accessories.equipped[name] then
+		return
+	end
+	VisualsAPI.Accessories.equipped[name] = { loading = true }
+	VisualsAPI.Accessories.loadTokens[name] = (VisualsAPI.Accessories.loadTokens[name] or 0) + 1
+	local token = VisualsAPI.Accessories.loadTokens[name]
+	task.spawn(function()
+		local success, objects = pcall(function()
+			return game:GetObjects("rbxassetid://" .. id)
+		end)
+		if VisualsAPI.Accessories.loadTokens[name] ~= token or not VisualsAPI.Accessories.selected[name] then
+			if success and objects then
+				for _, obj in ipairs(objects) do
+					obj:Destroy()
+				end
+			end
+			return
+		end
+		local character = LocalPlayer.Character
+		local asset = success and objects and objects[1] or nil
+		local accessory = asset and (asset:IsA("Accessory") and asset or asset:FindFirstChildWhichIsA("Accessory", true)) or nil
+		local handle = accessory and accessory:FindFirstChild("Handle") or nil
+		if not character or not accessory or not handle or not handle:IsA("BasePart") then
+			if asset then
+				asset:Destroy()
+			end
+			VisualsAPI.Accessories.equipped[name] = nil
+			Library:Notify({
+				Title = t("Accessories"),
+				Description = name .. ": " .. tostring(objects),
+				Time = 5,
+			})
+			return
+		end
+		accessory.Name = "OVAccessory_" .. name
+		for _, inst in ipairs(accessory:GetDescendants()) do
+			if inst:IsA("BasePart") then
+				inst.CanCollide = false
+				inst.CanTouch = false
+				inst.CanQuery = false
+				inst.Massless = true
+			end
+		end
+		handle.Anchored = true
+		local handleAtt = handle:FindFirstChildWhichIsA("Attachment")
+		local attName = handleAtt and handleAtt.Name or nil
+		local charAtt = VisualsAPI.Accessories.findAttachment(character, attName)
+		local entry = {
+			accessory = accessory,
+			handle = handle,
+			attName = attName,
+			offset = (handleAtt and charAtt) and handleAtt.CFrame:Inverse() or nil,
+		}
+		accessory.Parent = character
+		VisualsAPI.Accessories.equipped[name] = entry
+		VisualsAPI.Accessories.weldToCharacter(entry)
+		if VisualsAPI.Accessories.following and VisualsAPI.SpawnAs.data and VisualsAPI.SpawnAs.data.Model then
+			VisualsAPI.Accessories.followDummy(VisualsAPI.SpawnAs.data.Model)
+		end
+	end)
+end
+
+function VisualsAPI.Accessories.unequip(name)
+	VisualsAPI.Accessories.loadTokens[name] = (VisualsAPI.Accessories.loadTokens[name] or 0) + 1
+	local entry = VisualsAPI.Accessories.equipped[name]
+	VisualsAPI.Accessories.equipped[name] = nil
+	if entry and entry.accessory then
+		entry.accessory:Destroy()
+	end
+end
+
+function VisualsAPI.Accessories.removeAll()
+	for name in pairs(VisualsAPI.Accessories.equipped) do
+		VisualsAPI.Accessories.unequip(name)
+	end
+	VisualsAPI.Accessories.following = false
+end
+
+function VisualsAPI.Accessories.setSelected(value)
+	local selected = {}
+	if type(value) == "table" then
+		for k, v in pairs(value) do
+			if type(k) == "string" and v == true and VisualsAPI.Accessories.items[k] then
+				selected[k] = true
+			elseif type(k) == "number" and type(v) == "string" and VisualsAPI.Accessories.items[v] then
+				selected[v] = true
+			end
+		end
+	end
+	VisualsAPI.Accessories.selected = selected
+	for name in pairs(VisualsAPI.Accessories.items) do
+		if selected[name] and not VisualsAPI.Accessories.equipped[name] then
+			VisualsAPI.Accessories.equip(name)
+		elseif not selected[name] and VisualsAPI.Accessories.equipped[name] then
+			VisualsAPI.Accessories.unequip(name)
+		end
+	end
+end
+
+function VisualsAPI.Accessories.followDummy(dummyModel)
+	VisualsAPI.Accessories.following = true
+	for _, entry in pairs(VisualsAPI.Accessories.equipped) do
+		local handle = entry.handle
+		if handle and handle.Parent then
+			if not handle.Anchored then
+				VisualsAPI.Accessories.stripOutsideWelds(entry)
+				handle.Anchored = true
+				handle.CanCollide = false
+			end
+			local dummyAtt = VisualsAPI.Accessories.findAttachment(dummyModel, entry.attName)
+			if dummyAtt and entry.offset then
+				handle.CFrame = dummyAtt.WorldCFrame * entry.offset
+			else
+				local dummyHead = dummyModel:FindFirstChild("Head")
+				if dummyHead then
+					handle.CFrame = dummyHead.CFrame * CFrame.new(0, 1.2, 0)
+				end
+			end
+		end
+	end
+end
+
+function VisualsAPI.Accessories.restore()
+	if not VisualsAPI.Accessories.following then
+		return
+	end
+	VisualsAPI.Accessories.following = false
+	for _, entry in pairs(VisualsAPI.Accessories.equipped) do
+		if entry.handle and entry.handle.Parent then
+			VisualsAPI.Accessories.weldToCharacter(entry)
+		end
+	end
+end
+
+table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function(character)
+	task.wait(0.5)
+	for name, entry in pairs(VisualsAPI.Accessories.equipped) do
+		if not entry.accessory or not entry.accessory.Parent then
+			VisualsAPI.Accessories.equipped[name] = nil
+		end
+	end
+	VisualsAPI.Accessories.following = false
+	for name in pairs(VisualsAPI.Accessories.selected) do
+		VisualsAPI.Accessories.equip(name)
+	end
+end))
+
+VisualsAPI.Accessories.box = Tabs.Character:AddRightGroupbox(t("Accessories"), "crown")
+
+VisualsAPI.Accessories.box:AddDropdown("AccessorySelect", {
+	Values = { "Wings of Duality", "Ice Valkyrie", "Clockwork's Shades", "The Ice Crown", "Dominus Aureus", "Lord of the Federation", "8-Bit Royal Crown", "Shaggy", "Gold Clockwork Headphones", "Verdant Crown", "Violet Valkyrie" },
+	Default = {},
+	Multi = true,
+	Text = t("Accessories"),
+	Tooltip = t("Equip catalog accessories on your character. Local only."),
+	Callback = function(Value)
+		VisualsAPI.Accessories.setSelected(Value)
+	end,
+})
+
 
 ----------------------------------------------------------------
 -- Misc tab: teleport queue (queue_on_teleport)
@@ -7957,6 +8231,10 @@ VisualsAPI.TeleportQueue.box:AddButton({
 
 SaveManager:LoadAutoloadConfig()
 
+if VisualsAPI.Accessories and Options.AccessorySelect then
+	VisualsAPI.Accessories.setSelected(Options.AccessorySelect.Value)
+end
+
 if tg("PeerSyncToggle") then
 	startPeerSync()
 end
@@ -8069,6 +8347,7 @@ function VisualsAPI.Cleanup()
 	setResStretch(false)
 	setFollowers(false)
 	if VisualsAPI.SpawnAs then VisualsAPI.SpawnAs.set(false) end
+	if VisualsAPI.Accessories then VisualsAPI.Accessories.removeAll() end
 	stopEmote()
 	cleanupSounds()
 	if landingState.conn then
