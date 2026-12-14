@@ -330,6 +330,9 @@ local LOCALES = {
 		["See other script users' effects and chat."] = "他のスクリプト使用者のエフェクト表示とチャット。",
 		["Menu, teleport queue and intro music."] = "メニュー、テレポートキュー、イントロ音楽。",
 		["Theme and config settings."] = "テーマと設定の保存。",
+		["Rotation Offset"] = "回転オフセット",
+		["Spin"] = "回転",
+		["Spin Speed"] = "回転速度",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -594,6 +597,9 @@ local LOCALES = {
 		["See other script users' effects and chat."] = "다른 스크립트 사용자의 효과 표시와 채팅.",
 		["Menu, teleport queue and intro music."] = "메뉴, 텔레포트 큐, 인트로 음악.",
 		["Theme and config settings."] = "테마와 설정 저장.",
+		["Rotation Offset"] = "회전 오프셋",
+		["Spin"] = "회전",
+		["Spin Speed"] = "회전 속도",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -858,6 +864,9 @@ local LOCALES = {
 		["See other script users' effects and chat."] = "查看其他脚本用户的效果并聊天。",
 		["Menu, teleport queue and intro music."] = "菜单、传送队列和开场音乐。",
 		["Theme and config settings."] = "主题和配置设置。",
+		["Rotation Offset"] = "旋转偏移",
+		["Spin"] = "旋转",
+		["Spin Speed"] = "旋转速度",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1122,6 +1131,9 @@ local LOCALES = {
 		["See other script users' effects and chat."] = "Efectos de otros usuarios del script y chat.",
 		["Menu, teleport queue and intro music."] = "Menú, cola de teletransporte y música de intro.",
 		["Theme and config settings."] = "Tema y configuración.",
+		["Rotation Offset"] = "Desplazamiento de rotación",
+		["Spin"] = "Girar",
+		["Spin Speed"] = "Velocidad de giro",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1386,6 +1398,9 @@ local LOCALES = {
 		["See other script users' effects and chat."] = "Efeitos de outros usuários do script e chat.",
 		["Menu, teleport queue and intro music."] = "Menu, fila de teletransporte e música de introdução.",
 		["Theme and config settings."] = "Tema e configurações.",
+		["Rotation Offset"] = "Deslocamento de rotação",
+		["Spin"] = "Girar",
+		["Spin Speed"] = "Velocidade de giro",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1650,6 +1665,9 @@ local LOCALES = {
 		["See other script users' effects and chat."] = "Эффекты других пользователей скрипта и чат.",
 		["Menu, teleport queue and intro music."] = "Меню, очередь телепортации и интро-музыка.",
 		["Theme and config settings."] = "Тема и настройки конфига.",
+		["Rotation Offset"] = "Смещение поворота",
+		["Spin"] = "Вращение",
+		["Spin Speed"] = "Скорость вращения",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1677,7 +1695,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.18.0",
+	Footer = "Beijing visuals | V3.19.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5143,6 +5161,9 @@ local function myPeerState()
 		spawn = {
 			on = tg("SpawnAsToggle"),
 			character = op("SpawnAsCharacter") or "Tung Tung Tung Sahur",
+			yaw = op("SpawnAsYaw") or 0,
+			spin = tg("SpawnAsSpin"),
+			spinSpeed = op("SpawnAsSpinSpeed") or 90,
 		},
 		env = {
 			rain = tg("RainToggle"),
@@ -5710,6 +5731,42 @@ local function startPeerCar(rig, presetName)
 	end)
 end
 
+function VisualsAPI.followHorns(character, accessoryName, dummyHead)
+	local horns = character and character:FindFirstChild(accessoryName)
+	local handle = horns and horns:FindFirstChild("Handle")
+	if not handle or not dummyHead then
+		return false
+	end
+	if not handle.Anchored then
+		for _, obj in ipairs(handle:GetChildren()) do
+			if obj:IsA("WeldConstraint") or obj:IsA("Weld") or obj:IsA("Motor6D") then
+				obj:Destroy()
+			end
+		end
+		handle.Anchored = true
+		handle.CanCollide = false
+		handle.Massless = true
+	end
+	handle.CFrame = dummyHead.CFrame * CFrame.new(0, 1.2, 0)
+	return true
+end
+
+function VisualsAPI.restoreHorns(character, accessoryName)
+	local horns = character and character:FindFirstChild(accessoryName)
+	local handle = horns and horns:FindFirstChild("Handle")
+	local head = character and character:FindFirstChild("Head")
+	if handle and head and handle.Anchored then
+		handle.Anchored = false
+		handle.CanCollide = false
+		handle.Massless = true
+		handle.CFrame = head.CFrame * CFrame.new(0, 1.2, 0)
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = head
+		weld.Part1 = handle
+		weld.Parent = handle
+	end
+end
+
 function peerState.peerSpawnBody(rig, character, on)
 	if on then
 		rig.spawnOriginals = rig.spawnOriginals or setmetatable({}, { __mode = "k" })
@@ -5765,6 +5822,12 @@ function peerState.stopPeerSpawn(rig, player)
 	end
 	if player and player.Character then
 		peerState.peerSpawnBody(rig, player.Character, false)
+	end
+	if rig.spawnHornsDetached then
+		rig.spawnHornsDetached = false
+		if player then
+			VisualsAPI.restoreHorns(player.Character, "OVPeerHorns")
+		end
 	end
 end
 
@@ -5829,7 +5892,22 @@ function peerState.startPeerSpawn(rig, player, characterName)
 					yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2)
 						- (humanoid.HipHeight + root.Size.Y / 2)
 				end
-				data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
+				if rig.spawnSpin then
+					rig.spawnSpinAngle = (rig.spawnSpinAngle or 0) + dt * (rig.spawnSpinSpeed or 90)
+				end
+				local totalYaw = (rig.spawnYaw or 0) + (rig.spawnSpinAngle or 0)
+				data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position) * CFrame.Angles(0, math.rad(totalYaw), 0))
+				local dummyHead = data.Model:FindFirstChild("Head")
+				if dummyRoot then
+					rig.wingPart.CFrame = dummyRoot.CFrame
+					rig.trailRoot.CFrame = dummyRoot.CFrame
+				end
+				if dummyHead then
+					rig.haloPart.CFrame = CFrame.new(dummyHead.Position.X, dummyHead.Position.Y + 1.5, dummyHead.Position.Z)
+					if VisualsAPI.followHorns(character, "OVPeerHorns", dummyHead) then
+						rig.spawnHornsDetached = true
+					end
+				end
 			end
 			VisualsAPI.enforceNoCollide(data.Model)
 			elapsed += dt
@@ -5903,6 +5981,9 @@ local function applyPeerFx(rig, player, state)
 	end
 
 	if state.spawn and state.spawn.on and not (state.car and state.car.on) then
+		rig.spawnYaw = state.spawn.yaw or 0
+		rig.spawnSpin = state.spawn.spin == true
+		rig.spawnSpinSpeed = state.spawn.spinSpeed or 90
 		peerState.startPeerSpawn(rig, player, state.spawn.character or "Tung Tung Tung Sahur")
 		if char then
 			peerState.peerSpawnBody(rig, char, true)
@@ -6269,6 +6350,9 @@ local function stateSignature(s)
 		s.car and s.car.preset or "",
 		tostring(s.spawn and s.spawn.on),
 		s.spawn and s.spawn.character or "",
+		tostring(s.spawn and s.spawn.yaw),
+		tostring(s.spawn and s.spawn.spin),
+		tostring(s.spawn and s.spawn.spinSpeed),
 		tostring(s.env and s.env.rain),
 		tostring(s.env and s.env.rainAmt),
 		tostring(s.env and s.env.snow),
@@ -7523,6 +7607,11 @@ function VisualsAPI.SpawnAs.start(character)
 			Description = name .. ": " .. tostring(result):sub(1, 120),
 			Time = 6,
 		})
+		VisualsAPI.SpawnAs.restoreTransparency()
+		if VisualsAPI.SpawnAs.hornsDetached then
+			VisualsAPI.SpawnAs.hornsDetached = false
+			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
+		end
 		return
 	end
 
@@ -7549,7 +7638,23 @@ function VisualsAPI.SpawnAs.start(character)
 			return
 		end
 		if data.Model and data.Model.Parent then
-			data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
+			if tg("SpawnAsSpin") then
+				VisualsAPI.SpawnAs.spinAngle = (VisualsAPI.SpawnAs.spinAngle or 0) + dt * (op("SpawnAsSpinSpeed") or 90)
+			end
+			local totalYaw = (op("SpawnAsYaw") or 0) + (VisualsAPI.SpawnAs.spinAngle or 0)
+			data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position) * CFrame.Angles(0, math.rad(totalYaw), 0))
+			local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
+			local dummyHead = data.Model:FindFirstChild("Head")
+			if dummyRoot then
+				angelPart.CFrame = dummyRoot.CFrame
+				trailRoot.CFrame = dummyRoot.CFrame
+			end
+			if dummyHead then
+				haloPart.CFrame = CFrame.new(dummyHead.Position.X, dummyHead.Position.Y + 1.5, dummyHead.Position.Z)
+				if VisualsAPI.followHorns(character, "FrozenHorns_Local", dummyHead) then
+					VisualsAPI.SpawnAs.hornsDetached = true
+				end
+			end
 		end
 		VisualsAPI.enforceNoCollide(data.Model)
 		transTimer += dt
@@ -7589,6 +7694,10 @@ function VisualsAPI.SpawnAs.set(on)
 		end
 		VisualsAPI.SpawnAs.cleanupDummy()
 		VisualsAPI.SpawnAs.restoreTransparency()
+		if VisualsAPI.SpawnAs.hornsDetached then
+			VisualsAPI.SpawnAs.hornsDetached = false
+			VisualsAPI.restoreHorns(LocalPlayer.Character, "FrozenHorns_Local")
+		end
 	end
 end
 
@@ -7695,6 +7804,27 @@ VisualsAPI.SpawnAs.box:AddDropdown("SpawnAsCharacter", {
 			task.spawn(VisualsAPI.SpawnAs.start, LocalPlayer.Character)
 		end
 	end,
+})
+
+VisualsAPI.SpawnAs.box:AddSlider("SpawnAsYaw", {
+	Text = t("Rotation Offset"),
+	Default = 0,
+	Min = -180,
+	Max = 180,
+	Rounding = 0,
+})
+
+VisualsAPI.SpawnAs.box:AddToggle("SpawnAsSpin", {
+	Text = t("Spin"),
+	Default = false,
+})
+
+VisualsAPI.SpawnAs.box:AddSlider("SpawnAsSpinSpeed", {
+	Text = t("Spin Speed"),
+	Default = 90,
+	Min = 10,
+	Max = 360,
+	Rounding = 0,
 })
 
 ----------------------------------------------------------------
