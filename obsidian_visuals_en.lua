@@ -1725,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.4",
+	Footer = "Beijing visuals | V3.22.5",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -4347,12 +4347,12 @@ local SHADER_PRESETS = {
 		Atmo = { Density = 0.38, Haze = 3, Color = Color3.fromRGB(192, 212, 242), Decay = Color3.fromRGB(140, 166, 204) },
 	},
 	Night = {
-		Tint = Color3.fromRGB(92, 116, 196), Saturation = 0.08, Contrast = 0.4, Brightness = -0.3,
+		Tint = Color3.fromRGB(140, 160, 220), Saturation = 0.12, Contrast = 0.25, Brightness = -0.08,
 		BloomIntensity = 1.1, BloomSize = 34, BloomThreshold = 0.35,
 		SunIntensity = 0, SunSpread = 0.9,
 		DofFar = 0.45, DofFocus = 40, DofRadius = 30,
-		Lighting = { ClockTime = 2, Brightness = 1.1, ExposureCompensation = -0.15, Ambient = Color3.fromRGB(24, 27, 44), OutdoorAmbient = Color3.fromRGB(34, 40, 66), EnvironmentDiffuseScale = 0.25, EnvironmentSpecularScale = 0.5, FogColor = Color3.fromRGB(10, 12, 28), FogStart = 40, FogEnd = 450 },
-		Atmo = { Density = 0.45, Haze = 2.5, Color = Color3.fromRGB(64, 74, 114), Decay = Color3.fromRGB(24, 28, 54), Glare = 0 },
+		Lighting = { ClockTime = 2, Brightness = 1.6, ExposureCompensation = 0.05, Ambient = Color3.fromRGB(52, 58, 86), OutdoorAmbient = Color3.fromRGB(70, 80, 118), EnvironmentDiffuseScale = 0.5, EnvironmentSpecularScale = 0.7, FogColor = Color3.fromRGB(22, 26, 48), FogStart = 60, FogEnd = 600 },
+		Atmo = { Density = 0.4, Haze = 2, Color = Color3.fromRGB(88, 100, 146), Decay = Color3.fromRGB(40, 46, 80), Glare = 0 },
 	},
 	Vintage = {
 		Tint = Color3.fromRGB(255, 210, 148), Saturation = -0.55, Contrast = 0.24, Brightness = 0.02,
@@ -4637,7 +4637,7 @@ weatherPart.Parent = weatherFolder
 
 local snowPart = Instance.new("Part")
 snowPart.Name = "SnowPart"
-snowPart.Size = Vector3.new(50, 1, 50)
+snowPart.Size = Vector3.new(500, 1, 500)
 snowPart.Anchored = true
 snowPart.CanCollide = false
 snowPart.CanTouch = false
@@ -4668,7 +4668,7 @@ if SNOW_TEXTURE ~= "" then
 	snowEmitter.Texture = SNOW_TEXTURE
 end
 snowEmitter.Rate = 400
-snowEmitter.Lifetime = NumberRange.new(4, 7)
+snowEmitter.Lifetime = NumberRange.new(3, 4.5)
 snowEmitter.Speed = NumberRange.new(3, 6)
 snowEmitter.Acceleration = Vector3.new(0, -1.5, 0)
 snowEmitter.EmissionDirection = Enum.NormalId.Bottom
@@ -8614,7 +8614,7 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 	snowEmitter.Enabled = snowOn
 	if rainOn or snowOn then
 		rainEmitter.Rate = rainAmt
-		snowEmitter.Rate = snowAmt
+		snowEmitter.Rate = snowAmt * 4
 		local cam = workspace_.CurrentCamera
 		local focusPos = (cam and cam.CFrame.Position) or hrp.Position
 		local weatherCFrame = CFrame.new(focusPos.X, focusPos.Y + 18, focusPos.Z)
