@@ -1725,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.1",
+	Footer = "Beijing visuals | V3.22.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5535,7 +5535,7 @@ local function removePeerRig(userId)
 		rig.accCtx = nil
 	end
 	if rig.korbloxState and VisualsAPI.KorbloxLegs and rigPlayer then
-		VisualsAPI.KorbloxLegs.applyTo(rigPlayer, "None", rig.korbloxState, nil)
+		VisualsAPI.KorbloxLegs.stop(rig.korbloxState)
 		rig.korbloxState = nil
 		rig.korbloxChoice = nil
 	end
@@ -5897,30 +5897,14 @@ local function applyPeerFx(rig, player, state)
 		if rig.korbloxChoice ~= korbloxChoice then
 			rig.korbloxChoice = korbloxChoice
 			rig.korbloxState = rig.korbloxState or {}
-			VisualsAPI.KorbloxLegs.applyTo(player, korbloxChoice, rig.korbloxState, function()
-				local c = player.Character
-				if not c then
-					return
-				end
-				if rig.fx.headless then
-					peerState.setHeadHidden(rig, c, true)
-				end
-				if rig.fx.forcefield then
-					peerForceField(rig, c, true)
-				end
-				if rig.fx.gloss then
-					peerState.applyGloss(rig, c, true)
-				end
-				if rig.spawnCharacter then
-					peerState.peerSpawnBody(rig, c, true)
-				end
-				if rig.carPreset then
-					peerCarBody(rig, c, true)
-				end
-				if rig.accCtx and VisualsAPI.Accessories then
-					VisualsAPI.Accessories.respawnReequip(rig.accCtx)
-				end
-			end)
+			VisualsAPI.KorbloxLegs.applyTo(player, korbloxChoice, rig.korbloxState, {
+				spawnRoot = function()
+					return rig.spawnData and rig.spawnData.Model and rig.spawnData.Model:FindFirstChild("HumanoidRootPart") or nil
+				end,
+				carOn = function()
+					return rig.carPreset ~= nil
+				end,
+			})
 		end
 	end
 
@@ -6115,22 +6099,14 @@ local function peerFrameLoop()
 				end
 				if rig.korbloxChoice and rig.korbloxChoice ~= "None" and VisualsAPI.KorbloxLegs then
 					rig.korbloxState = rig.korbloxState or {}
-					rig.korbloxState.originals = nil
-					VisualsAPI.KorbloxLegs.applyTo(player, rig.korbloxChoice, rig.korbloxState, function()
-						local c = player.Character
-						if not c then
-							return
-						end
-						if rig.fx.headless then
-							peerState.setHeadHidden(rig, c, true)
-						end
-						if rig.spawnCharacter then
-							peerState.peerSpawnBody(rig, c, true)
-						end
-						if rig.accCtx and VisualsAPI.Accessories then
-							VisualsAPI.Accessories.respawnReequip(rig.accCtx)
-						end
-					end)
+					VisualsAPI.KorbloxLegs.applyTo(player, rig.korbloxChoice, rig.korbloxState, {
+						spawnRoot = function()
+							return rig.spawnData and rig.spawnData.Model and rig.spawnData.Model:FindFirstChild("HumanoidRootPart") or nil
+						end,
+						carOn = function()
+							return rig.carPreset ~= nil
+						end,
+					})
 				end
 			end
 		end
@@ -7114,6 +7090,9 @@ ScreenBox:AddToggle("ArcadeFontToggle", {
 
 ----------------------------------------------------------------
 -- Korblox Deathspeaker legs (Right / Left / Both, peer-synced)
+-- ApplyDescription is server-only, so overlay a dummy wearing the
+-- Korblox legs (head/torso/arms transparent, same AnimationIds
+-- playing) and hide the real legs. Works for R15 and R6.
 ----------------------------------------------------------------
 VisualsAPI.KorbloxLegs = {
 	rightId = 139607718,
@@ -7122,90 +7101,231 @@ VisualsAPI.KorbloxLegs = {
 	localState = { notify = true },
 }
 
-function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, afterApply)
+function VisualsAPI.KorbloxLegs.legPartNames(side)
+	return { side .. "UpperLeg", side .. "LowerLeg", side .. "Foot", side .. " Leg" }
+end
+
+function VisualsAPI.KorbloxLegs.selectedSides(choice)
+	return {
+		Right = choice == "Right" or choice == "Both",
+		Left = choice == "Left" or choice == "Both",
+	}
+end
+
+function VisualsAPI.KorbloxLegs.hideRealLegs(state, character, choice)
+	local sides = VisualsAPI.KorbloxLegs.selectedSides(choice)
+	state.originals = state.originals or setmetatable({}, { __mode = "k" })
+	for side, selected in pairs(sides) do
+		for _, partName in ipairs(VisualsAPI.KorbloxLegs.legPartNames(side)) do
+			local part = character:FindFirstChild(partName)
+			if part and part:IsA("BasePart") then
+				if selected then
+					if state.originals[part] == nil then
+						state.originals[part] = part.Transparency
+					end
+					if part.Transparency ~= 1 then
+						part.Transparency = 1
+					end
+					if part.LocalTransparencyModifier ~= 1 then
+						part.LocalTransparencyModifier = 1
+					end
+				elseif state.originals[part] ~= nil then
+					part.Transparency = state.originals[part]
+					part.LocalTransparencyModifier = 0
+					state.originals[part] = nil
+				end
+			end
+		end
+	end
+end
+
+function VisualsAPI.KorbloxLegs.restoreRealLegs(state)
+	if state.originals then
+		for part, value in pairs(state.originals) do
+			if part and part.Parent then
+				part.Transparency = value
+				part.LocalTransparencyModifier = 0
+			end
+		end
+	end
+	state.originals = setmetatable({}, { __mode = "k" })
+end
+
+function VisualsAPI.KorbloxLegs.stop(state)
+	if state.conn then
+		state.conn:Disconnect()
+		state.conn = nil
+	end
+	if state.data then
+		local tracks = FollowerSyncedTracks[state.data]
+		if tracks then
+			for _, track in pairs(tracks) do
+				pcall(function()
+					track:Stop(0)
+					track:Destroy()
+				end)
+			end
+			FollowerSyncedTracks[state.data] = nil
+		end
+		if state.data.Model then
+			state.data.Model:Destroy()
+		end
+		state.data = nil
+	end
+	VisualsAPI.KorbloxLegs.restoreRealLegs(state)
+	state.choice = "None"
+end
+
+function VisualsAPI.KorbloxLegs.applyTo(player, choice, state, opts)
 	if not player then
 		return
 	end
+	opts = opts or {}
 	state.generation = (state.generation or 0) + 1
 	local generation = state.generation
+	VisualsAPI.KorbloxLegs.stop(state)
+	state.choice = choice
+	if choice == "None" then
+		return
+	end
 	task.spawn(function()
 		local character = player.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-		if not humanoid then
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not humanoid or not root then
 			return
 		end
-		if choice == "None" and not state.originals then
-			state.appliedChoice = "None"
-			return
+		local sides = VisualsAPI.KorbloxLegs.selectedSides(choice)
+		local desc = Instance.new("HumanoidDescription")
+		desc.RightLeg = sides.Right and VisualsAPI.KorbloxLegs.rightId or 0
+		desc.LeftLeg = sides.Left and VisualsAPI.KorbloxLegs.leftId or 0
+		desc.RightLegColor = Color3.new(1, 1, 1)
+		desc.LeftLegColor = Color3.new(1, 1, 1)
+		local function scaleValue(name)
+			local v = humanoid:FindFirstChild(name)
+			return v and v.Value or 1
 		end
-		local ok, desc = pcall(function()
-			return humanoid:GetAppliedDescription()
+		desc.HeightScale = scaleValue("BodyHeightScale")
+		desc.WidthScale = scaleValue("BodyWidthScale")
+		desc.DepthScale = scaleValue("BodyDepthScale")
+		desc.HeadScale = scaleValue("HeadScale")
+		local ok, model = pcall(function()
+			return Players:CreateHumanoidModelFromDescriptionAsync(desc, humanoid.RigType)
 		end)
-		if not ok or not desc or state.generation ~= generation then
+		desc:Destroy()
+		if state.generation ~= generation or player.Character ~= character then
+			if ok and model then
+				model:Destroy()
+			end
 			return
 		end
-		if not state.originals then
-			state.originals = {
-				RightLeg = desc.RightLeg,
-				LeftLeg = desc.LeftLeg,
-			}
+		if not ok or not model then
+			if state.notify then
+				Library:Notify({
+					Title = t("Korblox Legs"),
+					Description = tostring(model),
+					Time = 6,
+				})
+			end
+			return
 		end
-		local o = state.originals
-		desc.RightLeg = (choice == "Right" or choice == "Both") and VisualsAPI.KorbloxLegs.rightId or o.RightLeg
-		desc.LeftLeg = (choice == "Left" or choice == "Both") and VisualsAPI.KorbloxLegs.leftId or o.LeftLeg
-		local applied, applyErr = pcall(function()
-			humanoid:ApplyDescriptionAsync(desc)
+		local dummyHumanoid = model:FindFirstChildOfClass("Humanoid")
+		local dummyRoot = model:FindFirstChild("HumanoidRootPart")
+		if not dummyHumanoid or not dummyRoot then
+			model:Destroy()
+			return
+		end
+		model.Name = "OVKorbloxLegs"
+		dummyHumanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		dummyHumanoid.BreakJointsOnDeath = false
+		local keepParts = {}
+		for side, selected in pairs(sides) do
+			if selected then
+				for _, partName in ipairs(VisualsAPI.KorbloxLegs.legPartNames(side)) do
+					local part = model:FindFirstChild(partName)
+					if part then
+						keepParts[part] = true
+					end
+				end
+			end
+		end
+		local legParts = {}
+		for _, obj in ipairs(model:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				if keepParts[obj] then
+					obj.Transparency = 0
+					table.insert(legParts, obj)
+				else
+					obj.Transparency = 1
+				end
+			elseif obj:IsA("Decal") or obj:IsA("Texture") then
+				obj.Transparency = 1
+			end
+		end
+		VisualsAPI.enforceNoCollide(model)
+		dummyRoot.Anchored = true
+		model.Parent = workspace
+		local animator = dummyHumanoid:FindFirstChildOfClass("Animator")
+		if not animator then
+			animator = Instance.new("Animator")
+			animator.Parent = dummyHumanoid
+		end
+		local data = { Model = model, Animator = animator }
+		state.data = data
+		VisualsAPI.KorbloxLegs.hideRealLegs(state, character, choice)
+		local yOffset = (dummyHumanoid.HipHeight + dummyRoot.Size.Y / 2) - (humanoid.HipHeight + root.Size.Y / 2)
+		local animTimer = 0
+		state.conn = RunService.Heartbeat:Connect(function(dt)
+			if state.generation ~= generation or not model.Parent then
+				return
+			end
+			local char = player.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			local charRoot = char and char:FindFirstChild("HumanoidRootPart")
+			if not hum or not charRoot then
+				return
+			end
+			local targetRoot = (opts.spawnRoot and opts.spawnRoot()) or charRoot
+			model:PivotTo(CFrame.new(targetRoot.Position + Vector3.new(0, yOffset, 0)) * (targetRoot.CFrame - targetRoot.Position))
+			VisualsAPI.enforceNoCollide(model)
+			VisualsAPI.KorbloxLegs.hideRealLegs(state, char, choice)
+			local carOn = opts.carOn and opts.carOn()
+			for _, part in ipairs(legParts) do
+				local target = carOn and 1 or 0
+				if part.Transparency ~= target then
+					part.Transparency = target
+				end
+			end
+			animTimer += dt
+			if animTimer >= FOLLOWER_UPDATE_RATE then
+				animTimer = 0
+				syncFollowerAnimations(hum, data)
+			end
 		end)
-		if not applied and state.notify then
-			Library:Notify({
-				Title = t("Korblox Legs"),
-				Description = tostring(applyErr),
-				Time = 6,
-			})
-		end
-		if state.generation ~= generation then
-			return
-		end
-		if applied then
-			state.appliedChoice = choice
-			if choice == "None" then
-				state.originals = nil
-			end
-			if afterApply then
-				afterApply()
-			end
-		end
 	end)
 end
 
-function VisualsAPI.KorbloxLegs.afterApplyLocal()
-	local character = LocalPlayer.Character
-	if character then
-		applyHeadFx(character)
-	end
-	if tg("ForceFieldToggle") then
-		setForceField(false)
-		setForceField(true)
-	end
-	if tg("GlossToggle") then
-		setGloss(false)
-		setGloss(true)
-	end
-	if VisualsAPI.Accessories then
-		VisualsAPI.Accessories.respawnReequip(VisualsAPI.Accessories.ctx)
-	end
+function VisualsAPI.KorbloxLegs.localOpts()
+	return {
+		spawnRoot = function()
+			local data = VisualsAPI.SpawnAs and VisualsAPI.SpawnAs.data
+			return data and data.Model and data.Model:FindFirstChild("HumanoidRootPart") or nil
+		end,
+		carOn = function()
+			return tg("CarToggle")
+		end,
+	}
 end
 
 function VisualsAPI.KorbloxLegs.setChoice(choice)
 	VisualsAPI.KorbloxLegs.choice = choice or "None"
-	VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.afterApplyLocal)
+	VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.localOpts())
 end
 
 table.insert(vState.connections, LocalPlayer.CharacterAdded:Connect(function(character)
 	task.wait(0.5)
 	if VisualsAPI.KorbloxLegs.choice ~= "None" then
-		VisualsAPI.KorbloxLegs.localState.originals = nil
-		VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.afterApplyLocal)
+		VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, VisualsAPI.KorbloxLegs.choice, VisualsAPI.KorbloxLegs.localState, VisualsAPI.KorbloxLegs.localOpts())
 	end
 end))
 
@@ -8498,7 +8618,7 @@ function VisualsAPI.Cleanup()
 	setFollowers(false)
 	if VisualsAPI.SpawnAs then VisualsAPI.SpawnAs.set(false) end
 	if VisualsAPI.Accessories then VisualsAPI.Accessories.removeAll(VisualsAPI.Accessories.ctx) end
-	if VisualsAPI.KorbloxLegs and VisualsAPI.KorbloxLegs.choice ~= "None" then VisualsAPI.KorbloxLegs.applyTo(LocalPlayer, "None", VisualsAPI.KorbloxLegs.localState, nil) end
+	if VisualsAPI.KorbloxLegs then VisualsAPI.KorbloxLegs.stop(VisualsAPI.KorbloxLegs.localState) end
 	stopEmote()
 	cleanupSounds()
 	if landingState.conn then
