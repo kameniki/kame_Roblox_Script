@@ -1677,7 +1677,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.17.0",
+	Footer = "Beijing visuals | V3.18.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -7320,6 +7320,31 @@ ChatBox:AddButton({
 	end,
 })
 
+function Intro.preview(name)
+	name = name or "Default"
+	Intro.previewGen = (Intro.previewGen or 0) + 1
+	local gen = Intro.previewGen
+	task.spawn(function()
+		if name ~= "Default" then
+			if Intro.download(name) and gen == Intro.previewGen then
+				Intro.playAsset(Intro.dir .. "/" .. name)
+			end
+		else
+			if not (isfile and isfile(Intro.defaultFile)) then
+				local ok, data = pcall(function()
+					return game:HttpGet(Intro.defaultUrl)
+				end)
+				if ok and data and data ~= "" then
+					pcall(writefile, Intro.defaultFile, data)
+				end
+			end
+			if gen == Intro.previewGen then
+				Intro.playAsset(Intro.defaultFile)
+			end
+		end
+	end)
+end
+
 local IntroBox = Tabs.Misc:AddRightGroupbox(t("Intro Music"), "music")
 
 IntroBox:AddLabel(t("Plays once when the hub starts. Song files are downloaded from the Script-Asset repository on GitHub."), true)
@@ -7330,31 +7355,18 @@ local introDropdown = IntroBox:AddDropdown("IntroSong", {
 	Multi = false,
 	Text = t("Intro Song"),
 	Callback = function(Value)
+		local changed = (Intro.readChoice() or "Default") ~= (Value or "Default")
 		Intro.setSong(Value)
+		if changed then
+			Intro.preview(Value)
+		end
 	end,
 })
 
 IntroBox:AddButton({
 	Text = t("▶ Preview"),
 	Func = function()
-		local name = op("IntroSong") or "Default"
-		task.spawn(function()
-			if name ~= "Default" then
-				if Intro.download(name) then
-					Intro.playAsset(Intro.dir .. "/" .. name)
-				end
-			else
-				if not (isfile and isfile(Intro.defaultFile)) then
-					local ok, data = pcall(function()
-						return game:HttpGet(Intro.defaultUrl)
-					end)
-					if ok and data and data ~= "" then
-						pcall(writefile, Intro.defaultFile, data)
-					end
-				end
-				Intro.playAsset(Intro.defaultFile)
-			end
-		end)
+		Intro.preview(op("IntroSong") or "Default")
 	end,
 	Tooltip = t("Plays the sound for the ID entered above."),
 })
@@ -7412,6 +7424,12 @@ VisualsAPI.SpawnAs = {
 		["Brr Brr Patapim"] = 108321067027541,
 		["67 Brainrot"] = 189020661701506,
 		["Brown Chicken"] = 105418763457273,
+		["Israel Triple T"] = 146411543941828,
+		["Chunky Tung Tung Tung Sahur"] = 7720256308433,
+		["Tung Sahur Sigma Buff"] = 157026183545898,
+		["BIG Verity"] = 33498031238003,
+		["CJ - GTA San Andreas"] = 127092532646205,
+		["Big Fat Man"] = 101372682812592,
 	},
 	data = nil,
 	conn = nil,
@@ -7668,7 +7686,7 @@ VisualsAPI.SpawnAs.box:AddToggle("SpawnAsToggle", {
 })
 
 VisualsAPI.SpawnAs.box:AddDropdown("SpawnAsCharacter", {
-	Values = { "Tung Tung Tung Sahur", "Brr Brr Patapim", "67 Brainrot", "Brown Chicken" },
+	Values = { "Tung Tung Tung Sahur", "Brr Brr Patapim", "67 Brainrot", "Brown Chicken", "Israel Triple T", "Chunky Tung Tung Tung Sahur", "Tung Sahur Sigma Buff", "BIG Verity", "CJ - GTA San Andreas", "Big Fat Man" },
 	Default = "Tung Tung Tung Sahur",
 	Multi = false,
 	Text = t("Character"),
