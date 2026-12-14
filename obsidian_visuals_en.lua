@@ -1641,7 +1641,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.15.0",
+	Footer = "Beijing visuals | V3.15.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3500,6 +3500,23 @@ local function getBundleDescription(bundleId)
 	return desc
 end
 
+function VisualsAPI.enforceNoCollide(model)
+	if not model then
+		return
+	end
+	for _, obj in ipairs(model:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			obj.CanCollide = false
+			obj.CanTouch = false
+			obj.CanQuery = false
+			obj.Massless = true
+			if noCollideGroupReady and obj.CollisionGroup ~= "OVNoCollide" then
+				obj.CollisionGroup = "OVNoCollide"
+			end
+		end
+	end
+end
+
 local function createFollowerDummy(bundle)
 	local desc = getBundleDescription(bundle.Id)
 
@@ -3559,14 +3576,8 @@ local function createFollowerDummy(bundle)
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	humanoid.BreakJointsOnDeath = false
 
-	for _, obj in ipairs(model:GetDescendants()) do
-		if obj:IsA("BasePart") then
-			obj.CanCollide = false
-			obj.CanTouch = false
-			obj.CanQuery = false
-			obj.Massless = true
-		end
-	end
+	VisualsAPI.enforceNoCollide(model)
+	root.Anchored = true
 
 	model.Parent = workspace
 
@@ -3679,6 +3690,7 @@ local function startFollowers(character)
 	end
 
 	local elapsed = 0
+	local collideTimer = 0
 
 	table.insert(
 		FollowerConnections,
@@ -3701,6 +3713,14 @@ local function startFollowers(character)
 
 				for _, data in pairs(FollowerDummies) do
 					syncFollowerAnimations(humanoid, data)
+				end
+			end
+
+			collideTimer += dt
+			if collideTimer > 0.4 then
+				collideTimer = 0
+				for _, data in pairs(FollowerDummies) do
+					VisualsAPI.enforceNoCollide(data.Model)
 				end
 			end
 		end)
@@ -5451,6 +5471,7 @@ local function startPeerBrainrot(rig, player)
 		end
 		rig.brainrotDummies = dummies
 		local elapsed = 0
+		local collideTimer = 0
 		rig.brainrotConn = RunService.Heartbeat:Connect(function(dt)
 			local character = player.Character
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -5468,6 +5489,13 @@ local function startPeerBrainrot(rig, player)
 				elapsed = 0
 				for _, data in pairs(dummies) do
 					syncFollowerAnimations(humanoid, data)
+				end
+			end
+			collideTimer += dt
+			if collideTimer > 0.4 then
+				collideTimer = 0
+				for _, data in pairs(dummies) do
+					VisualsAPI.enforceNoCollide(data.Model)
 				end
 			end
 		end)
@@ -5747,6 +5775,7 @@ function peerState.startPeerSpawn(rig, player, characterName)
 		local dummyHumanoid = data.Model:FindFirstChildOfClass("Humanoid")
 		local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
 		local elapsed = 0
+		local transTimer = 0
 		rig.spawnConn = RunService.Heartbeat:Connect(function(dt)
 			local character = player.Character
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -5761,6 +5790,11 @@ function peerState.startPeerSpawn(rig, player, characterName)
 						- (humanoid.HipHeight + root.Size.Y / 2)
 				end
 				data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
+			end
+			transTimer += dt
+			if transTimer > 0.4 then
+				transTimer = 0
+				VisualsAPI.enforceNoCollide(data.Model)
 			end
 			elapsed += dt
 			if elapsed >= FOLLOWER_UPDATE_RATE then
@@ -7531,6 +7565,7 @@ function VisualsAPI.SpawnAs.start(character)
 		if transTimer > 0.4 then
 			transTimer = 0
 			VisualsAPI.SpawnAs.applyTransparency()
+			VisualsAPI.enforceNoCollide(data.Model)
 		end
 		elapsed += dt
 		if elapsed >= FOLLOWER_UPDATE_RATE then
