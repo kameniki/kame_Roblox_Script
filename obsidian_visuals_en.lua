@@ -320,10 +320,16 @@ local LOCALES = {
 		["Code queued for teleport."] = "コードをテレポート用キューに入れました。",
 		["queue_on_teleport is not supported by this executor."] = "このexecutorはqueue_on_teleportに対応していません。",
 		["Enter code first."] = "先にコードを入力してください。",
-		["Meme"] = "ミーム",
 		["Spawn as Character"] = "キャラクターとして生まれる",
 		["Character"] = "キャラクター",
 		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "自分のキャラクターを透明にして、その位置にブレインロットのダミーを配置し、アニメーションを真似させます。このスクリプトを使っている相手からも見えます。",
+		["Your info, server info and Discord server."] = "自分の情報、サーバー情報、Discordサーバー。",
+		["Wings, halo, trail, shaders, skybox and more."] = "羽、ヘイロー、トレイル、シェーダー、スカイボックスなど。",
+		["Brainrot followers, spawn as a character and emotes."] = "ブレインロット フォロワー、キャラクターとして生まれる、エモート。",
+		["Hit/kill sounds and turtlemusic."] = "ヒット/キルサウンドとturtlemusic。",
+		["See other script users' effects and chat."] = "他のスクリプト使用者のエフェクト表示とチャット。",
+		["Menu, teleport queue and intro music."] = "メニュー、テレポートキュー、イントロ音楽。",
+		["Theme and config settings."] = "テーマと設定の保存。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -578,10 +584,16 @@ local LOCALES = {
 		["Code queued for teleport."] = "코드를 텔레포트 큐에 넣었습니다。",
 		["queue_on_teleport is not supported by this executor."] = "이 익스큐터는 queue_on_teleport를 지원하지 않습니다.",
 		["Enter code first."] = "먼저 코드를 입력하세요.",
-		["Meme"] = "밈",
 		["Spawn as Character"] = "캐릭터로 스폰",
 		["Character"] = "캐릭터",
 		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "자신의 캐릭터를 투명하게 만들고 그 위치에 브레인롯 더미를 배치해 애니메이션을 따라 합니다. 이 스크립트를 쓰는 상대에게도 보입니다.",
+		["Your info, server info and Discord server."] = "내 정보, 서버 정보, Discord 서버.",
+		["Wings, halo, trail, shaders, skybox and more."] = "날개, 헤일로, 트레일, 셰이더, 스카이박스 등.",
+		["Brainrot followers, spawn as a character and emotes."] = "브레인롯 팔로워, 캐릭터로 스폰, 이모트.",
+		["Hit/kill sounds and turtlemusic."] = "히트/킬 사운드와 turtlemusic.",
+		["See other script users' effects and chat."] = "다른 스크립트 사용자의 효과 표시와 채팅.",
+		["Menu, teleport queue and intro music."] = "메뉴, 텔레포트 큐, 인트로 음악.",
+		["Theme and config settings."] = "테마와 설정 저장.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -836,10 +848,16 @@ local LOCALES = {
 		["Code queued for teleport."] = "代码已加入传送队列。",
 		["queue_on_teleport is not supported by this executor."] = "此执行器不支持 queue_on_teleport。",
 		["Enter code first."] = "请先输入代码。",
-		["Meme"] = "迷因",
 		["Spawn as Character"] = "以角色身份生成",
 		["Character"] = "角色",
 		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "将你的角色变透明，并在其位置放置 Brainrot 假人模仿你的动画。使用此脚本的其他玩家也能看到。",
+		["Your info, server info and Discord server."] = "你的信息、服务器信息和 Discord 服务器。",
+		["Wings, halo, trail, shaders, skybox and more."] = "翅膀、光环、拖尾、着色器、天空盒等。",
+		["Brainrot followers, spawn as a character and emotes."] = "Brainrot 跟随者、以角色身份生成和表情动作。",
+		["Hit/kill sounds and turtlemusic."] = "命中/击杀音效和 turtlemusic。",
+		["See other script users' effects and chat."] = "查看其他脚本用户的效果并聊天。",
+		["Menu, teleport queue and intro music."] = "菜单、传送队列和开场音乐。",
+		["Theme and config settings."] = "主题和配置设置。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1094,10 +1112,16 @@ local LOCALES = {
 		["Code queued for teleport."] = "Código en cola para el teletransporte.",
 		["queue_on_teleport is not supported by this executor."] = "Este executor no admite queue_on_teleport.",
 		["Enter code first."] = "Primero introduce el código.",
-		["Meme"] = "Meme",
 		["Spawn as Character"] = "Aparecer como personaje",
 		["Character"] = "Personaje",
 		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Oculta tu personaje y pone un maniquí Brainrot en su lugar, copiando tus animaciones. Quienes usen este script también lo verán.",
+		["Your info, server info and Discord server."] = "Tu información, el servidor y el servidor de Discord.",
+		["Wings, halo, trail, shaders, skybox and more."] = "Alas, halo, estela, shaders, skybox y más.",
+		["Brainrot followers, spawn as a character and emotes."] = "Seguidores Brainrot, aparecer como personaje y gestos.",
+		["Hit/kill sounds and turtlemusic."] = "Sonidos de impacto y turtlemusic.",
+		["See other script users' effects and chat."] = "Efectos de otros usuarios del script y chat.",
+		["Menu, teleport queue and intro music."] = "Menú, cola de teletransporte y música de intro.",
+		["Theme and config settings."] = "Tema y configuración.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1352,10 +1376,16 @@ local LOCALES = {
 		["Code queued for teleport."] = "Código na fila para o teletransporte.",
 		["queue_on_teleport is not supported by this executor."] = "Este executor não suporta queue_on_teleport.",
 		["Enter code first."] = "Insira o código primeiro.",
-		["Meme"] = "Meme",
 		["Spawn as Character"] = "Nascer como personagem",
 		["Character"] = "Personagem",
 		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Esconde seu personagem e coloca um boneco Brainrot no lugar, copiando suas animações. Quem usa este script também vê.",
+		["Your info, server info and Discord server."] = "Suas informações, o servidor e o servidor do Discord.",
+		["Wings, halo, trail, shaders, skybox and more."] = "Asas, halo, rastro, shaders, skybox e mais.",
+		["Brainrot followers, spawn as a character and emotes."] = "Seguidores Brainrot, nascer como personagem e emotes.",
+		["Hit/kill sounds and turtlemusic."] = "Sons de hit/kill e turtlemusic.",
+		["See other script users' effects and chat."] = "Efeitos de outros usuários do script e chat.",
+		["Menu, teleport queue and intro music."] = "Menu, fila de teletransporte e música de introdução.",
+		["Theme and config settings."] = "Tema e configurações.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1610,10 +1640,16 @@ local LOCALES = {
 		["Code queued for teleport."] = "Код добавлен в очередь телепортации.",
 		["queue_on_teleport is not supported by this executor."] = "Этот экзекутор не поддерживает queue_on_teleport.",
 		["Enter code first."] = "Сначала введите код.",
-		["Meme"] = "Мем",
 		["Spawn as Character"] = "Появиться персонажем",
 		["Character"] = "Персонаж",
 		["Hides your character and puts a Brainrot dummy in its place, copying your animations. Peers running this script see it too."] = "Скрывает вашего персонажа и ставит на его место манекен Brainrot, повторяющий ваши анимации. Другие пользователи скрипта тоже это увидят.",
+		["Your info, server info and Discord server."] = "Ваша информация, сервер и сервер Discord.",
+		["Wings, halo, trail, shaders, skybox and more."] = "Крылья, нимб, след, шейдеры, скайбокс и другое.",
+		["Brainrot followers, spawn as a character and emotes."] = "Фолловеры Brainrot, появление персонажем и эмоции.",
+		["Hit/kill sounds and turtlemusic."] = "Звуки попаданий/убийств и turtlemusic.",
+		["See other script users' effects and chat."] = "Эффекты других пользователей скрипта и чат.",
+		["Menu, teleport queue and intro music."] = "Меню, очередь телепортации и интро-музыка.",
+		["Theme and config settings."] = "Тема и настройки конфига.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1641,7 +1677,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.15.1",
+	Footer = "Beijing visuals | V3.16.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1649,13 +1685,13 @@ local Window = Library:CreateWindow({
 })
 
 local Tabs = {
-	Home = Window:AddTab(t("Home"), "house"),
-	Visuals = Window:AddTab(t("Visuals"), "sparkles"),
-	Meme = Window:AddTab(t("Meme"), "laugh"),
-	Sounds = Window:AddTab(t("Sounds"), "music"),
-	Peer = Window:AddTab(t("Peer"), "network"),
-	Misc = Window:AddTab(t("Misc"), "layout-grid"),
-	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings"),
+	Home = Window:AddTab(t("Home"), "house", t("Your info, server info and Discord server.")),
+	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
+	Character = Window:AddTab(t("Character"), "laugh", t("Brainrot followers, spawn as a character and emotes.")),
+	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
+	Peer = Window:AddTab(t("Peer"), "network", t("See other script users' effects and chat.")),
+	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
+	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
 
 Library:OnUnload(function()
@@ -3506,10 +3542,18 @@ function VisualsAPI.enforceNoCollide(model)
 	end
 	for _, obj in ipairs(model:GetDescendants()) do
 		if obj:IsA("BasePart") then
-			obj.CanCollide = false
-			obj.CanTouch = false
-			obj.CanQuery = false
-			obj.Massless = true
+			if obj.CanCollide then
+				obj.CanCollide = false
+			end
+			if obj.CanTouch then
+				obj.CanTouch = false
+			end
+			if obj.CanQuery then
+				obj.CanQuery = false
+			end
+			if not obj.Massless then
+				obj.Massless = true
+			end
 			if noCollideGroupReady and obj.CollisionGroup ~= "OVNoCollide" then
 				obj.CollisionGroup = "OVNoCollide"
 			end
@@ -3690,7 +3734,6 @@ local function startFollowers(character)
 	end
 
 	local elapsed = 0
-	local collideTimer = 0
 
 	table.insert(
 		FollowerConnections,
@@ -3716,12 +3759,8 @@ local function startFollowers(character)
 				end
 			end
 
-			collideTimer += dt
-			if collideTimer > 0.4 then
-				collideTimer = 0
-				for _, data in pairs(FollowerDummies) do
-					VisualsAPI.enforceNoCollide(data.Model)
-				end
+			for _, data in pairs(FollowerDummies) do
+				VisualsAPI.enforceNoCollide(data.Model)
 			end
 		end)
 	)
@@ -5471,7 +5510,6 @@ local function startPeerBrainrot(rig, player)
 		end
 		rig.brainrotDummies = dummies
 		local elapsed = 0
-		local collideTimer = 0
 		rig.brainrotConn = RunService.Heartbeat:Connect(function(dt)
 			local character = player.Character
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -5491,12 +5529,8 @@ local function startPeerBrainrot(rig, player)
 					syncFollowerAnimations(humanoid, data)
 				end
 			end
-			collideTimer += dt
-			if collideTimer > 0.4 then
-				collideTimer = 0
-				for _, data in pairs(dummies) do
-					VisualsAPI.enforceNoCollide(data.Model)
-				end
+			for _, data in pairs(dummies) do
+				VisualsAPI.enforceNoCollide(data.Model)
 			end
 		end)
 	end)
@@ -5679,12 +5713,19 @@ end
 function peerState.peerSpawnBody(rig, character, on)
 	if on then
 		rig.spawnOriginals = rig.spawnOriginals or setmetatable({}, { __mode = "k" })
+		local horns = character:FindFirstChild("OVPeerHorns")
 		for _, obj in ipairs(character:GetDescendants()) do
 			if obj:IsA("BasePart") or obj:IsA("Decal") then
-				if rig.spawnOriginals[obj] == nil then
-					rig.spawnOriginals[obj] = obj.Transparency
+				if horns and obj:IsDescendantOf(horns) then
+					if obj.Transparency ~= 0 then
+						obj.Transparency = 0
+					end
+				else
+					if rig.spawnOriginals[obj] == nil then
+						rig.spawnOriginals[obj] = obj.Transparency
+					end
+					obj.Transparency = 1
 				end
-				obj.Transparency = 1
 			end
 		end
 	else
@@ -5775,7 +5816,6 @@ function peerState.startPeerSpawn(rig, player, characterName)
 		local dummyHumanoid = data.Model:FindFirstChildOfClass("Humanoid")
 		local dummyRoot = data.Model:FindFirstChild("HumanoidRootPart")
 		local elapsed = 0
-		local transTimer = 0
 		rig.spawnConn = RunService.Heartbeat:Connect(function(dt)
 			local character = player.Character
 			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -5791,11 +5831,7 @@ function peerState.startPeerSpawn(rig, player, characterName)
 				end
 				data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
 			end
-			transTimer += dt
-			if transTimer > 0.4 then
-				transTimer = 0
-				VisualsAPI.enforceNoCollide(data.Model)
-			end
+			VisualsAPI.enforceNoCollide(data.Model)
 			elapsed += dt
 			if elapsed >= FOLLOWER_UPDATE_RATE then
 				elapsed = 0
@@ -6962,78 +6998,6 @@ FxBox:AddDropdown("LandingPreset", {
 	Text = t("Effect Type"),
 })
 
-local EmoteBox = Tabs.Visuals:AddLeftGroupbox(t("Emote Player"), "smile")
-
-EmoteBox:AddToggle("EmoteToggle", {
-	Text = t("Play Emote"),
-	Default = false,
-	Tooltip = t("Loops the emote animation below on your character. Turning it off stops the emote."),
-	Callback = function(Value)
-		if not Value then
-			stopEmote()
-		end
-	end,
-})
-
-EmoteBox:AddInput("EmoteId", {
-	Default = "77642313770606",
-	Numeric = true,
-	Finished = true,
-	Text = t("Emote Animation ID"),
-	Placeholder = "77642313770606",
-})
-
-EmoteBox:AddSlider("EmoteSpeed", {
-	Text = t("Emote Speed"),
-	Default = 1,
-	Min = 0.1,
-	Max = 3,
-	Rounding = 1,
-})
-
-EmoteBox:AddDivider()
-
-local emoteStatusLabel = EmoteBox:AddLabel({
-	Text = vState.emoteCatalogStatus,
-	Size = 13,
-	DoesWrap = true,
-})
-vState.emoteStatusLabel = emoteStatusLabel
-
-EmoteBox:AddInput("EmoteSearch", {
-	Default = "",
-	Numeric = false,
-	Finished = false,
-	Text = t("Search Emotes by Name"),
-	Placeholder = t("e.g. Gangnam"),
-})
-
-EmoteBox:AddButton({
-	Text = t("Search Emotes"),
-	Func = function()
-		if not vState.emoteCatalog then
-			Library:Notify(t("Emote catalog is not loaded yet."), 3)
-			return
-		end
-		local results = searchEmoteCatalog(op("EmoteSearch"))
-		if #results == 0 then
-			Library:Notify(t("No emotes matched that name."), 3)
-		end
-		Options.EmoteResults:SetValues(results)
-	end,
-})
-
-EmoteBox:AddDropdown("EmoteResults", {
-	Values = {},
-	Text = t("Search Results (pick to set the ID)"),
-	Callback = function(Value)
-		local id = type(Value) == "string" and Value:match("%[(%d+)%]")
-		if id and Options.EmoteId then
-			Options.EmoteId:SetValue(id)
-		end
-	end,
-})
-
 local ScreenBox = Tabs.Visuals:AddRightGroupbox(t("Screen & Appearance"), "eye")
 
 ScreenBox:AddToggle("WatermarkToggle", {
@@ -7440,7 +7404,7 @@ task.spawn(function()
 end)
 
 ----------------------------------------------------------------
--- Meme tab: Brainrot Followers + Spawn as Character
+-- Character tab: Brainrot Followers + Spawn as Character
 ----------------------------------------------------------------
 VisualsAPI.SpawnAs = {
 	bundles = {
@@ -7460,12 +7424,19 @@ function VisualsAPI.SpawnAs.applyTransparency()
 	if not character then
 		return
 	end
+	local horns = character:FindFirstChild("FrozenHorns_Local")
 	for _, inst in ipairs(character:GetDescendants()) do
 		if inst:IsA("BasePart") or inst:IsA("Decal") then
-			if VisualsAPI.SpawnAs.originals[inst] == nil then
-				VisualsAPI.SpawnAs.originals[inst] = inst.Transparency
+			if horns and inst:IsDescendantOf(horns) then
+				if inst.Transparency ~= 0 then
+					inst.Transparency = 0
+				end
+			else
+				if VisualsAPI.SpawnAs.originals[inst] == nil then
+					VisualsAPI.SpawnAs.originals[inst] = inst.Transparency
+				end
+				inst.Transparency = 1
 			end
-			inst.Transparency = 1
 		end
 	end
 end
@@ -7561,11 +7532,11 @@ function VisualsAPI.SpawnAs.start(character)
 		if data.Model and data.Model.Parent then
 			data.Model:PivotTo(CFrame.new(root.Position + Vector3.new(0, yOffset, 0)) * (root.CFrame - root.Position))
 		end
+		VisualsAPI.enforceNoCollide(data.Model)
 		transTimer += dt
 		if transTimer > 0.4 then
 			transTimer = 0
 			VisualsAPI.SpawnAs.applyTransparency()
-			VisualsAPI.enforceNoCollide(data.Model)
 		end
 		elapsed += dt
 		if elapsed >= FOLLOWER_UPDATE_RATE then
@@ -7602,7 +7573,7 @@ function VisualsAPI.SpawnAs.set(on)
 	end
 end
 
-VisualsAPI.SpawnAs.followersBox = Tabs.Meme:AddLeftGroupbox(t("Brainrot Followers (3 dummies)"), "users")
+VisualsAPI.SpawnAs.followersBox = Tabs.Character:AddLeftGroupbox(t("Brainrot Followers (3 dummies)"), "users")
 
 VisualsAPI.SpawnAs.followersBox:AddToggle("FollowersToggle", {
 	Text = t("Brainrot Followers (3 dummies)"),
@@ -7613,7 +7584,78 @@ VisualsAPI.SpawnAs.followersBox:AddToggle("FollowersToggle", {
 	end,
 })
 
-VisualsAPI.SpawnAs.box = Tabs.Meme:AddRightGroupbox(t("Spawn as Character"), "ghost")
+VisualsAPI.EmoteBox = Tabs.Character:AddLeftGroupbox(t("Emote Player"), "smile")
+
+VisualsAPI.EmoteBox:AddToggle("EmoteToggle", {
+	Text = t("Play Emote"),
+	Default = false,
+	Tooltip = t("Loops the emote animation below on your character. Turning it off stops the emote."),
+	Callback = function(Value)
+		if not Value then
+			stopEmote()
+		end
+	end,
+})
+
+VisualsAPI.EmoteBox:AddInput("EmoteId", {
+	Default = "77642313770606",
+	Numeric = true,
+	Finished = true,
+	Text = t("Emote Animation ID"),
+	Placeholder = "77642313770606",
+})
+
+VisualsAPI.EmoteBox:AddSlider("EmoteSpeed", {
+	Text = t("Emote Speed"),
+	Default = 1,
+	Min = 0.1,
+	Max = 3,
+	Rounding = 1,
+})
+
+VisualsAPI.EmoteBox:AddDivider()
+
+vState.emoteStatusLabel = VisualsAPI.EmoteBox:AddLabel({
+	Text = vState.emoteCatalogStatus,
+	Size = 13,
+	DoesWrap = true,
+})
+
+VisualsAPI.EmoteBox:AddInput("EmoteSearch", {
+	Default = "",
+	Numeric = false,
+	Finished = false,
+	Text = t("Search Emotes by Name"),
+	Placeholder = t("e.g. Gangnam"),
+})
+
+VisualsAPI.EmoteBox:AddButton({
+	Text = t("Search Emotes"),
+	Func = function()
+		if not vState.emoteCatalog then
+			Library:Notify(t("Emote catalog is not loaded yet."), 3)
+			return
+		end
+		local results = searchEmoteCatalog(op("EmoteSearch"))
+		if #results == 0 then
+			Library:Notify(t("No emotes matched that name."), 3)
+		end
+		Options.EmoteResults:SetValues(results)
+	end,
+})
+
+VisualsAPI.EmoteBox:AddDropdown("EmoteResults", {
+	Values = {},
+	Text = t("Search Results (pick to set the ID)"),
+	Callback = function(Value)
+		local id = type(Value) == "string" and Value:match("%[(%d+)%]")
+		if id and Options.EmoteId then
+			Options.EmoteId:SetValue(id)
+		end
+	end,
+})
+
+VisualsAPI.SpawnAs.box = Tabs.Character:AddRightGroupbox(t("Spawn as Character"), "ghost")
 
 VisualsAPI.SpawnAs.box:AddToggle("SpawnAsToggle", {
 	Text = t("Spawn as Character"),
