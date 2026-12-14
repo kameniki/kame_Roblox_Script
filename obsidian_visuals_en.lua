@@ -1725,7 +1725,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.5",
+	Footer = "Beijing visuals | V3.22.6",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -4679,6 +4679,35 @@ snowEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
 snowEmitter.LightEmission = 0.4
 snowEmitter.Enabled = false
 snowEmitter.Parent = snowPart
+
+local snowCorePart = Instance.new("Part")
+snowCorePart.Name = "SnowCorePart"
+snowCorePart.Size = Vector3.new(50, 1, 50)
+snowCorePart.Anchored = true
+snowCorePart.CanCollide = false
+snowCorePart.CanTouch = false
+snowCorePart.CanQuery = false
+snowCorePart.CastShadow = false
+snowCorePart.Transparency = 1
+snowCorePart.Parent = weatherFolder
+
+local snowCoreEmitter = Instance.new("ParticleEmitter")
+snowCoreEmitter.Name = "SnowCore"
+if SNOW_TEXTURE ~= "" then
+	snowCoreEmitter.Texture = SNOW_TEXTURE
+end
+snowCoreEmitter.Rate = 400
+snowCoreEmitter.Lifetime = NumberRange.new(4, 7)
+snowCoreEmitter.Speed = NumberRange.new(3, 6)
+snowCoreEmitter.Acceleration = Vector3.new(0, -1.5, 0)
+snowCoreEmitter.EmissionDirection = Enum.NormalId.Bottom
+snowCoreEmitter.SpreadAngle = Vector2.new(15, 15)
+snowCoreEmitter.Size = NumberSequence.new(0.55)
+snowCoreEmitter.Transparency = NumberSequence.new(0.05)
+snowCoreEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+snowCoreEmitter.LightEmission = 0.4
+snowCoreEmitter.Enabled = false
+snowCoreEmitter.Parent = snowCorePart
 
 -- ===== Rain sound =====
 
@@ -8612,14 +8641,17 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 	end
 	rainEmitter.Enabled = rainOn
 	snowEmitter.Enabled = snowOn
+	snowCoreEmitter.Enabled = snowOn
 	if rainOn or snowOn then
 		rainEmitter.Rate = rainAmt
-		snowEmitter.Rate = snowAmt * 4
+		snowEmitter.Rate = snowAmt * 2
+		snowCoreEmitter.Rate = snowAmt
 		local cam = workspace_.CurrentCamera
 		local focusPos = (cam and cam.CFrame.Position) or hrp.Position
 		local weatherCFrame = CFrame.new(focusPos.X, focusPos.Y + 18, focusPos.Z)
 		weatherPart.CFrame = weatherCFrame
 		snowPart.CFrame = weatherCFrame
+		snowCorePart.CFrame = weatherCFrame
 	end
 	Car.update(deltaTime)
 	setRainSound(rainOn and tg("RainSoundToggle"))
