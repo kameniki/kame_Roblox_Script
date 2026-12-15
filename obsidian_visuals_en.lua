@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.0.1",
+	Footer = "Beijing visuals | V4.0.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1947,7 +1947,7 @@ ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
 SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt" })
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt", "StreamerToggle" })
 
 ThemeManager:SetFolder("ObsidianVisuals")
 SaveManager:SetFolder("ObsidianVisuals/specific-game")
@@ -2166,6 +2166,14 @@ local StreamerBox = Tabs.Home:AddRightGroupbox(t("Streamer Mode"), "eye-off")
 local function setStreamerMode(on)
 	local S = VisualsAPI.Streamer
 	S.on = on
+	pcall(function()
+		if isfolder and makefolder and not isfolder("ObsidianVisuals") then
+			makefolder("ObsidianVisuals")
+		end
+		if writefile then
+			writefile("ObsidianVisuals/streamer.txt", on and "on" or "off")
+		end
+	end)
 	if on then
 		if S.displayLabel then
 			S.displayLabel:SetText("Turtle_Protect")
@@ -9442,6 +9450,22 @@ VisualsAPI.TeleportQueue.box:AddButton({
 })
 
 SaveManager:LoadAutoloadConfig()
+
+-- Streamer Mode persists across teleports via streamer.txt (default off)
+do
+	local streamerSaved = false
+	pcall(function()
+		if isfile and readfile and isfile("ObsidianVisuals/streamer.txt") then
+			local content = readfile("ObsidianVisuals/streamer.txt")
+			streamerSaved = type(content) == "string" and string.match(content, "^%s*on") ~= nil
+		end
+	end)
+	if streamerSaved and not tg("StreamerToggle") and Toggles.StreamerToggle then
+		Toggles.StreamerToggle:SetValue(true)
+	elseif not streamerSaved and tg("StreamerToggle") and Toggles.StreamerToggle then
+		Toggles.StreamerToggle:SetValue(false)
+	end
+end
 
 if VisualsAPI.Accessories and Options.AccessorySelect then
 	VisualsAPI.Accessories.setSelected(VisualsAPI.Accessories.ctx, Options.AccessorySelect.Value)
