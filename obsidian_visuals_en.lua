@@ -352,7 +352,7 @@ local LOCALES = {
 		["Done."] = "生成完了",
 		["FOV Changer"] = "FOVチェンジャー",
 		["Field of View"] = "視野角 (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "ONの間、毎HeartbeatカメラのFOVを書き換えます。OFFでゲームの初期値に戻ります",
+		["Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."] = "ONの間、毎フレームカメラのFOVを書き換えます。OFFでゲームの初期値に戻ります",
 		["Applied live while FOV Changer is on."] = "FOVチェンジャーがONの間、その場で反映されます。",
 		["Streamer Mode"] = "ストリーマーモード",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "名前・ユーザーID・ジョブIDをTurtle_Protectに伏せます。ゲーム内の名前表示も対象です。ローカル表示のみです",
@@ -642,7 +642,7 @@ local LOCALES = {
 		["Done."] = "생성 완료",
 		["FOV Changer"] = "FOV 변경",
 		["Field of View"] = "시야각 (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "켜져 있는 동안 매 Heartbeat 카메라 FOV를 다시 씁니다. 끄면 게임 초기값으로 복원됩니다",
+		["Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."] = "켜져 있는 동안 매 프레임 카메라 FOV를 다시 씁니다. 끄면 게임 초기값으로 복원됩니다",
 		["Applied live while FOV Changer is on."] = "FOV 변경이 켜져 있는 동안 실시간으로 적용됩니다.",
 		["Streamer Mode"] = "스트리머 모드",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "이름, 유저 ID, 작업 ID를 Turtle_Protect로 가립니다. 게임 내 이름 표시도 포함됩니다. 로컬 표시 전용입니다",
@@ -932,7 +932,7 @@ local LOCALES = {
 		["Done."] = "生成完成",
 		["FOV Changer"] = "FOV 修改",
 		["Field of View"] = "视野角 (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "开启时每个 Heartbeat 重写相机 FOV，关闭后恢复游戏初始值",
+		["Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."] = "开启时每帧重写相机 FOV，关闭后恢复游戏初始值",
 		["Applied live while FOV Changer is on."] = "FOV 修改开启时实时应用。",
 		["Streamer Mode"] = "主播模式",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "将名字、用户ID和作业ID遮蔽为 Turtle_Protect，包括游戏内名字显示。仅本地显示",
@@ -1222,7 +1222,7 @@ local LOCALES = {
 		["Done."] = "Listo",
 		["FOV Changer"] = "Cambiador de FOV",
 		["Field of View"] = "Campo de visión (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "Reescribe el FOV de la cámara en cada Heartbeat. Al apagarlo vuelve al FOV inicial del juego",
+		["Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."] = "Reescribe el FOV de la cámara en cada fotograma. Al apagarlo vuelve al FOV inicial del juego",
 		["Applied live while FOV Changer is on."] = "Se aplica en vivo mientras el cambiador de FOV está activo.",
 		["Streamer Mode"] = "Modo streamer",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Oculta nombres, ID de usuario e ID del servidor como Turtle_Protect, incluidos los nombres en el juego. Solo visual local",
@@ -1512,7 +1512,7 @@ local LOCALES = {
 		["Done."] = "Concluído",
 		["FOV Changer"] = "Alterador de FOV",
 		["Field of View"] = "Campo de visão (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "Reescreve o FOV da câmera a cada Heartbeat. Ao desligar volta ao FOV inicial do jogo",
+		["Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."] = "Reescreve o FOV da câmera a cada quadro. Ao desligar volta ao FOV inicial do jogo",
 		["Applied live while FOV Changer is on."] = "Aplicado ao vivo enquanto o alterador de FOV está ativo.",
 		["Streamer Mode"] = "Modo streamer",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Oculta nomes, ID de usuário e ID do servidor como Turtle_Protect, incluindo os nomes no jogo. Apenas visual local",
@@ -1802,7 +1802,7 @@ local LOCALES = {
 		["Done."] = "Готово",
 		["FOV Changer"] = "Изменение FOV",
 		["Field of View"] = "Поле зрения (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "Перезаписывает FOV камеры каждый Heartbeat. При выключении возвращается начальный FOV игры",
+		["Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."] = "Перезаписывает FOV камеры каждый кадр. При выключении возвращается начальный FOV игры",
 		["Applied live while FOV Changer is on."] = "Применяется в реальном времени, пока изменение FOV включено.",
 		["Streamer Mode"] = "Режим стримера",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Скрывает имена, ID пользователя и ID сервера как Turtle_Protect, включая имена в игре. Только локально",
@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.0.2",
+	Footer = "Beijing visuals | V4.0.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2000,7 +2000,7 @@ PlayerBox:AddDivider()
 PlayerBox:AddToggle("FovToggle", {
 	Text = t("FOV Changer"),
 	Default = false,
-	Tooltip = t("Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."),
+	Tooltip = t("Rewrites the camera FOV every frame while on. Turning it off restores the game's initial FOV."),
 	Callback = function(Value)
 		if VisualsAPI.setFovChanger then
 			VisualsAPI.setFovChanger(Value)
@@ -3672,8 +3672,8 @@ local function setResStretch(on)
 	end
 end
 
--- ===== FOV Changer (camera FieldOfView rewritten every Heartbeat) =====
-local fovConn = nil
+-- ===== FOV Changer (camera FieldOfView rewritten every render step, right after the camera update) =====
+local fovBound = false
 local initialFov = 70
 pcall(function()
 	local camera = workspace_.CurrentCamera
@@ -3684,19 +3684,28 @@ end)
 
 local function setFovChanger(on)
 	if on then
-		if fovConn then
-			fovConn:Disconnect()
+		if fovBound then
+			pcall(function()
+				RunService:UnbindFromRenderStep("OVFovChanger")
+			end)
 		end
-		fovConn = RunService.Heartbeat:Connect(function()
+		RunService:BindToRenderStep("OVFovChanger", Enum.RenderPriority.Camera.Value + 1, function()
 			local camera = workspace_.CurrentCamera
 			if camera then
 				camera.FieldOfView = op("FovValue") or 70
 			end
 		end)
+		fovBound = true
+		local camera = workspace_.CurrentCamera
+		if camera then
+			camera.FieldOfView = op("FovValue") or 70
+		end
 	else
-		if fovConn then
-			fovConn:Disconnect()
-			fovConn = nil
+		if fovBound then
+			pcall(function()
+				RunService:UnbindFromRenderStep("OVFovChanger")
+			end)
+			fovBound = false
 		end
 		local camera = workspace_.CurrentCamera
 		if camera then
