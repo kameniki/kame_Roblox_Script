@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.0.3",
+	Footer = "Beijing visuals | V4.0.4",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3674,6 +3674,7 @@ end
 
 -- ===== FOV Changer (camera FieldOfView rewritten every render step, right after the camera update) =====
 local fovBound = false
+VisualsAPI.FovSignal = { conn = nil, camera = nil }
 local initialFov = 70
 pcall(function()
 	local camera = workspace_.CurrentCamera
@@ -3692,6 +3693,18 @@ local function setFovChanger(on)
 		RunService:BindToRenderStep("OVFovChanger", Enum.RenderPriority.Camera.Value + 1, function()
 			local camera = workspace_.CurrentCamera
 			if camera then
+				if VisualsAPI.FovSignal.camera ~= camera then
+					if VisualsAPI.FovSignal.conn then
+						VisualsAPI.FovSignal.conn:Disconnect()
+					end
+					VisualsAPI.FovSignal.camera = camera
+					VisualsAPI.FovSignal.conn = camera:GetPropertyChangedSignal("FieldOfView"):Connect(function()
+						local target = op("FovValue") or 70
+						if camera.FieldOfView ~= target then
+							camera.FieldOfView = target
+						end
+					end)
+				end
 				camera.FieldOfView = op("FovValue") or 70
 			end
 		end)
@@ -3706,6 +3719,11 @@ local function setFovChanger(on)
 				RunService:UnbindFromRenderStep("OVFovChanger")
 			end)
 			fovBound = false
+		end
+		if VisualsAPI.FovSignal.conn then
+			VisualsAPI.FovSignal.conn:Disconnect()
+			VisualsAPI.FovSignal.conn = nil
+			VisualsAPI.FovSignal.camera = nil
 		end
 		local camera = workspace_.CurrentCamera
 		if camera then
