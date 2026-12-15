@@ -338,6 +338,22 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "キャラクターにカタログのアクセサリーを装着します。このスクリプトを使っているピアにも見えます。",
 		["Korblox Legs"] = "コルブロックスの足",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Korblox Deathspeakerの足を装着します。このスクリプトを使っているピアにも見えます。",
+		["AI Story"] = "AIものがたり",
+		["Story Prompt"] = "書き出し",
+		["Generate Story"] = "ものがたりを生成",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "ちいさい日本語AIが簡単な物語を生成します。重みは初回にGitHubからダウンロードされます",
+		["Press Generate to load the AI."] = "生成ボタンを押すとAIを読み込みます",
+		["Generating..."] = "生成中...",
+		["Translating..."] = "翻訳中...",
+		["Story Language"] = "物語の言語",
+		["Translation error"] = "翻訳エラー",
+		["Translation rate limited (429). Wait a bit and try again."] = "翻訳がレート制限されました (429)。少し待ってから再試行してください",
+		["Translation failed. Showing Japanese."] = "翻訳に失敗しました。日本語で表示します",
+		["Done."] = "生成完了",
+		["FOV Changer"] = "FOVチェンジャー",
+		["Field of View"] = "視野角 (FOV)",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "ONの間、毎HeartbeatカメラのFOVを書き換えます。OFFで70に戻ります",
+		["Applied live while FOV Changer is on."] = "FOVチェンジャーがONの間、その場で反映されます。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -610,6 +626,22 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "캐릭터에 카탈로그 액세서리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
 		["Korblox Legs"] = "코르블록스 다리",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Korblox Deathspeaker 다리를 장착합니다. 이 스크립트를 쓰는 피어에게도 보입니다.",
+		["AI Story"] = "AI 이야기",
+		["Story Prompt"] = "시작 문장",
+		["Generate Story"] = "이야기 생성",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "작은 일본어 AI가 간단한 이야기를 생성합니다. 가중치는 처음에 GitHub에서 다운로드됩니다",
+		["Press Generate to load the AI."] = "생성 버튼을 누르면 AI를 불러옵니다",
+		["Generating..."] = "생성 중...",
+		["Translating..."] = "번역 중...",
+		["Story Language"] = "이야기 언어",
+		["Translation error"] = "번역 오류",
+		["Translation rate limited (429). Wait a bit and try again."] = "번역이 제한되었습니다 (429). 잠시 후 다시 시도하세요",
+		["Translation failed. Showing Japanese."] = "번역에 실패했습니다. 일본어로 표시합니다",
+		["Done."] = "생성 완료",
+		["FOV Changer"] = "FOV 변경",
+		["Field of View"] = "시야각 (FOV)",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "켜져 있는 동안 매 Heartbeat 카메라 FOV를 다시 씁니다. 끄면 70으로 복원됩니다",
+		["Applied live while FOV Changer is on."] = "FOV 변경이 켜져 있는 동안 실시간으로 적용됩니다.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -882,6 +914,22 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "给角色佩戴目录配饰。使用此脚本的同伴也能看到。",
 		["Korblox Legs"] = "Korblox 腿",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "佩戴 Korblox Deathspeaker 的腿。使用此脚本的同伴也能看到。",
+		["AI Story"] = "AI故事",
+		["Story Prompt"] = "开头",
+		["Generate Story"] = "生成故事",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "小型日语AI生成简单故事。权重首次从GitHub下载",
+		["Press Generate to load the AI."] = "按生成按钮加载AI",
+		["Generating..."] = "生成中...",
+		["Translating..."] = "翻译中...",
+		["Story Language"] = "故事语言",
+		["Translation error"] = "翻译错误",
+		["Translation rate limited (429). Wait a bit and try again."] = "翻译被限流 (429)，请稍后再试",
+		["Translation failed. Showing Japanese."] = "翻译失败，显示日语原文",
+		["Done."] = "生成完成",
+		["FOV Changer"] = "FOV 修改",
+		["Field of View"] = "视野角 (FOV)",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "开启时每个 Heartbeat 重写相机 FOV，关闭后恢复为 70",
+		["Applied live while FOV Changer is on."] = "FOV 修改开启时实时应用。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1154,6 +1202,22 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipa accesorios del catálogo en tu personaje. Los pares con este script también los ven.",
 		["Korblox Legs"] = "Piernas Korblox",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Equipa las piernas de Korblox Deathspeaker. Los pares con este script también las ven.",
+		["AI Story"] = "Historia IA",
+		["Story Prompt"] = "Inicio",
+		["Generate Story"] = "Generar historia",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Una IA japonesa pequeña genera una historia simple. Los pesos se descargan de GitHub la primera vez",
+		["Press Generate to load the AI."] = "Pulsa Generar para cargar la IA",
+		["Generating..."] = "Generando...",
+		["Translating..."] = "Traduciendo...",
+		["Story Language"] = "Idioma de la historia",
+		["Translation error"] = "Error de traducción",
+		["Translation rate limited (429). Wait a bit and try again."] = "Traducción limitada (429). Espera un poco e inténtalo de nuevo",
+		["Translation failed. Showing Japanese."] = "La traducción falló. Mostrando japonés",
+		["Done."] = "Listo",
+		["FOV Changer"] = "Cambiador de FOV",
+		["Field of View"] = "Campo de visión (FOV)",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "Reescribe el FOV de la cámara en cada Heartbeat. Al apagarlo vuelve a 70",
+		["Applied live while FOV Changer is on."] = "Se aplica en vivo mientras el cambiador de FOV está activo.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1426,6 +1490,22 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Equipe acessórios do catálogo no seu personagem. Pares com este script também veem.",
 		["Korblox Legs"] = "Pernas Korblox",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Equipe as pernas do Korblox Deathspeaker. Pares com este script também veem.",
+		["AI Story"] = "História IA",
+		["Story Prompt"] = "Início",
+		["Generate Story"] = "Gerar história",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Uma IA japonesa pequena gera uma história simples. Os pesos são baixados do GitHub na primeira vez",
+		["Press Generate to load the AI."] = "Pressione Gerar para carregar a IA",
+		["Generating..."] = "Gerando...",
+		["Translating..."] = "Traduzindo...",
+		["Story Language"] = "Idioma da história",
+		["Translation error"] = "Erro de tradução",
+		["Translation rate limited (429). Wait a bit and try again."] = "Tradução limitada (429). Aguarde um pouco e tente novamente",
+		["Translation failed. Showing Japanese."] = "A tradução falhou. Mostrando japonês",
+		["Done."] = "Concluído",
+		["FOV Changer"] = "Alterador de FOV",
+		["Field of View"] = "Campo de visão (FOV)",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "Reescreve o FOV da câmera a cada Heartbeat. Ao desligar volta para 70",
+		["Applied live while FOV Changer is on."] = "Aplicado ao vivo enquanto o alterador de FOV está ativo.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1698,6 +1778,22 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Надевает аксессуары из каталога на персонажа. Пиры с этим скриптом тоже их видят.",
 		["Korblox Legs"] = "Ноги Korblox",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Надевает ноги Korblox Deathspeaker. Пиры с этим скриптом тоже их видят.",
+		["AI Story"] = "ИИ-история (бета)",
+		["Story Prompt"] = "Начало",
+		["Generate Story"] = "Сгенерировать историю",
+		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Маленький японский ИИ генерирует простую историю. Веса скачиваются с GitHub при первом использовании",
+		["Press Generate to load the AI."] = "Нажмите «Сгенерировать», чтобы загрузить ИИ",
+		["Generating..."] = "Генерация...",
+		["Translating..."] = "Перевод...",
+		["Story Language"] = "Язык истории",
+		["Translation error"] = "Ошибка перевода",
+		["Translation rate limited (429). Wait a bit and try again."] = "Перевод ограничен (429). Подождите немного и попробуйте снова",
+		["Translation failed. Showing Japanese."] = "Перевод не удался. Показан японский текст",
+		["Done."] = "Готово",
+		["FOV Changer"] = "Изменение FOV",
+		["Field of View"] = "Поле зрения (FOV)",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "Перезаписывает FOV камеры каждый Heartbeat. При выключении возвращается 70",
+		["Applied live while FOV Changer is on."] = "Применяется в реальном времени, пока изменение FOV включено.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1725,7 +1821,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.22.6",
+	Footer = "Beijing visuals | V3.23.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1839,7 +1935,7 @@ ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
 SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong" })
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt" })
 
 ThemeManager:SetFolder("ObsidianVisuals")
 SaveManager:SetFolder("ObsidianVisuals/specific-game")
@@ -3440,6 +3536,32 @@ local function setResStretch(on)
 		if resConn then
 			resConn:Disconnect()
 			resConn = nil
+		end
+	end
+end
+
+-- ===== FOV Changer (camera FieldOfView rewritten every Heartbeat) =====
+local fovConn = nil
+
+local function setFovChanger(on)
+	if on then
+		if fovConn then
+			fovConn:Disconnect()
+		end
+		fovConn = RunService.Heartbeat:Connect(function()
+			local camera = workspace_.CurrentCamera
+			if camera then
+				camera.FieldOfView = op("FovValue") or 70
+			end
+		end)
+	else
+		if fovConn then
+			fovConn:Disconnect()
+			fovConn = nil
+		end
+		local camera = workspace_.CurrentCamera
+		if camera then
+			camera.FieldOfView = 70
 		end
 	end
 end
@@ -7444,6 +7566,24 @@ ScreenBox:AddSlider("ResStretchScale", {
 	Tooltip = t("Applied live while Resolution Stretch is on."),
 })
 
+ScreenBox:AddToggle("FovToggle", {
+	Text = t("FOV Changer"),
+	Default = false,
+	Tooltip = t("Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."),
+	Callback = function(Value)
+		setFovChanger(Value)
+	end,
+})
+
+ScreenBox:AddSlider("FovValue", {
+	Text = t("Field of View"),
+	Default = 90,
+	Min = 30,
+	Max = 120,
+	Rounding = 0,
+	Tooltip = t("Applied live while FOV Changer is on."),
+})
+
 local CarBox = Tabs.Visuals:AddRightGroupbox(t("Car Mode"), "car")
 
 CarBox:AddToggle("CarToggle", {
@@ -7756,6 +7896,639 @@ task.spawn(function()
 		introDropdown:SetValue(saved)
 	end
 end)
+
+----------------------------------------------------------------
+-- AI Story: TinyJA tiny Japanese language model
+----------------------------------------------------------------
+VisualsAPI.TinyJA = { busy = false, model = nil }
+(function()
+local WEIGHTS_URL = "https://raw.githubusercontent.com/kameniki/Script-Asset/main/tinyja_weights.b64"
+local EXPECTED_BIN_SIZE = 659544
+local EXPECTED_CHECKSUM = 83418142
+local CACHE_FOLDER = "TinyJA"
+local CACHE_FILE = CACHE_FOLDER .. "/tinyja_weights.b64"
+local VOCAB = "\n、。「」あいうえおかがきぎくぐけげこごさしじすずせぜそぞただちっつてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろわをんガスダトペランー？"
+
+-- ===== 語彙 =====
+local chars = {}
+local stoi = {}
+for _, code in utf8.codes(VOCAB) do
+	local ch = utf8.char(code)
+	table.insert(chars, ch)
+	stoi[ch] = #chars - 1 -- 0-based id
+end
+
+-- ===== base64デコード =====
+local B64 = {}
+do
+	local alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	for i = 1, #alphabet do
+		B64[string.byte(alphabet, i)] = i - 1
+	end
+end
+
+local function base64Decode(text)
+	text = string.gsub(text, "%s", "")
+	local outLen = math.floor(#text * 3 / 4)
+	local buf = buffer.create(outLen)
+	local acc = 0
+	local accBits = 0
+	local pos = 0
+	for i = 1, #text do
+		local v = B64[string.byte(text, i)]
+		if v ~= nil then
+			acc = acc * 64 + v
+			accBits += 6
+			if accBits >= 8 then
+				accBits -= 8
+				local byte = math.floor(acc / 2 ^ accBits) % 256
+				if pos < outLen then
+					buffer.writeu8(buf, pos, byte)
+					pos += 1
+				end
+				acc = acc % 2 ^ accBits
+			end
+		end
+	end
+	return buffer.tostring(buf)
+end
+
+local function checksum(bin)
+	local sum = 0
+	for i = 1, #bin do
+		sum = (sum + string.byte(bin, i)) % 1000000007
+	end
+	return sum
+end
+
+local function validateBin(bin)
+	if not bin or #bin ~= EXPECTED_BIN_SIZE then
+		return false
+	end
+	if string.sub(bin, 1, 4) ~= "TJ01" then
+		return false
+	end
+	return checksum(bin) == EXPECTED_CHECKSUM
+end
+
+-- ===== 重みの取得 (キャッシュ優先) =====
+local function fetchWeights(statusFn)
+	-- キャッシュ確認
+	if typeof(isfile) == "function" and typeof(readfile) == "function" then
+		local ok, cached = pcall(function()
+			if isfile(CACHE_FILE) then
+				return readfile(CACHE_FILE)
+			end
+			return nil
+		end)
+		if ok and cached then
+			local bin = base64Decode(cached)
+			if validateBin(bin) then
+				statusFn("AI weights loaded from cache.")
+				return bin
+			end
+		end
+	end
+	-- ダウンロード
+	statusFn("Downloading AI weights from GitHub...")
+	local ok, text = pcall(function()
+		return game:HttpGet(WEIGHTS_URL)
+	end)
+	if not ok or not text then
+		statusFn("Failed to download AI weights.")
+		return nil
+	end
+	local bin = base64Decode(text)
+	if not validateBin(bin) then
+		statusFn("AI weights validation failed.")
+		return nil
+	end
+	-- キャッシュ保存
+	if typeof(writefile) == "function" then
+		pcall(function()
+			if typeof(makefolder) == "function" and typeof(isfolder) == "function" then
+				if not isfolder(CACHE_FOLDER) then
+					makefolder(CACHE_FOLDER)
+				end
+			end
+			writefile(CACHE_FILE, text)
+		end)
+	end
+	statusFn("AI weights downloaded and saved.")
+	return bin
+end
+
+-- ===== 重みのパース =====
+
+local function parseWeights(bin)
+	local buf = buffer.fromstring(bin)
+	local off = 4
+	local function readU32()
+		local v = buffer.readu32(buf, off)
+		off += 4
+		return v
+	end
+	local _version = readU32()
+	local vocab = readU32()
+	local d = readU32()
+	local nLayer = readU32()
+	local nHead = readU32()
+	local ctx = readU32()
+	local hidden = readU32()
+
+	local function readQuant(rows, cols)
+		local scales = table.create(rows)
+		for i = 1, rows do
+			scales[i] = buffer.readf32(buf, off)
+			off += 4
+		end
+		local dataOff = off
+		off += rows * cols
+		return { buf = buf, off = dataOff, rows = rows, cols = cols, scales = scales }
+	end
+	local function readFloat(n)
+		local t = table.create(n)
+		for i = 1, n do
+			t[i] = buffer.readf32(buf, off)
+			off += 4
+		end
+		return t
+	end
+
+	local m = {
+		vocab = vocab, d = d, nLayer = nLayer, nHead = nHead,
+		ctx = ctx, hidden = hidden,
+		emb = readQuant(vocab, d),
+		pos = readQuant(ctx, d),
+		layers = {},
+	}
+	for i = 1, nLayer do
+		m.layers[i] = {
+			ln1 = readFloat(d),
+			wqkv = readQuant(3 * d, d), bqkv = readFloat(3 * d),
+			wo = readQuant(d, d), bo = readFloat(d),
+			ln2 = readFloat(d),
+			w1 = readQuant(hidden, d), b1 = readFloat(hidden),
+			w2 = readQuant(d, hidden), b2 = readFloat(d),
+		}
+	end
+	m.lnf = readFloat(d)
+	return m
+end
+
+-- ===== 推論 =====
+local readI8 = buffer.readi8
+
+local function matvec(mat, x, out, bias)
+	local cols = mat.cols
+	local buf = mat.buf
+	local base = mat.off
+	for r = 1, mat.rows do
+		local rowOff = base + (r - 1) * cols
+		local sum = 0
+		for c = 1, cols do
+			sum += readI8(buf, rowOff + c - 1) * x[c]
+		end
+		out[r] = sum * mat.scales[r] + (bias and bias[r] or 0)
+	end
+end
+
+local function rmsnorm(x, g, out, d)
+	local sum = 0
+	for i = 1, d do
+		sum += x[i] * x[i]
+	end
+	local inv = 1 / math.sqrt(sum / d + 1e-5)
+	for i = 1, d do
+		out[i] = x[i] * inv * g[i]
+	end
+end
+
+local function newState(m)
+	local kcache, vcache = {}, {}
+	for i = 1, m.nLayer do
+		kcache[i] = table.create(m.ctx * m.d, 0)
+		vcache[i] = table.create(m.ctx * m.d, 0)
+	end
+	return { pos = 0, kcache = kcache, vcache = vcache }
+end
+
+local function step(m, state, token)
+	local d = m.d
+	local nh = m.nHead
+	local hd = math.floor(d / nh)
+	local t = state.pos -- 0-based
+	local x = table.create(d)
+	-- embedding + position
+	do
+		local emb, pos = m.emb, m.pos
+		local eOff = emb.off + token * d
+		local pOff = pos.off + t * d
+		local eScale = emb.scales[token + 1]
+		local pScale = pos.scales[t + 1]
+		for i = 1, d do
+			x[i] = readI8(emb.buf, eOff + i - 1) * eScale
+				+ readI8(pos.buf, pOff + i - 1) * pScale
+		end
+	end
+	local h = table.create(math.max(d, m.hidden))
+	local qkv = table.create(3 * d)
+	local attOut = table.create(d)
+	local tmp = table.create(d)
+	for li = 1, m.nLayer do
+		local layer = m.layers[li]
+		rmsnorm(x, layer.ln1, h, d)
+		matvec(layer.wqkv, h, qkv, layer.bqkv)
+		local kcache = state.kcache[li]
+		local vcache = state.vcache[li]
+		for i = 1, d do
+			kcache[t * d + i] = qkv[d + i]
+			vcache[t * d + i] = qkv[2 * d + i]
+		end
+		for head = 0, nh - 1 do
+			local hOff = head * hd
+			local scores = table.create(t + 1)
+			local maxScore = -math.huge
+			for s = 0, t do
+				local sum = 0
+				local kOff = s * d + hOff
+				for i = 1, hd do
+					sum += kcache[kOff + i] * qkv[hOff + i]
+				end
+				sum /= math.sqrt(hd)
+				scores[s + 1] = sum
+				if sum > maxScore then
+					maxScore = sum
+				end
+			end
+			local denom = 0
+			for s = 1, t + 1 do
+				scores[s] = math.exp(scores[s] - maxScore)
+				denom += scores[s]
+			end
+			for i = 1, hd do
+				local sum = 0
+				for s = 0, t do
+					sum += scores[s + 1] * vcache[s * d + hOff + i]
+				end
+				attOut[hOff + i] = sum / denom
+			end
+		end
+		matvec(layer.wo, attOut, tmp, layer.bo)
+		for i = 1, d do
+			x[i] += tmp[i]
+		end
+		rmsnorm(x, layer.ln2, h, d)
+		local hiddenVec = table.create(m.hidden)
+		matvec(layer.w1, h, hiddenVec, layer.b1)
+		for i = 1, m.hidden do
+			local v = hiddenVec[i]
+			hiddenVec[i] = v / (1 + math.exp(-v)) -- SiLU
+		end
+		matvec(layer.w2, hiddenVec, tmp, layer.b2)
+		for i = 1, d do
+			x[i] += tmp[i]
+		end
+	end
+	state.pos += 1
+	rmsnorm(x, m.lnf, h, d)
+	local logits = table.create(m.vocab)
+	matvec(m.emb, h, logits, nil) -- tied head
+	return logits
+end
+
+local function sample(logits, temp, topK)
+	local idx = table.create(#logits)
+	for i = 1, #logits do
+		idx[i] = i
+	end
+	table.sort(idx, function(a, b)
+		return logits[a] > logits[b]
+	end)
+	local maxLogit = logits[idx[1]] / temp
+	local probs = {}
+	local denom = 0
+	for i = 1, math.min(topK, #idx) do
+		local p = math.exp(logits[idx[i]] / temp - maxLogit)
+		probs[i] = p
+		denom += p
+	end
+	local r = math.random() * denom
+	for i = 1, #probs do
+		r -= probs[i]
+		if r <= 0 then
+			return idx[i] - 1 -- 0-based token id
+		end
+	end
+	return idx[1] - 1
+end
+
+local function generate(m, prompt, onText)
+	local state = newState(m)
+	local ids = { stoi["\n"] }
+	for _, code in utf8.codes(prompt) do
+		local id = stoi[utf8.char(code)]
+		if id ~= nil then
+			table.insert(ids, id)
+		end
+	end
+	local logits = nil
+	for _, id in ipairs(ids) do
+		if state.pos >= m.ctx then
+			break
+		end
+		logits = step(m, state, id)
+	end
+	local out = prompt
+	onText(out)
+	for _ = 1, 220 do
+		if state.pos >= m.ctx or not logits then
+			break
+		end
+		local nxt = sample(logits, 0.8, 20)
+		local ch = chars[nxt + 1]
+		if ch == "\n" and #out > 30 then
+			break
+		end
+		out ..= ch
+		onText(out)
+		logits = step(m, state, nxt)
+		task.wait() -- フリーズ防止に1文字ごとにyield
+	end
+	return out
+end
+
+
+	local function translateFetch(url)
+		local req = peerHttpRequest()
+		if req then
+			local ok, res = pcall(function()
+				return req({ Url = url, Method = "GET" })
+			end)
+			if not ok then
+				return nil, tostring(res)
+			end
+			if not res then
+				return nil, "no response"
+			end
+			local status = res.StatusCode or res.Status
+			if status and status ~= 200 then
+				return nil, "HTTP " .. tostring(status)
+			end
+			if res.Body then
+				return res.Body, nil
+			end
+			return nil, "empty response"
+		end
+		local ok, body = pcall(function()
+			return game:HttpGet(url)
+		end)
+		if not ok then
+			local errText = tostring(body)
+			local code = string.match(errText, "(%d%d%d)")
+			if code then
+				return nil, "HTTP " .. code
+			end
+			return nil, errText
+		end
+		return body, nil
+	end
+
+	local function translateText(text, targetLang)
+		if not text or text == "" or not targetLang then
+			return text, nil
+		end
+		local httpService = game:GetService("HttpService")
+		local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="
+			.. targetLang .. "&dt=t&q=" .. httpService:UrlEncode(text)
+		local body, err = translateFetch(url)
+		if not body then
+			return text, err
+		end
+		local ok, decoded = pcall(function()
+			return httpService:JSONDecode(body)
+		end)
+		if not ok or type(decoded) ~= "table" or type(decoded[1]) ~= "table" then
+			return text, "bad response"
+		end
+		local parts = {}
+		for _, seg in ipairs(decoded[1]) do
+			if type(seg) == "table" and type(seg[1]) == "string" then
+				table.insert(parts, seg[1])
+			end
+		end
+		if #parts > 0 then
+			return table.concat(parts), nil
+		end
+		return text, "empty translation"
+	end
+
+	local function promptNeedsTranslation(prompt)
+		for _, code in utf8.codes(prompt) do
+			if stoi[utf8.char(code)] == nil then
+				return true
+			end
+		end
+		return false
+	end
+
+	local ROMAJI_MAP = { ["kya"] = "きゃ", ["kyu"] = "きゅ", ["kyo"] = "きょ", ["sha"] = "しゃ", ["shu"] = "しゅ", ["sho"] = "しょ", ["cha"] = "ちゃ", ["chu"] = "ちゅ", ["cho"] = "ちょ", ["nya"] = "にゃ", ["nyu"] = "にゅ", ["nyo"] = "にょ", ["hya"] = "ひゃ", ["hyu"] = "ひゅ", ["hyo"] = "ひょ", ["mya"] = "みゃ", ["myu"] = "みゅ", ["myo"] = "みょ", ["rya"] = "りゃ", ["ryu"] = "りゅ", ["ryo"] = "りょ", ["gya"] = "ぎゃ", ["gyu"] = "ぎゅ", ["gyo"] = "ぎょ", ["ja"] = "じゃ", ["ju"] = "じゅ", ["jo"] = "じょ", ["jya"] = "じゃ", ["jyu"] = "じゅ", ["jyo"] = "じょ", ["bya"] = "びゃ", ["byu"] = "びゅ", ["byo"] = "びょ", ["pya"] = "ぴゃ", ["pyu"] = "ぴゅ", ["pyo"] = "ぴょ", ["shi"] = "し", ["chi"] = "ち", ["tsu"] = "つ", ["ka"] = "か", ["ki"] = "き", ["ku"] = "く", ["ke"] = "け", ["ko"] = "こ", ["sa"] = "さ", ["su"] = "す", ["se"] = "せ", ["so"] = "そ", ["ta"] = "た", ["te"] = "て", ["to"] = "と", ["ti"] = "ち", ["tu"] = "つ", ["na"] = "な", ["ni"] = "に", ["nu"] = "ぬ", ["ne"] = "ね", ["no"] = "の", ["ha"] = "は", ["hi"] = "ひ", ["fu"] = "ふ", ["hu"] = "ふ", ["he"] = "へ", ["ho"] = "ほ", ["ma"] = "ま", ["mi"] = "み", ["mu"] = "む", ["me"] = "め", ["mo"] = "も", ["ya"] = "や", ["yu"] = "ゆ", ["yo"] = "よ", ["ra"] = "ら", ["ri"] = "り", ["ru"] = "る", ["re"] = "れ", ["ro"] = "ろ", ["wa"] = "わ", ["wi"] = "うぃ", ["we"] = "うぇ", ["wo"] = "を", ["ga"] = "が", ["gi"] = "ぎ", ["gu"] = "ぐ", ["ge"] = "げ", ["go"] = "ご", ["za"] = "ざ", ["ji"] = "じ", ["zu"] = "ず", ["ze"] = "ぜ", ["zo"] = "ぞ", ["di"] = "ぢ", ["du"] = "づ", ["da"] = "だ", ["de"] = "で", ["do"] = "ど", ["ba"] = "ば", ["bi"] = "び", ["bu"] = "ぶ", ["be"] = "べ", ["bo"] = "ぼ", ["pa"] = "ぱ", ["pi"] = "ぴ", ["pu"] = "ぷ", ["pe"] = "ぺ", ["po"] = "ぽ", ["fa"] = "ふぁ", ["fi"] = "ふぃ", ["fe"] = "ふぇ", ["fo"] = "ふぉ", ["a"] = "あ", ["i"] = "い", ["u"] = "う", ["e"] = "え", ["o"] = "お" }
+
+	local function romajiToHiragana(text)
+		local s = string.lower(text)
+		s = string.gsub(s, "'", "")
+		s = string.gsub(s, "ā", "aa")
+		s = string.gsub(s, "ī", "ii")
+		s = string.gsub(s, "ū", "uu")
+		s = string.gsub(s, "ē", "ee")
+		s = string.gsub(s, "ō", "ou")
+		local words = {}
+		for word in string.gmatch(s, "%S+") do
+			if string.find(word, "⓶", 1, true) then
+				-- 翻訳APIは「昔々」を "Mukashi ⓶" と返すので、直前の単語で置き換える
+				local prev = string.gsub(words[#words] or "", "[,.%?]$", "")
+				word = string.gsub(word, "⓶", prev)
+			end
+			if word == "wa" then
+				word = "ha"
+			elseif word == "e" then
+				word = "he"
+			elseif word == "o" then
+				word = "wo"
+			end
+			table.insert(words, word)
+		end
+		s = table.concat(words, " ")
+		local out = {}
+		local i = 1
+		while i <= #s do
+			local c = string.sub(s, i, i)
+			if c == "," then
+				table.insert(out, "、")
+				i += 1
+			elseif c == "." then
+				table.insert(out, "。")
+				i += 1
+			elseif c == "?" then
+				table.insert(out, "？")
+				i += 1
+			elseif c == " " then
+				i += 1
+			elseif string.sub(s, i, i + 2) == "tch" then
+				table.insert(out, "っ")
+				i += 1
+			elseif string.sub(s, i + 1, i + 1) == c and not string.find("aiueon", c, 1, true) then
+				table.insert(out, "っ")
+				i += 1
+			else
+				local matched = false
+				for len = 3, 1, -1 do
+					local sub = string.sub(s, i, i + len - 1)
+					if ROMAJI_MAP[sub] then
+						table.insert(out, ROMAJI_MAP[sub])
+						i += len
+						matched = true
+						break
+					end
+				end
+				if not matched then
+					if c == "n" then
+						table.insert(out, "ん")
+					end
+					i += 1
+				end
+			end
+		end
+		return table.concat(out)
+	end
+
+	local function translatePromptToHiragana(prompt)
+		local httpService = game:GetService("HttpService")
+		local url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ja&dt=t&dt=rm&q="
+			.. httpService:UrlEncode(prompt)
+		local body, err = translateFetch(url)
+		if not body then
+			return prompt, err
+		end
+		local ok, decoded = pcall(function()
+			return httpService:JSONDecode(body)
+		end)
+		if not ok or type(decoded) ~= "table" or type(decoded[1]) ~= "table" then
+			return prompt, "bad response"
+		end
+		for _, seg in ipairs(decoded[1]) do
+			if type(seg) == "table" and seg[1] == nil and type(seg[3]) == "string" and seg[3] ~= "" then
+				return romajiToHiragana(seg[3]), nil
+			end
+		end
+		local parts = {}
+		for _, seg in ipairs(decoded[1]) do
+			if type(seg) == "table" and type(seg[1]) == "string" then
+				table.insert(parts, seg[1])
+			end
+		end
+		if #parts > 0 then
+			return table.concat(parts), nil
+		end
+		return prompt, "empty translation"
+	end
+
+	local AIBox = Tabs.Misc:AddRightGroupbox(t("AI Story"), "sparkles")
+	AIBox:AddLabel(t("A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."), true)
+	AIBox:AddInput("AIStoryPrompt", {
+		Default = "むかしむかし、",
+		Finished = false,
+		Text = t("Story Prompt"),
+		Placeholder = "むかしむかし、",
+	})
+	AIBox:AddDropdown("AIStoryLanguage", {
+		Values = { "Auto", "English", "日本語", "한국어", "中文 (简体)", "Español", "Português", "Русский" },
+		Default = "Auto",
+		Text = t("Story Language"),
+	})
+	AIBox:AddButton({
+		Text = t("Generate Story"),
+		Func = function()
+			local TJ = VisualsAPI.TinyJA
+			if TJ.busy then
+				return
+			end
+			TJ.busy = true
+			task.spawn(function()
+				local function setStatus(key)
+					if TJ.statusLabel then
+						TJ.statusLabel:SetText(t(key))
+					end
+				end
+				if not TJ.model then
+					local bin = fetchWeights(setStatus)
+					if not bin then
+						TJ.busy = false
+						return
+					end
+					TJ.model = parseWeights(bin)
+				end
+				setStatus("Generating...")
+				local prompt = op("AIStoryPrompt") or "むかしむかし、"
+				if prompt == "" then
+					prompt = "むかしむかし、"
+				end
+				local translateError = nil
+				if promptNeedsTranslation(prompt) then
+					setStatus("Translating...")
+					local translatedPrompt, promptErr = translatePromptToHiragana(prompt)
+					prompt = translatedPrompt
+					if promptErr then
+						translateError = promptErr
+						print("[TinyJA] prompt translation error: " .. tostring(promptErr))
+					end
+				end
+				setStatus("Generating...")
+				local text = generate(TJ.model, prompt, function(partial)
+					if TJ.outputLabel then
+						TJ.outputLabel:SetText(partial)
+					end
+				end)
+				print("[TinyJA] " .. text)
+				local targetLang = LANG
+				local langChoice = op("AIStoryLanguage")
+				if langChoice and langChoice ~= "Auto" then
+					for code, name in pairs(LANG_NAMES) do
+						if name == langChoice then
+							targetLang = code
+							break
+						end
+					end
+				end
+				if targetLang ~= "ja" then
+					setStatus("Translating...")
+					local translated, outputErr = translateText(text, targetLang)
+					if outputErr then
+						translateError = outputErr
+						print("[TinyJA] output translation error: " .. tostring(outputErr))
+					else
+						if TJ.outputLabel then
+							TJ.outputLabel:SetText(translated)
+						end
+						print("[TinyJA translated] " .. translated)
+					end
+				end
+				if translateError then
+					if string.find(tostring(translateError), "429", 1, true) then
+						setStatus("Translation rate limited (429). Wait a bit and try again.")
+					elseif TJ.statusLabel then
+						TJ.statusLabel:SetText(t("Translation error") .. ": " .. tostring(translateError))
+					end
+				else
+					setStatus("Done.")
+				end
+				TJ.busy = false
+			end)
+		end,
+	})
+	VisualsAPI.TinyJA.outputLabel = AIBox:AddLabel("", true)
+	VisualsAPI.TinyJA.statusLabel = AIBox:AddLabel(t("Press Generate to load the AI."), true)
+end)()
 
 ----------------------------------------------------------------
 -- Character tab: Brainrot Followers + Spawn as Character
