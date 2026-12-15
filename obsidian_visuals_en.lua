@@ -352,8 +352,10 @@ local LOCALES = {
 		["Done."] = "生成完了",
 		["FOV Changer"] = "FOVチェンジャー",
 		["Field of View"] = "視野角 (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "ONの間、毎HeartbeatカメラのFOVを書き換えます。OFFで70に戻ります",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "ONの間、毎HeartbeatカメラのFOVを書き換えます。OFFでゲームの初期値に戻ります",
 		["Applied live while FOV Changer is on."] = "FOVチェンジャーがONの間、その場で反映されます。",
+		["Streamer Mode"] = "ストリーマーモード",
+		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "名前・ユーザーID・ジョブIDをTurtle_Protectに伏せます。ゲーム内の名前表示も対象です。ローカル表示のみです",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -640,8 +642,10 @@ local LOCALES = {
 		["Done."] = "생성 완료",
 		["FOV Changer"] = "FOV 변경",
 		["Field of View"] = "시야각 (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "켜져 있는 동안 매 Heartbeat 카메라 FOV를 다시 씁니다. 끄면 70으로 복원됩니다",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "켜져 있는 동안 매 Heartbeat 카메라 FOV를 다시 씁니다. 끄면 게임 초기값으로 복원됩니다",
 		["Applied live while FOV Changer is on."] = "FOV 변경이 켜져 있는 동안 실시간으로 적용됩니다.",
+		["Streamer Mode"] = "스트리머 모드",
+		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "이름, 유저 ID, 작업 ID를 Turtle_Protect로 가립니다. 게임 내 이름 표시도 포함됩니다. 로컬 표시 전용입니다",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -928,8 +932,10 @@ local LOCALES = {
 		["Done."] = "生成完成",
 		["FOV Changer"] = "FOV 修改",
 		["Field of View"] = "视野角 (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "开启时每个 Heartbeat 重写相机 FOV，关闭后恢复为 70",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "开启时每个 Heartbeat 重写相机 FOV，关闭后恢复游戏初始值",
 		["Applied live while FOV Changer is on."] = "FOV 修改开启时实时应用。",
+		["Streamer Mode"] = "主播模式",
+		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "将名字、用户ID和作业ID遮蔽为 Turtle_Protect，包括游戏内名字显示。仅本地显示",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1216,8 +1222,10 @@ local LOCALES = {
 		["Done."] = "Listo",
 		["FOV Changer"] = "Cambiador de FOV",
 		["Field of View"] = "Campo de visión (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "Reescribe el FOV de la cámara en cada Heartbeat. Al apagarlo vuelve a 70",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "Reescribe el FOV de la cámara en cada Heartbeat. Al apagarlo vuelve al FOV inicial del juego",
 		["Applied live while FOV Changer is on."] = "Se aplica en vivo mientras el cambiador de FOV está activo.",
+		["Streamer Mode"] = "Modo streamer",
+		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Oculta nombres, ID de usuario e ID del servidor como Turtle_Protect, incluidos los nombres en el juego. Solo visual local",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1504,8 +1512,10 @@ local LOCALES = {
 		["Done."] = "Concluído",
 		["FOV Changer"] = "Alterador de FOV",
 		["Field of View"] = "Campo de visão (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "Reescreve o FOV da câmera a cada Heartbeat. Ao desligar volta para 70",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "Reescreve o FOV da câmera a cada Heartbeat. Ao desligar volta ao FOV inicial do jogo",
 		["Applied live while FOV Changer is on."] = "Aplicado ao vivo enquanto o alterador de FOV está ativo.",
+		["Streamer Mode"] = "Modo streamer",
+		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Oculta nomes, ID de usuário e ID do servidor como Turtle_Protect, incluindo os nomes no jogo. Apenas visual local",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1792,8 +1802,10 @@ local LOCALES = {
 		["Done."] = "Готово",
 		["FOV Changer"] = "Изменение FOV",
 		["Field of View"] = "Поле зрения (FOV)",
-		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."] = "Перезаписывает FOV камеры каждый Heartbeat. При выключении возвращается 70",
+		["Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."] = "Перезаписывает FOV камеры каждый Heartbeat. При выключении возвращается начальный FOV игры",
 		["Applied live while FOV Changer is on."] = "Применяется в реальном времени, пока изменение FOV включено.",
+		["Streamer Mode"] = "Режим стримера",
+		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Скрывает имена, ID пользователя и ID сервера как Turtle_Protect, включая имена в игре. Только локально",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1821,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V3.23.0",
+	Footer = "Beijing visuals | V4.0.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1966,9 +1978,10 @@ PlayerBox:AddImage("PlayerAvatar", {
 	Height = 110,
 })
 
-PlayerBox:AddLabel({ Text = LocalPlayer.DisplayName, Size = 16 })
-PlayerBox:AddLabel("@" .. LocalPlayer.Name)
-PlayerBox:AddLabel(t("User ID: ") .. LocalPlayer.UserId)
+VisualsAPI.Streamer = { on = false, conn = nil, originals = {} }
+VisualsAPI.Streamer.displayLabel = PlayerBox:AddLabel({ Text = LocalPlayer.DisplayName, Size = 16 })
+VisualsAPI.Streamer.nameLabel = PlayerBox:AddLabel("@" .. LocalPlayer.Name)
+VisualsAPI.Streamer.idLabel = PlayerBox:AddLabel(t("User ID: ") .. LocalPlayer.UserId)
 
 local executorName = "Unknown"
 pcall(function()
@@ -1981,6 +1994,28 @@ pcall(function()
 	end
 end)
 PlayerBox:AddLabel(t("Executor: ") .. executorName)
+
+PlayerBox:AddDivider()
+
+PlayerBox:AddToggle("FovToggle", {
+	Text = t("FOV Changer"),
+	Default = false,
+	Tooltip = t("Rewrites the camera FOV every Heartbeat while on. Turning it off restores the game's initial FOV."),
+	Callback = function(Value)
+		if VisualsAPI.setFovChanger then
+			VisualsAPI.setFovChanger(Value)
+		end
+	end,
+})
+
+PlayerBox:AddSlider("FovValue", {
+	Text = t("Field of View"),
+	Default = 90,
+	Min = 30,
+	Max = 120,
+	Rounding = 0,
+	Tooltip = t("Applied live while FOV Changer is on."),
+})
 
 local ServerBox = Tabs.Home:AddLeftGroupbox(t("Server"), "server")
 
@@ -2042,7 +2077,7 @@ ServerBox:AddButton({
 	end,
 })
 
-ServerBox:AddLabel({
+VisualsAPI.Streamer.jobLabel = ServerBox:AddLabel({
 	Text = t("Job ID: ") .. game.JobId,
 	Size = 13,
 	DoesWrap = true,
@@ -2125,6 +2160,95 @@ ServerBox:AddButton({
 })
 
 local DiscordBox = Tabs.Home:AddRightGroupbox(t("Discord Server"), "message-circle")
+
+local StreamerBox = Tabs.Home:AddRightGroupbox(t("Streamer Mode"), "eye-off")
+
+local function setStreamerMode(on)
+	local S = VisualsAPI.Streamer
+	S.on = on
+	if on then
+		if S.displayLabel then
+			S.displayLabel:SetText("Turtle_Protect")
+		end
+		if S.nameLabel then
+			S.nameLabel:SetText("@Turtle_Protect")
+		end
+		if S.idLabel then
+			S.idLabel:SetText(t("User ID: ") .. "Turtle_Protect")
+		end
+		if S.jobLabel then
+			S.jobLabel:SetText(t("Job ID: ") .. "Turtle_Protect")
+		end
+		if S.conn then
+			S.conn:Disconnect()
+		end
+		local runService = game:GetService("RunService")
+		S.conn = runService.Heartbeat:Connect(function()
+			for _, player in ipairs(Players:GetPlayers()) do
+				if not S.originals[player] then
+					S.originals[player] = { name = player.Name }
+					pcall(function()
+						S.originals[player].displayName = player.DisplayName
+					end)
+				end
+				pcall(function()
+					player.Name = "Turtle_Protect"
+				end)
+				local character = player.Character
+				if character then
+					local humanoid = character:FindFirstChildOfClass("Humanoid")
+					if humanoid and humanoid.DisplayName ~= "Turtle_Protect" then
+						pcall(function()
+							humanoid.DisplayName = "Turtle_Protect"
+						end)
+					end
+				end
+			end
+		end)
+	else
+		if S.conn then
+			S.conn:Disconnect()
+			S.conn = nil
+		end
+		for player, orig in pairs(S.originals) do
+			pcall(function()
+				player.Name = orig.name
+			end)
+			local character = player.Character
+			if character then
+				local humanoid = character:FindFirstChildOfClass("Humanoid")
+				if humanoid then
+					pcall(function()
+						humanoid.DisplayName = orig.displayName or orig.name
+					end)
+				end
+			end
+		end
+		local myOriginal = S.originals[LocalPlayer]
+		S.originals = {}
+		if S.displayLabel then
+			S.displayLabel:SetText(myOriginal and myOriginal.displayName or LocalPlayer.DisplayName)
+		end
+		if S.nameLabel then
+			S.nameLabel:SetText("@" .. (myOriginal and myOriginal.name or LocalPlayer.Name))
+		end
+		if S.idLabel then
+			S.idLabel:SetText(t("User ID: ") .. LocalPlayer.UserId)
+		end
+		if S.jobLabel then
+			S.jobLabel:SetText(t("Job ID: ") .. game.JobId)
+		end
+	end
+end
+
+StreamerBox:AddToggle("StreamerToggle", {
+	Text = t("Streamer Mode"),
+	Default = false,
+	Tooltip = t("Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."),
+	Callback = function(Value)
+		setStreamerMode(Value)
+	end,
+})
 
 local DiscordIconLabel = Instance.new("ImageLabel")
 DiscordIconLabel.Name = "DiscordServerIcon"
@@ -3542,6 +3666,13 @@ end
 
 -- ===== FOV Changer (camera FieldOfView rewritten every Heartbeat) =====
 local fovConn = nil
+local initialFov = 70
+pcall(function()
+	local camera = workspace_.CurrentCamera
+	if camera then
+		initialFov = camera.FieldOfView
+	end
+end)
 
 local function setFovChanger(on)
 	if on then
@@ -3561,10 +3692,12 @@ local function setFovChanger(on)
 		end
 		local camera = workspace_.CurrentCamera
 		if camera then
-			camera.FieldOfView = 70
+			camera.FieldOfView = initialFov
 		end
 	end
 end
+
+VisualsAPI.setFovChanger = setFovChanger
 
 -- ===== Brainrot Followers (3 dummies that follow you and copy your animations) =====
 local AssetService = game:GetService("AssetService")
@@ -7566,23 +7699,6 @@ ScreenBox:AddSlider("ResStretchScale", {
 	Tooltip = t("Applied live while Resolution Stretch is on."),
 })
 
-ScreenBox:AddToggle("FovToggle", {
-	Text = t("FOV Changer"),
-	Default = false,
-	Tooltip = t("Rewrites the camera FOV every Heartbeat while on. Turning it off restores 70."),
-	Callback = function(Value)
-		setFovChanger(Value)
-	end,
-})
-
-ScreenBox:AddSlider("FovValue", {
-	Text = t("Field of View"),
-	Default = 90,
-	Min = 30,
-	Max = 120,
-	Rounding = 0,
-	Tooltip = t("Applied live while FOV Changer is on."),
-})
 
 local CarBox = Tabs.Visuals:AddRightGroupbox(t("Car Mode"), "car")
 
