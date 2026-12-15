@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.0.0",
+	Footer = "Beijing visuals | V4.0.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1842,8 +1842,8 @@ local Window = Library:CreateWindow({
 
 local Tabs = {
 	Home = Window:AddTab(t("Home"), "house", t("Your info, server info and Discord server.")),
+	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
-	Character = Window:AddTab(t("Character"), "laugh", t("Brainrot followers, spawn as a character and emotes.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
 	Peer = Window:AddTab(t("Peer"), "network", t("See other script users' effects and chat.")),
 	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
