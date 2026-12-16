@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.5",
+	Footer = "Beijing visuals | V4.1.6",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3518,7 +3518,7 @@ local function layoutCross(rotationRad, color)
 end
 
 -- ===== Arcade Font (all UI text; Japanese text uses k8x12S, CoreGui untouched) =====
-VisualsAPI.ArcadeFont = { jpFace = nil, jpLoading = false, textConns = setmetatable({}, { __mode = "k" }) }
+VisualsAPI.ArcadeFont = { jpFace = nil, jpLoading = false, textConns = setmetatable({}, { __mode = "k" }), jpObjects = setmetatable({}, { __mode = "k" }), loopConn = nil, loggedApply = false }
 
 VisualsAPI.ArcadeFont.loadFace = function(callback)
 	local AF = VisualsAPI.ArcadeFont
@@ -3540,8 +3540,7 @@ VisualsAPI.ArcadeFont.loadFace = function(callback)
 		local face = nil
 		local step = "start"
 		local ok, err = pcall(function()
-			local folder = "ObsidianVisuals"
-			local path = folder .. "/k8x12S.ttf"
+			local path = "k8x12S.ttf"
 			local haveFile = isfile and isfile(path)
 			if not haveFile then
 				step = "download"
@@ -3583,9 +3582,6 @@ VisualsAPI.ArcadeFont.loadFace = function(callback)
 				end
 				step = "writefile"
 				if bin and writefile then
-					if isfolder and makefolder and not isfolder(folder) then
-						makefolder(folder)
-					end
 					writefile(path, bin)
 					haveFile = true
 				end
@@ -3597,22 +3593,13 @@ VisualsAPI.ArcadeFont.loadFace = function(callback)
 				step = "write font json"
 				local fontJson = '{"name":"k8x12S","faces":[{"name":"Regular","weight":400,"style":"normal","assetId":"'
 					.. tostring(ttfId) .. '"}]}'
-				writefile(folder .. "/k8x12S.font", fontJson)
+				writefile("k8x12S.font", fontJson)
 				step = "getcustomasset font"
-				local fontId = getcustomasset(folder .. "/k8x12S.font")
+				local fontId = getcustomasset("k8x12S.font")
 				print("[Beijing visuals] k8x12S font asset: " .. tostring(fontId))
-				step = "Font.new ttf direct"
-				local okFace, result = pcall(function()
-					return Font.new(ttfId)
-				end)
-				if okFace and result then
-					face = result
-					print("[Beijing visuals] k8x12S face family: " .. tostring(face.Family))
-				else
-					step = "Font.new font json"
-					face = Font.new(fontId)
-					print("[Beijing visuals] k8x12S face family: " .. tostring(face.Family))
-				end
+				step = "Font.new font json"
+				face = Font.new(fontId, Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+				print("[Beijing visuals] k8x12S face family: " .. tostring(face.Family))
 			end
 		end)
 		AF.jpFace = face
@@ -3663,14 +3650,20 @@ local function applyArcadeFont(on)
 			end
 			local function setFont()
 				if VisualsAPI.ArcadeFont.hasJapanese(obj.Text) then
+					VisualsAPI.ArcadeFont.jpObjects[obj] = true
 					VisualsAPI.ArcadeFont.loadFace(function(face)
 						if face and obj.Parent and vState.fontConn then
 							pcall(function()
 								obj.FontFace = face
 							end)
+							if not VisualsAPI.ArcadeFont.loggedApply then
+								VisualsAPI.ArcadeFont.loggedApply = true
+								print("[Beijing visuals] k8x12S applied to '" .. tostring(obj.Text) .. "' family=" .. tostring(obj.FontFace.Family))
+							end
 						end
 					end)
 				else
+					VisualsAPI.ArcadeFont.jpObjects[obj] = nil
 					obj.Font = Enum.Font.Arcade
 				end
 			end
@@ -3687,11 +3680,31 @@ local function applyArcadeFont(on)
 			applyFont(obj)
 		end
 		vState.fontConn = game.DescendantAdded:Connect(applyFont)
+		if VisualsAPI.ArcadeFont.loopConn then
+			VisualsAPI.ArcadeFont.loopConn:Disconnect()
+		end
+		VisualsAPI.ArcadeFont.loopConn = game:GetService("RunService").Heartbeat:Connect(function()
+			local face = VisualsAPI.ArcadeFont.jpFace
+			if not face then
+				return
+			end
+			for obj in pairs(VisualsAPI.ArcadeFont.jpObjects) do
+				if obj.Parent and obj.FontFace.Family ~= face.Family then
+					pcall(function()
+						obj.FontFace = face
+					end)
+				end
+			end
+		end)
 		print("[HitKillSoundPlayer] Arcade font applied (Japanese: k8x12S, CoreGui untouched)")
 	else
 		if vState.fontConn then
 			vState.fontConn:Disconnect()
 			vState.fontConn = nil
+		end
+		if VisualsAPI.ArcadeFont.loopConn then
+			VisualsAPI.ArcadeFont.loopConn:Disconnect()
+			VisualsAPI.ArcadeFont.loopConn = nil
 		end
 		print("[HitKillSoundPlayer] Stopped following new UI for the Arcade font (already-applied text resets on rejoin)")
 	end
