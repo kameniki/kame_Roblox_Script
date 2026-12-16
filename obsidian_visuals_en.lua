@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.0",
+	Footer = "Beijing visuals | V4.1.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3536,18 +3536,50 @@ VisualsAPI.ArcadeFont.loadFace = function(callback)
 	AF.jpLoading = true
 	task.spawn(function()
 		local face = nil
-		pcall(function()
+		local step = "start"
+		local ok, err = pcall(function()
 			local folder = "ObsidianVisuals"
 			local path = folder .. "/k8x12S.ttf"
 			local haveFile = isfile and isfile(path)
 			if not haveFile then
+				step = "download"
 				local b64 = game:HttpGet("https://raw.githubusercontent.com/kameniki/Script-Asset/main/k8x12S.ttf.b64")
+				step = "base64 decode"
 				local bin = nil
 				if crypt and crypt.base64decode then
 					bin = crypt.base64decode(b64)
 				elseif base64_decode then
 					bin = base64_decode(b64)
+				else
+					local alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+					local rev = {}
+					for i = 1, #alphabet do
+						rev[string.byte(alphabet, i)] = i - 1
+					end
+					local clean = string.gsub(b64, "%s", "")
+					local out = buffer.create(math.floor(#clean * 3 / 4))
+					local oi = 0
+					local acc = 0
+					local accBits = 0
+					for i = 1, #clean do
+						local v = rev[string.byte(clean, i)]
+						if v then
+							acc = acc * 64 + v
+							accBits += 6
+							if accBits >= 8 then
+								accBits -= 8
+								buffer.writeu8(out, oi, math.floor(acc / 2 ^ accBits) % 256)
+								oi += 1
+								acc = acc % 2 ^ accBits
+							end
+						end
+					end
+					bin = buffer.tostring(out)
+					if #bin > oi then
+						bin = string.sub(bin, 1, oi)
+					end
 				end
+				step = "writefile"
 				if bin and writefile then
 					if isfolder and makefolder and not isfolder(folder) then
 						makefolder(folder)
@@ -3557,14 +3589,38 @@ VisualsAPI.ArcadeFont.loadFace = function(callback)
 				end
 			end
 			if haveFile and getcustomasset then
-				local contentId = getcustomasset(path)
-				face = FontFace.new(contentId)
+				step = "getcustomasset ttf"
+				local ttfId = getcustomasset(path)
+				print("[Beijing visuals] k8x12S ttf asset: " .. tostring(ttfId))
+				step = "write font json"
+				local fontJson = '{"name":"k8x12S","faces":[{"name":"Regular","weight":400,"style":"normal","assetId":"'
+					.. tostring(ttfId) .. '"}]}'
+				writefile(folder .. "/k8x12S.font", fontJson)
+				step = "getcustomasset font"
+				local fontId = getcustomasset(folder .. "/k8x12S.font")
+				print("[Beijing visuals] k8x12S font asset: " .. tostring(fontId))
+				step = "FontFace.new"
+				local okFace, result = pcall(function()
+					return FontFace.new(fontId)
+				end)
+				if okFace and result then
+					face = result
+				else
+					step = "FontFace.new ttf direct"
+					face = FontFace.new(ttfId)
+				end
 			end
 		end)
 		AF.jpFace = face
 		AF.jpLoading = false
 		if not face then
-			print("[Beijing visuals] Japanese font (k8x12S) could not be loaded; Japanese text keeps its font")
+			local msg = "[Beijing visuals] Japanese font (k8x12S) failed at step '" .. step .. "': " .. tostring(err)
+			print(msg)
+			pcall(function()
+				Library:Notify({ Title = "k8x12S", Description = msg, Time = 8 })
+			end)
+		else
+			print("[Beijing visuals] Japanese font (k8x12S) loaded")
 		end
 		callback(face)
 	end)
