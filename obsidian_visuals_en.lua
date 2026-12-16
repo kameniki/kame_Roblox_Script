@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.6",
+	Footer = "Beijing visuals | V4.1.7",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3522,99 +3522,18 @@ VisualsAPI.ArcadeFont = { jpFace = nil, jpLoading = false, textConns = setmetata
 
 VisualsAPI.ArcadeFont.loadFace = function(callback)
 	local AF = VisualsAPI.ArcadeFont
-	if AF.jpFace then
-		callback(AF.jpFace)
-		return
-	end
-	if AF.jpLoading then
-		task.spawn(function()
-			while AF.jpLoading do
-				task.wait(0.2)
-			end
-			callback(AF.jpFace)
+	if not AF.jpFace then
+		local ok, face = pcall(function()
+			return Font.fromId(115505072169205)
 		end)
-		return
-	end
-	AF.jpLoading = true
-	task.spawn(function()
-		local face = nil
-		local step = "start"
-		local ok, err = pcall(function()
-			local path = "k8x12S.ttf"
-			local haveFile = isfile and isfile(path)
-			if not haveFile then
-				step = "download"
-				local b64 = game:HttpGet("https://raw.githubusercontent.com/kameniki/Script-Asset/main/k8x12S.ttf.b64")
-				step = "base64 decode"
-				local bin = nil
-				if crypt and crypt.base64decode then
-					bin = crypt.base64decode(b64)
-				elseif base64_decode then
-					bin = base64_decode(b64)
-				else
-					local alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
-					local rev = {}
-					for i = 1, #alphabet do
-						rev[string.byte(alphabet, i)] = i - 1
-					end
-					local clean = string.gsub(b64, "%s", "")
-					local out = buffer.create(math.floor(#clean * 3 / 4))
-					local oi = 0
-					local acc = 0
-					local accBits = 0
-					for i = 1, #clean do
-						local v = rev[string.byte(clean, i)]
-						if v then
-							acc = acc * 64 + v
-							accBits += 6
-							if accBits >= 8 then
-								accBits -= 8
-								buffer.writeu8(out, oi, math.floor(acc / 2 ^ accBits) % 256)
-								oi += 1
-								acc = acc % 2 ^ accBits
-							end
-						end
-					end
-					bin = buffer.tostring(out)
-					if #bin > oi then
-						bin = string.sub(bin, 1, oi)
-					end
-				end
-				step = "writefile"
-				if bin and writefile then
-					writefile(path, bin)
-					haveFile = true
-				end
-			end
-			if haveFile and getcustomasset then
-				step = "getcustomasset ttf"
-				local ttfId = getcustomasset(path)
-				print("[Beijing visuals] k8x12S ttf asset: " .. tostring(ttfId))
-				step = "write font json"
-				local fontJson = '{"name":"k8x12S","faces":[{"name":"Regular","weight":400,"style":"normal","assetId":"'
-					.. tostring(ttfId) .. '"}]}'
-				writefile("k8x12S.font", fontJson)
-				step = "getcustomasset font"
-				local fontId = getcustomasset("k8x12S.font")
-				print("[Beijing visuals] k8x12S font asset: " .. tostring(fontId))
-				step = "Font.new font json"
-				face = Font.new(fontId, Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-				print("[Beijing visuals] k8x12S face family: " .. tostring(face.Family))
-			end
-		end)
-		AF.jpFace = face
-		AF.jpLoading = false
-		if not face then
-			local msg = "[Beijing visuals] Japanese font (k8x12S) failed at step '" .. step .. "': " .. tostring(err)
-			print(msg)
-			pcall(function()
-				Library:Notify({ Title = "k8x12S", Description = msg, Time = 8 })
-			end)
+		if ok and face then
+			AF.jpFace = face
+			print("[Beijing visuals] Japanese font (DotGothic16) loaded: " .. tostring(face.Family))
 		else
-			print("[Beijing visuals] Japanese font (k8x12S) loaded")
+			print("[Beijing visuals] Japanese font (DotGothic16) failed: " .. tostring(face))
 		end
-		callback(face)
-	end)
+	end
+	callback(AF.jpFace)
 end
 
 VisualsAPI.ArcadeFont.hasJapanese = function(text)
@@ -3696,7 +3615,7 @@ local function applyArcadeFont(on)
 				end
 			end
 		end)
-		print("[HitKillSoundPlayer] Arcade font applied (Japanese: k8x12S, CoreGui untouched)")
+		print("[HitKillSoundPlayer] Arcade font applied (Japanese: DotGothic16, CoreGui untouched)")
 	else
 		if vState.fontConn then
 			vState.fontConn:Disconnect()
