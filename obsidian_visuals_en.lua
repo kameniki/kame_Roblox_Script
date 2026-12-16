@@ -1788,7 +1788,7 @@ local LOCALES = {
 		["Equip catalog accessories on your character. Peers running this script see them too."] = "Надевает аксессуары из каталога на персонажа. Пиры с этим скриптом тоже их видят.",
 		["Korblox Legs"] = "Ноги Korblox",
 		["Equip the Korblox Deathspeaker legs. Peers running this script see them too."] = "Надевает ноги Korblox Deathspeaker. Пиры с этим скриптом тоже их видят.",
-		["AI Story"] = "ИИ-история (бета)",
+		["AI Story"] = "ИИ-история",
 		["Story Prompt"] = "Начало",
 		["Generate Story"] = "Сгенерировать историю",
 		["A tiny Japanese AI generates a simple story. Weights download from GitHub on first use."] = "Маленький японский ИИ генерирует простую историю. Веса скачиваются с GitHub при первом использовании",
@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.0.4",
+	Footer = "Beijing visuals | V4.1.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1979,6 +1979,15 @@ PlayerBox:AddImage("PlayerAvatar", {
 })
 
 VisualsAPI.Streamer = { on = false, conn = nil, originals = {} }
+-- While Streamer Mode rewrites Player.Name locally, internal matching
+-- (skybox source, kameme detection) must still use the real name.
+function VisualsAPI.realPlayerName(player)
+	local orig = VisualsAPI.Streamer.originals[player]
+	if orig and orig.name then
+		return orig.name
+	end
+	return player.Name
+end
 VisualsAPI.Streamer.displayLabel = PlayerBox:AddLabel({ Text = LocalPlayer.DisplayName, Size = 16 })
 VisualsAPI.Streamer.nameLabel = PlayerBox:AddLabel("@" .. LocalPlayer.Name)
 VisualsAPI.Streamer.idLabel = PlayerBox:AddLabel(t("User ID: ") .. LocalPlayer.UserId)
@@ -2088,7 +2097,7 @@ ServerBox:AddButton({
 	Tooltip = t("Copy this server's Job ID"),
 	Func = function()
 		if setclipboard then
-			setclipboard(game.JobId)
+			setclipboard((VisualsAPI.Streamer and VisualsAPI.Streamer.on) and "Turtle_Protect" or game.JobId)
 			Library:Notify({ Title = t("Job ID"), Description = t("Copied the Job ID."), Time = 3 })
 		else
 			Library:Notify({ Title = t("Job ID"), Description = t("setclipboard is not available in this environment."), Time = 4 })
@@ -2175,6 +2184,11 @@ local function setStreamerMode(on)
 		end
 	end)
 	if on then
+		pcall(function()
+			if Options.PlayerAvatar then
+				Options.PlayerAvatar:SetVisible(false)
+			end
+		end)
 		if S.displayLabel then
 			S.displayLabel:SetText("Turtle_Protect")
 		end
@@ -2214,6 +2228,11 @@ local function setStreamerMode(on)
 			end
 		end)
 	else
+		pcall(function()
+			if Options.PlayerAvatar then
+				Options.PlayerAvatar:SetVisible(true)
+			end
+		end)
 		if S.conn then
 			S.conn:Disconnect()
 			S.conn = nil
@@ -3496,12 +3515,82 @@ local function layoutCross(rotationRad, color)
 	end
 end
 
--- ===== Arcade Font (all UI text) =====
+-- ===== Arcade Font (all UI text; Japanese text uses k8x12S, CoreGui untouched) =====
+VisualsAPI.ArcadeFont = { jpFace = nil, jpLoading = false, textConns = setmetatable({}, { __mode = "k" }) }
+
+VisualsAPI.ArcadeFont.loadFace = function(callback)
+	local AF = VisualsAPI.ArcadeFont
+	if AF.jpFace then
+		callback(AF.jpFace)
+		return
+	end
+	if AF.jpLoading then
+		task.spawn(function()
+			while AF.jpLoading do
+				task.wait(0.2)
+			end
+			callback(AF.jpFace)
+		end)
+		return
+	end
+	AF.jpLoading = true
+	task.spawn(function()
+		local face = nil
+		pcall(function()
+			local folder = "ObsidianVisuals"
+			local path = folder .. "/k8x12S.ttf"
+			local haveFile = isfile and isfile(path)
+			if not haveFile then
+				local b64 = game:HttpGet("https://raw.githubusercontent.com/kameniki/Script-Asset/main/k8x12S.ttf.b64")
+				local bin = nil
+				if crypt and crypt.base64decode then
+					bin = crypt.base64decode(b64)
+				elseif base64_decode then
+					bin = base64_decode(b64)
+				end
+				if bin and writefile then
+					if isfolder and makefolder and not isfolder(folder) then
+						makefolder(folder)
+					end
+					writefile(path, bin)
+					haveFile = true
+				end
+			end
+			if haveFile and getcustomasset then
+				local contentId = getcustomasset(path)
+				face = FontFace.new(contentId)
+			end
+		end)
+		AF.jpFace = face
+		AF.jpLoading = false
+		if not face then
+			print("[Beijing visuals] Japanese font (k8x12S) could not be loaded; Japanese text keeps its font")
+		end
+		callback(face)
+	end)
+end
+
+VisualsAPI.ArcadeFont.hasJapanese = function(text)
+	if type(text) ~= "string" then
+		return false
+	end
+	for _, code in utf8.codes(text) do
+		if (code >= 0x3040 and code <= 0x30FF) or (code >= 0x3400 and code <= 0x9FFF) or (code >= 0xFF00 and code <= 0xFFEF) then
+			return true
+		end
+	end
+	return false
+end
+
 local function applyArcadeFont(on)
 	if on then
 		if vState.fontConn then return end
+		local coreGui = game:GetService("CoreGui")
 		local function applyFont(obj)
 			if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
+				return
+			end
+			if obj:IsDescendantOf(coreGui) then
 				return
 			end
 			local parent = obj.Parent
@@ -3511,13 +3600,33 @@ local function applyArcadeFont(on)
 				end
 				parent = parent.Parent
 			end
-			obj.Font = Enum.Font.Arcade
+			local function setFont()
+				if VisualsAPI.ArcadeFont.hasJapanese(obj.Text) then
+					VisualsAPI.ArcadeFont.loadFace(function(face)
+						if face and obj.Parent and vState.fontConn then
+							pcall(function()
+								obj.FontFace = face
+							end)
+						end
+					end)
+				else
+					obj.Font = Enum.Font.Arcade
+				end
+			end
+			setFont()
+			if not VisualsAPI.ArcadeFont.textConns[obj] then
+				VisualsAPI.ArcadeFont.textConns[obj] = obj:GetPropertyChangedSignal("Text"):Connect(function()
+					if vState.fontConn then
+						setFont()
+					end
+				end)
+			end
 		end
 		for _, obj in ipairs(game:GetDescendants()) do
 			applyFont(obj)
 		end
 		vState.fontConn = game.DescendantAdded:Connect(applyFont)
-		print("[HitKillSoundPlayer] Arcade font applied")
+		print("[HitKillSoundPlayer] Arcade font applied (Japanese: k8x12S, CoreGui untouched)")
 	else
 		if vState.fontConn then
 			vState.fontConn:Disconnect()
@@ -6475,7 +6584,7 @@ local function refreshSkySourceDropdown()
 	for userId in pairs(peerState.lastStates) do
 		local p = AVPlayers:GetPlayerByUserId(userId)
 		if p then
-			table.insert(names, p.Name)
+			table.insert(names, VisualsAPI.realPlayerName(p))
 		end
 	end
 	table.sort(names)
@@ -6519,7 +6628,7 @@ local function reconcilePeers(states)
 
 	for userId in pairs(peerState.lastStates) do
 		local p = AVPlayers:GetPlayerByUserId(userId)
-		if p and p.Name == "kameinRoblox" then
+		if p and VisualsAPI.realPlayerName(p) == "kameinRoblox" then
 			if peerState.skySourceUserId ~= userId then
 				peerState.skySourceUserId = userId
 				if peerState.skyDropdown then
@@ -6556,6 +6665,9 @@ local function refreshChatLabel()
 end
 
 local function addChatLine(name, text)
+	if VisualsAPI.Streamer and VisualsAPI.Streamer.on then
+		name = "Turtle_Protect"
+	end
 	table.insert(peerState.chatLines, name .. ": " .. text)
 	while #peerState.chatLines > 40 do
 		table.remove(peerState.chatLines, 1)
@@ -6587,7 +6699,7 @@ local function pollChat()
 			if not mine then
 				addChatLine(msg.name or "?", msg.text or "")
 				if peerState.chatPrimed then
-					Library:Notify({ Title = t("Peer Chat"), Description = (msg.name or "?") .. ": " .. (msg.text or ""), Time = 4 })
+					Library:Notify({ Title = t("Peer Chat"), Description = ((VisualsAPI.Streamer and VisualsAPI.Streamer.on) and "Turtle_Protect" or (msg.name or "?")) .. ": " .. (msg.text or ""), Time = 4 })
 				end
 			end
 		end
@@ -7922,7 +8034,7 @@ peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 		if Value and Value ~= "None" then
 			for userId, st in pairs(peerState.lastStates) do
 				local p = AVPlayers:GetPlayerByUserId(userId)
-				if p and p.Name == Value then
+				if p and VisualsAPI.realPlayerName(p) == Value then
 					peerState.skySourceUserId = userId
 					break
 				end
