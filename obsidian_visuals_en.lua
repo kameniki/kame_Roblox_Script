@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.1",
+	Footer = "Beijing visuals | V4.1.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3641,6 +3641,7 @@ end
 local function applyArcadeFont(on)
 	if on then
 		if vState.fontConn then return end
+		VisualsAPI.ArcadeFont.loadFace(function() end)
 		local coreGui = game:GetService("CoreGui")
 		local function applyFont(obj)
 			if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
