@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.2",
+	Footer = "Beijing visuals | V4.1.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -3599,15 +3599,15 @@ VisualsAPI.ArcadeFont.loadFace = function(callback)
 				step = "getcustomasset font"
 				local fontId = getcustomasset(folder .. "/k8x12S.font")
 				print("[Beijing visuals] k8x12S font asset: " .. tostring(fontId))
-				step = "FontFace.new"
+				step = "Font.new"
 				local okFace, result = pcall(function()
-					return FontFace.new(fontId)
+					return Font.new(fontId)
 				end)
 				if okFace and result then
 					face = result
 				else
-					step = "FontFace.new ttf direct"
-					face = FontFace.new(ttfId)
+					step = "Font.new ttf direct"
+					face = Font.new(ttfId)
 				end
 			end
 		end)
