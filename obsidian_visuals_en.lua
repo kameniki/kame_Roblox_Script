@@ -1833,7 +1833,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.3",
+	Footer = "Beijing visuals | V4.1.4",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2172,17 +2172,19 @@ local DiscordBox = Tabs.Home:AddRightGroupbox(t("Discord Server"), "message-circ
 
 local StreamerBox = Tabs.Home:AddRightGroupbox(t("Streamer Mode"), "eye-off")
 
-local function setStreamerMode(on)
+local function setStreamerMode(on, keepSaved)
 	local S = VisualsAPI.Streamer
 	S.on = on
-	pcall(function()
-		if isfolder and makefolder and not isfolder("ObsidianVisuals") then
-			makefolder("ObsidianVisuals")
-		end
-		if writefile then
-			writefile("ObsidianVisuals/streamer.txt", on and "on" or "off")
-		end
-	end)
+	if not keepSaved then
+		pcall(function()
+			if isfolder and makefolder and not isfolder("ObsidianVisuals") then
+				makefolder("ObsidianVisuals")
+			end
+			if writefile then
+				writefile("ObsidianVisuals/streamer.txt", on and "on" or "off")
+			end
+		end)
+	end
 	if on then
 		pcall(function()
 			if Options.PlayerAvatar then
@@ -9772,6 +9774,8 @@ function VisualsAPI.Cleanup()
 	end
 	vState.connections = {}
 	applyArcadeFont(false)
+	setStreamerMode(false, true)
+	setFovChanger(false)
 	if vState.headlessConn then
 		vState.headlessConn:Disconnect()
 		vState.headlessConn = nil
