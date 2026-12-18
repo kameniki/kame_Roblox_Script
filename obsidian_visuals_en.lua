@@ -365,6 +365,8 @@ local LOCALES = {
 		["Enter a script URL first."] = "先にスクリプトURLを入力してください。",
 		["Analyzing..."] = "解析中...",
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "フックした環境でスクリプトを実行します。外部通信は記録してダミー応答でブロックし、全文レポートはコンソールに出力されます。",
+		["Safety"] = "セーフティ",
+		["Peer chat and safety tools."] = "ピアチャットと安全ツール。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -664,6 +666,8 @@ local LOCALES = {
 		["Enter a script URL first."] = "먼저 스크립트 URL을 입력하세요.",
 		["Analyzing..."] = "분석 중...",
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "후킹된 환경에서 스크립트를 실행합니다. 외부 요청은 기록되고 더미 응답으로 차단되며 전체 보고서는 콘솔에 출력됩니다.",
+		["Safety"] = "안전",
+		["Peer chat and safety tools."] = "피어 채팅과 안전 도구.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -963,6 +967,8 @@ local LOCALES = {
 		["Enter a script URL first."] = "请先输入脚本 URL。",
 		["Analyzing..."] = "分析中...",
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "在挂钩环境中运行脚本。外部请求会被记录并以虚拟响应阻止；完整报告输出到控制台。",
+		["Safety"] = "安全",
+		["Peer chat and safety tools."] = "同伴聊天与安全工具。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1262,6 +1268,8 @@ local LOCALES = {
 		["Enter a script URL first."] = "Primero introduce la URL del script.",
 		["Analyzing..."] = "Analizando...",
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Ejecuta un script en un entorno interceptado. Las solicitudes externas se registran y se bloquean con respuestas ficticias; el informe completo va a la consola.",
+		["Safety"] = "Seguridad",
+		["Peer chat and safety tools."] = "Chat entre pares y herramientas de seguridad.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1561,6 +1569,8 @@ local LOCALES = {
 		["Enter a script URL first."] = "Primeiro insira a URL do script.",
 		["Analyzing..."] = "Analisando...",
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Executa um script em ambiente interceptado. Requisições externas são registradas e bloqueadas com respostas falsas; o relatório completo vai ao console.",
+		["Safety"] = "Segurança",
+		["Peer chat and safety tools."] = "Chat entre pares e ferramentas de segurança.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1860,6 +1870,8 @@ local LOCALES = {
 		["Enter a script URL first."] = "Сначала введите URL скрипта.",
 		["Analyzing..."] = "Анализ...",
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Запускает скрипт в перехваченной среде. Внешние запросы записываются и блокируются фиктивными ответами; полный отчёт выводится в консоль.",
+		["Safety"] = "Безопасность",
+		["Peer chat and safety tools."] = "Чат между игроками и инструменты безопасности.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1887,7 +1899,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.2.0",
+	Footer = "Beijing visuals | V4.2.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1899,7 +1911,7 @@ local Tabs = {
 	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
-	Peer = Window:AddTab(t("Peer"), "network", t("See other script users' effects and chat.")),
+	Peer = Window:AddTab(t("Safety"), "shield", t("Peer chat and safety tools.")),
 	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
@@ -8029,7 +8041,7 @@ SkyBox:AddDropdown("SkyboxPreset", {
 	end,
 })
 
-local PeerBox = Tabs.Peer:AddLeftGroupbox(t("Peer Sync"), "network")
+local PeerBox = Tabs.Misc:AddLeftGroupbox(t("Peer Sync"), "network")
 
 PeerBox:AddToggle("PeerSyncToggle", {
 	Text = t("Enable Peer Sync"),
@@ -8091,7 +8103,7 @@ peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 	end,
 })
 
-local ChatBox = Tabs.Peer:AddRightGroupbox(t("Peer Chat"), "message-circle")
+local ChatBox = Tabs.Peer:AddLeftGroupbox(t("Peer Chat"), "message-circle")
 
 peerState.chatLabel = ChatBox:AddLabel({
 	Text = t("No messages yet."),
