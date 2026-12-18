@@ -1899,7 +1899,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.2.1",
+	Footer = "Beijing visuals | V4.2.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1911,7 +1911,6 @@ local Tabs = {
 	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
-	Peer = Window:AddTab(t("Safety"), "shield", t("Peer chat and safety tools.")),
 	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
@@ -8103,7 +8102,7 @@ peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 	end,
 })
 
-local ChatBox = Tabs.Peer:AddLeftGroupbox(t("Peer Chat"), "message-circle")
+local ChatBox = Tabs.Misc:AddLeftGroupbox(t("Peer Chat"), "message-circle")
 
 peerState.chatLabel = ChatBox:AddLabel({
 	Text = t("No messages yet."),
