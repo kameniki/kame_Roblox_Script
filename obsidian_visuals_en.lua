@@ -370,6 +370,11 @@ local LOCALES = {
 		["Anti-Logger"] = "アンチロガー",
 		["Blocked a logger/webhook request: "] = "ロガー/Webhook通信をブロック: ",
 		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "既知のロガーやWebhook宛の通信をブロックして通知します。起動直後から有効。",
+		["Script Code"] = "スクリプトコード",
+		["Enter script code first."] = "先にスクリプトコードを入力してください。",
+		["Script analyzer and anti-logger."] = "スクリプト解析とアンチロガー。",
+		["Active from startup. Hooks: "] = "起動直後から有効。フック: ",
+		["none available on this executor"] = "このexecutorでは利用不可",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -674,6 +679,11 @@ local LOCALES = {
 		["Anti-Logger"] = "안티로거",
 		["Blocked a logger/webhook request: "] = "로거/웹훅 요청 차단: ",
 		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "알려진 로거와 웹훅 목적지를 차단하고 알립니다. 시작부터 활성화.",
+		["Script Code"] = "스크립트 코드",
+		["Enter script code first."] = "먼저 스크립트 코드를 입력하세요.",
+		["Script analyzer and anti-logger."] = "스크립트 분석기와 안티로거.",
+		["Active from startup. Hooks: "] = "시작부터 활성화. 후크: ",
+		["none available on this executor"] = "이 executor에서는 사용 불가",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -978,6 +988,11 @@ local LOCALES = {
 		["Anti-Logger"] = "反日志器",
 		["Blocked a logger/webhook request: "] = "已阻止日志器/Webhook 请求: ",
 		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "阻止已知的日志器和 Webhook 目的地并通知。启动即生效。",
+		["Script Code"] = "脚本代码",
+		["Enter script code first."] = "请先输入脚本代码。",
+		["Script analyzer and anti-logger."] = "脚本分析器与反日志器。",
+		["Active from startup. Hooks: "] = "启动即生效。钩子: ",
+		["none available on this executor"] = "此 executor 不可用",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1282,6 +1297,11 @@ local LOCALES = {
 		["Anti-Logger"] = "Anti-Logger",
 		["Blocked a logger/webhook request: "] = "Solicitud de logger/webhook bloqueada: ",
 		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "Bloquea destinos conocidos de logger y webhook y avisa. Activo desde el inicio.",
+		["Script Code"] = "Código del script",
+		["Enter script code first."] = "Primero introduce el código del script.",
+		["Script analyzer and anti-logger."] = "Analizador de scripts y anti-logger.",
+		["Active from startup. Hooks: "] = "Activo desde el inicio. Hooks: ",
+		["none available on this executor"] = "no disponible en este executor",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1586,6 +1606,11 @@ local LOCALES = {
 		["Anti-Logger"] = "Anti-Logger",
 		["Blocked a logger/webhook request: "] = "Requisição de logger/webhook bloqueada: ",
 		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "Bloqueia destinos conhecidos de logger e webhook e avisa. Ativo desde a inicialização.",
+		["Script Code"] = "Código do script",
+		["Enter script code first."] = "Primeiro insira o código do script.",
+		["Script analyzer and anti-logger."] = "Analisador de scripts e anti-logger.",
+		["Active from startup. Hooks: "] = "Ativo desde a inicialização. Hooks: ",
+		["none available on this executor"] = "indisponível neste executor",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1890,6 +1915,11 @@ local LOCALES = {
 		["Anti-Logger"] = "Анти-логгер",
 		["Blocked a logger/webhook request: "] = "Заблокирован запрос логгера/вебхука: ",
 		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "Блокирует известные логгеры и вебхуки и уведомляет. Активно с запуска.",
+		["Script Code"] = "Код скрипта",
+		["Enter script code first."] = "Сначала введите код скрипта.",
+		["Script analyzer and anti-logger."] = "Анализатор скриптов и анти-логгер.",
+		["Active from startup. Hooks: "] = "Активно с запуска. Хуки: ",
+		["none available on this executor"] = "недоступно в этом executor",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1917,7 +1947,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.2.4",
+	Footer = "Beijing visuals | V4.3.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1929,6 +1959,7 @@ local Tabs = {
 	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
+	Safety = Window:AddTab(t("Safety"), "shield", t("Script analyzer and anti-logger.")),
 	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, peer sync, teleport queue and intro music.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
@@ -2072,16 +2103,6 @@ end)
 ----------------------------------------------------------------
 local MenuGroup = Tabs.Misc:AddLeftGroupbox(t("Menu"), "wrench")
 
-MenuGroup:AddToggle("AntiLoggerToggle", {
-	Text = t("Anti-Logger"),
-	Default = true,
-	Tooltip = t("Blocks known logger and webhook destinations and notifies you. Active from startup."),
-	Callback = function(Value)
-		if VisualsAPI.AntiLogger then
-			VisualsAPI.AntiLogger.on = Value
-		end
-	end,
-})
 
 MenuGroup:AddToggle("KeybindMenuOpen", {
 	Default = Library.KeybindFrame.Visible,
@@ -2168,7 +2189,7 @@ ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
 SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt", "StreamerToggle", "AnalyzerUrl" })
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt", "StreamerToggle", "AnalyzerCode" })
 
 ThemeManager:SetFolder("ObsidianVisuals")
 SaveManager:SetFolder("ObsidianVisuals/specific-game")
@@ -10341,22 +10362,32 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		if SA.busy then
 			return
 		end
-		local url = op("AnalyzerUrl") or ""
-		url = string.gsub(url, "^%s+", "")
-		url = string.gsub(url, "%s+$", "")
-		if url == "" then
-			Library:Notify({ Title = t("Script Analyzer"), Description = t("Enter a script URL first."), Time = 4 })
+		local code = op("AnalyzerCode") or ""
+		code = string.gsub(code, "^%s+", "")
+		code = string.gsub(code, "%s+$", "")
+		if code == "" then
+			Library:Notify({ Title = t("Script Analyzer"), Description = t("Enter script code first."), Time = 4 })
 			return
+		end
+		-- A pasted loader (loadstring(game:HttpGet("url"))()) or a bare
+		-- URL is fetched first, then the fetched source is analyzed.
+		-- Anything else is analyzed as code directly.
+		local url = string.match(code, "HttpGet%(%s*[\"'](https?://[^\"']+)[\"']")
+		if not url and string.match(code, "^https?://%S+$") then
+			url = code
 		end
 		SA.busy = true
 		if SA.label then
 			SA.label:SetText(t("Analyzing..."))
 		end
 		task.spawn(function()
-			local lines = { "=== Script Analyzer ===", "URL: " .. url }
+			local lines = { "=== Script Analyzer ===", url and ("Loader URL: " .. url) or ("Code input: " .. #code .. " bytes") }
 			local okAll, errAll = pcall(function()
 			local src = nil
-			local req = peerHttpRequest()
+			if not url then
+				src = code
+			end
+			local req = url and peerHttpRequest() or nil
 			if req then
 				local ok, res = pcall(function()
 					return req({ Url = url, Method = "GET" })
@@ -10369,7 +10400,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 					table.insert(lines, "[fetch] request failed: " .. trunc(ok and (res and res.StatusCode or "empty body") or res, 200))
 				end
 			end
-			if not src then
+			if url and not src then
 				local ok, body = pcall(function()
 					return game:HttpGet(url)
 				end)
@@ -10415,11 +10446,11 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end)
 	end
 
-	local AnalyzerBox = Tabs.Misc:AddRightGroupbox(t("Script Analyzer"), "search")
+	local AnalyzerBox = Tabs.Safety:AddLeftGroupbox(t("Script Analyzer"), "search")
 	AnalyzerBox:AddLabel(t("Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."), true)
-	AnalyzerBox:AddInput("AnalyzerUrl", {
-		Text = t("Script URL"),
-		Placeholder = "https://pastefy.app/xxxx/raw",
+	AnalyzerBox:AddInput("AnalyzerCode", {
+		Text = t("Script Code"),
+		Placeholder = 'loadstring(game:HttpGet("https://..."))()',
 		Finished = false,
 	})
 	AnalyzerBox:AddButton({
@@ -10440,6 +10471,19 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end,
 	})
 	SA.label = AnalyzerBox:AddLabel(t("No report yet."), true)
+
+	local AntiLoggerBox = Tabs.Safety:AddRightGroupbox(t("Anti-Logger"), "shield")
+	AntiLoggerBox:AddToggle("AntiLoggerToggle", {
+		Text = t("Anti-Logger"),
+		Default = true,
+		Tooltip = t("Blocks known logger and webhook destinations and notifies you. Active from startup."),
+		Callback = function(Value)
+			if VisualsAPI.AntiLogger then
+				VisualsAPI.AntiLogger.on = Value
+			end
+		end,
+	})
+	AntiLoggerBox:AddLabel(t("Active from startup. Hooks: ") .. (VisualsAPI.AntiLogger and #VisualsAPI.AntiLogger.installed > 0 and table.concat(VisualsAPI.AntiLogger.installed, ", ") or t("none available on this executor")), true)
 end)()
 
 VisualsAPI.TeleportQueue.box = Tabs.Misc:AddLeftGroupbox(t("Teleport"), "repeat")
