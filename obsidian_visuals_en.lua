@@ -328,7 +328,7 @@ local LOCALES = {
 		["Brainrot followers, spawn as a character and emotes."] = "ブレインロット フォロワー、キャラクターとして生まれる、エモート。",
 		["Hit/kill sounds and turtlemusic."] = "ヒット/キルサウンドとturtlemusic。",
 		["See other script users' effects and chat."] = "他のスクリプト使用者のエフェクト表示とチャット。",
-		["Menu, teleport queue and intro music."] = "メニュー、テレポートキュー、イントロ音楽。",
+		["Menu, peer sync, teleport queue and intro music."] = "メニュー、ピア同期、テレポートキュー、イントロ音楽。",
 		["Theme and config settings."] = "テーマと設定の保存。",
 		["Rotation Offset"] = "回転オフセット",
 		["Spin"] = "回転",
@@ -629,7 +629,7 @@ local LOCALES = {
 		["Brainrot followers, spawn as a character and emotes."] = "브레인롯 팔로워, 캐릭터로 스폰, 이모트.",
 		["Hit/kill sounds and turtlemusic."] = "히트/킬 사운드와 turtlemusic.",
 		["See other script users' effects and chat."] = "다른 스크립트 사용자의 효과 표시와 채팅.",
-		["Menu, teleport queue and intro music."] = "메뉴, 텔레포트 큐, 인트로 음악.",
+		["Menu, peer sync, teleport queue and intro music."] = "메뉴, 피어 동기화, 텔레포트 큐, 인트로 음악.",
 		["Theme and config settings."] = "테마와 설정 저장.",
 		["Rotation Offset"] = "회전 오프셋",
 		["Spin"] = "회전",
@@ -930,7 +930,7 @@ local LOCALES = {
 		["Brainrot followers, spawn as a character and emotes."] = "Brainrot 跟随者、以角色身份生成和表情动作。",
 		["Hit/kill sounds and turtlemusic."] = "命中/击杀音效和 turtlemusic。",
 		["See other script users' effects and chat."] = "查看其他脚本用户的效果并聊天。",
-		["Menu, teleport queue and intro music."] = "菜单、传送队列和开场音乐。",
+		["Menu, peer sync, teleport queue and intro music."] = "菜单、同伴同步、传送队列和开场音乐。",
 		["Theme and config settings."] = "主题和配置设置。",
 		["Rotation Offset"] = "旋转偏移",
 		["Spin"] = "旋转",
@@ -1231,7 +1231,7 @@ local LOCALES = {
 		["Brainrot followers, spawn as a character and emotes."] = "Seguidores Brainrot, aparecer como personaje y gestos.",
 		["Hit/kill sounds and turtlemusic."] = "Sonidos de impacto y turtlemusic.",
 		["See other script users' effects and chat."] = "Efectos de otros usuarios del script y chat.",
-		["Menu, teleport queue and intro music."] = "Menú, cola de teletransporte y música de intro.",
+		["Menu, peer sync, teleport queue and intro music."] = "Menú, sincronización entre pares, cola de teletransporte y música de intro.",
 		["Theme and config settings."] = "Tema y configuración.",
 		["Rotation Offset"] = "Desplazamiento de rotación",
 		["Spin"] = "Girar",
@@ -1532,7 +1532,7 @@ local LOCALES = {
 		["Brainrot followers, spawn as a character and emotes."] = "Seguidores Brainrot, nascer como personagem e emotes.",
 		["Hit/kill sounds and turtlemusic."] = "Sons de hit/kill e turtlemusic.",
 		["See other script users' effects and chat."] = "Efeitos de outros usuários do script e chat.",
-		["Menu, teleport queue and intro music."] = "Menu, fila de teletransporte e música de introdução.",
+		["Menu, peer sync, teleport queue and intro music."] = "Menu, sincronização entre pares, fila de teletransporte e música de introdução.",
 		["Theme and config settings."] = "Tema e configurações.",
 		["Rotation Offset"] = "Deslocamento de rotação",
 		["Spin"] = "Girar",
@@ -1833,7 +1833,7 @@ local LOCALES = {
 		["Brainrot followers, spawn as a character and emotes."] = "Фолловеры Brainrot, появление персонажем и эмоции.",
 		["Hit/kill sounds and turtlemusic."] = "Звуки попаданий/убийств и turtlemusic.",
 		["See other script users' effects and chat."] = "Эффекты других пользователей скрипта и чат.",
-		["Menu, teleport queue and intro music."] = "Меню, очередь телепортации и интро-музыка.",
+		["Menu, peer sync, teleport queue and intro music."] = "Меню, синхронизация между игроками, очередь телепортации и интро-музыка.",
 		["Theme and config settings."] = "Тема и настройки конфига.",
 		["Rotation Offset"] = "Смещение поворота",
 		["Spin"] = "Вращение",
@@ -1899,7 +1899,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.2.2",
+	Footer = "Beijing visuals | V4.2.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1911,7 +1911,7 @@ local Tabs = {
 	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
-	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
+	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, peer sync, teleport queue and intro music.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
 
@@ -9645,9 +9645,26 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		"prometheus", "obfuscator", "wearedevs", "vmprotect",
 	}
 
+	local function containsWord(src, word)
+		local start = 1
+		while true do
+			local a, b = string.find(src, word, start, true)
+			if not a then
+				return false
+			end
+			local before = a > 1 and string.sub(src, a - 1, a - 1) or ""
+			local after = string.sub(src, b + 1, b + 1)
+			if not string.match(before, "[%w_]") and not string.match(after, "[%w_]") then
+				return true
+			end
+			start = b + 1
+		end
+	end
+
 	local function staticScan(src, lines)
 		local urls, seenUrl = {}, {}
 		for url in string.gmatch(src, "https?://[^%s\"'%)%]]+") do
+			url = string.gsub(url, "[,;%}]+$", "")
 			if not seenUrl[url] then
 				seenUrl[url] = true
 				table.insert(urls, url)
@@ -9674,7 +9691,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end
 		local apis = {}
 		for _, word in ipairs(API_WORDS) do
-			if string.find(src, word, 1, true) then
+			if containsWord(src, word) then
 				table.insert(apis, word)
 			end
 		end
@@ -9683,7 +9700,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end
 		local lower = string.lower(src:sub(1, 200000))
 		for _, marker in ipairs(OBF_MARKERS) do
-			if string.find(lower, marker, 1, true) then
+			if containsWord(lower, marker) then
 				table.insert(lines, "[static] obfuscator marker: " .. marker)
 			end
 		end
@@ -9698,12 +9715,6 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 
 	local function runSandbox(src, lines)
 		local realLoadstring = loadstring
-		local realGenv = nil
-		pcall(function()
-			if getgenv then
-				realGenv = getgenv()
-			end
-		end)
 		local globalAccess = {}
 		local env = {}
 
@@ -9754,39 +9765,167 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			end,
 		})
 
-		local wrappedGame = setmetatable({}, {
-			__index = function(_, k)
-				if k == "HttpGet" or k == "HttpGetAsync" then
-					return function(_, url)
-						logNet("game:" .. k, "GET", url, "[blocked, dummy empty]")
-						return ""
+		-- Generic Instance proxy. Wrapping only `game` is not enough:
+		-- workspace.Parent (or any service's .Parent, or a signal
+		-- callback argument) leads straight back to the real game and
+		-- its real HttpGet/HttpService. So every Instance handed to the
+		-- analyzed script goes through this proxy: Parent chains stay
+		-- proxied, HttpService always resolves to the logging proxy,
+		-- method arguments are unwrapped, return values and signal
+		-- callback arguments are wrapped. typeof(proxy) is "table",
+		-- so scripts that type-check Instances may behave differently;
+		-- that is the price of keeping the network hooks on.
+		local proxyToInst = {}
+		local instToProxy = {}
+		local wrapInstance, wrapValue, unwrapValue, wrapSignal
+		local BLOCKED_METHODS = {
+			Teleport = true, TeleportAsync = true, TeleportToPlaceInstance = true,
+			TeleportToPrivateServer = true, PromptPurchase = true,
+			PromptProductPurchase = true, PromptGamePassPurchase = true,
+			PromptPremiumPurchase = true, PromptBundlePurchase = true,
+			PromptRobuxPurchase = true, OpenBrowserWindow = true, Kick = true,
+		}
+		local function wrapReturns(...)
+			local packed = table.pack(...)
+			for i = 1, packed.n do
+				packed[i] = wrapValue(packed[i])
+			end
+			return table.unpack(packed, 1, packed.n)
+		end
+		local function unwrapArgs(...)
+			local packed = table.pack(...)
+			for i = 1, packed.n do
+				packed[i] = unwrapValue(packed[i])
+			end
+			return table.unpack(packed, 1, packed.n)
+		end
+		unwrapValue = function(v)
+			if type(v) == "table" then
+				local inst = proxyToInst[v]
+				if inst then
+					return inst
+				end
+				if not getmetatable(v) then
+					local out = {}
+					for key, val in pairs(v) do
+						out[key] = proxyToInst[val] or val
 					end
-				elseif k == "HttpPost" or k == "HttpPostAsync" then
-					return function(_, url, body)
-						logNet("game:" .. k, "POST", url, "(body " .. #tostring(body or "") .. " bytes) [blocked, dummy empty]")
-						return ""
-					end
-				elseif k == "GetService" then
-					return function(_, name)
-						table.insert(lines, "[api] game:GetService(\"" .. tostring(name) .. "\")")
-						if name == "HttpService" then
-							return httpServiceProxy
+					return out
+				end
+			end
+			return v
+		end
+		wrapValue = function(v, depth)
+			depth = depth or 0
+			local tv = typeof(v)
+			if tv == "Instance" then
+				return wrapInstance(v)
+			elseif tv == "RBXScriptSignal" then
+				return wrapSignal(v)
+			elseif type(v) == "table" and not getmetatable(v) and depth < 3 then
+				local out = {}
+				for key, val in pairs(v) do
+					out[key] = wrapValue(val, depth + 1)
+				end
+				return out
+			end
+			return v
+		end
+		wrapSignal = function(sig)
+			return setmetatable({}, {
+				__index = function(_, k)
+					if k == "Connect" or k == "Once" then
+						return function(_, callback)
+							return sig[k](sig, function(...)
+								callback(wrapReturns(...))
+							end)
 						end
-						return game:GetService(name)
+					elseif k == "Wait" then
+						return function(_)
+							return wrapReturns(sig:Wait())
+						end
 					end
-				end
-				local v = game[k]
-				if type(v) == "function" then
-					return function(_, ...)
-						return v(game, ...)
+					local v = sig[k]
+					if type(v) == "function" then
+						return function(_, ...)
+							return wrapReturns(v(sig, unwrapArgs(...)))
+						end
 					end
-				end
-				return v
-			end,
-		})
+					return wrapValue(v)
+				end,
+			})
+		end
+		wrapInstance = function(inst)
+			if inst == nil then
+				return nil
+			end
+			if inst.ClassName == "HttpService" then
+				return httpServiceProxy
+			end
+			local cached = instToProxy[inst]
+			if cached then
+				return cached
+			end
+			local proxy = setmetatable({}, {
+				__index = function(_, k)
+					if inst == game and (k == "HttpGet" or k == "HttpGetAsync") then
+						return function(_, url)
+							logNet("game:" .. k, "GET", url, "[blocked, dummy empty]")
+							return ""
+						end
+					elseif inst == game and (k == "HttpPost" or k == "HttpPostAsync") then
+						return function(_, url, body)
+							logNet("game:" .. k, "POST", url, "(body " .. #tostring(body or "") .. " bytes) [blocked, dummy empty]")
+							return ""
+						end
+					elseif inst == game and k == "HttpService" then
+						return httpServiceProxy
+					elseif BLOCKED_METHODS[k] then
+						return function()
+							table.insert(lines, "[api] " .. tostring(inst.ClassName) .. ":" .. tostring(k) .. " [blocked]")
+						end
+					end
+					local ok, v = pcall(function()
+						return inst[k]
+					end)
+					if not ok then
+						error(v, 2)
+					end
+					if type(v) == "function" then
+						return function(_, ...)
+							local first = ...
+							if inst == game and k == "GetService" then
+								table.insert(lines, "[api] game:GetService(\"" .. tostring(first) .. "\")")
+								if first == "HttpService" then
+									return httpServiceProxy
+								end
+							elseif inst == game and first == "HttpService"
+								and (k == "FindFirstChild" or k == "WaitForChild"
+									or k == "FindFirstChildOfClass" or k == "FindFirstChildWhichIsA") then
+								return httpServiceProxy
+							end
+							return wrapReturns(v(inst, unwrapArgs(...)))
+						end
+					end
+					return wrapValue(v)
+				end,
+				__newindex = function(_, k, v)
+					inst[k] = unwrapValue(v)
+				end,
+				__tostring = function()
+					return tostring(inst)
+				end,
+				__eq = function(_, other)
+					return inst == (proxyToInst[other] or other)
+				end,
+			})
+			proxyToInst[proxy] = inst
+			instToProxy[inst] = proxy
+			return proxy
+		end
 
-		env.game = wrappedGame
-		env.workspace = workspace
+		env.game = wrapInstance(game)
+		env.workspace = wrapInstance(workspace)
 		env.loadstring = function(code, chunk)
 			code = tostring(code or "")
 			table.insert(lines, "[api] loadstring (" .. #code .. " bytes)")
@@ -9871,18 +10010,120 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 				}
 			end,
 		}
+		local sandboxGui = Instance.new("Folder")
+		sandboxGui.Name = "OVAnalyzerSandboxGui"
 		env.gethui = function()
-			table.insert(lines, "[api] gethui()")
-			return game:GetService("CoreGui")
+			table.insert(lines, "[api] gethui() [sandbox folder returned]")
+			return sandboxGui
 		end
+		env.get_hidden_gui = env.gethui
+		env.gethiddenui = env.gethui
+		-- Direct escapes from the hooked env: _G/shared must not be the
+		-- real tables, and executor introspection/hook globals must not
+		-- fall through to the real ones via the __index fallback below.
+		env._G = env
+		env.shared = {}
+		env.getfenv = function()
+			return env
+		end
+		env.setfenv = function(fn)
+			-- Passing this through would let the analyzed script re-env
+			-- analyzer closures it can reach (wrapped methods, print).
+			table.insert(lines, "[api] setfenv [blocked]")
+			return fn
+		end
+		env.debug = { traceback = debug.traceback }
+		local function blocked(name, ...)
+			local ret = table.pack(...)
+			return function()
+				table.insert(lines, "[api] " .. name .. " [blocked]")
+				return table.unpack(ret, 1, ret.n)
+			end
+		end
+		env.getrawmetatable = blocked("getrawmetatable", {})
+		env.setreadonly = blocked("setreadonly")
+		env.getconnections = blocked("getconnections", {})
+		env.firesignal = blocked("firesignal")
+		env.getgc = blocked("getgc", {})
+		env.getreg = blocked("getreg", {})
+		env.getupvalues = blocked("getupvalues", {})
+		env.getconstants = blocked("getconstants", {})
+		env.delfolder = blocked("delfolder")
+		env.listfiles = blocked("listfiles", {})
+		env.isfolder = blocked("isfolder", false)
+		env.loadfile = blocked("loadfile", nil, "blocked by Script Analyzer")
+		env.dofile = blocked("dofile")
+		env.getcustomasset = blocked("getcustomasset", "")
+		env.getclipboard = blocked("getclipboard", "")
+		env.gethwid = blocked("gethwid", "ScriptAnalyzer")
+		env.toclipboard = env.setclipboard
+		env.set_clipboard = env.setclipboard
+		env.fluxus = { request = fakeRequest }
+		env.krnl = { request = fakeRequest }
+		env.delta = { request = fakeRequest }
+		env.getsenv = blocked("getsenv", {})
+		env.getscripts = blocked("getscripts", {})
+		env.getrunningscripts = blocked("getrunningscripts", {})
+		env.getloadedmodules = blocked("getloadedmodules", {})
+		env.getcallingscript = blocked("getcallingscript", nil)
+		env.getscriptclosure = blocked("getscriptclosure", nil)
+		env.getthreadidentity = blocked("getthreadidentity", 2)
+		env.setthreadidentity = blocked("setthreadidentity")
+		env.setidentity = blocked("setidentity")
+		env.getidentity = blocked("getidentity", 2)
+		env.fireclickdetector = blocked("fireclickdetector")
+		env.fireproximityprompt = blocked("fireproximityprompt")
+		env.firetouchinterest = blocked("firetouchinterest")
+		env.require = blocked("require", {})
+		env.protect_gui = blocked("protect_gui")
+		env.unprotect_gui = blocked("unprotect_gui")
+		env.mouse1click = blocked("mouse1click")
+		env.mouse1press = blocked("mouse1press")
+		env.mouse1release = blocked("mouse1release")
+		env.keypress = blocked("keypress")
+		env.keyrelease = blocked("keyrelease")
+		-- script/Instance must not hand back real Instances either.
+		env.script = wrapInstance(sandboxGui)
+		env.Instance = {
+			new = function(className, parent)
+				if className == "HttpService" then
+					table.insert(lines, "[api] Instance.new(\"HttpService\") [blocked, proxy returned]")
+					return httpServiceProxy
+				end
+				return wrapInstance(Instance.new(className, unwrapValue(parent)))
+			end,
+			fromExisting = function(inst)
+				return wrapInstance(Instance.fromExisting(unwrapValue(inst)))
+			end,
+		}
 
+		-- Unknown globals are NOT passed through from the real genv/_G:
+		-- that fallback handed back every executor global not explicitly
+		-- shadowed above. Only plain Luau/Roblox value types and stdlib
+		-- resolve; anything else reads as nil and shows in the report.
+		local SAFE_GLOBALS = {}
+		for _, name in ipairs({
+			"pairs", "ipairs", "next", "pcall", "xpcall", "error", "assert",
+			"tostring", "tonumber", "type", "typeof", "select", "unpack",
+			"rawget", "rawset", "rawequal", "rawlen", "setmetatable",
+			"getmetatable", "string", "table", "math", "coroutine", "task",
+			"os", "utf8", "bit32", "buffer", "tick", "time", "wait", "spawn",
+			"delay", "elapsedTime", "gcinfo", "_VERSION", "Color3", "Vector2",
+			"Vector3", "Vector2int16", "Vector3int16", "CFrame", "UDim",
+			"UDim2", "Rect", "BrickColor", "Enum", "Random", "DateTime",
+			"TweenInfo", "ColorSequence", "ColorSequenceKeypoint", "NumberRange",
+			"NumberSequence", "NumberSequenceKeypoint", "Faces", "Axes",
+			"PhysicalProperties", "Region3", "Region3int16", "Ray", "Font",
+		}) do
+			SAFE_GLOBALS[name] = true
+		end
 		setmetatable(env, {
 			__index = function(_, k)
 				globalAccess[k] = (globalAccess[k] or 0) + 1
-				if realGenv and realGenv[k] ~= nil then
-					return realGenv[k]
+				if SAFE_GLOBALS[k] then
+					return _G[k]
 				end
-				return _G[k]
+				return nil
 			end,
 		})
 
@@ -9928,6 +10169,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		pcall(function()
 			local guiAfter = #game:GetService("CoreGui"):GetDescendants()
 			table.insert(lines, "[run] CoreGui descendants: " .. guiBefore .. " -> " .. guiAfter)
+			table.insert(lines, "[run] sandbox GUI descendants: " .. #sandboxGui:GetDescendants())
 		end)
 		local accessed = {}
 		for k, count in pairs(globalAccess) do
@@ -9956,13 +10198,15 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end
 		task.spawn(function()
 			local lines = { "=== Script Analyzer ===", "URL: " .. url }
+			local okAll, errAll = pcall(function()
 			local src = nil
 			local req = peerHttpRequest()
 			if req then
 				local ok, res = pcall(function()
 					return req({ Url = url, Method = "GET" })
 				end)
-				if ok and res and res.Body and res.Body ~= "" then
+				local status = ok and res and tonumber(res.StatusCode) or nil
+				if ok and res and res.Body and res.Body ~= "" and (not status or (status >= 200 and status < 300)) then
 					src = res.Body
 					table.insert(lines, "[fetch] HTTP " .. tostring(res.StatusCode or "?") .. ", " .. #src .. " bytes")
 				else
@@ -9984,12 +10228,34 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 				staticScan(src, lines)
 				runSandbox(src, lines)
 			end
+			end)
+			if not okAll then
+				table.insert(lines, "[run] analyzer error: " .. trunc(errAll, 300))
+			end
 			SA.report = table.concat(lines, "\n")
 			print(SA.report)
 			if SA.label then
-				SA.label:SetText(trunc(SA.report, 1500))
+				SA.label:SetText(string.sub(SA.report, -1500))
 			end
 			SA.busy = false
+			-- Delayed payloads log after the 5s window; keep appending
+			-- new lines to the report for a minute so they are not lost.
+			local reported = #lines
+			task.spawn(function()
+				for _ = 1, 60 do
+					task.wait(1)
+					if #lines > reported then
+						for i = reported + 1, #lines do
+							print("[analyzer late] " .. lines[i])
+						end
+						reported = #lines
+						SA.report = table.concat(lines, "\n")
+						if SA.label then
+							SA.label:SetText(string.sub(SA.report, -1500))
+						end
+					end
+				end
+			end)
 		end)
 	end
 
