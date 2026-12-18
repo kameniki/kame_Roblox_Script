@@ -367,6 +367,9 @@ local LOCALES = {
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "フックした環境でスクリプトを実行します。外部通信は記録してダミー応答でブロックし、全文レポートはコンソールに出力されます。",
 		["Safety"] = "セーフティ",
 		["Peer chat and safety tools."] = "ピアチャットと安全ツール。",
+		["Anti-Logger"] = "アンチロガー",
+		["Blocked a logger/webhook request: "] = "ロガー/Webhook通信をブロック: ",
+		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "既知のロガーやWebhook宛の通信をブロックして通知します。起動直後から有効。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -668,6 +671,9 @@ local LOCALES = {
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "후킹된 환경에서 스크립트를 실행합니다. 외부 요청은 기록되고 더미 응답으로 차단되며 전체 보고서는 콘솔에 출력됩니다.",
 		["Safety"] = "안전",
 		["Peer chat and safety tools."] = "피어 채팅과 안전 도구.",
+		["Anti-Logger"] = "안티로거",
+		["Blocked a logger/webhook request: "] = "로거/웹훅 요청 차단: ",
+		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "알려진 로거와 웹훅 목적지를 차단하고 알립니다. 시작부터 활성화.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -969,6 +975,9 @@ local LOCALES = {
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "在挂钩环境中运行脚本。外部请求会被记录并以虚拟响应阻止；完整报告输出到控制台。",
 		["Safety"] = "安全",
 		["Peer chat and safety tools."] = "同伴聊天与安全工具。",
+		["Anti-Logger"] = "反日志器",
+		["Blocked a logger/webhook request: "] = "已阻止日志器/Webhook 请求: ",
+		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "阻止已知的日志器和 Webhook 目的地并通知。启动即生效。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1270,6 +1279,9 @@ local LOCALES = {
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Ejecuta un script en un entorno interceptado. Las solicitudes externas se registran y se bloquean con respuestas ficticias; el informe completo va a la consola.",
 		["Safety"] = "Seguridad",
 		["Peer chat and safety tools."] = "Chat entre pares y herramientas de seguridad.",
+		["Anti-Logger"] = "Anti-Logger",
+		["Blocked a logger/webhook request: "] = "Solicitud de logger/webhook bloqueada: ",
+		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "Bloquea destinos conocidos de logger y webhook y avisa. Activo desde el inicio.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1571,6 +1583,9 @@ local LOCALES = {
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Executa um script em ambiente interceptado. Requisições externas são registradas e bloqueadas com respostas falsas; o relatório completo vai ao console.",
 		["Safety"] = "Segurança",
 		["Peer chat and safety tools."] = "Chat entre pares e ferramentas de segurança.",
+		["Anti-Logger"] = "Anti-Logger",
+		["Blocked a logger/webhook request: "] = "Requisição de logger/webhook bloqueada: ",
+		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "Bloqueia destinos conhecidos de logger e webhook e avisa. Ativo desde a inicialização.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1872,6 +1887,9 @@ local LOCALES = {
 		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Запускает скрипт в перехваченной среде. Внешние запросы записываются и блокируются фиктивными ответами; полный отчёт выводится в консоль.",
 		["Safety"] = "Безопасность",
 		["Peer chat and safety tools."] = "Чат между игроками и инструменты безопасности.",
+		["Anti-Logger"] = "Анти-логгер",
+		["Blocked a logger/webhook request: "] = "Заблокирован запрос логгера/вебхука: ",
+		["Blocks known logger and webhook destinations and notifies you. Active from startup."] = "Блокирует известные логгеры и вебхуки и уведомляет. Активно с запуска.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1899,7 +1917,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.2.3",
+	Footer = "Beijing visuals | V4.2.4",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1915,6 +1933,133 @@ local Tabs = {
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
 
+-- ===== Anti-Logger (starts immediately) =====
+-- Hooks outbound HTTP entry points and blocks known logger /
+-- webhook destinations with a notification. Only blocklisted
+-- destinations are touched; everything else passes through.
+VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
+
+(function()
+	local AL = VisualsAPI.AntiLogger
+	local BLOCKED = {
+		"discord.com/api/webhooks", "discordapp.com/api/webhooks",
+		"canary.discord.com/api/webhooks", "ptb.discord.com/api/webhooks",
+		"grabify", "iplogger", "ip-logger", "blasze", "2no.co",
+		"yip.su", "stopify", "leancoding", "whatstheirip",
+		"api.ipify.org", "api64.ipify.org", "ipinfo.io", "ip-api.com",
+		"ipapi.co", "checkip.amazonaws.com", "ident.me", "ifconfig.me",
+		"myexternalip", "icanhazip", "wtfismyip", "ipwho.is",
+		"freegeoip", "geoplugin", "ipgeolocation", "ip2location",
+		"webhook.site", "requestbin", "pipedream.net", "ngrok.io",
+		"ngrok-free.app", "trycloudflare.com", "loca.lt",
+		"telegram.org/bot", "api.telegram.org",
+	}
+
+	local function blockedPattern(url)
+		if not AL.on or type(url) ~= "string" then
+			return nil
+		end
+		local lower = string.lower(url)
+		for _, pattern in ipairs(BLOCKED) do
+			if string.find(lower, pattern, 1, true) then
+				return pattern
+			end
+		end
+		return nil
+	end
+	AL.blockedPattern = blockedPattern
+
+	local function notifyBlocked(url, pattern)
+		print("[AntiLogger] blocked: " .. tostring(url) .. " (" .. tostring(pattern) .. ")")
+		local now = os.clock()
+		if AL.lastNotify[pattern] and now - AL.lastNotify[pattern] < 10 then
+			return
+		end
+		AL.lastNotify[pattern] = now
+		pcall(function()
+			Library:Notify({
+				Title = t("Anti-Logger"),
+				Description = t("Blocked a logger/webhook request: ") .. tostring(pattern),
+				Time = 6,
+			})
+		end)
+	end
+	AL.notifyBlocked = notifyBlocked
+
+	local function wrapRequest(original, name)
+		return function(opts, ...)
+			local url = type(opts) == "table" and opts.Url or opts
+			local pattern = blockedPattern(url)
+			if pattern then
+				notifyBlocked(url, pattern)
+				return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
+			end
+			return original(opts, ...)
+		end
+	end
+
+	pcall(function()
+		if hookfunction and request then
+			hookfunction(request, wrapRequest(request, "request"))
+			table.insert(AL.installed, "request")
+		end
+	end)
+	pcall(function()
+		if hookfunction and http_request then
+			hookfunction(http_request, wrapRequest(http_request, "http_request"))
+			table.insert(AL.installed, "http_request")
+		end
+	end)
+	pcall(function()
+		if hookfunction and syn and syn.request then
+			hookfunction(syn.request, wrapRequest(syn.request, "syn.request"))
+			table.insert(AL.installed, "syn.request")
+		end
+	end)
+	pcall(function()
+		if hookfunction and http and http.request then
+			hookfunction(http.request, wrapRequest(http.request, "http.request"))
+			table.insert(AL.installed, "http.request")
+		end
+	end)
+
+	pcall(function()
+		if hookmetamethod and getnamecallmethod then
+			local oldNamecall
+			oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+				local method = getnamecallmethod()
+				if method == "HttpGet" or method == "HttpGetAsync" or method == "HttpPost" or method == "HttpPostAsync" then
+					local url = select(1, ...)
+					local pattern = blockedPattern(url)
+					if pattern then
+						notifyBlocked(url, pattern)
+						return ""
+					end
+				elseif method == "RequestAsync" then
+					local opts = select(1, ...)
+					local url = type(opts) == "table" and opts.Url or nil
+					local pattern = blockedPattern(url)
+					if pattern then
+						notifyBlocked(url, pattern)
+						return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
+					end
+				elseif (method == "GetAsync" or method == "PostAsync") and self == game:GetService("HttpService") then
+					local url = select(1, ...)
+					local pattern = blockedPattern(url)
+					if pattern then
+						notifyBlocked(url, pattern)
+						return ""
+					end
+				end
+				return oldNamecall(self, ...)
+			end)
+			table.insert(AL.installed, "__namecall")
+		end
+	end)
+
+	print("[AntiLogger] active, hooks: " .. (#AL.installed > 0 and table.concat(AL.installed, ", ") or "none available on this executor"))
+end)()
+
 Library:OnUnload(function()
 	if VisualsAPI.Cleanup then
 		VisualsAPI.Cleanup()
@@ -1926,6 +2071,17 @@ end)
 -- Misc tab: menu settings (moved out of UI Settings on 2026-12-03)
 ----------------------------------------------------------------
 local MenuGroup = Tabs.Misc:AddLeftGroupbox(t("Menu"), "wrench")
+
+MenuGroup:AddToggle("AntiLoggerToggle", {
+	Text = t("Anti-Logger"),
+	Default = true,
+	Tooltip = t("Blocks known logger and webhook destinations and notifies you. Active from startup."),
+	Callback = function(Value)
+		if VisualsAPI.AntiLogger then
+			VisualsAPI.AntiLogger.on = Value
+		end
+	end,
+})
 
 MenuGroup:AddToggle("KeybindMenuOpen", {
 	Default = Library.KeybindFrame.Visible,
