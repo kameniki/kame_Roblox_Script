@@ -356,6 +356,15 @@ local LOCALES = {
 		["Applied live while FOV Changer is on."] = "FOVチェンジャーがONの間、その場で反映されます。",
 		["Streamer Mode"] = "ストリーマーモード",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "名前・ユーザーID・ジョブIDをTurtle_Protectに伏せます。ゲーム内の名前表示も対象です。ローカル表示のみです",
+		["Script Analyzer"] = "スクリプト解析",
+		["Script URL"] = "スクリプトURL",
+		["Analyze Script"] = "スクリプトを解析",
+		["Copy Report"] = "レポートをコピー",
+		["No report yet."] = "レポートはまだありません。",
+		["Report copied."] = "レポートをコピーしました。",
+		["Enter a script URL first."] = "先にスクリプトURLを入力してください。",
+		["Analyzing..."] = "解析中...",
+		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "フックした環境でスクリプトを実行します。外部通信は記録してダミー応答でブロックし、全文レポートはコンソールに出力されます。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -646,6 +655,15 @@ local LOCALES = {
 		["Applied live while FOV Changer is on."] = "FOV 변경이 켜져 있는 동안 실시간으로 적용됩니다.",
 		["Streamer Mode"] = "스트리머 모드",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "이름, 유저 ID, 작업 ID를 Turtle_Protect로 가립니다. 게임 내 이름 표시도 포함됩니다. 로컬 표시 전용입니다",
+		["Script Analyzer"] = "스크립트 분석기",
+		["Script URL"] = "스크립트 URL",
+		["Analyze Script"] = "스크립트 분석",
+		["Copy Report"] = "보고서 복사",
+		["No report yet."] = "아직 보고서가 없습니다.",
+		["Report copied."] = "보고서를 복사했습니다.",
+		["Enter a script URL first."] = "먼저 스크립트 URL을 입력하세요.",
+		["Analyzing..."] = "분석 중...",
+		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "후킹된 환경에서 스크립트를 실행합니다. 외부 요청은 기록되고 더미 응답으로 차단되며 전체 보고서는 콘솔에 출력됩니다.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -936,6 +954,15 @@ local LOCALES = {
 		["Applied live while FOV Changer is on."] = "FOV 修改开启时实时应用。",
 		["Streamer Mode"] = "主播模式",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "将名字、用户ID和作业ID遮蔽为 Turtle_Protect，包括游戏内名字显示。仅本地显示",
+		["Script Analyzer"] = "脚本分析器",
+		["Script URL"] = "脚本 URL",
+		["Analyze Script"] = "分析脚本",
+		["Copy Report"] = "复制报告",
+		["No report yet."] = "尚无报告。",
+		["Report copied."] = "报告已复制。",
+		["Enter a script URL first."] = "请先输入脚本 URL。",
+		["Analyzing..."] = "分析中...",
+		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "在挂钩环境中运行脚本。外部请求会被记录并以虚拟响应阻止；完整报告输出到控制台。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1226,6 +1253,15 @@ local LOCALES = {
 		["Applied live while FOV Changer is on."] = "Se aplica en vivo mientras el cambiador de FOV está activo.",
 		["Streamer Mode"] = "Modo streamer",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Oculta nombres, ID de usuario e ID del servidor como Turtle_Protect, incluidos los nombres en el juego. Solo visual local",
+		["Script Analyzer"] = "Analizador de scripts",
+		["Script URL"] = "URL del script",
+		["Analyze Script"] = "Analizar script",
+		["Copy Report"] = "Copiar informe",
+		["No report yet."] = "Aún no hay informe.",
+		["Report copied."] = "Informe copiado.",
+		["Enter a script URL first."] = "Primero introduce la URL del script.",
+		["Analyzing..."] = "Analizando...",
+		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Ejecuta un script en un entorno interceptado. Las solicitudes externas se registran y se bloquean con respuestas ficticias; el informe completo va a la consola.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1516,6 +1552,15 @@ local LOCALES = {
 		["Applied live while FOV Changer is on."] = "Aplicado ao vivo enquanto o alterador de FOV está ativo.",
 		["Streamer Mode"] = "Modo streamer",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Oculta nomes, ID de usuário e ID do servidor como Turtle_Protect, incluindo os nomes no jogo. Apenas visual local",
+		["Script Analyzer"] = "Analisador de scripts",
+		["Script URL"] = "URL do script",
+		["Analyze Script"] = "Analisar script",
+		["Copy Report"] = "Copiar relatório",
+		["No report yet."] = "Ainda sem relatório.",
+		["Report copied."] = "Relatório copiado.",
+		["Enter a script URL first."] = "Primeiro insira a URL do script.",
+		["Analyzing..."] = "Analisando...",
+		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Executa um script em ambiente interceptado. Requisições externas são registradas e bloqueadas com respostas falsas; o relatório completo vai ao console.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1806,6 +1851,15 @@ local LOCALES = {
 		["Applied live while FOV Changer is on."] = "Применяется в реальном времени, пока изменение FOV включено.",
 		["Streamer Mode"] = "Режим стримера",
 		["Masks names, User ID and Job ID as Turtle_Protect, including in-game nameplates. Local visual only."] = "Скрывает имена, ID пользователя и ID сервера как Turtle_Protect, включая имена в игре. Только локально",
+		["Script Analyzer"] = "Анализатор скриптов",
+		["Script URL"] = "URL скрипта",
+		["Analyze Script"] = "Анализировать скрипт",
+		["Copy Report"] = "Копировать отчёт",
+		["No report yet."] = "Отчёта пока нет.",
+		["Report copied."] = "Отчёт скопирован.",
+		["Enter a script URL first."] = "Сначала введите URL скрипта.",
+		["Analyzing..."] = "Анализ...",
+		["Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."] = "Запускает скрипт в перехваченной среде. Внешние запросы записываются и блокируются фиктивными ответами; полный отчёт выводится в консоль.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1833,7 +1887,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.1.7",
+	Footer = "Beijing visuals | V4.2.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1947,7 +2001,7 @@ ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
 SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt", "StreamerToggle" })
+SaveManager:SetIgnoreIndexes({ "MenuKeybind", "IntroSong", "AIStoryPrompt", "StreamerToggle", "AnalyzerUrl" })
 
 ThemeManager:SetFolder("ObsidianVisuals")
 SaveManager:SetFolder("ObsidianVisuals/specific-game")
@@ -7840,7 +7894,7 @@ ScreenBox:AddSlider("ResStretchScale", {
 })
 
 
-local CarBox = Tabs.Visuals:AddRightGroupbox(t("Car Mode"), "car")
+local CarBox = Tabs.Character:AddRightGroupbox(t("Car Mode"), "car")
 
 CarBox:AddToggle("CarToggle", {
 	Text = t("Car Mode"),
@@ -9542,6 +9596,418 @@ function VisualsAPI.TeleportQueue.queueCustom(notify, dedupe)
 	end
 	return status
 end
+
+-- ===== Script Analyzer =====
+-- Fetches a script, statically scans it, then runs it in a hooked
+-- environment: external requests are logged and answered with dummy
+-- responses instead of being sent, and dangerous executor calls
+-- (writefile, queue_on_teleport, setclipboard, hooks) are logged
+-- and blocked. Game services other than HttpService are real, so
+-- the analyzed script can still create GUI / touch the character.
+VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
+
+(function()
+	local SA = VisualsAPI.ScriptAnalyzer
+
+	local function trunc(s, n)
+		s = tostring(s)
+		if #s > n then
+			return s:sub(1, n) .. "..."
+		end
+		return s
+	end
+
+	local API_WORDS = {
+		"loadstring", "HttpGet", "HttpPost", "request", "http_request",
+		"FireServer", "InvokeServer", "FireClient", "GetService",
+		"getgenv", "gethui", "identifyexecutor", "setclipboard",
+		"writefile", "readfile", "appendfile", "delfile", "makefolder",
+		"queue_on_teleport", "hookfunction", "hookmetamethod",
+		"getrawmetatable", "setreadonly", "WebSocket", "syn",
+		"getconnections", "firesignal", "getgc", "debug.getinfo",
+		"TeleportService", "MarketplaceService", "PromptPurchase",
+		"getcustomasset", "isfile", "isfolder", "listfiles",
+	}
+
+	local OBF_MARKERS = {
+		"luraph", "ironbrew", "iron brew", "moonsec", "psu",
+		"prometheus", "obfuscator", "wearedevs", "vmprotect",
+	}
+
+	local function staticScan(src, lines)
+		local urls, seenUrl = {}, {}
+		for url in string.gmatch(src, "https?://[^%s\"'%)%]]+") do
+			if not seenUrl[url] then
+				seenUrl[url] = true
+				table.insert(urls, url)
+			end
+		end
+		table.insert(lines, "[static] size=" .. #src .. " bytes, lines=" .. (select(2, string.gsub(src, "\n", "\n")) + 1))
+		if #urls > 0 then
+			table.insert(lines, "[static] URLs (" .. #urls .. "):")
+			for _, url in ipairs(urls) do
+				table.insert(lines, "  " .. trunc(url, 160))
+			end
+		else
+			table.insert(lines, "[static] URLs: none found")
+		end
+		local services, seenSvc = {}, {}
+		for name in string.gmatch(src, "GetService%(%s*[\"']([%w_]+)[\"']") do
+			if not seenSvc[name] then
+				seenSvc[name] = true
+				table.insert(services, name)
+			end
+		end
+		if #services > 0 then
+			table.insert(lines, "[static] GetService: " .. table.concat(services, ", "))
+		end
+		local apis = {}
+		for _, word in ipairs(API_WORDS) do
+			if string.find(src, word, 1, true) then
+				table.insert(apis, word)
+			end
+		end
+		if #apis > 0 then
+			table.insert(lines, "[static] API words: " .. table.concat(apis, ", "))
+		end
+		local lower = string.lower(src:sub(1, 200000))
+		for _, marker in ipairs(OBF_MARKERS) do
+			if string.find(lower, marker, 1, true) then
+				table.insert(lines, "[static] obfuscator marker: " .. marker)
+			end
+		end
+		local longest = 0
+		for line in string.gmatch(src, "[^\n]+") do
+			if #line > longest then
+				longest = #line
+			end
+		end
+		table.insert(lines, "[static] longest line: " .. longest .. " chars")
+	end
+
+	local function runSandbox(src, lines)
+		local realLoadstring = loadstring
+		local realGenv = nil
+		pcall(function()
+			if getgenv then
+				realGenv = getgenv()
+			end
+		end)
+		local globalAccess = {}
+		local env = {}
+
+		local function logNet(kind, method, url, extra)
+			table.insert(lines, "[net] " .. kind .. " " .. tostring(method or "GET") .. " " .. trunc(url, 200) .. (extra and (" " .. extra) or ""))
+		end
+
+		local function fakeRequest(opts)
+			if type(opts) == "table" then
+				local headerNames = {}
+				if type(opts.Headers) == "table" then
+					for k in pairs(opts.Headers) do
+						table.insert(headerNames, tostring(k))
+					end
+				end
+				logNet("request", opts.Method, opts.Url, "(headers: " .. table.concat(headerNames, ",") .. "; body " .. #(tostring(opts.Body or "")) .. " bytes) [blocked, dummy 200]")
+			else
+				logNet("request", "GET", opts, "[blocked, dummy 200]")
+			end
+			return { StatusCode = 200, StatusMessage = "OK", Body = "", Headers = {}, Success = true }
+		end
+
+		local httpServiceProxy = setmetatable({}, {
+			__index = function(_, k)
+				if k == "RequestAsync" then
+					return function(_, opts)
+						return fakeRequest(opts)
+					end
+				elseif k == "GetAsync" then
+					return function(_, url)
+						logNet("HttpService:GetAsync", "GET", url, "[blocked, dummy empty]")
+						return ""
+					end
+				elseif k == "PostAsync" then
+					return function(_, url, body)
+						logNet("HttpService:PostAsync", "POST", url, "(body " .. #tostring(body or "") .. " bytes) [blocked, dummy empty]")
+						return ""
+					end
+				end
+				local svc = game:GetService("HttpService")
+				local v = svc[k]
+				if type(v) == "function" then
+					return function(_, ...)
+						return v(svc, ...)
+					end
+				end
+				return v
+			end,
+		})
+
+		local wrappedGame = setmetatable({}, {
+			__index = function(_, k)
+				if k == "HttpGet" or k == "HttpGetAsync" then
+					return function(_, url)
+						logNet("game:" .. k, "GET", url, "[blocked, dummy empty]")
+						return ""
+					end
+				elseif k == "HttpPost" or k == "HttpPostAsync" then
+					return function(_, url, body)
+						logNet("game:" .. k, "POST", url, "(body " .. #tostring(body or "") .. " bytes) [blocked, dummy empty]")
+						return ""
+					end
+				elseif k == "GetService" then
+					return function(_, name)
+						table.insert(lines, "[api] game:GetService(\"" .. tostring(name) .. "\")")
+						if name == "HttpService" then
+							return httpServiceProxy
+						end
+						return game:GetService(name)
+					end
+				end
+				local v = game[k]
+				if type(v) == "function" then
+					return function(_, ...)
+						return v(game, ...)
+					end
+				end
+				return v
+			end,
+		})
+
+		env.game = wrappedGame
+		env.workspace = workspace
+		env.loadstring = function(code, chunk)
+			code = tostring(code or "")
+			table.insert(lines, "[api] loadstring (" .. #code .. " bytes)")
+			staticScan(code, lines)
+			local fn, err = realLoadstring(code, chunk)
+			if fn and setfenv then
+				pcall(setfenv, fn, env)
+			end
+			return fn, err
+		end
+		env.request = fakeRequest
+		env.http_request = fakeRequest
+		env.syn = { request = fakeRequest }
+		env.http = { request = fakeRequest }
+		env.print = function(...)
+			local parts = {}
+			for i = 1, select("#", ...) do
+				table.insert(parts, tostring(select(i, ...)))
+			end
+			table.insert(lines, "[print] " .. trunc(table.concat(parts, " "), 300))
+		end
+		env.warn = function(...)
+			local parts = {}
+			for i = 1, select("#", ...) do
+				table.insert(parts, tostring(select(i, ...)))
+			end
+			table.insert(lines, "[warn] " .. trunc(table.concat(parts, " "), 300))
+		end
+		env.getgenv = function()
+			table.insert(lines, "[api] getgenv()")
+			return env
+		end
+		env.identifyexecutor = function()
+			table.insert(lines, "[api] identifyexecutor()")
+			return "ScriptAnalyzer", "1.0"
+		end
+		env.setclipboard = function(s)
+			table.insert(lines, "[api] setclipboard (" .. #tostring(s) .. " chars) [blocked]: " .. trunc(s, 120))
+		end
+		env.writefile = function(path, content)
+			table.insert(lines, "[api] writefile " .. trunc(path, 120) .. " (" .. #tostring(content or "") .. " bytes) [blocked]")
+		end
+		env.appendfile = function(path, content)
+			table.insert(lines, "[api] appendfile " .. trunc(path, 120) .. " (" .. #tostring(content or "") .. " bytes) [blocked]")
+		end
+		env.readfile = function(path)
+			table.insert(lines, "[api] readfile " .. trunc(path, 120) .. " [blocked, dummy empty]")
+			return ""
+		end
+		env.isfile = function(path)
+			table.insert(lines, "[api] isfile " .. trunc(path, 120) .. " [dummy false]")
+			return false
+		end
+		env.delfile = function(path)
+			table.insert(lines, "[api] delfile " .. trunc(path, 120) .. " [blocked]")
+		end
+		env.makefolder = function(path)
+			table.insert(lines, "[api] makefolder " .. trunc(path, 120) .. " [blocked]")
+		end
+		env.queue_on_teleport = function(code)
+			table.insert(lines, "[api] queue_on_teleport (" .. #tostring(code or "") .. " bytes) [blocked]")
+		end
+		env.queueonteleport = env.queue_on_teleport
+		env.hookfunction = function(original)
+			table.insert(lines, "[api] hookfunction [blocked, original returned]")
+			return original
+		end
+		env.hookmetamethod = function(_, method, _)
+			table.insert(lines, "[api] hookmetamethod " .. tostring(method) .. " [blocked]")
+			return function() end
+		end
+		env.WebSocket = {
+			connect = function(url)
+				logNet("WebSocket.connect", "WS", url, "[blocked, dummy socket]")
+				return {
+					Send = function(_, msg)
+						table.insert(lines, "[net] WebSocket Send (" .. #tostring(msg or "") .. " bytes) [blocked]")
+					end,
+					Close = function() end,
+					OnMessage = { Connect = function() return { Disconnect = function() end } end },
+					OnClose = { Connect = function() return { Disconnect = function() end } end },
+				}
+			end,
+		}
+		env.gethui = function()
+			table.insert(lines, "[api] gethui()")
+			return game:GetService("CoreGui")
+		end
+
+		setmetatable(env, {
+			__index = function(_, k)
+				globalAccess[k] = (globalAccess[k] or 0) + 1
+				if realGenv and realGenv[k] ~= nil then
+					return realGenv[k]
+				end
+				return _G[k]
+			end,
+		})
+
+		local fn, compileErr = realLoadstring(src, "@analyzer")
+		if not fn then
+			table.insert(lines, "[run] compile error: " .. trunc(compileErr, 300))
+			return
+		end
+		if setfenv then
+			local okEnv, envErr = pcall(setfenv, fn, env)
+			if not okEnv then
+				table.insert(lines, "[run] setfenv failed (hooks may not apply): " .. trunc(envErr, 200))
+			end
+		else
+			table.insert(lines, "[run] setfenv unavailable (hooks may not apply)")
+		end
+
+		local guiBefore = 0
+		pcall(function()
+			guiBefore = #game:GetService("CoreGui"):GetDescendants()
+		end)
+		local done, runOk, runErr = false, nil, nil
+		local started = os.clock()
+		task.spawn(function()
+			runOk, runErr = pcall(fn)
+			done = true
+		end)
+		local waited = 0
+		while not done and waited < 5 do
+			task.wait(0.1)
+			waited += 0.1
+		end
+		local elapsed = os.clock() - started
+		if done then
+			if runOk then
+				table.insert(lines, string.format("[run] finished ok in %.2fs", elapsed))
+			else
+				table.insert(lines, "[run] error: " .. trunc(runErr, 300))
+			end
+		else
+			table.insert(lines, "[run] still running after 5s (loops/connections may persist; network hooks stay on its env)")
+		end
+		pcall(function()
+			local guiAfter = #game:GetService("CoreGui"):GetDescendants()
+			table.insert(lines, "[run] CoreGui descendants: " .. guiBefore .. " -> " .. guiAfter)
+		end)
+		local accessed = {}
+		for k, count in pairs(globalAccess) do
+			table.insert(accessed, tostring(k) .. " x" .. count)
+		end
+		table.sort(accessed)
+		if #accessed > 0 then
+			table.insert(lines, "[run] globals accessed: " .. trunc(table.concat(accessed, ", "), 800))
+		end
+	end
+
+	function SA.analyze()
+		if SA.busy then
+			return
+		end
+		local url = op("AnalyzerUrl") or ""
+		url = string.gsub(url, "^%s+", "")
+		url = string.gsub(url, "%s+$", "")
+		if url == "" then
+			Library:Notify({ Title = t("Script Analyzer"), Description = t("Enter a script URL first."), Time = 4 })
+			return
+		end
+		SA.busy = true
+		if SA.label then
+			SA.label:SetText(t("Analyzing..."))
+		end
+		task.spawn(function()
+			local lines = { "=== Script Analyzer ===", "URL: " .. url }
+			local src = nil
+			local req = peerHttpRequest()
+			if req then
+				local ok, res = pcall(function()
+					return req({ Url = url, Method = "GET" })
+				end)
+				if ok and res and res.Body and res.Body ~= "" then
+					src = res.Body
+					table.insert(lines, "[fetch] HTTP " .. tostring(res.StatusCode or "?") .. ", " .. #src .. " bytes")
+				else
+					table.insert(lines, "[fetch] request failed: " .. trunc(ok and (res and res.StatusCode or "empty body") or res, 200))
+				end
+			end
+			if not src then
+				local ok, body = pcall(function()
+					return game:HttpGet(url)
+				end)
+				if ok and type(body) == "string" and body ~= "" then
+					src = body
+					table.insert(lines, "[fetch] game:HttpGet ok, " .. #src .. " bytes")
+				else
+					table.insert(lines, "[fetch] game:HttpGet failed: " .. trunc(body, 200))
+				end
+			end
+			if src then
+				staticScan(src, lines)
+				runSandbox(src, lines)
+			end
+			SA.report = table.concat(lines, "\n")
+			print(SA.report)
+			if SA.label then
+				SA.label:SetText(trunc(SA.report, 1500))
+			end
+			SA.busy = false
+		end)
+	end
+
+	local AnalyzerBox = Tabs.Misc:AddRightGroupbox(t("Script Analyzer"), "search")
+	AnalyzerBox:AddLabel(t("Runs a script in a hooked environment. External requests are logged and blocked with dummy responses; the full report prints to console."), true)
+	AnalyzerBox:AddInput("AnalyzerUrl", {
+		Text = t("Script URL"),
+		Placeholder = "https://pastefy.app/xxxx/raw",
+		Finished = false,
+	})
+	AnalyzerBox:AddButton({
+		Text = t("Analyze Script"),
+		Func = function()
+			SA.analyze()
+		end,
+	})
+	AnalyzerBox:AddButton({
+		Text = t("Copy Report"),
+		Func = function()
+			if SA.report ~= "" and setclipboard then
+				setclipboard(SA.report)
+				Library:Notify({ Title = t("Script Analyzer"), Description = t("Report copied."), Time = 3 })
+			else
+				Library:Notify({ Title = t("Script Analyzer"), Description = t("No report yet."), Time = 3 })
+			end
+		end,
+	})
+	SA.label = AnalyzerBox:AddLabel(t("No report yet."), true)
+end)()
 
 VisualsAPI.TeleportQueue.box = Tabs.Misc:AddLeftGroupbox(t("Teleport"), "repeat")
 
