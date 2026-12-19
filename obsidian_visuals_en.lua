@@ -1971,7 +1971,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.4.2",
+	Footer = "Beijing visuals | V4.4.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -9704,6 +9704,42 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		return s
 	end
 
+	-- Loader-URL guard only (no hooks, nothing runs at startup):
+	-- fetching a logger/webhook URL would reveal the user's IP, so
+	-- the Analyzer refuses to fetch known logger destinations.
+	-- This check lived in the removed Anti-Logger and was lost with
+	-- it in V4.3.5; restored here as a plain string match that runs
+	-- only when Analyze is pressed.
+	local LOGGER_PATTERNS = {
+		"discord.com/api/webhooks", "discordapp.com/api/webhooks",
+		"canary.discord.com/api/webhooks", "ptb.discord.com/api/webhooks",
+		"webhook.site", "requestbin", "pipedream.net",
+		"api.telegram.org", "telegram.org/bot",
+		"grabify", "iplogger", "ip-logger", "blasze", "2no.co",
+		"yip.su", "stopify", "leancoding", "whatstheirip",
+		"ngrok.io", "ngrok-free.app", "trycloudflare.com", "loca.lt",
+		"api.ipify.org", "api64.ipify.org", "ipinfo.io", "ip-api.com",
+		"ipapi.co", "checkip.amazonaws.com", "ident.me", "ifconfig.me",
+		"myexternalip", "icanhazip", "wtfismyip", "ipwho.is",
+		"freegeoip", "geoplugin", "ipgeolocation", "ip2location",
+	}
+	local function loggerPattern(url)
+		if type(url) ~= "string" then
+			return nil
+		end
+		local lower = string.lower(url)
+		if string.match(lower, "discord%.com/api/v%d+/webhooks")
+			or string.match(lower, "discordapp%.com/api/v%d+/webhooks") then
+			return "discord webhook (versioned api)"
+		end
+		for _, pattern in ipairs(LOGGER_PATTERNS) do
+			if string.find(lower, pattern, 1, true) then
+				return pattern
+			end
+		end
+		return nil
+	end
+
 	local API_WORDS = {
 		"loadstring", "HttpGet", "HttpPost", "request", "http_request",
 		"FireServer", "InvokeServer", "FireClient", "GetService",
@@ -10286,6 +10322,11 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			if not url then
 				src = code
 			end
+			local blocked = url and loggerPattern(url) or nil
+			if blocked then
+				table.insert(lines, "[fetch] loader URL matches logger pattern \"" .. blocked .. "\" - not fetched (fetching it would reveal your IP)")
+				url = nil
+			end
 			local req = url and peerHttpRequest() or nil
 			if req then
 				local ok, res = pcall(function()
@@ -10299,7 +10340,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 					table.insert(lines, "[fetch] request failed: " .. trunc(ok and (res and res.StatusCode or "empty body") or res, 200))
 				end
 			end
-			if url and not src then
+			if url and not src and not blocked then
 				local ok, body = pcall(function()
 					return game:HttpGet(url)
 				end)
