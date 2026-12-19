@@ -375,6 +375,10 @@ local LOCALES = {
 		["Script analyzer and anti-logger."] = "スクリプト解析とアンチロガー。",
 		["Active from startup. Hooks: "] = "起動直後から有効。フック: ",
 		["none available on this executor"] = "このexecutorでは利用不可",
+		["Hook: game HttpGet (__namecall)"] = "フック: game HttpGet (__namecall)",
+		["Block: Webhooks"] = "ブロック: Webhook",
+		["Block: Logger Sites"] = "ブロック: ロガーサイト",
+		["Block: IP Lookup APIs"] = "ブロック: IP取得API",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -684,6 +688,10 @@ local LOCALES = {
 		["Script analyzer and anti-logger."] = "스크립트 분석기와 안티로거.",
 		["Active from startup. Hooks: "] = "시작부터 활성화. 후크: ",
 		["none available on this executor"] = "이 executor에서는 사용 불가",
+		["Hook: game HttpGet (__namecall)"] = "후크: game HttpGet (__namecall)",
+		["Block: Webhooks"] = "차단: 웹훅",
+		["Block: Logger Sites"] = "차단: 로거 사이트",
+		["Block: IP Lookup APIs"] = "차단: IP 조회 API",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -993,6 +1001,10 @@ local LOCALES = {
 		["Script analyzer and anti-logger."] = "脚本分析器与反日志器。",
 		["Active from startup. Hooks: "] = "启动即生效。钩子: ",
 		["none available on this executor"] = "此 executor 不可用",
+		["Hook: game HttpGet (__namecall)"] = "钩子: game HttpGet (__namecall)",
+		["Block: Webhooks"] = "阻止: Webhook",
+		["Block: Logger Sites"] = "阻止: 日志器网站",
+		["Block: IP Lookup APIs"] = "阻止: IP 查询 API",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1302,6 +1314,10 @@ local LOCALES = {
 		["Script analyzer and anti-logger."] = "Analizador de scripts y anti-logger.",
 		["Active from startup. Hooks: "] = "Activo desde el inicio. Hooks: ",
 		["none available on this executor"] = "no disponible en este executor",
+		["Hook: game HttpGet (__namecall)"] = "Hook: game HttpGet (__namecall)",
+		["Block: Webhooks"] = "Bloquear: Webhooks",
+		["Block: Logger Sites"] = "Bloquear: sitios logger",
+		["Block: IP Lookup APIs"] = "Bloquear: APIs de IP",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1611,6 +1627,10 @@ local LOCALES = {
 		["Script analyzer and anti-logger."] = "Analisador de scripts e anti-logger.",
 		["Active from startup. Hooks: "] = "Ativo desde a inicialização. Hooks: ",
 		["none available on this executor"] = "indisponível neste executor",
+		["Hook: game HttpGet (__namecall)"] = "Hook: game HttpGet (__namecall)",
+		["Block: Webhooks"] = "Bloquear: Webhooks",
+		["Block: Logger Sites"] = "Bloquear: sites logger",
+		["Block: IP Lookup APIs"] = "Bloquear: APIs de IP",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1920,6 +1940,10 @@ local LOCALES = {
 		["Script analyzer and anti-logger."] = "Анализатор скриптов и анти-логгер.",
 		["Active from startup. Hooks: "] = "Активно с запуска. Хуки: ",
 		["none available on this executor"] = "недоступно в этом executor",
+		["Hook: game HttpGet (__namecall)"] = "Хук: game HttpGet (__namecall)",
+		["Block: Webhooks"] = "Блокировать: вебхуки",
+		["Block: Logger Sites"] = "Блокировать: логгер-сайты",
+		["Block: IP Lookup APIs"] = "Блокировать: IP API",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1947,7 +1971,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.3.5",
+	Footer = "Beijing visuals | V4.4.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1959,11 +1983,171 @@ local Tabs = {
 	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
-	Safety = Window:AddTab(t("Safety"), "shield", t("Script analyzer.")),
+	Safety = Window:AddTab(t("Safety"), "shield", t("Script analyzer and anti-logger.")),
 	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, peer sync, teleport queue and intro music.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
 
+
+
+-- ===== Anti-Logger (per-hook toggles, Safety tab) =====
+-- Each hook and each block category can be toggled individually.
+-- The __namecall hook defaults OFF: it crashed the client right
+-- after the UI appeared (user report 2026-12-19, V4.3.2-V4.3.4).
+VisualsAPI.AntiLogger = {
+	hooks = { request = true, http_request = true, syn = true, http = true, namecall = false },
+	cats = { webhook = true, logger = true, ip = true },
+	installed = {},
+	lastNotify = {},
+}
+
+(function()
+	local AL = VisualsAPI.AntiLogger
+	local CATEGORIES = {
+		webhook = {
+			"discord.com/api/webhooks", "discordapp.com/api/webhooks",
+			"canary.discord.com/api/webhooks", "ptb.discord.com/api/webhooks",
+			"webhook.site", "requestbin", "pipedream.net",
+			"api.telegram.org", "telegram.org/bot",
+		},
+		logger = {
+			"grabify", "iplogger", "ip-logger", "blasze", "2no.co",
+			"yip.su", "stopify", "leancoding", "whatstheirip",
+			"ngrok.io", "ngrok-free.app", "trycloudflare.com", "loca.lt",
+		},
+		ip = {
+			"api.ipify.org", "api64.ipify.org", "ipinfo.io", "ip-api.com",
+			"ipapi.co", "checkip.amazonaws.com", "ident.me", "ifconfig.me",
+			"myexternalip", "icanhazip", "wtfismyip", "ipwho.is",
+			"freegeoip", "geoplugin", "ipgeolocation", "ip2location",
+		},
+	}
+
+	local function blockedPattern(url)
+		if type(url) ~= "string" then
+			return nil
+		end
+		local lower = string.lower(url)
+		if AL.cats.webhook and (string.match(lower, "discord%.com/api/v%d+/webhooks")
+			or string.match(lower, "discordapp%.com/api/v%d+/webhooks")) then
+			return "discord webhook (versioned api)"
+		end
+		for cat, patterns in pairs(CATEGORIES) do
+			if AL.cats[cat] then
+				for _, pattern in ipairs(patterns) do
+					if string.find(lower, pattern, 1, true) then
+						return pattern
+					end
+				end
+			end
+		end
+		return nil
+	end
+	AL.blockedPattern = blockedPattern
+
+	local function notifyBlocked(url, pattern)
+		print("[AntiLogger] blocked: " .. tostring(url) .. " (" .. tostring(pattern) .. ")")
+		local now = os.clock()
+		if AL.lastNotify[pattern] and now - AL.lastNotify[pattern] < 10 then
+			return
+		end
+		AL.lastNotify[pattern] = now
+		pcall(function()
+			Library:Notify({
+				Title = t("Anti-Logger"),
+				Description = t("Blocked a logger/webhook request: ") .. tostring(pattern),
+				Time = 6,
+			})
+		end)
+	end
+	AL.notifyBlocked = notifyBlocked
+
+	local function wrapRequest(original, hookName)
+		return function(opts, ...)
+			if AL.hooks[hookName] then
+				local url = type(opts) == "table" and opts.Url or opts
+				local pattern = blockedPattern(url)
+				if pattern then
+					notifyBlocked(url, pattern)
+					return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
+				end
+			end
+			return original(opts, ...)
+		end
+	end
+
+	pcall(function()
+		if hookfunction and request then
+			hookfunction(request, wrapRequest(request, "request"))
+			table.insert(AL.installed, "request")
+		end
+	end)
+	pcall(function()
+		if hookfunction and http_request then
+			hookfunction(http_request, wrapRequest(http_request, "http_request"))
+			table.insert(AL.installed, "http_request")
+		end
+	end)
+	pcall(function()
+		if hookfunction and syn and syn.request then
+			hookfunction(syn.request, wrapRequest(syn.request, "syn"))
+			table.insert(AL.installed, "syn.request")
+		end
+	end)
+	pcall(function()
+		if hookfunction and http and http.request then
+			hookfunction(http.request, wrapRequest(http.request, "http"))
+			table.insert(AL.installed, "http.request")
+		end
+	end)
+
+	-- Installed only when its toggle is turned on (crash suspect).
+	function AL.installNamecall()
+		if AL.namecallInstalled then
+			return
+		end
+		AL.namecallInstalled = true
+		pcall(function()
+			if hookmetamethod and getnamecallmethod then
+				local httpService = game:GetService("HttpService")
+				local oldNamecall
+				oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+					if not AL.hooks.namecall or AL.inNamecall or (checkcaller and not checkcaller()) then
+						return oldNamecall(self, ...)
+					end
+					AL.inNamecall = true
+					local method = getnamecallmethod()
+					local blocked = nil
+					local url = nil
+					if method == "HttpGet" or method == "HttpGetAsync" or method == "HttpPost" or method == "HttpPostAsync" then
+						url = select(1, ...)
+						blocked = blockedPattern(url)
+					elseif method == "RequestAsync" then
+						local opts = select(1, ...)
+						url = type(opts) == "table" and opts.Url or nil
+						blocked = blockedPattern(url)
+					elseif (method == "GetAsync" or method == "PostAsync") and self == httpService then
+						url = select(1, ...)
+						blocked = blockedPattern(url)
+					end
+					AL.inNamecall = false
+					if blocked then
+						notifyBlocked(url, blocked)
+						if method == "RequestAsync" then
+							return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
+						end
+						return ""
+					end
+					return oldNamecall(self, ...)
+				end)
+				table.insert(AL.installed, "__namecall")
+				print("[AntiLogger] __namecall hook installed")
+			end
+		end)
+	end
+
+	print("[AntiLogger] active, hooks: " .. (#AL.installed > 0 and table.concat(AL.installed, ", ") or "none available on this executor"))
+end)()
 
 Library:OnUnload(function()
 	if VisualsAPI.Cleanup then
@@ -10345,6 +10529,33 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end,
 	})
 	SA.label = AnalyzerBox:AddLabel(t("No report yet."), true)
+
+	local AntiLoggerBox = Tabs.Safety:AddRightGroupbox(t("Anti-Logger"), "shield")
+	local function alToggle(idx, text, default, apply)
+		AntiLoggerBox:AddToggle(idx, {
+			Text = t(text),
+			Default = default,
+			Callback = function(Value)
+				if VisualsAPI.AntiLogger then
+					apply(VisualsAPI.AntiLogger, Value)
+				end
+			end,
+		})
+	end
+	alToggle("ALHookRequest", "Hook: request", true, function(AL, v) AL.hooks.request = v end)
+	alToggle("ALHookHttpRequest", "Hook: http_request", true, function(AL, v) AL.hooks.http_request = v end)
+	alToggle("ALHookSyn", "Hook: syn.request", true, function(AL, v) AL.hooks.syn = v end)
+	alToggle("ALHookHttp", "Hook: http.request", true, function(AL, v) AL.hooks.http = v end)
+	alToggle("ALHookNamecall", "Hook: game HttpGet (__namecall)", false, function(AL, v)
+		AL.hooks.namecall = v
+		if v then
+			AL.installNamecall()
+		end
+	end)
+	AntiLoggerBox:AddDivider()
+	alToggle("ALCatWebhook", "Block: Webhooks", true, function(AL, v) AL.cats.webhook = v end)
+	alToggle("ALCatLogger", "Block: Logger Sites", true, function(AL, v) AL.cats.logger = v end)
+	alToggle("ALCatIp", "Block: IP Lookup APIs", true, function(AL, v) AL.cats.ip = v end)
 
 end)()
 
