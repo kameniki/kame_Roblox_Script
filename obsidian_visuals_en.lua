@@ -1947,7 +1947,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.3.0",
+	Footer = "Beijing visuals | V4.3.2",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1972,6 +1972,61 @@ VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
 
 (function()
 	local AL = VisualsAPI.AntiLogger
+	-- Hooks survive Unload and language reload (main() re-runs in place),
+	-- so install them once per session and reuse the same state table.
+	-- Without this, every reload stacked another wrapper and Unload left
+	-- a dead-UI notifier blocking requests with no way to turn it off.
+	local genv = nil
+	pcall(function()
+		genv = getgenv and getgenv() or nil
+	end)
+	if genv and genv.__OVAntiLogger then
+		AL = genv.__OVAntiLogger
+		AL.on = true
+		VisualsAPI.AntiLogger = AL
+		AL.notifyBlocked = function(url, pattern)
+			print("[AntiLogger] blocked: " .. tostring(url) .. " (" .. tostring(pattern) .. ")")
+			local now = os.clock()
+			if AL.lastNotify[pattern] and now - AL.lastNotify[pattern] < 10 then
+				return
+			end
+			AL.lastNotify[pattern] = now
+			pcall(function()
+				Library:Notify({
+					Title = t("Anti-Logger"),
+					Description = t("Blocked a logger/webhook request: ") .. tostring(pattern),
+					Time = 6,
+				})
+			end)
+		end
+		-- Refresh the pattern check too: older installs only matched
+		-- discord.com/api/webhooks, missing the versioned /api/v10/webhooks
+		-- form loggers commonly use. (Surviving old hooks still call their
+		-- original closure, so a rejoin is needed for those; this at least
+		-- fixes the Analyzer fetch guard immediately.)
+		local oldBlockedPattern = AL.blockedPattern
+		if not AL.versionedWebhookCheck then
+			AL.versionedWebhookCheck = true
+			AL.blockedPattern = function(url, ignoreToggle)
+			if type(url) == "string" and (ignoreToggle or AL.on) then
+				local lower = string.lower(url)
+				if string.match(lower, "discord%.com/api/v%d+/webhooks")
+					or string.match(lower, "discordapp%.com/api/v%d+/webhooks") then
+					return "discord webhook (versioned api)"
+				end
+			end
+				if oldBlockedPattern then
+					return oldBlockedPattern(url, ignoreToggle)
+				end
+				return nil
+			end
+		end
+		print("[AntiLogger] active (reused hooks): " .. (#AL.installed > 0 and table.concat(AL.installed, ", ") or "none available on this executor"))
+		return
+	end
+	if genv then
+		genv.__OVAntiLogger = AL
+	end
 	local BLOCKED = {
 		"discord.com/api/webhooks", "discordapp.com/api/webhooks",
 		"canary.discord.com/api/webhooks", "ptb.discord.com/api/webhooks",
@@ -1986,11 +2041,17 @@ VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
 		"telegram.org/bot", "api.telegram.org",
 	}
 
-	local function blockedPattern(url)
-		if not AL.on or type(url) ~= "string" then
+	local function blockedPattern(url, ignoreToggle)
+		if (not ignoreToggle and not AL.on) or type(url) ~= "string" then
 			return nil
 		end
 		local lower = string.lower(url)
+		-- Discord webhooks also come as /api/v9/webhooks, /api/v10/webhooks
+		-- etc., which the plain "api/webhooks" substrings below miss.
+		if string.match(lower, "discord%.com/api/v%d+/webhooks")
+			or string.match(lower, "discordapp%.com/api/v%d+/webhooks") then
+			return "discord webhook (versioned api)"
+		end
 		for _, pattern in ipairs(BLOCKED) do
 			if string.find(lower, pattern, 1, true) then
 				return pattern
@@ -2000,7 +2061,7 @@ VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
 	end
 	AL.blockedPattern = blockedPattern
 
-	local function notifyBlocked(url, pattern)
+	function AL.notifyBlocked(url, pattern)
 		print("[AntiLogger] blocked: " .. tostring(url) .. " (" .. tostring(pattern) .. ")")
 		local now = os.clock()
 		if AL.lastNotify[pattern] and now - AL.lastNotify[pattern] < 10 then
@@ -2015,14 +2076,13 @@ VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
 			})
 		end)
 	end
-	AL.notifyBlocked = notifyBlocked
 
 	local function wrapRequest(original, name)
 		return function(opts, ...)
 			local url = type(opts) == "table" and opts.Url or opts
-			local pattern = blockedPattern(url)
+			local pattern = AL.blockedPattern(url)
 			if pattern then
-				notifyBlocked(url, pattern)
+				AL.notifyBlocked(url, pattern)
 				return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
 			end
 			return original(opts, ...)
@@ -2061,24 +2121,24 @@ VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
 				local method = getnamecallmethod()
 				if method == "HttpGet" or method == "HttpGetAsync" or method == "HttpPost" or method == "HttpPostAsync" then
 					local url = select(1, ...)
-					local pattern = blockedPattern(url)
+					local pattern = AL.blockedPattern(url)
 					if pattern then
-						notifyBlocked(url, pattern)
+						AL.notifyBlocked(url, pattern)
 						return ""
 					end
 				elseif method == "RequestAsync" then
 					local opts = select(1, ...)
 					local url = type(opts) == "table" and opts.Url or nil
-					local pattern = blockedPattern(url)
+					local pattern = AL.blockedPattern(url)
 					if pattern then
-						notifyBlocked(url, pattern)
+						AL.notifyBlocked(url, pattern)
 						return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
 					end
 				elseif (method == "GetAsync" or method == "PostAsync") and self == game:GetService("HttpService") then
 					local url = select(1, ...)
-					local pattern = blockedPattern(url)
+					local pattern = AL.blockedPattern(url)
 					if pattern then
-						notifyBlocked(url, pattern)
+						AL.notifyBlocked(url, pattern)
 						return ""
 					end
 				end
@@ -10387,6 +10447,12 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			if not url then
 				src = code
 			end
+			local loggerPattern = url and VisualsAPI.AntiLogger and VisualsAPI.AntiLogger.blockedPattern
+				and VisualsAPI.AntiLogger.blockedPattern(url, true) or nil
+			if loggerPattern then
+				table.insert(lines, "[fetch] loader URL matches logger pattern \"" .. loggerPattern .. "\" - not fetched (fetching it would reveal your IP)")
+				url = nil
+			end
 			local req = url and peerHttpRequest() or nil
 			if req then
 				local ok, res = pcall(function()
@@ -10400,7 +10466,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 					table.insert(lines, "[fetch] request failed: " .. trunc(ok and (res and res.StatusCode or "empty body") or res, 200))
 				end
 			end
-			if url and not src then
+			if url and not src and not loggerPattern then
 				local ok, body = pcall(function()
 					return game:HttpGet(url)
 				end)
@@ -10646,6 +10712,9 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 end))
 
 function VisualsAPI.Cleanup()
+	if VisualsAPI.AntiLogger then
+		VisualsAPI.AntiLogger.on = false
+	end
 	for _, conn in ipairs(vState.connections) do
 		conn:Disconnect()
 	end
