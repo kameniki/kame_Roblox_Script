@@ -1947,7 +1947,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.3.3",
+	Footer = "Beijing visuals | V4.3.4",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2114,52 +2114,11 @@ VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
 		end
 	end)
 
-	pcall(function()
-		if hookmetamethod and getnamecallmethod then
-			local httpService = game:GetService("HttpService")
-			local oldNamecall
-			oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
-				-- Never call game methods (e.g. GetService) inside this
-				-- hook: that re-enters __namecall and can stack-overflow
-				-- the client. Guard re-entry and skip the game's own calls.
-				if AL.inNamecall or (checkcaller and not checkcaller()) then
-					return oldNamecall(self, ...)
-				end
-				AL.inNamecall = true
-				local method = getnamecallmethod()
-				if method == "HttpGet" or method == "HttpGetAsync" or method == "HttpPost" or method == "HttpPostAsync" then
-					local url = select(1, ...)
-					local pattern = AL.blockedPattern(url)
-					if pattern then
-						AL.notifyBlocked(url, pattern)
-						AL.inNamecall = false
-						return ""
-					end
-				elseif method == "RequestAsync" then
-					local opts = select(1, ...)
-					local url = type(opts) == "table" and opts.Url or nil
-					local pattern = AL.blockedPattern(url)
-					if pattern then
-						AL.notifyBlocked(url, pattern)
-						AL.inNamecall = false
-						return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
-					end
-				elseif (method == "GetAsync" or method == "PostAsync") and self == httpService then
-					local url = select(1, ...)
-					local pattern = AL.blockedPattern(url)
-					if pattern then
-						AL.notifyBlocked(url, pattern)
-						AL.inNamecall = false
-						return ""
-					end
-				end
-				AL.inNamecall = false
-				return oldNamecall(self, ...)
-			end)
-			table.insert(AL.installed, "__namecall")
-		end
-	end)
-
+	-- NOTE: a __namecall hook here crashed the client right after the
+	-- UI appeared (V4.3.2/V4.3.3, user report 2026-12-19), so it is
+	-- intentionally not installed. request-family hooks above still
+	-- cover most logger scripts; game:HttpGet to a logger URL is not
+	-- blocked by Anti-Logger (the Analyzer fetch guard still applies).
 	print("[AntiLogger] active, hooks: " .. (#AL.installed > 0 and table.concat(AL.installed, ", ") or "none available on this executor"))
 end)()
 
