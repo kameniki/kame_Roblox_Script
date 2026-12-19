@@ -1989,7 +1989,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.5.2",
+	Footer = "Beijing visuals | V4.5.4",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5293,8 +5293,12 @@ local function makePetalEmitter(name, texture, size)
 	pe.Parent = leavesPart
 	return pe
 end
-VisualsAPI.Weather.leavesEmitter = makePetalEmitter("FallingLeaves", resolveDecalImage(899737089), 1)
-VisualsAPI.Weather.sakuraEmitter = makePetalEmitter("CherryBlossoms", resolveDecalImage(2266315773), 0.7)
+VisualsAPI.Weather.leavesEmitter = makePetalEmitter("FallingLeaves", "", 1)
+VisualsAPI.Weather.sakuraEmitter = makePetalEmitter("CherryBlossoms", "", 0.7)
+task.spawn(function()
+	VisualsAPI.Weather.leavesEmitter.Texture = resolveDecalImage(899737089)
+	VisualsAPI.Weather.sakuraEmitter.Texture = resolveDecalImage(2266315773)
+end)
 VisualsAPI.Weather.leavesPart = leavesPart
 end
 
