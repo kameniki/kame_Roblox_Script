@@ -1947,7 +1947,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.3.4",
+	Footer = "Beijing visuals | V4.3.5",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1959,168 +1959,11 @@ local Tabs = {
 	Character = Window:AddTab(t("Character"), "user-round", t("Brainrot followers, spawn as a character and emotes.")),
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
-	Safety = Window:AddTab(t("Safety"), "shield", t("Script analyzer and anti-logger.")),
+	Safety = Window:AddTab(t("Safety"), "shield", t("Script analyzer.")),
 	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, peer sync, teleport queue and intro music.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
 
--- ===== Anti-Logger (starts immediately) =====
--- Hooks outbound HTTP entry points and blocks known logger /
--- webhook destinations with a notification. Only blocklisted
--- destinations are touched; everything else passes through.
-VisualsAPI.AntiLogger = { on = true, installed = {}, lastNotify = {} }
-
-(function()
-	local AL = VisualsAPI.AntiLogger
-	-- Hooks survive Unload and language reload (main() re-runs in place),
-	-- so install them once per session and reuse the same state table.
-	-- Without this, every reload stacked another wrapper and Unload left
-	-- a dead-UI notifier blocking requests with no way to turn it off.
-	local genv = nil
-	pcall(function()
-		genv = getgenv and getgenv() or nil
-	end)
-	if genv and genv.__OVAntiLogger then
-		AL = genv.__OVAntiLogger
-		AL.on = true
-		VisualsAPI.AntiLogger = AL
-		AL.notifyBlocked = function(url, pattern)
-			print("[AntiLogger] blocked: " .. tostring(url) .. " (" .. tostring(pattern) .. ")")
-			local now = os.clock()
-			if AL.lastNotify[pattern] and now - AL.lastNotify[pattern] < 10 then
-				return
-			end
-			AL.lastNotify[pattern] = now
-			pcall(function()
-				Library:Notify({
-					Title = t("Anti-Logger"),
-					Description = t("Blocked a logger/webhook request: ") .. tostring(pattern),
-					Time = 6,
-				})
-			end)
-		end
-		-- Refresh the pattern check too: older installs only matched
-		-- discord.com/api/webhooks, missing the versioned /api/v10/webhooks
-		-- form loggers commonly use. (Surviving old hooks still call their
-		-- original closure, so a rejoin is needed for those; this at least
-		-- fixes the Analyzer fetch guard immediately.)
-		local oldBlockedPattern = AL.blockedPattern
-		if not AL.versionedWebhookCheck then
-			AL.versionedWebhookCheck = true
-			AL.blockedPattern = function(url, ignoreToggle)
-			if type(url) == "string" and (ignoreToggle or AL.on) then
-				local lower = string.lower(url)
-				if string.match(lower, "discord%.com/api/v%d+/webhooks")
-					or string.match(lower, "discordapp%.com/api/v%d+/webhooks") then
-					return "discord webhook (versioned api)"
-				end
-			end
-				if oldBlockedPattern then
-					return oldBlockedPattern(url, ignoreToggle)
-				end
-				return nil
-			end
-		end
-		print("[AntiLogger] active (reused hooks): " .. (#AL.installed > 0 and table.concat(AL.installed, ", ") or "none available on this executor"))
-		return
-	end
-	if genv then
-		genv.__OVAntiLogger = AL
-	end
-	local BLOCKED = {
-		"discord.com/api/webhooks", "discordapp.com/api/webhooks",
-		"canary.discord.com/api/webhooks", "ptb.discord.com/api/webhooks",
-		"grabify", "iplogger", "ip-logger", "blasze", "2no.co",
-		"yip.su", "stopify", "leancoding", "whatstheirip",
-		"api.ipify.org", "api64.ipify.org", "ipinfo.io", "ip-api.com",
-		"ipapi.co", "checkip.amazonaws.com", "ident.me", "ifconfig.me",
-		"myexternalip", "icanhazip", "wtfismyip", "ipwho.is",
-		"freegeoip", "geoplugin", "ipgeolocation", "ip2location",
-		"webhook.site", "requestbin", "pipedream.net", "ngrok.io",
-		"ngrok-free.app", "trycloudflare.com", "loca.lt",
-		"telegram.org/bot", "api.telegram.org",
-	}
-
-	local function blockedPattern(url, ignoreToggle)
-		if (not ignoreToggle and not AL.on) or type(url) ~= "string" then
-			return nil
-		end
-		local lower = string.lower(url)
-		-- Discord webhooks also come as /api/v9/webhooks, /api/v10/webhooks
-		-- etc., which the plain "api/webhooks" substrings below miss.
-		if string.match(lower, "discord%.com/api/v%d+/webhooks")
-			or string.match(lower, "discordapp%.com/api/v%d+/webhooks") then
-			return "discord webhook (versioned api)"
-		end
-		for _, pattern in ipairs(BLOCKED) do
-			if string.find(lower, pattern, 1, true) then
-				return pattern
-			end
-		end
-		return nil
-	end
-	AL.blockedPattern = blockedPattern
-
-	function AL.notifyBlocked(url, pattern)
-		print("[AntiLogger] blocked: " .. tostring(url) .. " (" .. tostring(pattern) .. ")")
-		local now = os.clock()
-		if AL.lastNotify[pattern] and now - AL.lastNotify[pattern] < 10 then
-			return
-		end
-		AL.lastNotify[pattern] = now
-		pcall(function()
-			Library:Notify({
-				Title = t("Anti-Logger"),
-				Description = t("Blocked a logger/webhook request: ") .. tostring(pattern),
-				Time = 6,
-			})
-		end)
-	end
-
-	local function wrapRequest(original, name)
-		return function(opts, ...)
-			local url = type(opts) == "table" and opts.Url or opts
-			local pattern = AL.blockedPattern(url)
-			if pattern then
-				AL.notifyBlocked(url, pattern)
-				return { StatusCode = 403, StatusMessage = "Blocked by Anti-Logger", Body = "", Headers = {}, Success = false }
-			end
-			return original(opts, ...)
-		end
-	end
-
-	pcall(function()
-		if hookfunction and request then
-			hookfunction(request, wrapRequest(request, "request"))
-			table.insert(AL.installed, "request")
-		end
-	end)
-	pcall(function()
-		if hookfunction and http_request then
-			hookfunction(http_request, wrapRequest(http_request, "http_request"))
-			table.insert(AL.installed, "http_request")
-		end
-	end)
-	pcall(function()
-		if hookfunction and syn and syn.request then
-			hookfunction(syn.request, wrapRequest(syn.request, "syn.request"))
-			table.insert(AL.installed, "syn.request")
-		end
-	end)
-	pcall(function()
-		if hookfunction and http and http.request then
-			hookfunction(http.request, wrapRequest(http.request, "http.request"))
-			table.insert(AL.installed, "http.request")
-		end
-	end)
-
-	-- NOTE: a __namecall hook here crashed the client right after the
-	-- UI appeared (V4.3.2/V4.3.3, user report 2026-12-19), so it is
-	-- intentionally not installed. request-family hooks above still
-	-- cover most logger scripts; game:HttpGet to a logger URL is not
-	-- blocked by Anti-Logger (the Analyzer fetch guard still applies).
-	print("[AntiLogger] active, hooks: " .. (#AL.installed > 0 and table.concat(AL.installed, ", ") or "none available on this executor"))
-end)()
 
 Library:OnUnload(function()
 	if VisualsAPI.Cleanup then
@@ -10418,12 +10261,6 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			if not url then
 				src = code
 			end
-			local loggerPattern = url and VisualsAPI.AntiLogger and VisualsAPI.AntiLogger.blockedPattern
-				and VisualsAPI.AntiLogger.blockedPattern(url, true) or nil
-			if loggerPattern then
-				table.insert(lines, "[fetch] loader URL matches logger pattern \"" .. loggerPattern .. "\" - not fetched (fetching it would reveal your IP)")
-				url = nil
-			end
 			local req = url and peerHttpRequest() or nil
 			if req then
 				local ok, res = pcall(function()
@@ -10437,7 +10274,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 					table.insert(lines, "[fetch] request failed: " .. trunc(ok and (res and res.StatusCode or "empty body") or res, 200))
 				end
 			end
-			if url and not src and not loggerPattern then
+			if url and not src then
 				local ok, body = pcall(function()
 					return game:HttpGet(url)
 				end)
@@ -10509,18 +10346,6 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 	})
 	SA.label = AnalyzerBox:AddLabel(t("No report yet."), true)
 
-	local AntiLoggerBox = Tabs.Safety:AddRightGroupbox(t("Anti-Logger"), "shield")
-	AntiLoggerBox:AddToggle("AntiLoggerToggle", {
-		Text = t("Anti-Logger"),
-		Default = true,
-		Tooltip = t("Blocks known logger and webhook destinations and notifies you. Active from startup."),
-		Callback = function(Value)
-			if VisualsAPI.AntiLogger then
-				VisualsAPI.AntiLogger.on = Value
-			end
-		end,
-	})
-	AntiLoggerBox:AddLabel(t("Active from startup. Hooks: ") .. (VisualsAPI.AntiLogger and #VisualsAPI.AntiLogger.installed > 0 and table.concat(VisualsAPI.AntiLogger.installed, ", ") or t("none available on this executor")), true)
 end)()
 
 VisualsAPI.TeleportQueue.box = Tabs.Misc:AddLeftGroupbox(t("Teleport"), "repeat")
@@ -10683,9 +10508,6 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 end))
 
 function VisualsAPI.Cleanup()
-	if VisualsAPI.AntiLogger then
-		VisualsAPI.AntiLogger.on = false
-	end
 	for _, conn in ipairs(vState.connections) do
 		conn:Disconnect()
 	end
