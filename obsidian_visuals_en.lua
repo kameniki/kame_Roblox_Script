@@ -1971,7 +1971,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.4.0",
+	Footer = "Beijing visuals | V4.4.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -1995,8 +1995,8 @@ local Tabs = {
 -- The __namecall hook defaults OFF: it crashed the client right
 -- after the UI appeared (user report 2026-12-19, V4.3.2-V4.3.4).
 VisualsAPI.AntiLogger = {
-	hooks = { request = true, http_request = true, syn = true, http = true, namecall = false },
-	cats = { webhook = true, logger = true, ip = true },
+	hooks = { request = false, http_request = false, syn = false, http = false, namecall = false },
+	cats = { webhook = false, logger = false, ip = false },
 	installed = {},
 	lastNotify = {},
 }
@@ -10542,10 +10542,10 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			end,
 		})
 	end
-	alToggle("ALHookRequest", "Hook: request", true, function(AL, v) AL.hooks.request = v end)
-	alToggle("ALHookHttpRequest", "Hook: http_request", true, function(AL, v) AL.hooks.http_request = v end)
-	alToggle("ALHookSyn", "Hook: syn.request", true, function(AL, v) AL.hooks.syn = v end)
-	alToggle("ALHookHttp", "Hook: http.request", true, function(AL, v) AL.hooks.http = v end)
+	alToggle("ALHookRequest", "Hook: request", false, function(AL, v) AL.hooks.request = v end)
+	alToggle("ALHookHttpRequest", "Hook: http_request", false, function(AL, v) AL.hooks.http_request = v end)
+	alToggle("ALHookSyn", "Hook: syn.request", false, function(AL, v) AL.hooks.syn = v end)
+	alToggle("ALHookHttp", "Hook: http.request", false, function(AL, v) AL.hooks.http = v end)
 	alToggle("ALHookNamecall", "Hook: game HttpGet (__namecall)", false, function(AL, v)
 		AL.hooks.namecall = v
 		if v then
@@ -10553,9 +10553,9 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		end
 	end)
 	AntiLoggerBox:AddDivider()
-	alToggle("ALCatWebhook", "Block: Webhooks", true, function(AL, v) AL.cats.webhook = v end)
-	alToggle("ALCatLogger", "Block: Logger Sites", true, function(AL, v) AL.cats.logger = v end)
-	alToggle("ALCatIp", "Block: IP Lookup APIs", true, function(AL, v) AL.cats.ip = v end)
+	alToggle("ALCatWebhook", "Block: Webhooks", false, function(AL, v) AL.cats.webhook = v end)
+	alToggle("ALCatLogger", "Block: Logger Sites", false, function(AL, v) AL.cats.logger = v end)
+	alToggle("ALCatIp", "Block: IP Lookup APIs", false, function(AL, v) AL.cats.ip = v end)
 
 end)()
 
