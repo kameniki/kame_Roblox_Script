@@ -379,6 +379,9 @@ local LOCALES = {
 		["Block: Webhooks"] = "ブロック: Webhook",
 		["Block: Logger Sites"] = "ブロック: ロガーサイト",
 		["Block: IP Lookup APIs"] = "ブロック: IP取得API",
+		["Weather"] = "天気",
+		["Weather Amount"] = "天気の量",
+		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "雨・雪・雷雨・落ち葉・桜吹雪から選べます。ローカルの見た目のみ。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 	},
 	ko = {
@@ -692,6 +695,9 @@ local LOCALES = {
 		["Block: Webhooks"] = "차단: 웹훅",
 		["Block: Logger Sites"] = "차단: 로거 사이트",
 		["Block: IP Lookup APIs"] = "차단: IP 조회 API",
+		["Weather"] = "날씨",
+		["Weather Amount"] = "날씨 양",
+		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "비, 눈, 뇌우, 낙엽, 벚꽃 중에서 선택. 로컬 시각 효과만.",
 		["⏭ Next Track"] = "⏭ 다음 곡",
 	},
 	zh = {
@@ -1005,6 +1011,9 @@ local LOCALES = {
 		["Block: Webhooks"] = "阻止: Webhook",
 		["Block: Logger Sites"] = "阻止: 日志器网站",
 		["Block: IP Lookup APIs"] = "阻止: IP 查询 API",
+		["Weather"] = "天气",
+		["Weather Amount"] = "天气量",
+		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "可选择雨、雪、雷雨、落叶、樱花。仅本地视觉效果。",
 		["⏭ Next Track"] = "⏭ 下一首",
 	},
 	es = {
@@ -1318,6 +1327,9 @@ local LOCALES = {
 		["Block: Webhooks"] = "Bloquear: Webhooks",
 		["Block: Logger Sites"] = "Bloquear: sitios logger",
 		["Block: IP Lookup APIs"] = "Bloquear: APIs de IP",
+		["Weather"] = "Clima",
+		["Weather Amount"] = "Cantidad de clima",
+		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "Elige lluvia, nieve, tormenta, hojas caídas o pétalos de cerezo. Solo visual local.",
 		["⏭ Next Track"] = "⏭ Siguiente pista",
 	},
 	pt = {
@@ -1631,6 +1643,9 @@ local LOCALES = {
 		["Block: Webhooks"] = "Bloquear: Webhooks",
 		["Block: Logger Sites"] = "Bloquear: sites logger",
 		["Block: IP Lookup APIs"] = "Bloquear: APIs de IP",
+		["Weather"] = "Clima",
+		["Weather Amount"] = "Quantidade do clima",
+		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "Escolha chuva, neve, tempestade, folhas caindo ou pétalos de cerejeira. Apenas visual local.",
 		["⏭ Next Track"] = "⏭ Próxima faixa",
 	},
 	ru = {
@@ -1944,6 +1959,9 @@ local LOCALES = {
 		["Block: Webhooks"] = "Блокировать: вебхуки",
 		["Block: Logger Sites"] = "Блокировать: логгер-сайты",
 		["Block: IP Lookup APIs"] = "Блокировать: IP API",
+		["Weather"] = "Погода",
+		["Weather Amount"] = "Количество погоды",
+		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "Дождь, снег, гроза, падающие листья или лепестки сакуры. Только локальный визуал.",
 		["⏭ Next Track"] = "⏭ Следующий трек",
 	},
 }
@@ -1971,7 +1989,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.4.3",
+	Footer = "Beijing visuals | V4.5.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5242,6 +5260,50 @@ snowCoreEmitter.LightEmission = 0.4
 snowCoreEmitter.Enabled = false
 snowCoreEmitter.Parent = snowCorePart
 
+VisualsAPI.Weather = { nextStrike = 0, flashUntil = 0, flashCC = nil }
+do
+local leavesPart = Instance.new("Part")
+leavesPart.Name = "LeavesPart"
+leavesPart.Size = Vector3.new(120, 1, 120)
+leavesPart.Anchored = true
+leavesPart.CanCollide = false
+leavesPart.CanTouch = false
+leavesPart.CanQuery = false
+leavesPart.CastShadow = false
+leavesPart.Transparency = 1
+leavesPart.Parent = weatherFolder
+
+local function makePetalEmitter(name, colors, size)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Name = name
+	pe.Rate = 100
+	pe.Lifetime = NumberRange.new(4, 7)
+	pe.Speed = NumberRange.new(2, 4)
+	pe.Acceleration = Vector3.new(4, -1.2, 1)
+	pe.EmissionDirection = Enum.NormalId.Bottom
+	pe.SpreadAngle = Vector2.new(25, 25)
+	pe.Size = NumberSequence.new(size)
+	pe.Transparency = NumberSequence.new(0.1)
+	pe.Color = colors
+	pe.Rotation = NumberRange.new(0, 360)
+	pe.RotSpeed = NumberRange.new(-180, 180)
+	pe.LightEmission = 0.3
+	pe.Enabled = false
+	pe.Parent = leavesPart
+	return pe
+end
+VisualsAPI.Weather.leavesEmitter = makePetalEmitter("FallingLeaves", ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(230, 126, 34)),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(192, 57, 43)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(241, 196, 15)),
+}), 0.7)
+VisualsAPI.Weather.sakuraEmitter = makePetalEmitter("CherryBlossoms", ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 183, 213)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 220, 235)),
+}), 0.5)
+VisualsAPI.Weather.leavesPart = leavesPart
+end
+
 -- ===== Rain sound =====
 
 local RAIN_SOUND_ID = 9064263922
@@ -5682,6 +5744,8 @@ local envOverride = {
 	rainAmt = 600,
 	snow = false,
 	snowAmt = 400,
+	weather = "None",
+	weatherAmt = 100,
 }
 
 local function myPeerState()
@@ -5739,10 +5803,12 @@ local function myPeerState()
 		accessories = VisualsAPI.Accessories and VisualsAPI.Accessories.selectedIds() or {},
 		korblox = VisualsAPI.KorbloxLegs and VisualsAPI.KorbloxLegs.choice or "None",
 		env = {
-			rain = tg("RainToggle"),
-			rainAmt = op("RainAmount") or 600,
-			snow = tg("SnowToggle"),
-			snowAmt = op("SnowAmount") or 400,
+			rain = (op("Weather") == "Rain" or op("Weather") == "Thunderstorm"),
+			rainAmt = math.floor(600 * ((op("WeatherAmount") or 100) / 100)),
+			snow = op("Weather") == "Snow",
+			snowAmt = math.floor(400 * ((op("WeatherAmount") or 100) / 100)),
+			weather = op("Weather") or "None",
+			weatherAmt = op("WeatherAmount") or 100,
 			shaderOn = tg("ShaderToggle"),
 			shader = op("ShaderPreset") or "Realistic",
 		},
@@ -6563,7 +6629,7 @@ local function updateProximityEnv()
 		local sig = table.concat({
 			tostring(sourceId),
 			tostring(e.rain), tostring(e.rainAmt),
-			tostring(e.snow), tostring(e.snowAmt),
+			tostring(e.snow), tostring(e.snowAmt), e.weather or "", tostring(e.weatherAmt),
 			tostring(e.shaderOn), e.shader or "",
 			tostring(sb and sb.on), sb and sb.preset or "",
 		}, "|")
@@ -6575,6 +6641,8 @@ local function updateProximityEnv()
 			envOverride.rainAmt = e.rainAmt or 600
 			envOverride.snow = e.snow == true
 			envOverride.snowAmt = e.snowAmt or 400
+			envOverride.weather = e.weather or (e.rain and "Rain") or (e.snow and "Snow") or "None"
+			envOverride.weatherAmt = e.weatherAmt or 100
 			applyShaderImpl(e.shaderOn == true, e.shader or "Realistic")
 			updateDesiredSkybox()
 		end
@@ -6879,6 +6947,8 @@ local function stateSignature(s)
 		fx.hc and table.concat(fx.hc, ",") or "",
 		fx.wc and table.concat(fx.wc, ",") or "",
 		fx.tc and table.concat(fx.tc, ",") or "",
+		s.env and s.env.weather or "",
+		tostring(s.env and s.env.weatherAmt),
 		tostring(s.skybox.on),
 		s.skybox.preset,
 		tostring(s.car and s.car.on),
@@ -8045,32 +8115,20 @@ ShaderBox:AddDropdown("ShaderPreset", {
 
 ShaderBox:AddDivider()
 
-ShaderBox:AddToggle("RainToggle", {
-	Text = t("Rain"),
-	Default = false,
-	Tooltip = t("Particle rain that follows you. Local visual only."),
+ShaderBox:AddDropdown("Weather", {
+	Values = { "None", "Rain", "Snow", "Thunderstorm", "Falling Leaves", "Cherry Blossoms" },
+	Default = "None",
+	Text = t("Weather"),
+	Tooltip = t("Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."),
 })
 
-ShaderBox:AddSlider("RainAmount", {
-	Text = t("Rain Amount"),
-	Default = 600,
-	Min = 100,
-	Max = 1500,
+ShaderBox:AddSlider("WeatherAmount", {
+	Text = t("Weather Amount"),
+	Default = 100,
+	Min = 10,
+	Max = 250,
 	Rounding = 0,
-})
-
-ShaderBox:AddToggle("SnowToggle", {
-	Text = t("Snow"),
-	Default = false,
-	Tooltip = t("Particle snow that follows you. Local visual only."),
-})
-
-ShaderBox:AddSlider("SnowAmount", {
-	Text = t("Snow Amount"),
-	Default = 400,
-	Min = 50,
-	Max = 1200,
-	Rounding = 0,
+	Suffix = "%",
 })
 
 ShaderBox:AddDivider()
@@ -10546,29 +10604,55 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 		trail.Color = ColorSequence.new(c)
 	end
 
-	local rainOn = tg("RainToggle")
-	local snowOn = tg("SnowToggle")
-	local rainAmt = op("RainAmount") or 600
-	local snowAmt = op("SnowAmount") or 400
+	local weatherChoice = op("Weather") or "None"
+	local weatherScale = (op("WeatherAmount") or 100) / 100
 	if envOverride.active then
-		rainOn = envOverride.rain
-		snowOn = envOverride.snow
-		rainAmt = envOverride.rainAmt
-		snowAmt = envOverride.snowAmt
+		weatherChoice = envOverride.weather or "None"
+		weatherScale = (envOverride.weatherAmt or 100) / 100
 	end
+	local rainOn = weatherChoice == "Rain" or weatherChoice == "Thunderstorm"
+	local snowOn = weatherChoice == "Snow"
 	rainEmitter.Enabled = rainOn
 	snowEmitter.Enabled = snowOn
 	snowCoreEmitter.Enabled = snowOn
-	if rainOn or snowOn then
-		rainEmitter.Rate = rainAmt
-		snowEmitter.Rate = snowAmt * 2
-		snowCoreEmitter.Rate = snowAmt
+	VisualsAPI.Weather.leavesEmitter.Enabled = weatherChoice == "Falling Leaves"
+	VisualsAPI.Weather.sakuraEmitter.Enabled = weatherChoice == "Cherry Blossoms"
+	if weatherChoice ~= "None" then
+		rainEmitter.Rate = (weatherChoice == "Thunderstorm" and 900 or 600) * weatherScale
+		snowEmitter.Rate = 800 * weatherScale
+		snowCoreEmitter.Rate = 400 * weatherScale
+		VisualsAPI.Weather.leavesEmitter.Rate = 120 * weatherScale
+		VisualsAPI.Weather.sakuraEmitter.Rate = 100 * weatherScale
 		local cam = workspace_.CurrentCamera
 		local focusPos = (cam and cam.CFrame.Position) or hrp.Position
 		local weatherCFrame = CFrame.new(focusPos.X, focusPos.Y + 18, focusPos.Z)
 		weatherPart.CFrame = weatherCFrame
 		snowPart.CFrame = weatherCFrame
 		snowCorePart.CFrame = weatherCFrame
+		VisualsAPI.Weather.leavesPart.CFrame = weatherCFrame
+	end
+	local wState = VisualsAPI.Weather
+	if weatherChoice == "Thunderstorm" then
+		local now = os.clock()
+		if now >= wState.nextStrike then
+			wState.nextStrike = now + 4 + math.random() * 7
+			wState.flashUntil = now + 0.12
+			wState.secondFlashAt = now + 0.22
+		end
+		local flashing = now < wState.flashUntil or (wState.secondFlashAt and now >= wState.secondFlashAt and now < wState.secondFlashAt + 0.1)
+		if flashing then
+			if not wState.flashCC then
+				wState.flashCC = Instance.new("ColorCorrectionEffect")
+				wState.flashCC.Name = "OVLightningFlash"
+				wState.flashCC.Parent = game:GetService("Lighting")
+			end
+			wState.flashCC.Brightness = 0.55
+			wState.flashCC.Enabled = true
+		elseif wState.flashCC then
+			wState.flashCC.Enabled = false
+		end
+	elseif wState.flashCC then
+		wState.flashCC.Enabled = false
 	end
 	Car.update(deltaTime)
 	setRainSound(rainOn and tg("RainSoundToggle"))
