@@ -1989,7 +1989,7 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.5.0",
+	Footer = "Beijing visuals | V4.5.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -5273,9 +5273,10 @@ leavesPart.CastShadow = false
 leavesPart.Transparency = 1
 leavesPart.Parent = weatherFolder
 
-local function makePetalEmitter(name, colors, size)
+local function makePetalEmitter(name, texture, size)
 	local pe = Instance.new("ParticleEmitter")
 	pe.Name = name
+	pe.Texture = texture
 	pe.Rate = 100
 	pe.Lifetime = NumberRange.new(4, 7)
 	pe.Speed = NumberRange.new(2, 4)
@@ -5284,7 +5285,7 @@ local function makePetalEmitter(name, colors, size)
 	pe.SpreadAngle = Vector2.new(25, 25)
 	pe.Size = NumberSequence.new(size)
 	pe.Transparency = NumberSequence.new(0.1)
-	pe.Color = colors
+	pe.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
 	pe.Rotation = NumberRange.new(0, 360)
 	pe.RotSpeed = NumberRange.new(-180, 180)
 	pe.LightEmission = 0.3
@@ -5292,15 +5293,8 @@ local function makePetalEmitter(name, colors, size)
 	pe.Parent = leavesPart
 	return pe
 end
-VisualsAPI.Weather.leavesEmitter = makePetalEmitter("FallingLeaves", ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(230, 126, 34)),
-	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(192, 57, 43)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(241, 196, 15)),
-}), 0.7)
-VisualsAPI.Weather.sakuraEmitter = makePetalEmitter("CherryBlossoms", ColorSequence.new({
-	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 183, 213)),
-	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 220, 235)),
-}), 0.5)
+VisualsAPI.Weather.leavesEmitter = makePetalEmitter("FallingLeaves", "rbxassetid://899737089", 1)
+VisualsAPI.Weather.sakuraEmitter = makePetalEmitter("CherryBlossoms", "rbxassetid://2266315773", 0.7)
 VisualsAPI.Weather.leavesPart = leavesPart
 end
 
