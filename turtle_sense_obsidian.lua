@@ -116,9 +116,17 @@ for _, obj in main:GetDescendants() do
 end
 
 if titleLabel then
-	titleLabel.FontFace = fredoka
-	titleLabel.TextSize = 36
-	titleLabel.Size = UDim2.new(0, 120, 1, 0)
+	titleLabel.Visible = false
+	local turtleLabel = Instance.new("TextLabel")
+	turtleLabel.Name = "TurtleLabel"
+	turtleLabel.BackgroundTransparency = 1
+	turtleLabel.Size = UDim2.fromOffset(120, 38)
+	turtleLabel.FontFace = fredoka
+	turtleLabel.Text = "Turtle"
+	turtleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	turtleLabel.TextSize = 36
+	turtleLabel.LayoutOrder = 2
+	turtleLabel.Parent = titleLabel.Parent
 
 	-- Senseバッジ (オレンジ地に黒文字、角丸9)
 	local badge = Instance.new("TextLabel")
@@ -130,6 +138,7 @@ if titleLabel then
 	badge.Text = "Sense"
 	badge.TextColor3 = Color3.fromRGB(0, 0, 0)
 	badge.TextSize = 32
+	badge.LayoutOrder = 3
 	badge.Parent = titleLabel.Parent
 
 	local corner = Instance.new("UICorner")
