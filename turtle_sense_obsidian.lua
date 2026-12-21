@@ -34,6 +34,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = "Turtle",
+	Icon = 76562005298017,
 	Footer = "v1",
 	Size = computeWindowSize(),
 	Center = true,
@@ -78,7 +79,7 @@ local function layoutHeader()
 	if searchBox and searchBox.Parent then
 		local wrapper = searchBox.Parent
 		wrapper.Position = UDim2.new(1, -49, 0.5, 0)
-		wrapper.Size = UDim2.new(1, -360, 1, -16)
+		wrapper.Size = UDim2.new(1, -405, 1, -16)
 		searchBox.Visible = w >= 560
 	end
 	local badge = main:FindFirstChild("SenseBadge", true)
@@ -137,7 +138,7 @@ if titleLabel then
 
 	-- タイトル欄を広げて Turtle + Sense が入るようにする
 	local titleHolder = titleLabel.Parent
-	titleHolder.Size = UDim2.new(0, 300, 1, 0)
+	titleHolder.Size = UDim2.new(0, 345, 1, 0)
 	local layout = titleHolder:FindFirstChildOfClass("UIListLayout")
 	if layout then
 		layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
