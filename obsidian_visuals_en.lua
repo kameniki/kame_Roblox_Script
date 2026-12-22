@@ -1987,9 +1987,17 @@ local VisualsAPI = {}
 ----------------------------------------------------------------
 -- Obsidian UI
 ----------------------------------------------------------------
+-- Turtle Sense UI: 画面サイズに応じてウィンドウサイズを決める
+local function computeWindowSize()
+	local vp = workspace.CurrentCamera.ViewportSize
+	local w = math.min(720, math.floor(vp.X * 0.92))
+	local h = math.min(560, math.floor(vp.Y * 0.88))
+	return UDim2.fromOffset(w, h)
+end
+
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.5.4",
+	Footer = "Beijing visuals | V4.6.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2007,6 +2015,42 @@ local Tabs = {
 }
 
 
+
+----------------------------------------------------------------
+-- UI選択 (Obsidianのキー入力タブ AddKeyTab / AddKeyBox)
+-- yes/y = 新しいTurtle Sense UI、no/n = 旧UI。言語はスクリプトの言語設定に合わせる
+----------------------------------------------------------------
+do
+	local texts = {
+		en = { name = "UI Select", desc = "Use the new Turtle Sense UI?", hint = "Type yes or no, then press Execute.", invalid = "Please type yes or no." },
+		ja = { name = "UI選択", desc = "新しいTurtle Sense UIを使いますか？", hint = "yes か no と入力して Execute を押してね。", invalid = "yes か no と入力してね。" },
+		ko = { name = "UI 선택", desc = "새 Turtle Sense UI를 사용하시겠습니까?", hint = "yes 또는 no를 입력하고 Execute를 누르세요.", invalid = "yes 또는 no를 입력하세요." },
+		zh = { name = "UI选择", desc = "要使用新的 Turtle Sense UI 吗？", hint = "输入 yes 或 no，然后按 Execute。", invalid = "请输入 yes 或 no。" },
+		es = { name = "Elegir UI", desc = "¿Usar la nueva UI Turtle Sense?", hint = "Escribe yes o no y pulsa Execute.", invalid = "Escribe yes o no." },
+		pt = { name = "Escolher UI", desc = "Usar a nova UI Turtle Sense?", hint = "Digite yes ou no e pressione Execute.", invalid = "Digite yes ou no." },
+		ru = { name = "Выбор UI", desc = "Использовать новый Turtle Sense UI?", hint = "Введите yes или no и нажмите Execute.", invalid = "Введите yes или no." },
+	}
+	local txt = texts[LANG] or texts.en
+	local keyTab = Window:AddKeyTab(txt.name, "key", txt.desc)
+	keyTab:AddLabel(txt.hint)
+	keyTab:AddKeyBox(function(text)
+		local answer = tostring(text or ""):lower():match("^%s*(.-)%s*$")
+		if answer == "yes" or answer == "y" then
+			keyTab:SetVisible(false)
+			Tabs.Home:Show()
+			task.spawn(function()
+				while not VisualsAPI.ApplyTurtleSense do task.wait(0.1) end
+				VisualsAPI.ApplyTurtleSense()
+			end)
+		elseif answer == "no" or answer == "n" then
+			keyTab:SetVisible(false)
+			Tabs.Home:Show()
+		else
+			Library:Notify({ Title = txt.name, Description = txt.invalid, Time = 4 })
+		end
+	end)
+	keyTab:Show()
+end
 
 Library:OnUnload(function()
 	if VisualsAPI.Cleanup then
@@ -2559,6 +2603,125 @@ local BlackWhite = {
 
 Window:SetTheme(BlackWhite)
 Window:SetCornerRadius(14)
+
+-- Turtle Sense UI適用 (キー入力でyesを選んだときに呼ばれる)
+VisualsAPI.ApplyTurtleSense = function()
+	Window:SetTheme({
+		BackgroundColor = Color3.fromRGB(0, 0, 0),
+		MainColor = Color3.fromRGB(18, 18, 18),
+		AccentColor = Color3.fromRGB(255, 153, 0),
+		OutlineColor = Color3.fromRGB(128, 128, 128),
+		FontColor = Color3.fromRGB(255, 255, 255),
+		FontFace = Enum.Font.GothamBold,
+	})
+	Window:SetCornerRadius(9)
+	Library.GlobalSearch = true
+	local main0 = Library.ScreenGui:WaitForChild("Main")
+	main0.Size = computeWindowSize()
+	main0.Position = UDim2.new(0.5, -main0.Size.X.Offset / 2, 0.5, -main0.Size.Y.Offset / 2)
+	local vp0 = workspace.CurrentCamera.ViewportSize
+	Library:SetDPIScale(vp0.X < 700 and 75 or 100)
+	local fredoka = Font.new("rbxasset://fonts/families/FredokaOne.json")
+	local pressStart = Font.new("rbxasset://fonts/families/PressStart2P.json")
+	local main = Library.ScreenGui:WaitForChild("Main")
+	main.BackgroundTransparency = 0.25
+
+	local titleLabel, footerLabel, searchBox
+	for _, obj in main:GetDescendants() do
+		if obj:IsA("TextLabel") and obj.Text == t("Visuals") then
+			titleLabel = obj
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.6.0" then
+			footerLabel = obj
+		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
+			searchBox = obj
+		end
+	end
+
+	if titleLabel then
+		titleLabel.Visible = false
+		local turtleLabel = Instance.new("TextLabel")
+		turtleLabel.Name = "TurtleLabel"
+		turtleLabel.BackgroundTransparency = 1
+		turtleLabel.Size = UDim2.fromOffset(108, 38)
+		turtleLabel.FontFace = fredoka
+		turtleLabel.Text = "Turtle"
+		turtleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+		turtleLabel.TextSize = 36
+		turtleLabel.LayoutOrder = 2
+		turtleLabel.Parent = titleLabel.Parent
+		local badge = Instance.new("TextLabel")
+		badge.Name = "SenseBadge"
+		badge.BackgroundColor3 = Color3.fromRGB(255, 153, 0)
+		badge.BorderSizePixel = 0
+		badge.Size = UDim2.fromOffset(104, 38)
+		badge.FontFace = fredoka
+		badge.Text = "Sense"
+		badge.TextColor3 = Color3.fromRGB(0, 0, 0)
+		badge.TextSize = 32
+		badge.LayoutOrder = 3
+		badge.Parent = titleLabel.Parent
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 9)
+		corner.Parent = badge
+		local titleHolder = titleLabel.Parent
+		titleHolder.Size = UDim2.new(0, 345, 1, 0)
+		local layout = titleHolder:FindFirstChildOfClass("UIListLayout")
+		if layout then
+			layout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+			layout.Padding = UDim.new(0, 4)
+		end
+		local pad = Instance.new("UIPadding")
+		pad.PaddingLeft = UDim.new(0, 10)
+		pad.Parent = titleHolder
+	end
+
+	if footerLabel then
+		footerLabel.FontFace = pressStart
+		footerLabel.TextSize = 11
+		footerLabel.TextTransparency = 0
+	end
+
+	-- タブ名/説明をPressStart2Pに (一度だけ適用、テキストが変わってもフォントは残る)
+	for _, obj in main:GetDescendants() do
+		if obj:IsA("TextLabel") and obj ~= titleLabel and obj ~= footerLabel and obj.Name ~= "SenseBadge"
+			and obj.TextXAlignment == Enum.TextXAlignment.Left
+			and (obj.TextSize == 18 or obj.TextSize == 14) then
+			local parent = obj.Parent
+			local layout = parent and parent:FindFirstChildOfClass("UIListLayout")
+			if layout and layout.FillDirection == Enum.FillDirection.Vertical then
+				obj.FontFace = pressStart
+				obj.TextSize = obj.TextSize == 18 and 18 or 11
+			end
+		end
+	end
+
+	local function layoutHeader()
+		local w = main.AbsoluteSize.X
+		if searchBox and searchBox.Parent then
+			local wrapper = searchBox.Parent
+			wrapper.Position = UDim2.new(1, -49, 0.5, 0)
+			wrapper.Size = UDim2.new(1, -405, 1, -16)
+			searchBox.Visible = w >= 560
+		end
+		local badge = main:FindFirstChild("SenseBadge", true)
+		if badge then
+			badge.Visible = w >= 560
+		end
+	end
+	layoutHeader()
+
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		if not main.Parent then return end
+		local center = main.Position + UDim2.fromOffset(main.AbsoluteSize.X / 2, main.AbsoluteSize.Y / 2)
+		local size = computeWindowSize()
+		main.Size = size
+		main.Position = center - UDim2.fromOffset(size.X.Offset / 2, size.Y.Offset / 2)
+		local vp = workspace.CurrentCamera.ViewportSize
+		Library:SetDPIScale(vp.X < 700 and 75 or 100)
+		task.defer(layoutHeader)
+	end)
+end
+
 
 print("[ObsidianVisuals] loaded")
 
