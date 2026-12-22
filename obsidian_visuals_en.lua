@@ -1990,14 +1990,14 @@ local VisualsAPI = {}
 -- Turtle Sense UI: 画面サイズに応じてウィンドウサイズを決める
 local function computeWindowSize()
 	local vp = workspace.CurrentCamera.ViewportSize
-	local w = math.min(720, math.floor(vp.X * 0.92))
-	local h = math.min(560, math.floor(vp.Y * 0.88))
+	local w = math.min(660, math.floor(vp.X * 0.92))
+	local h = math.min(520, math.floor(vp.Y * 0.88))
 	return UDim2.fromOffset(w, h)
 end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.6.0",
+	Footer = "Beijing visuals | V4.6.1",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2031,11 +2031,43 @@ do
 		ru = { name = "Выбор UI", desc = "Использовать новый Turtle Sense UI?", hint = "Введите yes или no и нажмите Execute.", invalid = "Введите yes или no." },
 	}
 	local txt = texts[LANG] or texts.en
+	local choicePath = "ObsidianVisuals/ui_choice.txt"
+	local function saveChoice(v)
+		pcall(function()
+			if isfolder and makefolder and not isfolder("ObsidianVisuals") then makefolder("ObsidianVisuals") end
+			if writefile then writefile(choicePath, v) end
+		end)
+	end
+	local savedChoice
+	pcall(function()
+		if isfile and readfile and isfile(choicePath) then
+			savedChoice = tostring(readfile(choicePath)):lower():match("^%s*(.-)%s*$")
+		end
+	end)
+	-- UI Settingsにリセットボタン (次回起動で選び直せる)
+	local resetGroup = Tabs["UI Settings"]:AddLeftGroupbox(txt.name, "key")
+	resetGroup:AddButton({
+		Text = txt.name .. " Reset",
+		Func = function()
+			pcall(function() if delfile then delfile(choicePath) end end)
+			Library:Notify({ Title = txt.name, Description = "Reset. Restart the script to choose again.", Time = 4 })
+		end,
+	})
+	if savedChoice == "yes" then
+		task.spawn(function()
+			while not VisualsAPI.ApplyTurtleSense do task.wait(0.1) end
+			task.wait(0.5)
+			VisualsAPI.ApplyTurtleSense()
+		end)
+	elseif savedChoice == "no" then
+		-- 旧UIのまま
+	else
 	local keyTab = Window:AddKeyTab(txt.name, "key", txt.desc)
 	keyTab:AddLabel(txt.hint)
 	keyTab:AddKeyBox(function(text)
 		local answer = tostring(text or ""):lower():match("^%s*(.-)%s*$")
 		if answer == "yes" or answer == "y" then
+			saveChoice("yes")
 			keyTab:SetVisible(false)
 			Tabs.Home:Show()
 			task.spawn(function()
@@ -2043,6 +2075,7 @@ do
 				VisualsAPI.ApplyTurtleSense()
 			end)
 		elseif answer == "no" or answer == "n" then
+			saveChoice("no")
 			keyTab:SetVisible(false)
 			Tabs.Home:Show()
 		else
@@ -2050,6 +2083,7 @@ do
 		end
 	end)
 	keyTab:Show()
+	end
 end
 
 Library:OnUnload(function()
@@ -2616,6 +2650,8 @@ VisualsAPI.ApplyTurtleSense = function()
 	})
 	Window:SetCornerRadius(9)
 	Library.GlobalSearch = true
+	pcall(function() Window:SetCompact(false) end)
+	pcall(function() Window:SetSidebarWidth(190) end)
 	local main0 = Library.ScreenGui:WaitForChild("Main")
 	main0.Size = computeWindowSize()
 	main0.Position = UDim2.new(0.5, -main0.Size.X.Offset / 2, 0.5, -main0.Size.Y.Offset / 2)
@@ -2630,7 +2666,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.6.0" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.6.1" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -2648,7 +2684,19 @@ VisualsAPI.ApplyTurtleSense = function()
 		turtleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 		turtleLabel.TextSize = 36
 		turtleLabel.LayoutOrder = 2
-		turtleLabel.Parent = titleLabel.Parent
+		turtleLabel.Position = UDim2.fromOffset(52, 5)
+		turtleLabel.ZIndex = 100
+		turtleLabel.Parent = main
+		-- アイコンもオーバーレイ位置へ移す
+		for _, obj in titleLabel.Parent:GetChildren() do
+			if obj:IsA("ImageLabel") then
+				obj.Position = UDim2.fromOffset(10, 9)
+				obj.Size = UDim2.fromOffset(30, 30)
+				obj.ZIndex = 100
+				obj.Parent = main
+				break
+			end
+		end
 		local badge = Instance.new("TextLabel")
 		badge.Name = "SenseBadge"
 		badge.BackgroundColor3 = Color3.fromRGB(255, 153, 0)
@@ -2659,7 +2707,9 @@ VisualsAPI.ApplyTurtleSense = function()
 		badge.TextColor3 = Color3.fromRGB(0, 0, 0)
 		badge.TextSize = 32
 		badge.LayoutOrder = 3
-		badge.Parent = titleLabel.Parent
+		badge.Position = UDim2.fromOffset(164, 5)
+		badge.ZIndex = 100
+		badge.Parent = main
 		local corner = Instance.new("UICorner")
 		corner.CornerRadius = UDim.new(0, 9)
 		corner.Parent = badge
