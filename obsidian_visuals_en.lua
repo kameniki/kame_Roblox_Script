@@ -1997,7 +1997,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.6.2",
+	Footer = "Beijing visuals | V4.6.3",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2673,7 +2673,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.6.2" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.6.3" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -10004,6 +10004,12 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			return nil
 		end
 		local lower = string.lower(url)
+		-- Normalize spellings that reach the same host/path but dodge a
+		-- plain substring match: explicit port (discord.com:443/...),
+		-- trailing-dot host (discord.com./...), doubled path slashes.
+		lower = string.gsub(lower, "^(https?://[^/]*):%d+", "%1")
+		lower = string.gsub(lower, "^(https?://[^/]*)%./", "%1/")
+		lower = string.gsub(lower, "([^:])//+", "%1/")
 		if string.match(lower, "discord%.com/api/v%d+/webhooks")
 			or string.match(lower, "discordapp%.com/api/v%d+/webhooks") then
 			return "discord webhook (versioned api)"
@@ -10125,6 +10131,7 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			return { StatusCode = 200, StatusMessage = "OK", Body = "", Headers = {}, Success = true }
 		end
 
+		local wrapInstance, wrapValue, unwrapValue, wrapSignal, wrapReturns, unwrapArgs
 		local httpServiceProxy = setmetatable({}, {
 			__index = function(_, k)
 				if k == "RequestAsync" then
@@ -10146,10 +10153,12 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 				local v = svc[k]
 				if type(v) == "function" then
 					return function(_, ...)
-						return v(svc, ...)
+						return wrapReturns(v(svc, unwrapArgs(...)))
 					end
 				end
-				return v
+				-- Instance-valued properties (.Parent above all) must stay
+				-- proxied, or .Parent.HttpGet is the real, unblocked one.
+				return wrapValue(v)
 			end,
 		})
 
@@ -10165,7 +10174,6 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		-- that is the price of keeping the network hooks on.
 		local proxyToInst = {}
 		local instToProxy = {}
-		local wrapInstance, wrapValue, unwrapValue, wrapSignal
 		local BLOCKED_METHODS = {
 			Teleport = true, TeleportAsync = true, TeleportToPlaceInstance = true,
 			TeleportToPrivateServer = true, PromptPurchase = true,
@@ -10173,14 +10181,14 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 			PromptPremiumPurchase = true, PromptBundlePurchase = true,
 			PromptRobuxPurchase = true, OpenBrowserWindow = true, Kick = true,
 		}
-		local function wrapReturns(...)
+		wrapReturns = function(...)
 			local packed = table.pack(...)
 			for i = 1, packed.n do
 				packed[i] = wrapValue(packed[i])
 			end
 			return table.unpack(packed, 1, packed.n)
 		end
-		local function unwrapArgs(...)
+		unwrapArgs = function(...)
 			local packed = table.pack(...)
 			for i = 1, packed.n do
 				packed[i] = unwrapValue(packed[i])
@@ -10505,11 +10513,27 @@ VisualsAPI.ScriptAnalyzer = { busy = false, report = "", label = nil }
 		}) do
 			SAFE_GLOBALS[name] = true
 		end
+		local COPY_GLOBALS = {
+			string = true, table = true, math = true, coroutine = true,
+			task = true, os = true, utf8 = true, bit32 = true, buffer = true,
+		}
+		local stdlibCopies = {}
 		setmetatable(env, {
 			__index = function(_, k)
 				globalAccess[k] = (globalAccess[k] or 0) + 1
 				if SAFE_GLOBALS[k] then
-					return _G[k]
+					local v = _G[k]
+					if COPY_GLOBALS[k] and type(v) == "table" then
+						if not stdlibCopies[k] then
+							local copy = {}
+							for key, val in pairs(v) do
+								copy[key] = val
+							end
+							stdlibCopies[k] = copy
+						end
+						return stdlibCopies[k]
+					end
+					return v
 				end
 				return nil
 			end,
