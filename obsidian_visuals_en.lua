@@ -388,6 +388,10 @@ local LOCALES = {
 		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "雨・雪・雷雨・落ち葉・桜吹雪から選べます。ローカルの見た目のみ。",
 		["⏭ Next Track"] = "⏭ 次の曲",
 		["Loop One Track"] = "1曲ループ",
+		["Select Track"] = "曲を選択",
+		["Play Selected Track"] = "選択した曲を再生",
+		["Refresh Track List"] = "曲リストを更新",
+		["Track not found: "] = "曲が見つかりません: ",
 		["Add from URL"] = "URLから追加",
 		["Add Track from URL"] = "URLから曲を追加",
 		["Downloads the track into the turtlemusic folder. YouTube/Spotify links are converted via the cobalt API."] = "曲をturtlemusicフォルダにダウンロードします。YouTube/Spotifyリンクはcobalt APIで変換します。",
@@ -2013,7 +2017,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.8.1 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.8.2 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2689,7 +2693,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.1 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.2 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4789,6 +4793,34 @@ local function startMusic()
 	task.spawn(playNextTrack)
 end
 
+-- ドロップダウンで選んだ曲を再生 (ファイル名で指定)
+VisualsAPI.playTrackByName = function(name)
+	if not name or name == "" then return end
+	local files = getMusicFiles()
+	for i, path in ipairs(files) do
+		if path:match("([^/\\]+)$") == name then
+			music.playing = true
+			music.playlist = files
+			music.index = i - 1
+			if Toggles.MusicToggle and not Toggles.MusicToggle.Value then
+				Toggles.MusicToggle:SetValue(true)
+			end
+			task.spawn(playNextTrack)
+			return
+		end
+	end
+	Library:Notify({ Title = "turtlemusic", Description = t("Track not found: ") .. tostring(name), Time = 4 })
+end
+
+VisualsAPI.musicTrackNames = function()
+	local names = {}
+	for _, path in ipairs(getMusicFiles()) do
+		table.insert(names, path:match("([^/\\]+)$") or path)
+	end
+	if #names == 0 then names = { "(no tracks)" } end
+	return names
+end
+
 -- URLから曲を追加: 直接の音声URL(mp3/ogg/wav/m4a)はそのまま保存。
 -- YouTube/Spotifyはcobalt APIで音声化を試みる (失敗したら理由を通知)。
 VisualsAPI.addMusicFromUrl = function(rawUrl)
@@ -4816,6 +4848,7 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 			end
 			-- 認証不要のコミュニティインスタンスを順に試す (公式はJWT必須で使えない)
 			local instances = {
+				"https://turtlemusic-api.yk8c8kpv49.workers.dev/convert",
 				"https://api.cobalt.liubquanti.click/",
 				"https://cobaltapi.cjs.nz/",
 			}
@@ -4826,7 +4859,7 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 					return req({
 						Url = instance,
 						Method = "POST",
-						Headers = { ["Content-Type"] = "application/json", ["Accept"] = "application/json" },
+						Headers = { ["Content-Type"] = "application/json", ["Accept"] = "application/json", ["X-App-Key"] = "ovsync-v1" },
 						Body = game:GetService("HttpService"):JSONEncode({
 							url = url, downloadMode = "audio", audioFormat = "mp3",
 						}),
@@ -7878,6 +7911,36 @@ MusicBox:AddButton({
 	end,
 	Tooltip = t("Skips to the next track if one is playing."),
 })
+
+MusicBox:AddDropdown("MusicTrackSelect", {
+	Text = t("Select Track"),
+	Values = { "(no tracks)" },
+	Default = 1,
+	Searchable = true,
+})
+
+MusicBox:AddButton({
+	Text = t("Play Selected Track"),
+	Func = function()
+		VisualsAPI.playTrackByName(op("MusicTrackSelect"))
+	end,
+})
+
+MusicBox:AddButton({
+	Text = t("Refresh Track List"),
+	Func = function()
+		if Options.MusicTrackSelect then
+			Options.MusicTrackSelect:SetValues(VisualsAPI.musicTrackNames())
+		end
+	end,
+})
+
+task.spawn(function()
+	task.wait(2)
+	if Options.MusicTrackSelect then
+		Options.MusicTrackSelect:SetValues(VisualsAPI.musicTrackNames())
+	end
+end)
 
 MusicBox:AddToggle("MusicLoopOne", {
 	Text = t("Loop One Track"),
