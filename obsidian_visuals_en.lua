@@ -2018,7 +2018,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.8.4 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.8.5 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2694,7 +2694,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.4 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.5 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4821,7 +4821,7 @@ VisualsAPI.showTrackThumb = function(name)
 			return readfile("turtlemusic/.thumbs/" .. name .. ".txt")
 		end)
 		if not ok or not thumbUrl or thumbUrl == "" then
-			pcall(function() img:SetImage("") end)
+			pcall(function() img:SetImage("music") end)
 			return
 		end
 		local cachePath = "turtlemusic/.thumbs/" .. name .. ".jpg"
@@ -7955,7 +7955,7 @@ MusicBox:AddButton({
 })
 
 MusicBox:AddImage("MusicThumb", {
-	Image = "",
+	Image = "music",
 	Height = 90,
 })
 
