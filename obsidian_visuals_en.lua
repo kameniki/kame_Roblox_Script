@@ -2013,7 +2013,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.8.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.8.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2689,7 +2689,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.1 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4814,26 +4814,38 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 				notify(t("No HTTP request function available."))
 				return
 			end
-			local ok, res = pcall(function()
-				return req({
-					Url = "https://api.cobalt.tools/",
-					Method = "POST",
-					Headers = { ["Content-Type"] = "application/json", ["Accept"] = "application/json" },
-					Body = game:GetService("HttpService"):JSONEncode({
-						url = url, downloadMode = "audio", audioFormat = "mp3",
-					}),
-				})
-			end)
-			if not ok or not res or not res.Body then
-				notify(t("Conversion failed: no response from cobalt API."))
-				return
+			-- 認証不要のコミュニティインスタンスを順に試す (公式はJWT必須で使えない)
+			local instances = {
+				"https://api.cobalt.liubquanti.click/",
+				"https://cobaltapi.cjs.nz/",
+			}
+			local data = nil
+			local lastCode = "no response"
+			for _, instance in ipairs(instances) do
+				local ok, res = pcall(function()
+					return req({
+						Url = instance,
+						Method = "POST",
+						Headers = { ["Content-Type"] = "application/json", ["Accept"] = "application/json" },
+						Body = game:GetService("HttpService"):JSONEncode({
+							url = url, downloadMode = "audio", audioFormat = "mp3",
+						}),
+					})
+				end)
+				if ok and res and res.Body then
+					local dok, decoded = pcall(function()
+						return game:GetService("HttpService"):JSONDecode(res.Body)
+					end)
+					if dok and decoded and decoded.url then
+						data = decoded
+						break
+					elseif dok and decoded and decoded.error and decoded.error.code then
+						lastCode = decoded.error.code
+					end
+				end
 			end
-			local dok, data = pcall(function()
-				return game:GetService("HttpService"):JSONDecode(res.Body)
-			end)
-			if not dok or not data or not data.url then
-				local code = data and data.error and data.error.code or "unknown"
-				notify(t("Conversion failed") .. ": " .. tostring(code))
+			if not data then
+				notify(t("Conversion failed") .. ": " .. tostring(lastCode))
 				return
 			end
 			downloadUrl = data.url
