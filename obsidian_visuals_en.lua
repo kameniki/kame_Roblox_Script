@@ -1,6 +1,8 @@
 --!native
 --!optimize 2
 -- ===== Beijing visuals =====
+-- Copyright (c) 2026 kameniki
+-- Licensed under the MIT License. See the LICENSE file in the repository.
 -- loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()
 local main
 main = function()
@@ -1999,7 +2001,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.7.0",
+	Footer = "Beijing visuals | V4.7.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2675,7 +2677,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.0" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.1 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
