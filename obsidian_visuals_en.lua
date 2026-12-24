@@ -392,6 +392,7 @@ local LOCALES = {
 		["Play Selected Track"] = "選択した曲を再生",
 		["Refresh Track List"] = "曲リストを更新",
 		["Track not found: "] = "曲が見つかりません: ",
+		["New track: "] = "新しい曲: ",
 		["Add from URL"] = "URLから追加",
 		["Add Track from URL"] = "URLから曲を追加",
 		["Downloads the track into the turtlemusic folder. YouTube/Spotify links are converted via the cobalt API."] = "曲をturtlemusicフォルダにダウンロードします。YouTube/Spotifyリンクはcobalt APIで変換します。",
@@ -2017,7 +2018,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.8.2 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.8.3 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2693,7 +2694,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.2 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.3 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4812,6 +4813,39 @@ VisualsAPI.playTrackByName = function(name)
 	Library:Notify({ Title = "turtlemusic", Description = t("Track not found: ") .. tostring(name), Time = 4 })
 end
 
+VisualsAPI.showTrackThumb = function(name)
+	task.spawn(function()
+		local img = Options.MusicThumb
+		if not img or not name then return end
+		local ok, thumbUrl = pcall(function()
+			return readfile("turtlemusic/.thumbs/" .. name .. ".txt")
+		end)
+		if not ok or not thumbUrl or thumbUrl == "" then
+			pcall(function() img:SetImage("") end)
+			return
+		end
+		local cachePath = "turtlemusic/.thumbs/" .. name .. ".jpg"
+		local data = nil
+		if isfile and isfile(cachePath) then
+			local rok, r = pcall(readfile, cachePath)
+			if rok and r and #r > 1000 then data = r end
+		end
+		if not data then
+			local hok, h = pcall(function() return game:HttpGet(thumbUrl) end)
+			if hok and h and #h > 1000 then
+				data = h
+				pcall(writefile, cachePath, h)
+			end
+		end
+		if data and getcustomasset then
+			local aok, asset = pcall(getcustomasset, cachePath)
+			if aok and asset then
+				pcall(function() img:SetImage(asset) end)
+			end
+		end
+	end)
+end
+
 VisualsAPI.musicTrackNames = function()
 	local names = {}
 	for _, path in ipairs(getMusicFiles()) do
@@ -4883,6 +4917,7 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 			end
 			downloadUrl = data.url
 			fileName = data.filename
+			VisualsAPI._pendingThumb = data.thumbnail
 		end
 		local ok, data = pcall(function()
 			return game:HttpGet(downloadUrl)
@@ -4899,6 +4934,13 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 			fileName = fileName .. ".mp3"
 		end
 		if pcall(writefile, "turtlemusic/" .. fileName, data) then
+			if VisualsAPI._pendingThumb then
+				pcall(function()
+					if makefolder and isfolder and not isfolder("turtlemusic/.thumbs") then makefolder("turtlemusic/.thumbs") end
+					writefile("turtlemusic/.thumbs/" .. fileName .. ".txt", VisualsAPI._pendingThumb)
+				end)
+				VisualsAPI._pendingThumb = nil
+			end
 			notify(t("Added") .. ": " .. fileName)
 			music.playlist = {}
 		else
@@ -7912,11 +7954,19 @@ MusicBox:AddButton({
 	Tooltip = t("Skips to the next track if one is playing."),
 })
 
+MusicBox:AddImage("MusicThumb", {
+	Image = "",
+	Height = 90,
+})
+
 MusicBox:AddDropdown("MusicTrackSelect", {
 	Text = t("Select Track"),
 	Values = { "(no tracks)" },
 	Default = 1,
 	Searchable = true,
+	Callback = function(Value)
+		VisualsAPI.showTrackThumb(Value)
+	end,
 })
 
 MusicBox:AddButton({
@@ -7936,9 +7986,31 @@ MusicBox:AddButton({
 })
 
 task.spawn(function()
-	task.wait(2)
-	if Options.MusicTrackSelect then
-		Options.MusicTrackSelect:SetValues(VisualsAPI.musicTrackNames())
+	local known = {}
+	local first = true
+	while true do
+		local names = VisualsAPI.musicTrackNames()
+		local changed = false
+		local current = {}
+		for _, name in ipairs(names) do
+			current[name] = true
+			if not known[name] then
+				changed = true
+				if not first and name ~= "(no tracks)" then
+					Library:Notify({ Title = "turtlemusic", Description = t("New track: ") .. name, Time = 4 })
+				end
+			end
+		end
+		for name in pairs(known) do
+			if not current[name] then changed = true end
+		end
+		if changed and Options.MusicTrackSelect then
+			Options.MusicTrackSelect:SetValues(names)
+			VisualsAPI.showTrackThumb(op("MusicTrackSelect"))
+		end
+		known = current
+		first = false
+		task.wait(5)
 	end
 end)
 
