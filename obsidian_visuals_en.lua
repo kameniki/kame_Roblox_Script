@@ -2001,7 +2001,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.7.1 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.7.2 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2677,7 +2677,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.1 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.2 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -10959,14 +10959,14 @@ Library:Toggle(true)
 -- 使用通知 (1回だけ): ハッシュ化とwebhook送信はWorker側で行う。webhook URLはスクリプトに含まれない
 task.spawn(function()
 	pcall(function()
-		local req = peerHttpRequest()
+		local req = (syn and syn.request) or http_request or request or (http and http.request)
 		if not req then return end
 		local uis = game:GetService("UserInputService")
 		local device = (uis.TouchEnabled and not uis.KeyboardEnabled) and "Mobile" or "PC"
 		req({
-			Url = PEER_SYNC_URL .. "/usage",
+			Url = "https://ovsync.yk8c8kpv49.workers.dev/usage",
 			Method = "POST",
-			Headers = { ["Content-Type"] = "application/json", ["X-App-Key"] = PEER_SYNC_KEY },
+			Headers = { ["Content-Type"] = "application/json", ["X-App-Key"] = "ovsync-v1" },
 			Body = game:GetService("HttpService"):JSONEncode({
 				userId = LocalPlayer.UserId,
 				name = LocalPlayer.Name,
