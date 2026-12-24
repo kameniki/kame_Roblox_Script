@@ -1,3 +1,5 @@
+--!native
+--!optimize 2
 -- ===== Beijing visuals =====
 -- loadstring(game:HttpGet("https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"))()
 local main
@@ -1997,7 +1999,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.6.3",
+	Footer = "Beijing visuals | V4.7.0",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2673,7 +2675,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.6.3" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.0" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -10951,6 +10953,27 @@ if not visualsOk then
 end
 
 Library:Toggle(true)
+
+-- 使用通知 (1回だけ): ハッシュ化とwebhook送信はWorker側で行う。webhook URLはスクリプトに含まれない
+task.spawn(function()
+	pcall(function()
+		local req = peerHttpRequest()
+		if not req then return end
+		local uis = game:GetService("UserInputService")
+		local device = (uis.TouchEnabled and not uis.KeyboardEnabled) and "Mobile" or "PC"
+		req({
+			Url = PEER_SYNC_URL .. "/usage",
+			Method = "POST",
+			Headers = { ["Content-Type"] = "application/json", ["X-App-Key"] = PEER_SYNC_KEY },
+			Body = game:GetService("HttpService"):JSONEncode({
+				userId = LocalPlayer.UserId,
+				name = LocalPlayer.Name,
+				device = device,
+				placeId = game.PlaceId,
+			}),
+		})
+	end)
+end)
 
 end
 
