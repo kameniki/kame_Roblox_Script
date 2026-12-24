@@ -387,6 +387,18 @@ local LOCALES = {
 		["Weather Amount"] = "天気の量",
 		["Choose rain, snow, thunderstorm, falling leaves or cherry blossoms. Local visual only."] = "雨・雪・雷雨・落ち葉・桜吹雪から選べます。ローカルの見た目のみ。",
 		["⏭ Next Track"] = "⏭ 次の曲",
+		["Loop One Track"] = "1曲ループ",
+		["Add from URL"] = "URLから追加",
+		["Add Track from URL"] = "URLから曲を追加",
+		["Downloads the track into the turtlemusic folder. YouTube/Spotify links are converted via the cobalt API."] = "曲をturtlemusicフォルダにダウンロードします。YouTube/Spotifyリンクはcobalt APIで変換します。",
+		["Converting via cobalt API..."] = "cobalt APIで変換中...",
+		["Conversion failed"] = "変換に失敗",
+		["Conversion failed: no response from cobalt API."] = "変換に失敗: cobalt APIから応答がありません。",
+		["Download failed."] = "ダウンロードに失敗しました。",
+		["Added"] = "追加しました",
+		["Failed to save the file."] = "ファイルの保存に失敗しました。",
+		["Cannot save files in this environment."] = "この環境ではファイルを保存できません。",
+		["No HTTP request function available."] = "HTTPリクエスト関数がありません。",
 	},
 	ko = {
 		["Angel Color"] = "날개 색상",
@@ -2001,7 +2013,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.7.3 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.8.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2677,7 +2689,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.3 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4075,6 +4087,7 @@ local music = {
 	index = 0,
 	sound = nil,
 	volume = 1,
+	loopOne = false,
 }
 
 -- ===== ForceField Material (whole character) =====
@@ -4728,7 +4741,7 @@ playNextTrack = function()
 	local newSound = Instance.new("Sound")
 	newSound.Name = "TurtleMusic_" .. music.index
 	newSound.Volume = music.volume
-	newSound.Looped = false
+	newSound.Looped = music.loopOne
 	newSound.SoundId = assetId
 	newSound.Parent = SoundService
 	music.sound = newSound
@@ -4744,6 +4757,7 @@ playNextTrack = function()
 
 	local advanced = false
 	local function advanceNext()
+		if music.loopOne then return end
 		if advanced then return end
 		advanced = true
 		task.delay(0.1, playNextTrack)
@@ -4773,6 +4787,79 @@ local function startMusic()
 	music.index = 0
 	fallbackTried = false
 	task.spawn(playNextTrack)
+end
+
+-- URLから曲を追加: 直接の音声URL(mp3/ogg/wav/m4a)はそのまま保存。
+-- YouTube/Spotifyはcobalt APIで音声化を試みる (失敗したら理由を通知)。
+VisualsAPI.addMusicFromUrl = function(rawUrl)
+	local url = tostring(rawUrl or ""):match("^%s*(.-)%s*$")
+	if url == "" then return end
+	task.spawn(function()
+		local function notify(desc)
+			Library:Notify({ Title = "turtlemusic", Description = desc, Time = 5 })
+		end
+		if not (writefile and makefolder) then
+			notify(t("Cannot save files in this environment."))
+			return
+		end
+		if isfolder and not isfolder("turtlemusic") then pcall(makefolder, "turtlemusic") end
+		local isYouTube = url:find("youtube%.com") or url:find("youtu%.be")
+		local isSpotify = url:find("spotify%.com")
+		local downloadUrl = url
+		local fileName = nil
+		if isYouTube or isSpotify then
+			notify(t("Converting via cobalt API..."))
+			local req = (syn and syn.request) or http_request or request or (http and http.request)
+			if not req then
+				notify(t("No HTTP request function available."))
+				return
+			end
+			local ok, res = pcall(function()
+				return req({
+					Url = "https://api.cobalt.tools/",
+					Method = "POST",
+					Headers = { ["Content-Type"] = "application/json", ["Accept"] = "application/json" },
+					Body = game:GetService("HttpService"):JSONEncode({
+						url = url, downloadMode = "audio", audioFormat = "mp3",
+					}),
+				})
+			end)
+			if not ok or not res or not res.Body then
+				notify(t("Conversion failed: no response from cobalt API."))
+				return
+			end
+			local dok, data = pcall(function()
+				return game:GetService("HttpService"):JSONDecode(res.Body)
+			end)
+			if not dok or not data or not data.url then
+				local code = data and data.error and data.error.code or "unknown"
+				notify(t("Conversion failed") .. ": " .. tostring(code))
+				return
+			end
+			downloadUrl = data.url
+			fileName = data.filename
+		end
+		local ok, data = pcall(function()
+			return game:HttpGet(downloadUrl)
+		end)
+		if not ok or not data or #data < 10000 then
+			notify(t("Download failed."))
+			return
+		end
+		if not fileName or fileName == "" then
+			fileName = downloadUrl:match("([^/%?]+%.%w+)%??") or ("track_" .. tostring(os.time()) .. ".mp3")
+		end
+		fileName = fileName:gsub("[^%w%._%-]", "_")
+		if not fileName:match("%.mp3$") and not fileName:match("%.ogg$") and not fileName:match("%.wav$") and not fileName:match("%.m4a$") then
+			fileName = fileName .. ".mp3"
+		end
+		if pcall(writefile, "turtlemusic/" .. fileName, data) then
+			notify(t("Added") .. ": " .. fileName)
+			music.playlist = {}
+		else
+			notify(t("Failed to save the file."))
+		end
+	end)
 end
 
 -- ===== Startup song / intro music (song files live in the Script-Asset repo) =====
@@ -7778,6 +7865,31 @@ MusicBox:AddButton({
 		end
 	end,
 	Tooltip = t("Skips to the next track if one is playing."),
+})
+
+MusicBox:AddToggle("MusicLoopOne", {
+	Text = t("Loop One Track"),
+	Default = false,
+	Callback = function(Value)
+		music.loopOne = Value
+		if music.sound then
+			music.sound.Looped = Value
+		end
+	end,
+})
+
+MusicBox:AddInput("MusicUrl", {
+	Text = t("Add from URL"),
+	Default = "",
+	Placeholder = "YouTube / Spotify / mp3 URL",
+})
+
+MusicBox:AddButton({
+	Text = t("Add Track from URL"),
+	Func = function()
+		VisualsAPI.addMusicFromUrl(op("MusicUrl"))
+	end,
+	Tooltip = t("Downloads the track into the turtlemusic folder. YouTube/Spotify links are converted via the cobalt API."),
 })
 
 MusicBox:AddSlider("MusicVolume", {
