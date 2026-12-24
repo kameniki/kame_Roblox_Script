@@ -2001,7 +2001,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.7.2 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.7.3 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2677,7 +2677,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.2 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.7.3 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -3202,7 +3202,7 @@ local function customLandingImage(name)
 	return nil
 end
 
-local function resolveDecalImage(decalId)
+VisualsAPI.resolveDecalImage = function(decalId)
 	local ok, objs = pcall(function()
 		return game:GetObjects("rbxassetid://" .. decalId)
 	end)
@@ -3241,7 +3241,7 @@ local function buildImageLandingTemplate(preset)
 	img.Size = UDim2.new(1, 0, 1, 0)
 	img.BackgroundTransparency = 1
 	img.ImageTransparency = 0.5
-	img.Image = preset.CustomImage and (customLandingImage(preset.CustomImage) or "") or resolveDecalImage(preset.Decal)
+	img.Image = preset.CustomImage and (customLandingImage(preset.CustomImage) or "") or VisualsAPI.resolveDecalImage(preset.Decal)
 	img.Parent = gui
 	model.WorldPivot = CFrame.new()
 	return model
@@ -5520,8 +5520,8 @@ end
 VisualsAPI.Weather.leavesEmitter = makePetalEmitter("FallingLeaves", "", 1)
 VisualsAPI.Weather.sakuraEmitter = makePetalEmitter("CherryBlossoms", "", 0.7)
 task.spawn(function()
-	VisualsAPI.Weather.leavesEmitter.Texture = resolveDecalImage(899737089)
-	VisualsAPI.Weather.sakuraEmitter.Texture = resolveDecalImage(2266315773)
+	VisualsAPI.Weather.leavesEmitter.Texture = VisualsAPI.resolveDecalImage(899737089)
+	VisualsAPI.Weather.sakuraEmitter.Texture = VisualsAPI.resolveDecalImage(2266315773)
 end)
 VisualsAPI.Weather.leavesPart = leavesPart
 end
