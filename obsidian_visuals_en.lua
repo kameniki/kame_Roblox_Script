@@ -2018,7 +2018,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.8.5 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.8.6 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2694,7 +2694,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.5 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.6 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4800,12 +4800,16 @@ VisualsAPI.playTrackByName = function(name)
 	local files = getMusicFiles()
 	for i, path in ipairs(files) do
 		if path:match("([^/\\]+)$") == name then
+			if Toggles.MusicToggle and not Toggles.MusicToggle.Value then
+				-- SetValue(true) would fire startMusic() and overwrite the
+				-- selected playlist/index with a shuffle; suppress it once.
+				VisualsAPI._suppressMusicStart = true
+				Toggles.MusicToggle:SetValue(true)
+				VisualsAPI._suppressMusicStart = false
+			end
 			music.playing = true
 			music.playlist = files
 			music.index = i - 1
-			if Toggles.MusicToggle and not Toggles.MusicToggle.Value then
-				Toggles.MusicToggle:SetValue(true)
-			end
 			task.spawn(playNextTrack)
 			return
 		end
@@ -4873,6 +4877,7 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 		local isSpotify = url:find("spotify%.com")
 		local downloadUrl = url
 		local fileName = nil
+		local pendingThumb = nil
 		if isYouTube or isSpotify then
 			notify(t("Converting via cobalt API..."))
 			local req = (syn and syn.request) or http_request or request or (http and http.request)
@@ -4917,7 +4922,7 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 			end
 			downloadUrl = data.url
 			fileName = data.filename
-			VisualsAPI._pendingThumb = data.thumbnail
+			pendingThumb = data.thumbnail
 		end
 		local ok, data = pcall(function()
 			return game:HttpGet(downloadUrl)
@@ -4934,13 +4939,13 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 			fileName = fileName .. ".mp3"
 		end
 		if pcall(writefile, "turtlemusic/" .. fileName, data) then
-			if VisualsAPI._pendingThumb then
+			if pendingThumb then
 				pcall(function()
 					if makefolder and isfolder and not isfolder("turtlemusic/.thumbs") then makefolder("turtlemusic/.thumbs") end
-					writefile("turtlemusic/.thumbs/" .. fileName .. ".txt", VisualsAPI._pendingThumb)
+					writefile("turtlemusic/.thumbs/" .. fileName .. ".txt", pendingThumb)
 				end)
-				VisualsAPI._pendingThumb = nil
 			end
+			VisualsAPI._musicJustAdded = fileName
 			notify(t("Added") .. ": " .. fileName)
 			music.playlist = {}
 		else
@@ -7937,7 +7942,9 @@ MusicBox:AddToggle("MusicToggle", {
 	Default = false,
 	Callback = function(Value)
 		if Value then
-			startMusic()
+			if not VisualsAPI._suppressMusicStart then
+				startMusic()
+			end
 		else
 			stopMusic()
 		end
@@ -7988,7 +7995,7 @@ MusicBox:AddButton({
 task.spawn(function()
 	local known = {}
 	local first = true
-	while true do
+	while not VisualsAPI._musicRefreshStop do
 		local names = VisualsAPI.musicTrackNames()
 		local changed = false
 		local current = {}
@@ -7996,7 +8003,7 @@ task.spawn(function()
 			current[name] = true
 			if not known[name] then
 				changed = true
-				if not first and name ~= "(no tracks)" then
+				if not first and name ~= "(no tracks)" and name ~= VisualsAPI._musicJustAdded then
 					Library:Notify({ Title = "turtlemusic", Description = t("New track: ") .. name, Time = 4 })
 				end
 			end
@@ -11194,6 +11201,7 @@ function VisualsAPI.Cleanup()
 	destroyRainSound()
 	removeSkybox()
 	stopPeerSync()
+	VisualsAPI._musicRefreshStop = true
 	stopMusic()
 	Intro.stop()
 	haloFolder:Destroy()
