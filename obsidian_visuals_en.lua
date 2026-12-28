@@ -2018,7 +2018,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.8.6 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.9.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2694,7 +2694,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.8.6 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.9.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4815,6 +4815,34 @@ VisualsAPI.playTrackByName = function(name)
 		end
 	end
 	Library:Notify({ Title = "turtlemusic", Description = t("Track not found: ") .. tostring(name), Time = 4 })
+end
+
+-- ドロップダウンで選んだ曲を削除 (再生中なら止める)
+VisualsAPI.deleteTrackByName = function(name)
+	if not name or name == "" or name == "(no tracks)" then return end
+	if not delfile then
+		Library:Notify({ Title = "turtlemusic", Description = t("delfile is not available."), Time = 4 })
+		return
+	end
+	for _, path in ipairs(getMusicFiles()) do
+		if path:match("([^/\\]+)$") == name then
+			if music.playlist[music.index] == path then
+				stopMusic()
+				if Toggles.MusicToggle then Toggles.MusicToggle:SetValue(false) end
+				if Toggles.MusicLoopOne then Toggles.MusicLoopOne:SetValue(false) end
+			end
+			local ok = pcall(delfile, path)
+			if ok then
+				Library:Notify({ Title = "turtlemusic", Description = t("Deleted: ") .. name, Time = 4 })
+				if Options.MusicTrackSelect then
+					Options.MusicTrackSelect:SetValues(VisualsAPI.musicTrackNames())
+				end
+			else
+				Library:Notify({ Title = "turtlemusic", Description = t("Failed to delete: ") .. name, Time = 4 })
+			end
+			return
+		end
+	end
 end
 
 VisualsAPI.showTrackThumb = function(name)
@@ -7935,30 +7963,14 @@ end)
 
 local MusicBox = Tabs.Sounds:AddRightGroupbox("turtlemusic", "music")
 
-MusicBox:AddLabel("Shuffles and plays mp3 / ogg / wav / flac / m4a files in the turtlemusic folder. If the folder is empty, 3 built-in tracks (MUSIC-1/2/3) are downloaded from GitHub and played. Requires listfiles / getcustomasset.", true)
-
-MusicBox:AddToggle("MusicToggle", {
-	Text = t("Play Music"),
-	Default = false,
-	Callback = function(Value)
-		if Value then
-			if not VisualsAPI._suppressMusicStart then
-				startMusic()
-			end
-		else
-			stopMusic()
-		end
-	end,
-})
-
-MusicBox:AddButton({
-	Text = t("⏭ Next Track"),
-	Func = function()
-		if music.playing then
-			playNextTrack()
-		end
-	end,
-	Tooltip = t("Skips to the next track if one is playing."),
+-- Layout follows the turtlemusic standalone: URL, Saved tracks,
+-- Save / Delete, Loop, Volume. Shuffle play stays below.
+MusicBox:AddInput("MusicUrl", {
+	Text = "URL",
+	Default = "",
+	Placeholder = "YouTube / Spotify / direct audio URL",
+	ClearTextOnFocus = false,
+	Finished = false,
 })
 
 MusicBox:AddImage("MusicThumb", {
@@ -7967,29 +7979,34 @@ MusicBox:AddImage("MusicThumb", {
 })
 
 MusicBox:AddDropdown("MusicTrackSelect", {
-	Text = t("Select Track"),
+	Text = t("Saved tracks"),
 	Values = { "(no tracks)" },
 	Default = 1,
 	Searchable = true,
+	Tooltip = t("Pick a track to loop it. Pick a track and press Delete to remove it."),
 	Callback = function(Value)
 		VisualsAPI.showTrackThumb(Value)
-	end,
-})
-
-MusicBox:AddButton({
-	Text = t("Play Selected Track"),
-	Func = function()
-		VisualsAPI.playTrackByName(op("MusicTrackSelect"))
-	end,
-})
-
-MusicBox:AddButton({
-	Text = t("Refresh Track List"),
-	Func = function()
-		if Options.MusicTrackSelect then
-			Options.MusicTrackSelect:SetValues(VisualsAPI.musicTrackNames())
+		if Toggles.MusicLoopOne and Toggles.MusicLoopOne.Value then
+			VisualsAPI.playTrackByName(Value)
 		end
 	end,
+})
+
+local MusicSaveButton = MusicBox:AddButton({
+	Text = t("Save"),
+	Func = function()
+		VisualsAPI.addMusicFromUrl(op("MusicUrl"))
+	end,
+	Tooltip = t("Downloads the track into the turtlemusic folder. YouTube/Spotify links are converted via the cobalt API."),
+})
+
+MusicSaveButton:AddButton({
+	Text = t("Delete"),
+	Func = function()
+		VisualsAPI.deleteTrackByName(op("MusicTrackSelect"))
+	end,
+	DoubleClick = true,
+	Tooltip = t("Delete the track picked in the dropdown (double-click)"),
 })
 
 task.spawn(function()
@@ -8021,43 +8038,64 @@ task.spawn(function()
 	end
 end)
 
+MusicBox:AddDivider()
+
 MusicBox:AddToggle("MusicLoopOne", {
-	Text = t("Loop One Track"),
+	Text = t("Loop"),
+	Tooltip = t("ON: loop the picked track. OFF: stop."),
 	Default = false,
 	Callback = function(Value)
 		music.loopOne = Value
-		if music.sound then
-			music.sound.Looped = Value
+		if Value then
+			VisualsAPI.playTrackByName(op("MusicTrackSelect"))
+		else
+			stopMusic()
+			if Toggles.MusicToggle and Toggles.MusicToggle.Value then
+				Toggles.MusicToggle:SetValue(false)
+			end
 		end
 	end,
 })
 
-MusicBox:AddInput("MusicUrl", {
-	Text = t("Add from URL"),
-	Default = "",
-	Placeholder = "YouTube / Spotify / mp3 URL",
-})
-
-MusicBox:AddButton({
-	Text = t("Add Track from URL"),
-	Func = function()
-		VisualsAPI.addMusicFromUrl(op("MusicUrl"))
-	end,
-	Tooltip = t("Downloads the track into the turtlemusic folder. YouTube/Spotify links are converted via the cobalt API."),
-})
-
 MusicBox:AddSlider("MusicVolume", {
-	Text = t("Music Volume"),
+	Text = t("Volume"),
 	Default = 100,
 	Min = 0,
 	Max = 100,
 	Rounding = 0,
+	Suffix = "%",
 	Callback = function(Value)
 		music.volume = Value / 100
 		if music.sound then
 			music.sound.Volume = music.volume
 		end
 	end,
+})
+
+MusicBox:AddDivider()
+
+MusicBox:AddToggle("MusicToggle", {
+	Text = t("Play Music"),
+	Default = false,
+	Callback = function(Value)
+		if Value then
+			if not VisualsAPI._suppressMusicStart then
+				startMusic()
+			end
+		else
+			stopMusic()
+		end
+	end,
+})
+
+MusicBox:AddButton({
+	Text = t("⏭ Next Track"),
+	Func = function()
+		if music.playing then
+			playNextTrack()
+		end
+	end,
+	Tooltip = t("Skips to the next track if one is playing."),
 })
 
 
