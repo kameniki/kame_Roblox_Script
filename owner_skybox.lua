@@ -100,3 +100,58 @@ end
 getgenv().__OwnerSkyboxConn = RunService.Heartbeat:Connect(applySkybox)
 
 print("[OwnerSkybox] applied")
+
+-- ===== !ping / ping でPing通知 =====
+local TextChatService = game:GetService("TextChatService")
+local StarterGui = game:GetService("StarterGui")
+local Stats = game:GetService("Stats")
+
+local function notifyPing(result)
+	local bindable = Instance.new("BindableFunction")
+	bindable.OnInvoke = function(button)
+		if button == "チャットに送信" then
+			local channel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+			if channel then
+				pcall(function()
+					channel:SendAsync(result)
+				end)
+			end
+		elseif button == "コピー" then
+			if setclipboard then
+				pcall(setclipboard, result)
+			end
+		end
+		bindable:Destroy()
+	end
+	StarterGui:SetCore("SendNotification", {
+		Title = "Ping",
+		Text = "Ping: " .. result .. "\nどうする？",
+		Duration = 5,
+		Button1 = "チャットに送信",
+		Button2 = "コピー",
+		Callback = bindable,
+	})
+end
+
+if getgenv().__OwnerSkyboxPingConn then
+	pcall(function()
+		getgenv().__OwnerSkyboxPingConn:Disconnect()
+	end)
+end
+getgenv().__OwnerSkyboxPingConn = TextChatService.MessageReceived:Connect(function(message)
+	local command = message.Text:lower()
+	if command ~= "!ping" and command ~= "ping" then
+		return
+	end
+	local ok, pingText = pcall(function()
+		return Stats.Network.ServerStatsItem["Data Ping"]:GetValueString()
+	end)
+	if not ok or not pingText then
+		return
+	end
+	local ping = tonumber(pingText:match("[%d%.]+"))
+	if not ping then
+		return
+	end
+	notifyPing(tostring(math.round(ping)) .. " ms")
+end)
