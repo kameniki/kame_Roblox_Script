@@ -189,6 +189,15 @@ local LOCALES = {
 		["%d sounds to choose from. Type to filter."] = "全%d件。入力すると絞り込めます。",
 		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "選んだサウンドは右のプレビューで再生、コピーでIDをコピーできます。名前のないサウンドは、Marketplaceで名前が分かり次第、出力に表示されます。",
 		["Volume"] = "音量",
+		["Saved tracks"] = "保存済みトラック",
+		["Save"] = "保存",
+		["Delete"] = "削除",
+		["Deleted: "] = "削除しました: ",
+		["Failed to delete: "] = "削除に失敗しました: ",
+		["delfile is not available."] = "delfile が使えません。",
+		["Pick a track to loop it. Pick a track and press Delete to remove it."] = "選んだ曲をループ再生します。選んでDeleteを押すと削除できます。",
+		["Delete the track picked in the dropdown (double-click)"] = "ドロップダウンで選んだ曲を削除（ダブルクリック）",
+		["ON: loop the picked track. OFF: stop."] = "ON: 選んだ曲をループ再生。OFF: 停止。",
 		["Loop"] = "ループ",
 		["When on, the previewed sound repeats."] = "オンにするとプレビューが繰り返し再生されます。",
 		["↻ Reload .son (GitHub)"] = "↻ .sonを再読み込み (GitHub)",
@@ -522,6 +531,15 @@ local LOCALES = {
 		["%d sounds to choose from. Type to filter."] = "총 %d개. 입력하면 필터링됩니다.",
 		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "선택한 사운드는 오른쪽 미리듣기로 재생하고, 복사로 ID를 복사할 수 있습니다. 이름이 없는 사운드는 Marketplace에서 이름을 찾으면 출력에 표시됩니다.",
 		["Volume"] = "볼륨",
+		["Saved tracks"] = "저장된 트랙",
+		["Save"] = "저장",
+		["Delete"] = "삭제",
+		["Deleted: "] = "삭제됨: ",
+		["Failed to delete: "] = "삭제 실패: ",
+		["delfile is not available."] = "delfile을 사용할 수 없습니다.",
+		["Pick a track to loop it. Pick a track and press Delete to remove it."] = "선택한 곡을 반복 재생합니다. 선택 후 Delete를 누르면 삭제됩니다.",
+		["Delete the track picked in the dropdown (double-click)"] = "드롭다운에서 선택한 곡 삭제 (더블 클릭)",
+		["ON: loop the picked track. OFF: stop."] = "ON: 선택한 곡 반복 재생. OFF: 정지.",
 		["Loop"] = "반복 재생",
 		["When on, the previewed sound repeats."] = "켜면 미리듣기 사운드가 반복 재생됩니다.",
 		["↻ Reload .son (GitHub)"] = "↻ .son 다시 불러오기 (GitHub)",
@@ -838,6 +856,15 @@ local LOCALES = {
 		["%d sounds to choose from. Type to filter."] = "共 %d 个。输入即可筛选。",
 		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "用右侧的预览播放所选声音，用复制按钮复制 ID。没有名字的声音在 Marketplace 查到名字后会打印到输出中。",
 		["Volume"] = "音量",
+		["Saved tracks"] = "已保存的曲目",
+		["Save"] = "保存",
+		["Delete"] = "删除",
+		["Deleted: "] = "已删除: ",
+		["Failed to delete: "] = "删除失败: ",
+		["delfile is not available."] = "delfile 不可用。",
+		["Pick a track to loop it. Pick a track and press Delete to remove it."] = "循环播放所选曲目。选中后按 Delete 可删除。",
+		["Delete the track picked in the dropdown (double-click)"] = "删除下拉菜单中所选曲目（双击）",
+		["ON: loop the picked track. OFF: stop."] = "ON: 循环播放所选曲目。OFF: 停止。",
 		["Loop"] = "循环",
 		["When on, the previewed sound repeats."] = "开启后，预览声音会循环播放。",
 		["↻ Reload .son (GitHub)"] = "↻ 重新加载 .son (GitHub)",
@@ -1154,6 +1181,15 @@ local LOCALES = {
 		["%d sounds to choose from. Type to filter."] = "%d sonidos para elegir. Escribe para filtrar.",
 		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Reproduce el sonido seleccionado con Vista previa a la derecha, o cópialo con Copiar. Los sonidos sin nombre se imprimen en la salida cuando se encuentra su nombre en el Marketplace.",
 		["Volume"] = "Volumen",
+		["Saved tracks"] = "Pistas guardadas",
+		["Save"] = "Guardar",
+		["Delete"] = "Eliminar",
+		["Deleted: "] = "Eliminada: ",
+		["Failed to delete: "] = "No se pudo eliminar: ",
+		["delfile is not available."] = "delfile no está disponible.",
+		["Pick a track to loop it. Pick a track and press Delete to remove it."] = "Repite la pista elegida. Elígela y pulsa Delete para eliminarla.",
+		["Delete the track picked in the dropdown (double-click)"] = "Elimina la pista elegida en el menú (doble clic)",
+		["ON: loop the picked track. OFF: stop."] = "ON: repite la pista elegida. OFF: detener.",
 		["Loop"] = "Bucle",
 		["When on, the previewed sound repeats."] = "Cuando está activado, el sonido de vista previa se repite.",
 		["↻ Reload .son (GitHub)"] = "↻ Recargar .son (GitHub)",
@@ -1470,6 +1506,15 @@ local LOCALES = {
 		["%d sounds to choose from. Type to filter."] = "%d sons para escolher. Digite para filtrar.",
 		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Toque o som selecionado com Prévia à direita, ou copie com Copiar. Sons sem nome são impressos na saída quando o nome é encontrado no Marketplace.",
 		["Volume"] = "Volume",
+		["Saved tracks"] = "Faixas salvas",
+		["Save"] = "Salvar",
+		["Delete"] = "Excluir",
+		["Deleted: "] = "Excluída: ",
+		["Failed to delete: "] = "Falha ao excluir: ",
+		["delfile is not available."] = "delfile não está disponível.",
+		["Pick a track to loop it. Pick a track and press Delete to remove it."] = "Repete a faixa escolhida. Escolha e pressione Delete para excluir.",
+		["Delete the track picked in the dropdown (double-click)"] = "Exclui a faixa escolhida no menu (clique duplo)",
+		["ON: loop the picked track. OFF: stop."] = "ON: repete a faixa escolhida. OFF: parar.",
 		["Loop"] = "Repetir",
 		["When on, the previewed sound repeats."] = "Quando ativado, o som da prévia se repete.",
 		["↻ Reload .son (GitHub)"] = "↻ Recarregar .son (GitHub)",
@@ -1786,6 +1831,15 @@ local LOCALES = {
 		["%d sounds to choose from. Type to filter."] = "Всего звуков: %d. Введите текст для фильтра.",
 		["Play the selected sound with Preview on the right, or copy it with Copy. Sounds without a name are printed to the output once their Marketplace name is found."] = "Воспроизведите выбранный звук кнопкой прослушивания справа или скопируйте его. Звуки без названия выводятся в консоль, когда их название находится в Marketplace.",
 		["Volume"] = "Громкость",
+		["Saved tracks"] = "Сохранённые треки",
+		["Save"] = "Сохранить",
+		["Delete"] = "Удалить",
+		["Deleted: "] = "Удалено: ",
+		["Failed to delete: "] = "Не удалось удалить: ",
+		["delfile is not available."] = "delfile недоступен.",
+		["Pick a track to loop it. Pick a track and press Delete to remove it."] = "Повторяет выбранный трек. Выберите и нажмите Delete, чтобы удалить.",
+		["Delete the track picked in the dropdown (double-click)"] = "Удалить выбранный в списке трек (двойной клик)",
+		["ON: loop the picked track. OFF: stop."] = "ON: повтор выбранного трека. OFF: стоп.",
 		["Loop"] = "Зацикливание",
 		["When on, the previewed sound repeats."] = "Когда включено, звук при прослушивании повторяется.",
 		["↻ Reload .son (GitHub)"] = "↻ Перезагрузить .son (GitHub)",
@@ -2018,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.9.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.9.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2694,7 +2748,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.9.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.9.1 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -4796,7 +4850,7 @@ end
 
 -- ドロップダウンで選んだ曲を再生 (ファイル名で指定)
 VisualsAPI.playTrackByName = function(name)
-	if not name or name == "" then return end
+	if not name or name == "" or name == "(no tracks)" then return end
 	local files = getMusicFiles()
 	for i, path in ipairs(files) do
 		if path:match("([^/\\]+)$") == name then
@@ -4833,10 +4887,16 @@ VisualsAPI.deleteTrackByName = function(name)
 			end
 			local ok = pcall(delfile, path)
 			if ok then
-				Library:Notify({ Title = "turtlemusic", Description = t("Deleted: ") .. name, Time = 4 })
-				if Options.MusicTrackSelect then
-					Options.MusicTrackSelect:SetValues(VisualsAPI.musicTrackNames())
+				pcall(delfile, "turtlemusic/.thumbs/" .. name .. ".txt")
+				pcall(delfile, "turtlemusic/.thumbs/" .. name .. ".jpg")
+				for i = #music.playlist, 1, -1 do
+					if music.playlist[i] == path then
+						table.remove(music.playlist, i)
+						if i < music.index then music.index = music.index - 1 end
+					end
 				end
+				Library:Notify({ Title = "turtlemusic", Description = t("Deleted: ") .. name, Time = 4 })
+				VisualsAPI.refreshMusicTrackSelect(nil)
 			else
 				Library:Notify({ Title = "turtlemusic", Description = t("Failed to delete: ") .. name, Time = 4 })
 			end
@@ -4885,6 +4945,32 @@ VisualsAPI.musicTrackNames = function()
 	end
 	if #names == 0 then names = { "(no tracks)" } end
 	return names
+end
+
+-- SetValues alone does not change the dropdown's Value/Display, so after
+-- Save/Delete/auto-refresh the old (possibly deleted) name stayed selected.
+-- Refresh the list and re-select: preferred, else current if it still
+-- exists, else the first track. Selection here never starts playback.
+VisualsAPI.refreshMusicTrackSelect = function(preferred)
+	local dropdown = Options.MusicTrackSelect
+	if not dropdown then return end
+	local names = VisualsAPI.musicTrackNames()
+	dropdown:SetValues(names)
+	local pick = nil
+	if preferred and table.find(names, preferred) then
+		pick = preferred
+	elseif dropdown.Value and table.find(names, dropdown.Value) then
+		pick = dropdown.Value
+	else
+		pick = names[1]
+	end
+	if pick and dropdown.Value ~= pick then
+		VisualsAPI._suppressMusicSelectPlay = true
+		dropdown:SetValue(pick)
+		VisualsAPI._suppressMusicSelectPlay = false
+	else
+		VisualsAPI.showTrackThumb(pick)
+	end
 end
 
 -- URLから曲を追加: 直接の音声URL(mp3/ogg/wav/m4a)はそのまま保存。
@@ -4975,6 +5061,7 @@ VisualsAPI.addMusicFromUrl = function(rawUrl)
 			end
 			VisualsAPI._musicJustAdded = fileName
 			notify(t("Added") .. ": " .. fileName)
+			VisualsAPI.refreshMusicTrackSelect(fileName)
 			music.playlist = {}
 		else
 			notify(t("Failed to save the file."))
@@ -7986,7 +8073,8 @@ MusicBox:AddDropdown("MusicTrackSelect", {
 	Tooltip = t("Pick a track to loop it. Pick a track and press Delete to remove it."),
 	Callback = function(Value)
 		VisualsAPI.showTrackThumb(Value)
-		if Toggles.MusicLoopOne and Toggles.MusicLoopOne.Value then
+		if not VisualsAPI._suppressMusicSelectPlay
+			and Toggles.MusicLoopOne and Toggles.MusicLoopOne.Value then
 			VisualsAPI.playTrackByName(Value)
 		end
 	end,
@@ -8029,8 +8117,7 @@ task.spawn(function()
 			if not current[name] then changed = true end
 		end
 		if changed and Options.MusicTrackSelect then
-			Options.MusicTrackSelect:SetValues(names)
-			VisualsAPI.showTrackThumb(op("MusicTrackSelect"))
+			VisualsAPI.refreshMusicTrackSelect(nil)
 		end
 		known = current
 		first = false
@@ -8045,10 +8132,20 @@ MusicBox:AddToggle("MusicLoopOne", {
 	Tooltip = t("ON: loop the picked track. OFF: stop."),
 	Default = false,
 	Callback = function(Value)
-		music.loopOne = Value
+		if VisualsAPI._suppressMusicLoopCallback then return end
 		if Value then
-			VisualsAPI.playTrackByName(op("MusicTrackSelect"))
+			local selected = op("MusicTrackSelect")
+			if not selected or selected == "" or selected == "(no tracks)" then
+				VisualsAPI._suppressMusicLoopCallback = true
+				Toggles.MusicLoopOne:SetValue(false)
+				VisualsAPI._suppressMusicLoopCallback = false
+				Library:Notify({ Title = "turtlemusic", Description = t("No music files found in the turtlemusic folder."), Time = 4 })
+				return
+			end
+			music.loopOne = true
+			VisualsAPI.playTrackByName(selected)
 		else
+			music.loopOne = false
 			stopMusic()
 			if Toggles.MusicToggle and Toggles.MusicToggle.Value then
 				Toggles.MusicToggle:SetValue(false)
