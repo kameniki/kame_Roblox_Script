@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.11.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.11.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2799,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.1 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -8938,9 +8938,9 @@ ChatBox:AddButton({
 
 
 -- ===== Beta: Debug report (console + executor + UNC, base64 -> pastefy) =====
-local DebugBox = Tabs.Beta:AddRightGroupbox(t("Debug"), "bug")
+local DebugBox = (Tabs.Beta or Tabs.Misc):AddRightGroupbox(t("Debug"), "bug")
 
-local function b64encode(data)
+VisualsAPI._b64encode = function(data)
 	local chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 	local out = {}
 	for i = 1, #data, 3 do
@@ -8954,7 +8954,7 @@ local function b64encode(data)
 	return table.concat(out)
 end
 
-local UNC_CHECKS = {
+VisualsAPI._UNC_CHECKS = {
 	"writefile", "readfile", "appendfile", "isfile", "delfile", "listfiles",
 	"makefolder", "isfolder", "delfolder", "getcustomasset", "loadstring",
 	"getgenv", "gethui", "getgc", "getinstances", "getnilinstances",
@@ -8970,7 +8970,7 @@ local UNC_CHECKS = {
 	"sethiddenproperty", "setsimulationradius", "isnetworkowner",
 }
 
-local function buildDebugReport()
+VisualsAPI._buildDebugReport = function()
 	local lines = {}
 	local name, version = "unknown", "unknown"
 	if identifyexecutor then
@@ -8984,7 +8984,7 @@ local function buildDebugReport()
 	lines[#lines + 1] = ""
 	local passed = 0
 	local results = {}
-	for _, fn in ipairs(UNC_CHECKS) do
+	for _, fn in ipairs(VisualsAPI._UNC_CHECKS) do
 		local ok = false
 		local v = nil
 		pcall(function() v = getgenv()[fn] end)
@@ -8993,7 +8993,7 @@ local function buildDebugReport()
 		if ok then passed = passed + 1 end
 		results[#results + 1] = (ok and "[PASS] " or "[FAIL] ") .. fn
 	end
-	lines[#lines + 1] = string.format("UNC: %d/%d (%.0f%%)", passed, #UNC_CHECKS, passed / #UNC_CHECKS * 100)
+	lines[#lines + 1] = string.format("UNC: %d/%d (%.0f%%)", passed, #VisualsAPI._UNC_CHECKS, passed / #VisualsAPI._UNC_CHECKS * 100)
 	for _, r in ipairs(results) do lines[#lines + 1] = r end
 	lines[#lines + 1] = ""
 	lines[#lines + 1] = "===== Console ====="
@@ -9015,14 +9015,15 @@ DebugBox:AddButton({
 	Tooltip = t("Collects console output, executor name/version and UNC results, base64-encodes and uploads to pastefy, then copies the link."),
 	Func = function()
 		task.spawn(function()
+			local outerOk, outerErr = pcall(function()
 			local req = (syn and syn.request) or http_request or request or (http and http.request)
 			if not req then
 				Library:Notify({ Title = "Beta", Description = t("HTTP requests are not supported by this executor."), Time = 5 })
 				return
 			end
 			Library:Notify({ Title = "Beta", Description = t("Uploading debug report..."), Time = 3 })
-			local report = buildDebugReport()
-			local encoded = b64encode(report)
+			local report = VisualsAPI._buildDebugReport()
+			local encoded = VisualsAPI._b64encode(report)
 			local ok, res = pcall(req, {
 				Url = "https://pastefy.app/api/v2/paste",
 				Method = "POST",
@@ -9047,6 +9048,11 @@ DebugBox:AddButton({
 				Library:Notify({ Title = "Beta", Description = t("Debug report uploaded and link copied: ") .. link, Time = 6 })
 			else
 				Library:Notify({ Title = "Beta", Description = t("Debug report upload failed."), Time = 5 })
+			end
+			end)
+			if not outerOk then
+				Library:Notify({ Title = "Beta", Description = tostring(outerErr), Time = 8 })
+				warn("[BeijingVisuals] debug report error: " .. tostring(outerErr))
 			end
 		end)
 	end,
