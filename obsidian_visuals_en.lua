@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.15.1 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.16.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.15.1"
+	local CURRENT_VERSION = "V4.16.0"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.15.1 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.16.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9206,11 +9206,11 @@ do
 			local root = char and char:FindFirstChild("HumanoidRootPart")
 			local startCF = root and (root.CFrame * CFrame.new(0, 6, 8)) or camera.CFrame
 
-			-- Drone model from Roblox (CosmicDrone asset), fallback to built model
+			-- Drone model from Roblox Toolbox ("Drone" by Roblox, asset 980213529)
 			local drone = nil
 			local rotors = {}
 			pcall(function()
-				local objs = game:GetObjects("rbxassetid://13386676607")
+				local objs = game:GetObjects("rbxassetid://980213529")
 				if objs and objs[1] then
 					if objs[1]:IsA("Model") then
 						drone = objs[1]
@@ -9254,49 +9254,8 @@ do
 				drone:PivotTo(startCF)
 				drone.Parent = workspace
 			else
-			drone = Instance.new("Model")
-			drone.Name = "BeijingDrone"
-			local function part(name, size, cf, color, shape)
-				local p = Instance.new("Part")
-				p.Name = name
-				p.Size = size
-				p.CFrame = cf
-				p.Color = color
-				p.Material = Enum.Material.SmoothPlastic
-				p.Anchored = true
-				p.CanCollide = false
-				p.CanQuery = false
-				p.CanTouch = false
-				if shape then p.Shape = shape end
-				p.Parent = drone
-				return p
-			end
-			local body = part("Body", Vector3.new(1.4, 0.35, 1.4), startCF, Color3.fromRGB(25, 25, 25))
-			part("Top", Vector3.new(0.8, 0.25, 0.8), startCF * CFrame.new(0, 0.3, 0), Color3.fromRGB(255, 153, 0))
-			part("Eye", Vector3.new(0.45, 0.45, 0.45), startCF * CFrame.new(0, -0.25, -0.6), Color3.fromRGB(10, 10, 10), Enum.PartType.Ball)
-			part("Lens", Vector3.new(0.22, 0.22, 0.22), startCF * CFrame.new(0, -0.25, -0.85), Color3.fromRGB(80, 180, 255), Enum.PartType.Ball)
-			for _, sx in ipairs({ -1, 1 }) do
-				for _, sz in ipairs({ -1, 1 }) do
-					part("Arm", Vector3.new(1.1, 0.12, 0.18),
-						startCF * CFrame.new(sx * 0.85, 0.1, sz * 0.85) * CFrame.Angles(0, math.rad(sx * sz * 45), 0),
-						Color3.fromRGB(40, 40, 40))
-					local motor = part("Motor", Vector3.new(0.3, 0.3, 0.3),
-						startCF * CFrame.new(sx * 1.25, 0.25, sz * 1.25), Color3.fromRGB(60, 60, 60), Enum.PartType.Cylinder)
-					local blade = part("Rotor", Vector3.new(1.5, 0.04, 0.16),
-						startCF * CFrame.new(sx * 1.25, 0.45, sz * 1.25), Color3.fromRGB(200, 200, 200))
-					blade.Transparency = 0.35
-					rotors[#rotors + 1] = { blade = blade, offset = CFrame.new(sx * 1.25, 0.45, sz * 1.25), dir = sx * sz }
-					part("Leg", Vector3.new(0.1, 0.5, 0.1),
-						startCF * CFrame.new(sx * 0.5, -0.4, sz * 0.5), Color3.fromRGB(40, 40, 40))
-				end
-			end
-			local light = Instance.new("PointLight")
-			light.Color = Color3.fromRGB(255, 153, 0)
-			light.Brightness = 1.2
-			light.Range = 12
-			light.Parent = body
-			drone.PrimaryPart = body
-			drone.Parent = workspace
+				Library:Notify({ Title = "Drone Freecam", Description = "Failed to load drone model from Toolbox.", Time = 5 })
+				return
 			end
 
 			local yaw, pitch = startCF:ToEulerAnglesYXZ()
