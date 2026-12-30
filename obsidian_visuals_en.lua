@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.14.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.15.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2253,6 +2253,70 @@ MenuGroup:AddLabel(t("Menu bind")):AddKeyPicker("MenuKeybind", {
 MenuGroup:AddButton(t("Unload"), function()
 	Library:Unload()
 end)
+
+
+-- ===== Update checker =====
+do
+	local CURRENT_VERSION = "V4.15.0"
+	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
+	local function parseVersion(v)
+		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
+		if not a then return nil end
+		return tonumber(a) * 1000000 + tonumber(b) * 1000 + tonumber(c)
+	end
+	local function fetchLatest()
+		local ok, src = pcall(function()
+			return game:HttpGet(RAW_URL .. "?t=" .. tostring(os.time()))
+		end)
+		if not ok or type(src) ~= "string" then return nil, nil end
+		local ver = src:match("Beijing visuals | (V%d+%.%d+%.%d+)")
+		return ver, src
+	end
+	local function checkForUpdate(manual)
+		task.spawn(function()
+			local ver, src = fetchLatest()
+			if not ver then
+				if manual then Library:Notify({ Title = "Update", Description = "Update check failed.", Time = 4 }) end
+				return
+			end
+			local latest, current = parseVersion(ver), parseVersion(CURRENT_VERSION)
+			if latest and current and latest > current then
+				VisualsAPI._pendingUpdate = src
+				Library:Notify({ Title = "Update", Description = "New version " .. ver .. " is available. Use Apply Update in Misc.", Time = 8 })
+			elseif manual then
+				Library:Notify({ Title = "Update", Description = "You are on the latest version (" .. CURRENT_VERSION .. ").", Time = 4 })
+			end
+		end)
+	end
+	MenuGroup:AddButton({
+		Text = "Check for Updates",
+		Func = function() checkForUpdate(true) end,
+	})
+	MenuGroup:AddButton({
+		Text = "Apply Update",
+		Tooltip = "Downloads the latest version and reloads the script.",
+		Func = function()
+			task.spawn(function()
+				local ver, src = fetchLatest()
+				if not src then
+					Library:Notify({ Title = "Update", Description = "Download failed.", Time = 4 })
+					return
+				end
+				if ver == CURRENT_VERSION then
+					Library:Notify({ Title = "Update", Description = "Already on " .. CURRENT_VERSION .. ".", Time = 4 })
+					return
+				end
+				Library:Notify({ Title = "Update", Description = "Updating to " .. tostring(ver) .. "...", Time = 3 })
+				task.wait(0.5)
+				pcall(function() Library:Unload() end)
+				task.wait(0.3)
+				local fn = loadstring(src)
+				if fn then fn() end
+			end)
+		end,
+	})
+	task.delay(3, function() checkForUpdate(false) end)
+end
 
 Library.ToggleKeybind = Options.MenuKeybind
 
@@ -2799,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.14.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.15.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
