@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.13.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.14.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2799,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.13.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.14.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9142,8 +9142,35 @@ do
 			local root = char and char:FindFirstChild("HumanoidRootPart")
 			local startCF = root and (root.CFrame * CFrame.new(0, 6, 8)) or camera.CFrame
 
-			-- Build drone model (local only)
-			local drone = Instance.new("Model")
+			-- Drone model from Roblox (CosmicDrone asset), fallback to built model
+			local drone = nil
+			local rotors = {}
+			pcall(function()
+				local objs = game:GetObjects("rbxassetid://13386676607")
+				if objs and objs[1] then
+					drone = objs[1]
+				end
+			end)
+			if drone then
+				drone.Name = "BeijingDrone"
+				for _, d in ipairs(drone:GetDescendants()) do
+					if d:IsA("BaseScript") or d:IsA("ModuleScript") then
+						d:Destroy()
+					elseif d:IsA("BasePart") then
+						d.Anchored = true
+						d.CanCollide = false
+						d.CanQuery = false
+						d.CanTouch = false
+					end
+				end
+				local okScale, _, size = pcall(function() return drone:GetBoundingBox() end)
+				if okScale and size and size.Magnitude > 0 then
+					pcall(function() drone:ScaleTo(4 / math.max(size.X, size.Z)) end)
+				end
+				drone:PivotTo(startCF)
+				drone.Parent = workspace
+			else
+			drone = Instance.new("Model")
 			drone.Name = "BeijingDrone"
 			local function part(name, size, cf, color, shape)
 				local p = Instance.new("Part")
@@ -9164,7 +9191,6 @@ do
 			part("Top", Vector3.new(0.8, 0.25, 0.8), startCF * CFrame.new(0, 0.3, 0), Color3.fromRGB(255, 153, 0))
 			part("Eye", Vector3.new(0.45, 0.45, 0.45), startCF * CFrame.new(0, -0.25, -0.6), Color3.fromRGB(10, 10, 10), Enum.PartType.Ball)
 			part("Lens", Vector3.new(0.22, 0.22, 0.22), startCF * CFrame.new(0, -0.25, -0.85), Color3.fromRGB(80, 180, 255), Enum.PartType.Ball)
-			local rotors = {}
 			for _, sx in ipairs({ -1, 1 }) do
 				for _, sz in ipairs({ -1, 1 }) do
 					part("Arm", Vector3.new(1.1, 0.12, 0.18),
@@ -9187,6 +9213,7 @@ do
 			light.Parent = body
 			drone.PrimaryPart = body
 			drone.Parent = workspace
+			end
 
 			local yaw, pitch = startCF:ToEulerAnglesYXZ()
 			local pos = startCF.Position
@@ -9218,9 +9245,6 @@ do
 				b.Parent = gui
 				return b
 			end
-			local stickBase = mkButton("", UDim2.new(0, 110, 1, -130), UDim2.fromOffset(130, 130))
-			local stickKnob = mkButton("", UDim2.new(0, 110, 1, -130), UDim2.fromOffset(56, 56))
-			stickKnob.BackgroundColor3 = Color3.fromRGB(255, 153, 0)
 			local upBtn = mkButton("▲", UDim2.new(1, -70, 1, -190), UDim2.fromOffset(64, 64))
 			local downBtn = mkButton("▼", UDim2.new(1, -70, 1, -110), UDim2.fromOffset(64, 64))
 			local boostBtn = mkButton("»", UDim2.new(1, -150, 1, -110), UDim2.fromOffset(64, 64))
@@ -9230,18 +9254,12 @@ do
 			gui.Parent = parent or LocalPlayer:WaitForChild("PlayerGui")
 			if not UIS.TouchEnabled then gui.Enabled = false end
 
-			local stickTouch = nil
-			conns[#conns + 1] = stickBase.InputBegan:Connect(function(input)
-				if input.UserInputType == Enum.UserInputType.Touch then stickTouch = input end
+			local controls = nil
+			pcall(function()
+				controls = require(LocalPlayer.PlayerScripts.PlayerModule):GetControls()
 			end)
 			conns[#conns + 1] = UIS.InputChanged:Connect(function(input)
-				if stickTouch and input == stickTouch then
-					local center = stickBase.AbsolutePosition + stickBase.AbsoluteSize / 2
-					local delta = Vector2.new(input.Position.X, input.Position.Y) - center
-					if delta.Magnitude > 48 then delta = delta.Unit * 48 end
-					stickVec = delta / 48
-					stickKnob.Position = UDim2.new(0, 110 + delta.X, 1, -130 + delta.Y)
-				elseif dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+				if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
 					if lastDrag then
 						local d = Vector2.new(input.Position.X, input.Position.Y) - lastDrag
 						yaw = yaw - d.X * 0.005
@@ -9251,11 +9269,6 @@ do
 				end
 			end)
 			conns[#conns + 1] = UIS.InputEnded:Connect(function(input)
-				if stickTouch and input == stickTouch then
-					stickTouch = nil
-					stickVec = Vector2.zero
-					stickKnob.Position = UDim2.new(0, 110, 1, -130)
-				end
 				if input.UserInputType == Enum.UserInputType.MouseButton2 or input.UserInputType == Enum.UserInputType.Touch then
 					dragging = false
 					lastDrag = nil
@@ -9295,14 +9308,16 @@ do
 			conns[#conns + 1] = RS.RenderStepped:Connect(function(dt)
 				local cf = CFrame.new(pos) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0)
 				local move = Vector3.zero
-				if keys[Enum.KeyCode.W] then move += cf.LookVector end
-				if keys[Enum.KeyCode.S] then move -= cf.LookVector end
-				if keys[Enum.KeyCode.A] then move -= cf.RightVector end
-				if keys[Enum.KeyCode.D] then move += cf.RightVector end
 				if keys[Enum.KeyCode.E] or keys[Enum.KeyCode.Space] then move += Vector3.yAxis end
 				if keys[Enum.KeyCode.Q] or keys[Enum.KeyCode.LeftControl] then move -= Vector3.yAxis end
-				if stickVec.Magnitude > 0.08 then
-					move += cf.LookVector * -stickVec.Y + cf.RightVector * stickVec.X
+				if controls then
+					local okMv, mv = pcall(function() return controls:GetMoveVector() end)
+					if okMv and mv and mv.Magnitude > 0.08 then
+						stickVec = Vector2.new(mv.X, mv.Z)
+						move += cf.RightVector * mv.X - cf.LookVector * mv.Z
+					else
+						stickVec = Vector2.zero
+					end
 				end
 				if vertInput ~= 0 then move += Vector3.yAxis * vertInput end
 				local speed = (keys[Enum.KeyCode.LeftShift] or boostHeld) and 90 or 32
