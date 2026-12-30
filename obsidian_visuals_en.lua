@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.17.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.17.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.17.0"
+	local CURRENT_VERSION = "V4.17.1"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.1 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9359,12 +9359,28 @@ do
 			hold(downBtn, function() vertInput = -1 end, function() if vertInput == -1 then vertInput = 0 end end)
 			hold(boostBtn, function() boostHeld = true end, function() boostHeld = false end)
 
+			-- Freeze the real character while droning
+			local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+			local prevWalk, prevJump, prevRotate, prevAnchored
+			if humanoid then
+				prevWalk, prevJump, prevRotate = humanoid.WalkSpeed, humanoid.JumpPower, humanoid.AutoRotate
+				humanoid.WalkSpeed = 0
+				humanoid.JumpPower = 0
+				humanoid.AutoRotate = false
+			end
+			if root then
+				prevAnchored = root.Anchored
+				root.Anchored = true
+			end
 			local prevCamType = camera.CameraType
 			local prevSubject = camera.CameraSubject
 			camera.CameraType = Enum.CameraType.Scriptable
 
 			local spin = 0
-			conns[#conns + 1] = RS.RenderStepped:Connect(function(dt)
+			local smoothPos = pos
+			local smoothYaw, smoothPitch = yaw, pitch
+			RS:BindToRenderStep("BeijingDrone", Enum.RenderPriority.Camera.Value + 1, function(dt)
+				dt = math.min(dt, 1 / 30)
 				local cf = CFrame.new(pos) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0)
 				local move = Vector3.zero
 				if keys[Enum.KeyCode.E] or keys[Enum.KeyCode.Space] then move += Vector3.yAxis end
@@ -9384,21 +9400,32 @@ do
 					pos += move.Unit * speed * dt
 				end
 				spin += dt * 45
+				local alpha = 1 - math.exp(-dt * 14)
+				smoothPos = smoothPos:Lerp(pos, alpha)
+				smoothYaw += (yaw - smoothYaw) * alpha
+				smoothPitch += (pitch - smoothPitch) * alpha
 				local tilt = CFrame.Angles(math.clamp(-stickVec.Y, -1, 1) * 0.18, 0, math.clamp(-stickVec.X, -1, 1) * 0.18)
-				local droneCF = CFrame.new(pos) * CFrame.Angles(0, yaw, 0) * tilt
+				local droneCF = CFrame.new(smoothPos) * CFrame.Angles(0, smoothYaw, 0) * tilt
 				drone:PivotTo(droneCF)
 				for _, r in ipairs(rotors) do
 					r.blade.CFrame = droneCF * r.offset * CFrame.Angles(0, spin * r.dir, 0)
 				end
-				camera.CFrame = CFrame.new(pos + Vector3.new(0, 1.6, 0)) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0) * CFrame.new(0, 0, 7)
+				camera.CFrame = CFrame.new(smoothPos + Vector3.new(0, 1.6, 0)) * CFrame.Angles(0, smoothYaw, 0) * CFrame.Angles(smoothPitch, 0, 0) * CFrame.new(0, 0, 7)
 			end)
 
 			VisualsAPI._droneCleanup = function()
+				pcall(function() RS:UnbindFromRenderStep("BeijingDrone") end)
 				for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
 				drone:Destroy()
 				gui:Destroy()
 				camera.CameraType = prevCamType
 				if prevSubject then camera.CameraSubject = prevSubject end
+				if humanoid then
+					humanoid.WalkSpeed = prevWalk or 16
+					humanoid.JumpPower = prevJump or 50
+					humanoid.AutoRotate = prevRotate ~= false
+				end
+				if root and prevAnchored ~= nil then root.Anchored = prevAnchored end
 			end
 			Library:Notify({ Title = "Drone Freecam", Description = "WASD/QE + drag, or stick + drag", Time = 4 })
 		end,
