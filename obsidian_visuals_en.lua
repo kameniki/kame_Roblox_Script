@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.17.1 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.17.2 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.17.1"
+	local CURRENT_VERSION = "V4.17.2"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.1 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.2 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9267,6 +9267,17 @@ do
 				if okScale and size and size.Magnitude > 0 then
 					pcall(function() drone:ScaleTo(4 / math.max(size.X, size.Z)) end)
 				end
+				-- Recenter: shift parts so bounding-box center sits on the pivot
+				local bbCF = drone:GetBoundingBox()
+				local pivotCF = drone:GetPivot()
+				local shift = pivotCF:ToObjectSpace(bbCF).Position
+				if shift.Magnitude > 0.01 then
+					for _, d in ipairs(drone:GetDescendants()) do
+						if d:IsA("BasePart") then
+							d.CFrame = d.CFrame - pivotCF:VectorToWorldSpace(shift)
+						end
+					end
+				end
 				drone:PivotTo(startCF)
 				drone.Parent = workspace
 			else
@@ -9279,6 +9290,7 @@ do
 			local keys = {}
 			local conns = {}
 			local dragging = false
+			local dragInput = nil
 			local lastDrag = nil
 			local stickVec = Vector2.zero
 			local vertInput = 0
@@ -9318,9 +9330,10 @@ do
 				controls = require(LocalPlayer.PlayerScripts.PlayerModule):GetControls()
 			end)
 			conns[#conns + 1] = UIS.InputChanged:Connect(function(input)
-				if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+				if dragging and (input == dragInput or input.UserInputType == Enum.UserInputType.MouseMovement) then
 					if lastDrag then
 						local d = Vector2.new(input.Position.X, input.Position.Y) - lastDrag
+						d = Vector2.new(math.clamp(d.X, -60, 60), math.clamp(d.Y, -60, 60))
 						yaw = yaw - d.X * 0.005
 						pitch = math.clamp(pitch - d.Y * 0.005, -1.4, 1.4)
 					end
@@ -9328,17 +9341,20 @@ do
 				end
 			end)
 			conns[#conns + 1] = UIS.InputEnded:Connect(function(input)
-				if input.UserInputType == Enum.UserInputType.MouseButton2 or input.UserInputType == Enum.UserInputType.Touch then
+				if input == dragInput then
 					dragging = false
+					dragInput = nil
 					lastDrag = nil
 				end
 			end)
 			conns[#conns + 1] = UIS.InputBegan:Connect(function(input, processed)
 				if input.UserInputType == Enum.UserInputType.MouseButton2 then
 					dragging = true
+					dragInput = input
 					lastDrag = Vector2.new(input.Position.X, input.Position.Y)
-				elseif input.UserInputType == Enum.UserInputType.Touch and input.Position.X > camera.ViewportSize.X * 0.45 then
+				elseif input.UserInputType == Enum.UserInputType.Touch and not dragging and input.Position.X > camera.ViewportSize.X * 0.45 then
 					dragging = true
+					dragInput = input
 					lastDrag = Vector2.new(input.Position.X, input.Position.Y)
 				elseif input.UserInputType == Enum.UserInputType.Keyboard then
 					keys[input.KeyCode] = true
@@ -9402,7 +9418,8 @@ do
 				spin += dt * 45
 				local alpha = 1 - math.exp(-dt * 14)
 				smoothPos = smoothPos:Lerp(pos, alpha)
-				smoothYaw += (yaw - smoothYaw) * alpha
+				local yawDiff = (yaw - smoothYaw + math.pi) % (math.pi * 2) - math.pi
+				smoothYaw += yawDiff * alpha
 				smoothPitch += (pitch - smoothPitch) * alpha
 				local tilt = CFrame.Angles(math.clamp(-stickVec.Y, -1, 1) * 0.18, 0, math.clamp(-stickVec.X, -1, 1) * 0.18)
 				local droneCF = CFrame.new(smoothPos) * CFrame.Angles(0, smoothYaw, 0) * tilt
