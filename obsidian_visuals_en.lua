@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.11.6 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.12.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2799,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.6 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.12.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9059,6 +9059,66 @@ DebugBox:AddButton({
 	end,
 })
 
+end
+
+
+-- ===== Beta: 67 mode =====
+do
+	local FunBox = (Tabs.Beta or Tabs.Misc):AddRightGroupbox("67 Mode", "sparkles")
+	FunBox:AddToggle("Mode67Toggle", {
+		Text = "67 Mode",
+		Default = false,
+		Tooltip = "very good very real very true sigma ultra aura 6767+",
+		Callback = function(Value)
+			if VisualsAPI._mode67Gui then
+				VisualsAPI._mode67Gui:Destroy()
+				VisualsAPI._mode67Gui = nil
+			end
+			if VisualsAPI._mode67Conn then
+				VisualsAPI._mode67Conn:Disconnect()
+				VisualsAPI._mode67Conn = nil
+			end
+			if not Value then return end
+			local gui = Instance.new("ScreenGui")
+			gui.Name = "Mode67"
+			gui.ResetOnSpawn = false
+			gui.IgnoreGuiInset = true
+			local label = Instance.new("TextLabel")
+			label.BackgroundTransparency = 1
+			label.AnchorPoint = Vector2.new(0.5, 1)
+			label.Position = UDim2.new(0.5, 0, 1, -90)
+			label.Size = UDim2.fromOffset(600, 90)
+			label.Font = Enum.Font.FredokaOne
+			label.Text = "67"
+			label.TextSize = 72
+			label.TextColor3 = Color3.fromRGB(255, 153, 0)
+			label.TextStrokeTransparency = 0.4
+			label.Parent = gui
+			local sub = Instance.new("TextLabel")
+			sub.BackgroundTransparency = 1
+			sub.AnchorPoint = Vector2.new(0.5, 1)
+			sub.Position = UDim2.new(0.5, 0, 1, -55)
+			sub.Size = UDim2.fromOffset(800, 30)
+			sub.Font = Enum.Font.FredokaOne
+			sub.Text = "very good very real very true sigma ultra aura 6767+ very very Pro and hacker"
+			sub.TextSize = 18
+			sub.TextColor3 = Color3.fromRGB(255, 255, 255)
+			sub.TextStrokeTransparency = 0.4
+			sub.Parent = gui
+			local parent = nil
+			pcall(function() parent = gethui and gethui() end)
+			gui.Parent = parent or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+			VisualsAPI._mode67Gui = gui
+			local t0 = tick()
+			VisualsAPI._mode67Conn = game:GetService("RunService").RenderStepped:Connect(function()
+				local t = tick() - t0
+				label.TextSize = 72 + math.sin(t * 4) * 10
+				label.Rotation = math.sin(t * 2) * 4
+				label.TextColor3 = Color3.fromHSV((t * 0.15) % 1, 0.85, 1)
+			end)
+			Library:Notify({ Title = "67 Mode", Description = "sigma ultra aura 6767+", Time = 4 })
+		end,
+	})
 end
 
 function Intro.preview(name)
