@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.12.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.13.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2799,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.12.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.13.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9121,7 +9121,218 @@ do
 	})
 end
 
+-- ===== Character: Drone Freecam (PC + mobile) =====
+do
+	local DroneBox = Tabs.Character:AddRightGroupbox("Drone Freecam", "eye")
+	DroneBox:AddToggle("DroneFreecamToggle", {
+		Text = "Drone Freecam",
+		Default = false,
+		Tooltip = "PC: WASD + Q/E, Shift boost, drag mouse to look. Mobile: left stick to move, drag right side to look, buttons for up/down.",
+		Callback = function(Value)
+			local UIS = game:GetService("UserInputService")
+			local RS = game:GetService("RunService")
+			local camera = workspace.CurrentCamera
+			if VisualsAPI._droneCleanup then
+				VisualsAPI._droneCleanup()
+				VisualsAPI._droneCleanup = nil
+			end
+			if not Value then return end
+
+			local char = LocalPlayer.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local startCF = root and (root.CFrame * CFrame.new(0, 6, 8)) or camera.CFrame
+
+			-- Build drone model (local only)
+			local drone = Instance.new("Model")
+			drone.Name = "BeijingDrone"
+			local function part(name, size, cf, color, shape)
+				local p = Instance.new("Part")
+				p.Name = name
+				p.Size = size
+				p.CFrame = cf
+				p.Color = color
+				p.Material = Enum.Material.SmoothPlastic
+				p.Anchored = true
+				p.CanCollide = false
+				p.CanQuery = false
+				p.CanTouch = false
+				if shape then p.Shape = shape end
+				p.Parent = drone
+				return p
+			end
+			local body = part("Body", Vector3.new(1.4, 0.35, 1.4), startCF, Color3.fromRGB(25, 25, 25))
+			part("Top", Vector3.new(0.8, 0.25, 0.8), startCF * CFrame.new(0, 0.3, 0), Color3.fromRGB(255, 153, 0))
+			part("Eye", Vector3.new(0.45, 0.45, 0.45), startCF * CFrame.new(0, -0.25, -0.6), Color3.fromRGB(10, 10, 10), Enum.PartType.Ball)
+			part("Lens", Vector3.new(0.22, 0.22, 0.22), startCF * CFrame.new(0, -0.25, -0.85), Color3.fromRGB(80, 180, 255), Enum.PartType.Ball)
+			local rotors = {}
+			for _, sx in ipairs({ -1, 1 }) do
+				for _, sz in ipairs({ -1, 1 }) do
+					part("Arm", Vector3.new(1.1, 0.12, 0.18),
+						startCF * CFrame.new(sx * 0.85, 0.1, sz * 0.85) * CFrame.Angles(0, math.rad(sx * sz * 45), 0),
+						Color3.fromRGB(40, 40, 40))
+					local motor = part("Motor", Vector3.new(0.3, 0.3, 0.3),
+						startCF * CFrame.new(sx * 1.25, 0.25, sz * 1.25), Color3.fromRGB(60, 60, 60), Enum.PartType.Cylinder)
+					local blade = part("Rotor", Vector3.new(1.5, 0.04, 0.16),
+						startCF * CFrame.new(sx * 1.25, 0.45, sz * 1.25), Color3.fromRGB(200, 200, 200))
+					blade.Transparency = 0.35
+					rotors[#rotors + 1] = { blade = blade, offset = CFrame.new(sx * 1.25, 0.45, sz * 1.25), dir = sx * sz }
+					part("Leg", Vector3.new(0.1, 0.5, 0.1),
+						startCF * CFrame.new(sx * 0.5, -0.4, sz * 0.5), Color3.fromRGB(40, 40, 40))
+				end
+			end
+			local light = Instance.new("PointLight")
+			light.Color = Color3.fromRGB(255, 153, 0)
+			light.Brightness = 1.2
+			light.Range = 12
+			light.Parent = body
+			drone.PrimaryPart = body
+			drone.Parent = workspace
+
+			local yaw, pitch = startCF:ToEulerAnglesYXZ()
+			local pos = startCF.Position
+			local keys = {}
+			local conns = {}
+			local dragging = false
+			local lastDrag = nil
+			local stickVec = Vector2.zero
+			local vertInput = 0
+
+			-- Mobile controls
+			local gui = Instance.new("ScreenGui")
+			gui.Name = "DroneControls"
+			gui.ResetOnSpawn = false
+			local function mkButton(text, posUDim, size)
+				local b = Instance.new("TextButton")
+				b.Text = text
+				b.Font = Enum.Font.FredokaOne
+				b.TextSize = 22
+				b.TextColor3 = Color3.fromRGB(255, 255, 255)
+				b.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+				b.BackgroundTransparency = 0.35
+				b.AnchorPoint = Vector2.new(0.5, 0.5)
+				b.Position = posUDim
+				b.Size = size
+				local c = Instance.new("UICorner")
+				c.CornerRadius = UDim.new(1, 0)
+				c.Parent = b
+				b.Parent = gui
+				return b
+			end
+			local stickBase = mkButton("", UDim2.new(0, 110, 1, -130), UDim2.fromOffset(130, 130))
+			local stickKnob = mkButton("", UDim2.new(0, 110, 1, -130), UDim2.fromOffset(56, 56))
+			stickKnob.BackgroundColor3 = Color3.fromRGB(255, 153, 0)
+			local upBtn = mkButton("▲", UDim2.new(1, -70, 1, -190), UDim2.fromOffset(64, 64))
+			local downBtn = mkButton("▼", UDim2.new(1, -70, 1, -110), UDim2.fromOffset(64, 64))
+			local boostBtn = mkButton("»", UDim2.new(1, -150, 1, -110), UDim2.fromOffset(64, 64))
+			local boostHeld = false
+			local parent = nil
+			pcall(function() parent = gethui and gethui() end)
+			gui.Parent = parent or LocalPlayer:WaitForChild("PlayerGui")
+			if not UIS.TouchEnabled then gui.Enabled = false end
+
+			local stickTouch = nil
+			conns[#conns + 1] = stickBase.InputBegan:Connect(function(input)
+				if input.UserInputType == Enum.UserInputType.Touch then stickTouch = input end
+			end)
+			conns[#conns + 1] = UIS.InputChanged:Connect(function(input)
+				if stickTouch and input == stickTouch then
+					local center = stickBase.AbsolutePosition + stickBase.AbsoluteSize / 2
+					local delta = Vector2.new(input.Position.X, input.Position.Y) - center
+					if delta.Magnitude > 48 then delta = delta.Unit * 48 end
+					stickVec = delta / 48
+					stickKnob.Position = UDim2.new(0, 110 + delta.X, 1, -130 + delta.Y)
+				elseif dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+					if lastDrag then
+						local d = Vector2.new(input.Position.X, input.Position.Y) - lastDrag
+						yaw = yaw - d.X * 0.005
+						pitch = math.clamp(pitch - d.Y * 0.005, -1.4, 1.4)
+					end
+					lastDrag = Vector2.new(input.Position.X, input.Position.Y)
+				end
+			end)
+			conns[#conns + 1] = UIS.InputEnded:Connect(function(input)
+				if stickTouch and input == stickTouch then
+					stickTouch = nil
+					stickVec = Vector2.zero
+					stickKnob.Position = UDim2.new(0, 110, 1, -130)
+				end
+				if input.UserInputType == Enum.UserInputType.MouseButton2 or input.UserInputType == Enum.UserInputType.Touch then
+					dragging = false
+					lastDrag = nil
+				end
+			end)
+			conns[#conns + 1] = UIS.InputBegan:Connect(function(input, processed)
+				if input.UserInputType == Enum.UserInputType.MouseButton2 then
+					dragging = true
+					lastDrag = Vector2.new(input.Position.X, input.Position.Y)
+				elseif input.UserInputType == Enum.UserInputType.Touch and input.Position.X > camera.ViewportSize.X * 0.45 then
+					dragging = true
+					lastDrag = Vector2.new(input.Position.X, input.Position.Y)
+				elseif input.UserInputType == Enum.UserInputType.Keyboard then
+					keys[input.KeyCode] = true
+				end
+			end)
+			conns[#conns + 1] = UIS.InputEnded:Connect(function(input)
+				if input.UserInputType == Enum.UserInputType.Keyboard then
+					keys[input.KeyCode] = nil
+				end
+			end)
+			local function hold(btn, on, off)
+				conns[#conns + 1] = btn.InputBegan:Connect(function(i)
+					if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then on() end
+				end)
+				conns[#conns + 1] = btn.InputEnded:Connect(function() off() end)
+			end
+			hold(upBtn, function() vertInput = 1 end, function() if vertInput == 1 then vertInput = 0 end end)
+			hold(downBtn, function() vertInput = -1 end, function() if vertInput == -1 then vertInput = 0 end end)
+			hold(boostBtn, function() boostHeld = true end, function() boostHeld = false end)
+
+			local prevCamType = camera.CameraType
+			local prevSubject = camera.CameraSubject
+			camera.CameraType = Enum.CameraType.Scriptable
+
+			local spin = 0
+			conns[#conns + 1] = RS.RenderStepped:Connect(function(dt)
+				local cf = CFrame.new(pos) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0)
+				local move = Vector3.zero
+				if keys[Enum.KeyCode.W] then move += cf.LookVector end
+				if keys[Enum.KeyCode.S] then move -= cf.LookVector end
+				if keys[Enum.KeyCode.A] then move -= cf.RightVector end
+				if keys[Enum.KeyCode.D] then move += cf.RightVector end
+				if keys[Enum.KeyCode.E] or keys[Enum.KeyCode.Space] then move += Vector3.yAxis end
+				if keys[Enum.KeyCode.Q] or keys[Enum.KeyCode.LeftControl] then move -= Vector3.yAxis end
+				if stickVec.Magnitude > 0.08 then
+					move += cf.LookVector * -stickVec.Y + cf.RightVector * stickVec.X
+				end
+				if vertInput ~= 0 then move += Vector3.yAxis * vertInput end
+				local speed = (keys[Enum.KeyCode.LeftShift] or boostHeld) and 90 or 32
+				if move.Magnitude > 0 then
+					pos += move.Unit * speed * dt
+				end
+				spin += dt * 45
+				local tilt = CFrame.Angles(math.clamp(-stickVec.Y, -1, 1) * 0.18, 0, math.clamp(-stickVec.X, -1, 1) * 0.18)
+				local droneCF = CFrame.new(pos) * CFrame.Angles(0, yaw, 0) * tilt
+				drone:PivotTo(droneCF)
+				for _, r in ipairs(rotors) do
+					r.blade.CFrame = droneCF * r.offset * CFrame.Angles(0, spin * r.dir, 0)
+				end
+				camera.CFrame = CFrame.new(pos + Vector3.new(0, 1.6, 0)) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0) * CFrame.new(0, 0, 7)
+			end)
+
+			VisualsAPI._droneCleanup = function()
+				for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
+				drone:Destroy()
+				gui:Destroy()
+				camera.CameraType = prevCamType
+				if prevSubject then camera.CameraSubject = prevSubject end
+			end
+			Library:Notify({ Title = "Drone Freecam", Description = "WASD/QE + drag, or stick + drag", Time = 4 })
+		end,
+	})
+end
+
 function Intro.preview(name)
+
 	name = name or "Default"
 	Intro.previewGen = (Intro.previewGen or 0) + 1
 	local gen = Intro.previewGen
