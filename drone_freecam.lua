@@ -25,7 +25,7 @@ local DroneState = {}
 
 local Window = Library:CreateWindow({
 	Title = "Drone Freecam",
-	Footer = "Drone Freecam | V1.1.0 | \u{00A9} 2026 kameniki",
+	Footer = "Drone Freecam | V1.1.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -251,6 +251,14 @@ do
 			if isFirstPerson then
 				LocalPlayer.CameraMode = Enum.CameraMode.Classic
 			end
+			-- First person hides the body via LocalTransparencyModifier; force visible
+			if char then
+				for _, d in ipairs(char:GetDescendants()) do
+					if d:IsA("BasePart") then
+						d.LocalTransparencyModifier = 0
+					end
+				end
+			end
 			local prevFOV = camera.FieldOfView
 			local prevCamType = camera.CameraType
 			local prevSubject = camera.CameraSubject
@@ -292,6 +300,13 @@ do
 					r.blade.CFrame = droneCF * r.offset * CFrame.Angles(0, spin * r.dir, 0)
 				end
 				camera.FieldOfView = 120
+				if char then
+					for _, d in ipairs(char:GetDescendants()) do
+						if d:IsA("BasePart") and d.LocalTransparencyModifier ~= 0 then
+							d.LocalTransparencyModifier = 0
+						end
+					end
+				end
 				camera.CFrame = CFrame.new(smoothPos + Vector3.new(0, 1.6, 0)) * CFrame.Angles(0, smoothYaw, 0) * CFrame.Angles(smoothPitch, 0, 0) * CFrame.new(0, 0, 7)
 			end)
 
