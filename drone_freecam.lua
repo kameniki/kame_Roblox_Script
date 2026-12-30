@@ -25,7 +25,7 @@ local DroneState = {}
 
 local Window = Library:CreateWindow({
 	Title = "Drone Freecam",
-	Footer = "Drone Freecam | V1.0.0 | \u{00A9} 2026 kameniki",
+	Footer = "Drone Freecam | V1.1.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -243,6 +243,15 @@ do
 				prevAnchored = root.Anchored
 				root.Anchored = true
 			end
+			-- If first person, switch to third person first
+			local prevCameraMode = LocalPlayer.CameraMode
+			local head = char and char:FindFirstChild("Head")
+			local isFirstPerson = prevCameraMode == Enum.CameraMode.LockFirstPerson
+				or (head and (camera.CFrame.Position - head.Position).Magnitude < 2)
+			if isFirstPerson then
+				LocalPlayer.CameraMode = Enum.CameraMode.Classic
+			end
+			local prevFOV = camera.FieldOfView
 			local prevCamType = camera.CameraType
 			local prevSubject = camera.CameraSubject
 			camera.CameraType = Enum.CameraType.Scriptable
@@ -282,6 +291,7 @@ do
 				for _, r in ipairs(rotors) do
 					r.blade.CFrame = droneCF * r.offset * CFrame.Angles(0, spin * r.dir, 0)
 				end
+				camera.FieldOfView = 120
 				camera.CFrame = CFrame.new(smoothPos + Vector3.new(0, 1.6, 0)) * CFrame.Angles(0, smoothYaw, 0) * CFrame.Angles(smoothPitch, 0, 0) * CFrame.new(0, 0, 7)
 			end)
 
@@ -305,6 +315,8 @@ do
 					humanoid.AutoRotate = prevRotate ~= false
 				end
 				if root and prevAnchored ~= nil then root.Anchored = prevAnchored end
+				camera.FieldOfView = prevFOV or 70
+				if prevCameraMode then LocalPlayer.CameraMode = prevCameraMode end
 			end
 			Library:Notify({ Title = "Drone Freecam", Description = "WASD/QE + drag, or stick + drag", Time = 4 })
 		end,

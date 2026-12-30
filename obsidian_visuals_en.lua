@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.17.3 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.18.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.17.3"
+	local CURRENT_VERSION = "V4.18.0"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.3 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.18.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9388,6 +9388,15 @@ do
 				prevAnchored = root.Anchored
 				root.Anchored = true
 			end
+			-- If first person, switch to third person first
+			local prevCameraMode = LocalPlayer.CameraMode
+			local head = char and char:FindFirstChild("Head")
+			local isFirstPerson = prevCameraMode == Enum.CameraMode.LockFirstPerson
+				or (head and (camera.CFrame.Position - head.Position).Magnitude < 2)
+			if isFirstPerson then
+				LocalPlayer.CameraMode = Enum.CameraMode.Classic
+			end
+			local prevFOV = camera.FieldOfView
 			local prevCamType = camera.CameraType
 			local prevSubject = camera.CameraSubject
 			camera.CameraType = Enum.CameraType.Scriptable
@@ -9427,6 +9436,7 @@ do
 				for _, r in ipairs(rotors) do
 					r.blade.CFrame = droneCF * r.offset * CFrame.Angles(0, spin * r.dir, 0)
 				end
+				camera.FieldOfView = 120
 				camera.CFrame = CFrame.new(smoothPos + Vector3.new(0, 1.6, 0)) * CFrame.Angles(0, smoothYaw, 0) * CFrame.Angles(smoothPitch, 0, 0) * CFrame.new(0, 0, 7)
 			end)
 
@@ -9450,6 +9460,8 @@ do
 					humanoid.AutoRotate = prevRotate ~= false
 				end
 				if root and prevAnchored ~= nil then root.Anchored = prevAnchored end
+				camera.FieldOfView = prevFOV or 70
+				if prevCameraMode then LocalPlayer.CameraMode = prevCameraMode end
 			end
 			Library:Notify({ Title = "Drone Freecam", Description = "WASD/QE + drag, or stick + drag", Time = 4 })
 		end,
