@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.10.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.11.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2085,7 +2085,8 @@ local Tabs = {
 	Visuals = Window:AddTab(t("Visuals"), "sparkles", t("Wings, halo, trail, shaders, skybox and more.")),
 	Sounds = Window:AddTab(t("Sounds"), "music", t("Hit/kill sounds and turtlemusic.")),
 	Safety = Window:AddTab(t("Safety"), "shield", t("Script analyzer.")),
-	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, peer sync, teleport queue and intro music.")),
+	Misc = Window:AddTab(t("Misc"), "layout-grid", t("Menu, teleport queue and intro music.")),
+	Beta = Window:AddTab("Beta", "flask-conical", t("Beta features and debug tools.")),
 	["UI Settings"] = Window:AddTab(t("UI Settings"), "settings", t("Theme and config settings.")),
 }
 
@@ -2798,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.10.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -8852,7 +8853,7 @@ SkyBox:AddDropdown("SkyboxPreset", {
 	end,
 })
 
-local PeerBox = Tabs.Misc:AddLeftGroupbox(t("Peer Sync"), "network")
+local PeerBox = Tabs.Beta:AddLeftGroupbox(t("Peer Sync"), "network")
 
 PeerBox:AddToggle("PeerSyncToggle", {
 	Text = t("Enable Peer Sync"),
@@ -8914,7 +8915,7 @@ peerState.skyDropdown = PeerBox:AddDropdown("PeerSkyboxSource", {
 	end,
 })
 
-local ChatBox = Tabs.Misc:AddLeftGroupbox(t("Peer Chat"), "message-circle")
+local ChatBox = Tabs.Beta:AddLeftGroupbox(t("Peer Chat"), "message-circle")
 
 peerState.chatLabel = ChatBox:AddLabel({
 	Text = t("No messages yet."),
@@ -8932,6 +8933,122 @@ ChatBox:AddButton({
 	Text = t("Send"),
 	Func = function()
 		sendChat()
+	end,
+})
+
+
+-- ===== Beta: Debug report (console + executor + UNC, base64 -> pastefy) =====
+local DebugBox = Tabs.Beta:AddRightGroupbox(t("Debug"), "bug")
+
+local function b64encode(data)
+	local chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	local out = {}
+	for i = 1, #data, 3 do
+		local a, b, c = string.byte(data, i, i + 2)
+		local n = a * 65536 + (b or 0) * 256 + (c or 0)
+		out[#out + 1] = chars:sub(math.floor(n / 262144) % 64 + 1, math.floor(n / 262144) % 64 + 1)
+		out[#out + 1] = chars:sub(math.floor(n / 4096) % 64 + 1, math.floor(n / 4096) % 64 + 1)
+		out[#out + 1] = b and chars:sub(math.floor(n / 64) % 64 + 1, math.floor(n / 64) % 64 + 1) or "="
+		out[#out + 1] = c and chars:sub(n % 64 + 1, n % 64 + 1) or "="
+	end
+	return table.concat(out)
+end
+
+local UNC_CHECKS = {
+	"writefile", "readfile", "appendfile", "isfile", "delfile", "listfiles",
+	"makefolder", "isfolder", "delfolder", "getcustomasset", "loadstring",
+	"getgenv", "gethui", "getgc", "getinstances", "getnilinstances",
+	"getconnections", "firesignal", "fireclickdetector", "fireproximityprompt",
+	"firetouchinterest", "hookfunction", "hookmetamethod", "newcclosure",
+	"checkcaller", "getnamecallmethod", "getrawmetatable", "setreadonly",
+	"isreadonly", "gethui", "cloneref", "compareinstances", "identifyexecutor",
+	"setclipboard", "queue_on_teleport", "request", "http_request",
+	"getfpscap", "setfpscap", "mouse1click", "keypress", "crypt",
+	"base64encode", "base64decode", "lz4compress", "lz4decompress",
+	"getscriptbytecode", "getscripthash", "decompile", "saveinstance",
+	"getthreadidentity", "setthreadidentity", "gethiddenproperty",
+	"sethiddenproperty", "setsimulationradius", "isnetworkowner",
+}
+
+local function buildDebugReport()
+	local lines = {}
+	local name, version = "unknown", "unknown"
+	if identifyexecutor then
+		local ok, n, v = pcall(identifyexecutor)
+		if ok and n then name, version = tostring(n), tostring(v or "?") end
+	end
+	lines[#lines + 1] = "Beijing visuals debug report"
+	lines[#lines + 1] = "Executor: " .. name
+	lines[#lines + 1] = "Executor version: " .. version
+	lines[#lines + 1] = "PlaceId: " .. tostring(game.PlaceId)
+	lines[#lines + 1] = ""
+	local passed = 0
+	local results = {}
+	for _, fn in ipairs(UNC_CHECKS) do
+		local ok = false
+		local v = nil
+		pcall(function() v = getgenv()[fn] end)
+		if v == nil then pcall(function() v = _G[fn] end) end
+		ok = v ~= nil
+		if ok then passed = passed + 1 end
+		results[#results + 1] = (ok and "[PASS] " or "[FAIL] ") .. fn
+	end
+	lines[#lines + 1] = string.format("UNC: %d/%d (%.0f%%)", passed, #UNC_CHECKS, passed / #UNC_CHECKS * 100)
+	for _, r in ipairs(results) do lines[#lines + 1] = r end
+	lines[#lines + 1] = ""
+	lines[#lines + 1] = "===== Console ====="
+	local ok, history = pcall(function()
+		return game:GetService("LogService"):GetLogHistory()
+	end)
+	if ok and type(history) == "table" then
+		for _, entry in ipairs(history) do
+			lines[#lines + 1] = string.format("[%s] %s", tostring(entry.messageType), tostring(entry.message))
+		end
+	else
+		lines[#lines + 1] = "(console history unavailable)"
+	end
+	return table.concat(lines, "\n")
+end
+
+DebugBox:AddButton({
+	Text = t("Upload Debug Report"),
+	Tooltip = t("Collects console output, executor name/version and UNC results, base64-encodes and uploads to pastefy, then copies the link."),
+	Func = function()
+		task.spawn(function()
+			local req = (syn and syn.request) or http_request or request or (http and http.request)
+			if not req then
+				Library:Notify({ Title = "Beta", Description = t("HTTP requests are not supported by this executor."), Time = 5 })
+				return
+			end
+			Library:Notify({ Title = "Beta", Description = t("Uploading debug report..."), Time = 3 })
+			local report = buildDebugReport()
+			local encoded = b64encode(report)
+			local ok, res = pcall(req, {
+				Url = "https://pastefy.app/api/v2/paste",
+				Method = "POST",
+				Headers = { ["Content-Type"] = "application/json" },
+				Body = HttpService:JSONEncode({
+					type = "PASTE",
+					title = "beijing-visuals-debug",
+					content = encoded,
+					visibility = "UNLISTED",
+				}),
+			})
+			local id = nil
+			if ok and res and res.Body then
+				local dok, decoded = pcall(function() return HttpService:JSONDecode(res.Body) end)
+				if dok and type(decoded) == "table" and type(decoded.paste) == "table" then
+					id = decoded.paste.id
+				end
+			end
+			if id then
+				local link = "https://pastefy.app/" .. id
+				if setclipboard then pcall(setclipboard, link) end
+				Library:Notify({ Title = "Beta", Description = t("Debug report uploaded and link copied: ") .. link, Time = 6 })
+			else
+				Library:Notify({ Title = "Beta", Description = t("Debug report upload failed."), Time = 5 })
+			end
+		end)
 	end,
 })
 
