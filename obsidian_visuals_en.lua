@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.17.2 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.17.3 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.17.2"
+	local CURRENT_VERSION = "V4.17.3"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.2 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.3 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9433,10 +9433,17 @@ do
 			VisualsAPI._droneCleanup = function()
 				pcall(function() RS:UnbindFromRenderStep("BeijingDrone") end)
 				for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
-				drone:Destroy()
-				gui:Destroy()
-				camera.CameraType = prevCamType
-				if prevSubject then camera.CameraSubject = prevSubject end
+				pcall(function() drone:Destroy() end)
+				pcall(function() gui:Destroy() end)
+				-- Always return camera to the real character
+				local curChar = LocalPlayer.Character
+				local curHum = curChar and curChar:FindFirstChildOfClass("Humanoid")
+				camera.CameraType = Enum.CameraType.Custom
+				if curHum then
+					camera.CameraSubject = curHum
+				elseif prevSubject then
+					pcall(function() camera.CameraSubject = prevSubject end)
+				end
 				if humanoid then
 					humanoid.WalkSpeed = prevWalk or 16
 					humanoid.JumpPower = prevJump or 50
