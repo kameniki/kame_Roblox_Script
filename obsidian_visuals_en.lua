@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.9.1 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.10.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2527,15 +2527,16 @@ local function setStreamerMode(on, keepSaved)
 						S.originals[player].displayName = player.DisplayName
 					end)
 				end
+				local mask = (player == LocalPlayer) and "Turtle_Protect" or "hidden"
 				pcall(function()
-					player.Name = "Turtle_Protect"
+					player.Name = mask
 				end)
 				local character = player.Character
 				if character then
 					local humanoid = character:FindFirstChildOfClass("Humanoid")
-					if humanoid and humanoid.DisplayName ~= "Turtle_Protect" then
+					if humanoid and humanoid.DisplayName ~= mask then
 						pcall(function()
-							humanoid.DisplayName = "Turtle_Protect"
+							humanoid.DisplayName = mask
 						end)
 					end
 				end
@@ -2590,6 +2591,55 @@ StreamerBox:AddToggle("StreamerToggle", {
 		setStreamerMode(Value)
 	end,
 })
+
+-- !ping / ping chat command: Ping notification with send-to-chat / copy buttons
+do
+	local TextChatService = game:GetService("TextChatService")
+	local StarterGui = game:GetService("StarterGui")
+	local Stats = game:GetService("Stats")
+	if VisualsAPI._pingConn then
+		pcall(function() VisualsAPI._pingConn:Disconnect() end)
+	end
+	VisualsAPI._pingConn = TextChatService.MessageReceived:Connect(function(message)
+		local command = message.Text:lower()
+		if command ~= "!ping" and command ~= "ping" then
+			return
+		end
+		local ok, pingText = pcall(function()
+			return Stats.Network.ServerStatsItem["Data Ping"]:GetValueString()
+		end)
+		if not ok or not pingText then
+			return
+		end
+		local ping = tonumber(pingText:match("[%d%.]+"))
+		if not ping then
+			return
+		end
+		local result = tostring(math.round(ping)) .. " ms"
+		local bindable = Instance.new("BindableFunction")
+		bindable.OnInvoke = function(button)
+			if button == "チャットに送信" then
+				local channel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+				if channel then
+					pcall(function() channel:SendAsync(result) end)
+				end
+			elseif button == "コピー" then
+				if setclipboard then
+					pcall(setclipboard, result)
+				end
+			end
+			bindable:Destroy()
+		end
+		StarterGui:SetCore("SendNotification", {
+			Title = "Ping",
+			Text = "Ping: " .. result .. "\nどうする？",
+			Duration = 5,
+			Button1 = "チャットに送信",
+			Button2 = "コピー",
+			Callback = bindable,
+		})
+	end)
+end
 
 local DiscordIconLabel = Instance.new("ImageLabel")
 DiscordIconLabel.Name = "DiscordServerIcon"
@@ -2748,7 +2798,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.9.1 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.10.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -7384,7 +7434,12 @@ end
 
 local function addChatLine(name, text)
 	if VisualsAPI.Streamer and VisualsAPI.Streamer.on then
-		name = "Turtle_Protect"
+		local mine = VisualsAPI.Streamer.originals[LocalPlayer]
+		if name == LocalPlayer.Name or (mine and name == mine.name) then
+			name = "Turtle_Protect"
+		else
+			name = "hidden"
+		end
 	end
 	table.insert(peerState.chatLines, name .. ": " .. text)
 	while #peerState.chatLines > 40 do
@@ -7417,7 +7472,7 @@ local function pollChat()
 			if not mine then
 				addChatLine(msg.name or "?", msg.text or "")
 				if peerState.chatPrimed then
-					Library:Notify({ Title = t("Peer Chat"), Description = ((VisualsAPI.Streamer and VisualsAPI.Streamer.on) and "Turtle_Protect" or (msg.name or "?")) .. ": " .. (msg.text or ""), Time = 4 })
+					Library:Notify({ Title = t("Peer Chat"), Description = ((VisualsAPI.Streamer and VisualsAPI.Streamer.on) and "hidden" or (msg.name or "?")) .. ": " .. (msg.text or ""), Time = 4 })
 				end
 			end
 		end
@@ -11306,6 +11361,10 @@ table.insert(vState.connections, RunService.RenderStepped:Connect(function(delta
 end))
 
 function VisualsAPI.Cleanup()
+	if VisualsAPI._pingConn then
+		pcall(function() VisualsAPI._pingConn:Disconnect() end)
+		VisualsAPI._pingConn = nil
+	end
 	for _, conn in ipairs(vState.connections) do
 		conn:Disconnect()
 	end
