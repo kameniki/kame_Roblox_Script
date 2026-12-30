@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.16.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.17.0 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.16.0"
+	local CURRENT_VERSION = "V4.17.0"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.16.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.17.0 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9188,6 +9188,22 @@ end
 -- ===== Character: Drone Freecam (PC + mobile) =====
 do
 	local DroneBox = Tabs.Character:AddRightGroupbox("Drone Freecam", "eye")
+	local DRONE_MODELS = {
+		["Drone (Roblox)"] = 980213529,
+		["Recon Drone"] = 2580028799,
+		["FPV Drone"] = 11723434000,
+		["Camera drone"] = 17183959939,
+		["Recon drone 2"] = 10832548487,
+	}
+	VisualsAPI._droneModelId = VisualsAPI._droneModelId or 980213529
+	DroneBox:AddDropdown("DroneModelDropdown", {
+		Values = { "Drone (Roblox)", "Recon Drone", "FPV Drone", "Camera drone", "Recon drone 2" },
+		Default = "Drone (Roblox)",
+		Text = "Drone Model",
+		Callback = function(Value)
+			VisualsAPI._droneModelId = DRONE_MODELS[Value] or 980213529
+		end,
+	})
 	DroneBox:AddToggle("DroneFreecamToggle", {
 		Text = "Drone Freecam",
 		Default = false,
@@ -9210,7 +9226,7 @@ do
 			local drone = nil
 			local rotors = {}
 			pcall(function()
-				local objs = game:GetObjects("rbxassetid://980213529")
+				local objs = game:GetObjects("rbxassetid://" .. tostring(VisualsAPI._droneModelId or 980213529))
 				if objs and objs[1] then
 					if objs[1]:IsA("Model") then
 						drone = objs[1]
