@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.11.5 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.11.6 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2799,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.5 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.6 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9045,7 +9045,7 @@ DebugBox:AddButton({
 			end
 			if id then
 				local link = "https://pastefy.app/" .. id
-				if setclipboard then pcall(setclipboard, link) end
+				if setclipboard then pcall(setclipboard, id) end
 				Library:Notify({ Title = "Beta", Description = t("Debug report uploaded and link copied: ") .. link, Time = 6 })
 			else
 				Library:Notify({ Title = "Beta", Description = t("Debug report upload failed."), Time = 5 })
