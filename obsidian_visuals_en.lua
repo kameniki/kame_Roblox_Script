@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.15.0 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.15.1 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.15.0"
+	local CURRENT_VERSION = "V4.15.1"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.15.0 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.15.1 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9212,7 +9212,27 @@ do
 			pcall(function()
 				local objs = game:GetObjects("rbxassetid://13386676607")
 				if objs and objs[1] then
-					drone = objs[1]
+					if objs[1]:IsA("Model") then
+						drone = objs[1]
+					else
+						-- Asset root is not a Model (e.g. MaterialVariant): gather its parts
+						local m = Instance.new("Model")
+						for _, obj in ipairs(objs) do
+							if obj:IsA("BasePart") then
+								obj.Parent = m
+							end
+							for _, d in ipairs(obj:GetDescendants()) do
+								if d:IsA("BasePart") then
+									d.Parent = m
+								end
+							end
+						end
+						if #m:GetChildren() > 0 then
+							drone = m
+						else
+							m:Destroy()
+						end
+					end
 				end
 			end)
 			if drone then
