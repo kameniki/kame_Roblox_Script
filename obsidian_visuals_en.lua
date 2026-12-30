@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.11.3 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.11.4 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2799,7 +2799,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.3 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.11.4 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -8938,6 +8938,7 @@ ChatBox:AddButton({
 
 
 -- ===== Beta: Debug report (console + executor + UNC, base64 -> pastefy) =====
+do
 local DebugBox = (Tabs.Beta or Tabs.Misc):AddRightGroupbox(t("Debug"), "bug")
 
 VisualsAPI._b64encode = function(data)
@@ -9057,6 +9058,8 @@ DebugBox:AddButton({
 		end)
 	end,
 })
+
+end
 
 function Intro.preview(name)
 	name = name or "Default"
