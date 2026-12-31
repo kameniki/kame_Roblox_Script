@@ -2072,7 +2072,7 @@ end
 
 local Window = Library:CreateWindow({
 	Title = t("Visuals"),
-	Footer = "Beijing visuals | V4.18.1 | \u{00A9} 2026 kameniki",
+	Footer = "Beijing visuals | V4.18.3 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -2257,7 +2257,7 @@ end)
 
 -- ===== Update checker =====
 do
-	local CURRENT_VERSION = "V4.18.1"
+	local CURRENT_VERSION = "V4.18.3"
 	local RAW_URL = "https://raw.githubusercontent.com/kameniki/kame_Roblox_Script/refs/heads/main/obsidian_visuals_en.lua"
 	local function parseVersion(v)
 		local a, b, c = tostring(v):match("V(%d+)%.(%d+)%.(%d+)")
@@ -2863,7 +2863,7 @@ VisualsAPI.ApplyTurtleSense = function()
 	for _, obj in main:GetDescendants() do
 		if obj:IsA("TextLabel") and obj.Text == t("Visuals") and obj.TextSize == 20 then
 			titleLabel = obj
-		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.18.1 | \u{00A9} 2026 kameniki" then
+		elseif obj:IsA("TextLabel") and obj.Text == "Beijing visuals | V4.18.3 | \u{00A9} 2026 kameniki" then
 			footerLabel = obj
 		elseif obj:IsA("TextBox") and obj.PlaceholderText == "Search.." then
 			searchBox = obj
@@ -9404,6 +9404,22 @@ do
 					end
 				end
 			end
+			-- Respawn during freecam: re-freeze the new body, keep camera on drone
+			conns[#conns + 1] = LocalPlayer.CharacterAdded:Connect(function(newChar)
+				char = newChar
+				root = newChar:WaitForChild("HumanoidRootPart", 5)
+				humanoid = newChar:WaitForChild("Humanoid", 5)
+				if humanoid then
+					humanoid.WalkSpeed = 0
+					humanoid.JumpPower = 0
+					humanoid.AutoRotate = false
+				end
+				if root then root.Anchored = true end
+				for _, d in ipairs(newChar:GetDescendants()) do
+					if d:IsA("BasePart") then d.LocalTransparencyModifier = 0 end
+				end
+				camera.CameraType = Enum.CameraType.Scriptable
+			end)
 			local prevFOV = camera.FieldOfView
 			local prevCamType = camera.CameraType
 			local prevSubject = camera.CameraSubject

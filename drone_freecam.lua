@@ -25,7 +25,7 @@ local DroneState = {}
 
 local Window = Library:CreateWindow({
 	Title = "Drone Freecam",
-	Footer = "Drone Freecam | V1.1.1 | \u{00A9} 2026 kameniki",
+	Footer = "Drone Freecam | V1.1.2 | \u{00A9} 2026 kameniki",
 	Icon = 76562005298017,
 	AutoShow = true,
 	NotifySide = "Right",
@@ -259,6 +259,22 @@ do
 					end
 				end
 			end
+			-- Respawn during freecam: re-freeze the new body, keep camera on drone
+			conns[#conns + 1] = LocalPlayer.CharacterAdded:Connect(function(newChar)
+				char = newChar
+				root = newChar:WaitForChild("HumanoidRootPart", 5)
+				humanoid = newChar:WaitForChild("Humanoid", 5)
+				if humanoid then
+					humanoid.WalkSpeed = 0
+					humanoid.JumpPower = 0
+					humanoid.AutoRotate = false
+				end
+				if root then root.Anchored = true end
+				for _, d in ipairs(newChar:GetDescendants()) do
+					if d:IsA("BasePart") then d.LocalTransparencyModifier = 0 end
+				end
+				camera.CameraType = Enum.CameraType.Scriptable
+			end)
 			local prevFOV = camera.FieldOfView
 			local prevCamType = camera.CameraType
 			local prevSubject = camera.CameraSubject
